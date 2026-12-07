@@ -2306,6 +2306,13 @@ AXE_ALLOWED = [
      "it doesn't count the strip's background as covering them. With the page at the top, every tab passes, and the "
      "test fails if one doesn't. Whether the tab row should stay in view is a decision for the founders in the "
      "handoff of November 9."),
+    # The fifth tab, Support, links to #support, so the rule above doesn't name it. In signage the tab row wraps,
+    # Support starts a second row, and on desktop the pinned header (not the strip) covers the row the same way.
+    ("target-size", ("check-in/index.html", "es/registro-diario/index.html"), 'li:nth-child(5) > a[href$="#support"]',
+     "partially obscured", tuple(", " + state for state in CHECK_IN_TAB_STATES),
+     "The same as the other tabs: choosing a tab scrolls its section to just below what is pinned, here signage's "
+     "header on desktop, so the tab row is behind it. With the page at the top, Support passes, and the test fails "
+     "if it doesn't."),
 ]
 # Results axe-core can't decide, which a person doesn't need to look at either: (messageKey, start of the element's
 # markup, reason). Other undecided contrast is measured on the screen below, and anything else is a NOTE.

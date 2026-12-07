@@ -468,7 +468,7 @@ html:not(.js) .site-nav { position: static; border: 0; }
   html:not(.js) .header-inner { flex-wrap: wrap; }
   html:not(.js) .site-nav { order: 3; width: 100%; }
   html:not(.js) .site-nav ul { flex-direction: row; flex-wrap: wrap; column-gap: 18px; padding: 0; }
-  html:not(.js) .site-nav a { border-bottom: 0; }
+  html:not(.js) .site-nav a { border-bottom: 0; padding: 6px 0; } /* a shorter header when the menu can't fold away */
 }
 @media (max-width: 659px) {
   .brand-tag { display: none; }
@@ -560,6 +560,12 @@ html:not(.js) .site-nav { position: static; border: 0; }
 @media (min-width: 960px) and (max-height: 15.25em) {
   .site-header { position: relative; }
   html[lang] { --jump-em: 1rem; --jump-px: 16px; }
+}
+/* Signage's Spanish menu is longer: from 960 to 1099 px wide its header is 126 px tall, so it stops
+   pinning below twice that, 252 px, where it would take more than half the window. */
+@media (min-width: 960px) and (max-width: 1099px) and (max-height: 252px) {
+  html:lang(es) .site-header { position: relative; }
+  html:lang(es) { --jump-em: 1rem; --jump-px: 16px; }
 }
 
 /* Tablet */
@@ -1328,14 +1334,14 @@ html:not(.ci-ready) .ci-erase, html:not(.ci-ready) .ci-kept-reflection-note, htm
 
 /* The Spanish link for Spanish browsers (draft, November 9, 2026): assets/menu.js adds .lang-offer
    to an English page's "Leer en español" link when the browser's first language is Spanish, so the
-   link stands out. Without the script nothing changes. Kept apart at the end, with Shoreline's
-   tokens, because draft pull request 11 swaps this stylesheet for another design. Printing hides
-   the link, as above. */
+   link stands out. Without the script nothing changes. In signage the link sits on the dark hero on
+   Home and on paper elsewhere, so it is outlined in its own text colour on a clear background, which
+   reads on both. Printing hides the link, as above. */
 .lang-switch a.lang-offer {
   padding: 9px 16px;
-  border: 2px solid var(--link);
+  border: 2px solid currentColor;
   border-radius: 0;
-  background: var(--sand);
+  background: transparent;
   font-size: 1.05rem;
 }
 

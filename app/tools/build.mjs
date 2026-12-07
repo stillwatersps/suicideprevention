@@ -10,9 +10,11 @@ const appDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const site = join(appDir, '..');
 const www = join(appDir, 'www');
 
-// The same list as the publish step in .github/workflows/site.yml.
+// The same list as the publish step in .github/workflows/site.yml; test/unit/site-items.test.mjs
+// fails if the two differ, so a new page can't be missing from the app.
 const SITE_ITEMS = ['index.html', '404.html', 'sw.js', 'manifest.webmanifest', 'assets', 'get-help',
-  'help-someone', 'teens', 'research', 'card', 'es', 'check-in', 'not-sure', 'after-a-loss', 'about'];
+  'help-someone', 'teens', 'research', 'card', 'es', 'check-in', 'not-sure', 'right-now', 'learn', 'after-a-loss',
+  'safety-plan', 'after-an-attempt', 'about'];
 
 const PAGES = [
   { file: 'check-in/index.html', lang: 'en', about: 'about/index.html' },
