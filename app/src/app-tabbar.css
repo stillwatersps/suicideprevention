@@ -30,3 +30,7 @@ body { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
   .tl-tabbar { display: none; }
   body { padding-bottom: 0; }
 }
+
+/* The website's welcome screen (assets/loader.js) is for the website only. In the app, the app's own welcome and
+   setup come first, and that screen covered the tab bar on the homepage for its second and a half. */
+.tl-loader { display: none !important; }
