@@ -104,6 +104,11 @@ Nothing else has been claimed. Add an owner above when you start.
 
 ## Ready for review
 
+- [ ] Send check-ins to My circle, a daily reminder to share, and My circle joined to Places that are hard
+  for me, in the phone app, at one founder's request. Owner: Claude. Branch: `app/circle-log`, draft pull
+  request 36 into `claude/jolly-mayer-2m6eno`; not on `main`. Handoff and the walkthroughs' 18 problems:
+  [[worklogs/2026-12-07-claude-persona-walkthroughs]]. Both founders choose which problems to change.
+
 - [ ] Two doors, one for someone struggling now and one for learning or helping, on the website and in
   the phone app, at one founder's request. Owner: Claude. Branches: `site/two-doors` and `app/two-doors`,
   both merged into `claude/jolly-mayer-2m6eno` on December 7, 2026, at a founder's request; not on `main`. Handoff: [[worklogs/2026-12-07-claude-two-doors]]. The reviewer's

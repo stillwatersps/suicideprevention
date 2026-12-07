@@ -153,3 +153,6 @@ A visual layer only: no feature was added, removed, or renamed, and no stored da
 - Places that are hard for me can add the people in My circle in one tap ("Add the people in My circle"), the
   mirror of My circle's own button. It copies names and numbers on this phone and tells nobody. A place alert is
   not added to "What I've shared with my circle", because that would keep a record of being at a place.
+- On a phone that can't watch places (the Android app, for now), Places that are hard for me says so with its
+  existing line, instead of showing nothing. Not yet run on an Android phone.
+- My circle's "Learn more" folds the how-to for sharing again, now that "Send my check-ins" follows it.

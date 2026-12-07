@@ -150,6 +150,21 @@ meditation player in place at once. New for the places step:
 18. The other problems from the first run (1 to 15) are unchanged: setup is still 11 or 12 taps before Home,
     and the privacy screen's longest sentence is still 97 words.
 
+## Finished later the same day
+
+- **Android now says places can't be watched.** The Android app has no places support, so the phone's status
+  call failed and the screen showed nothing, which could let someone think their places were watched. It now
+  shows the existing line "This phone can't watch places, so nothing can be noticed here." No new words. The
+  browser tests can't pretend to be a phone, so this has not run anywhere yet; try it on an Android phone.
+- **At the largest text size (331%) nothing scrolls sideways.** One long Spanish word had widened the Support
+  grid and My circle's list (pull request 5's branch, commit `460d0dc`).
+- **My circle's "Learn more" folds the how-to again,** not the note after it: the new "Send my check-ins"
+  section had moved it.
+- **Checks:** on GitHub, the website check and the phone app's build and tests pass on both branches. The
+  browser test fails only on the known signage problem: on a 250 by 500 screen with text at 75%, Quick exit
+  covers a crisis link on the Spanish homepage and the Spanish Help Someone page. That needs the founders'
+  choice of where Quick exit goes, so it was not changed.
+
 ## Next step
 
 Both founders read this list and choose which to change; the reviewer answers the wording questions (2, 4, 13, 15).

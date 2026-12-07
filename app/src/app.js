@@ -446,6 +446,7 @@ function start() {
     $('.app-places-unavailable').classList.toggle('ci-off', !(native && placesStatus && placesStatus.monitoringAvailable === false));
     if (!places.enabled) placesStatusLine.textContent = placeWords.off;
     else if (!places.places.length) placesStatusLine.textContent = placeWords.watchingNone;
+    else if (native && placesStatus && placesStatus.monitoringAvailable === false) placesStatusLine.textContent = '';
     else placesStatusLine.textContent = fill(placeWords.watching, { count: placesStatus && native ? placesStatus.monitoredCount : places.places.length });
   }
   async function applyPlaces() {
@@ -461,7 +462,9 @@ function start() {
     renderPlaces();
   }
   async function refreshPlacesStatus() {
-    try { placesStatus = await Tidelight.getStatus(); } catch (e) { placesStatus = null; }
+    // On a phone that can't answer (the Android app has no places support yet), say plainly that places
+    // can't be watched here, rather than show nothing and let the person think they are watched.
+    try { placesStatus = await Tidelight.getStatus(); } catch (e) { placesStatus = native ? { monitoringAvailable: false, monitoredCount: 0 } : null; }
     renderPlacesStatus();
   }
   placesOn.addEventListener('change', async () => {
