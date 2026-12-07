@@ -27,6 +27,7 @@ import { initToolsList } from './ui/tools-list.js';
 import { initWeek } from './ui/week.js';
 import { initReminderWords } from './ui/reminder-words.js';
 import { initToolkit, renderToolkit } from './ui/toolkit.js';
+import { initDoor } from './ui/door.js';
 import { initCourse, renderCourse } from './ui/course.js';
 import { initLetter, renderLetter } from './ui/letter.js';
 import { initReach, renderReach } from './ui/reach.js';
@@ -119,6 +120,7 @@ export async function initRedesign(context) {
   initWeek(shell, ctx);
   initReminderWords(shell, ctx);
   initToolkit(shell);
+  initDoor(shell);
   initCourse(shell);
   initLetter(shell);
   initReach(shell);

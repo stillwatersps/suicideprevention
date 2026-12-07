@@ -104,6 +104,11 @@ Nothing else has been claimed. Add an owner above when you start.
 
 ## Ready for review
 
+- [ ] Two doors, one for someone struggling now and one for learning or helping, on the website and in
+  the phone app, at one founder's request. Owner: Claude. Branches: `site/two-doors` and `app/two-doors`,
+  draft pull requests, not merged. Handoff: [[worklogs/2026-12-07-claude-two-doors]]. The reviewer's
+  questions are in [[CONTENT-REVIEW]], "Questions about the two doors".
+
 - [ ] **The phone app, as one version.** Everything in the app pull requests below, on one branch and up to
   date with pull request 5's branch. Owner: Claude, at one founder's request. Branch: `app/review-version`, one
   draft pull request, number 30, into `claude/jolly-mayer-2m6eno`. Both founders review this one in place of pull
@@ -184,11 +189,6 @@ Nothing else has been claimed. Add an owner above when you start.
 - [ ] Both founders go through [[IDEAS-ROUND-3]] and mark each idea Approved, Not now, or No. Owner: both.
 - [ ] Add the app's words (`app/src/text/`) to the review packets, so the reviewer's packet covers them.
   Owner: unassigned.
-
-- [ ] Two doors, one for someone struggling now and one for learning or helping, on the website and in
-  the phone app, at one founder's request. Owner: Claude. Branches: `site/two-doors` and `app/two-doors`,
-  draft pull requests, not merged. Handoff: [[worklogs/2026-12-07-claude-two-doors]]. The reviewer's
-  questions are in [[CONTENT-REVIEW]], "Questions about the two doors".
 
 - [ ] Daily check-in page, English and Spanish, at one founder's request. Owner: Claude. Branch:
   `site/daily-check-in`, merged into `claude/jolly-mayer-2m6eno` (pull request 5's branch) on

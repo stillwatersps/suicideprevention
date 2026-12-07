@@ -627,3 +627,9 @@ html.tl-easy .tl-screen em, html.tl-easy .tl-screen i { font-style: normal; }
 html.tl-reads .tl-legacy-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tl-space-sm); }
 .tl-read { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 html .tl-legacy-head .tl-read[hidden] { display: none !important; }
+
+/* The two doors (a draft, December 7, 2026): the optional choice on the welcome page, and the same
+   choice in Settings. The choices are full width and read left to right; the welcome page centers
+   everything else. */
+.tl-ob-door { display: grid; gap: var(--space-12); width: 100%; text-align: start; }
+html.tl .tl-ob-door .tl-choice, html.tl #tl-set-door .tl-choice { width: 100%; justify-items: start; text-align: start; }

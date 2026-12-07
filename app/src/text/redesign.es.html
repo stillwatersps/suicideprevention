@@ -31,6 +31,11 @@
             <h2 class="tl-display tl-greeting" id="tl-home-title">Hola</h2>
             <p class="tl-hero-line" id="tl-home-line"></p>
           </div>
+          <div class="tl-card tl-step-card tl-door-card" id="tl-home-door" hidden>
+            <span class="tl-card-icon" data-tl-icon="path"></span>
+            <span class="tl-card-text"><span class="tl-eyebrow" id="tl-home-door-title"></span></span>
+            <span class="tl-row tl-toolkit-row" id="tl-home-door-list" role="group" aria-labelledby="tl-home-door-title"></span>
+          </div>
           <button type="button" class="tl-card tl-card-action" id="tl-home-next" data-tl-push="flow" aria-label="Empezar un registro">
             <span class="tl-card-icon" data-tl-icon="heart"></span>
             <span class="tl-card-text"><span class="tl-card-title">Próximo registro</span> <span class="tl-card-sub" id="tl-home-next-when">Cuando quieras</span></span>
@@ -327,6 +332,15 @@
             <div class="tl-horizon tl-horizon-hero tl-horizon-tall" aria-hidden="true"></div>
             <p class="tl-eyebrow">Tidelight</p>
             <h2 class="tl-display">Encuentra tu calma, donde estés.</h2>
+            <div class="tl-ob-door">
+              <p class="tl-sub" id="tl-ob-door-title">¿Qué te trae por aquí? Elige una si quieres. Inicio mostrará primero esas herramientas.</p>
+              <div class="tl-stack" id="tl-ob-door" role="group" aria-labelledby="tl-ob-door-title">
+                <button type="button" class="tl-choice" data-value="now" aria-pressed="false"><span class="tl-choice-title">Lo estoy pasando mal ahora mismo</span><span class="tl-choice-sub">Primero, tu plan y tus personas</span></button>
+                <button type="button" class="tl-choice" data-value="learn" aria-pressed="false"><span class="tl-choice-title">Quiero aprender o ayudar a alguien</span><span class="tl-choice-sub">Primero, maneras de entender y ayudar</span></button>
+              </div>
+              <p class="tl-sub">Tu respuesta se queda en este teléfono. Puedes cambiarla en Ajustes.</p>
+              <p class="tl-status" id="tl-ob-door-now" role="status" hidden>La ayuda está arriba en cada pantalla, a cualquier hora. <a href="#support">Obtén ayuda ahora</a></p>
+            </div>
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Vamos</button>
           </div>
 
@@ -792,6 +806,15 @@
             <a class="tl-btn tl-crisis-btn tl-btn-wide" href="#support">Obtén apoyo ahora</a>
             <h3 class="tl-section-title">Tú</h3>
             <p class="tl-field"><label for="tl-set-name">Tu nombre (opcional, se queda en este teléfono)</label><input class="tl-input" id="tl-set-name" type="text" maxlength="30" autocomplete="off"></p>
+            <div class="tl-panel">
+              <span class="tl-label" id="tl-set-door-title">Lo que Inicio muestra primero</span>
+              <div class="tl-stack" id="tl-set-door" role="group" aria-labelledby="tl-set-door-title">
+                <button type="button" class="tl-choice" data-value="now" aria-pressed="false"><span class="tl-choice-title">Tu plan y tus personas</span></button>
+                <button type="button" class="tl-choice" data-value="learn" aria-pressed="false"><span class="tl-choice-title">Maneras de entender y ayudar</span></button>
+                <button type="button" class="tl-choice" data-value="none" aria-pressed="false"><span class="tl-choice-title">Ninguna</span></button>
+              </div>
+              <p class="tl-sub">Esta elección se queda en este teléfono. Borrar todo, en Tu camino, la borra.</p>
+            </div>
 
             <h3 class="tl-section-title" id="tl-set-checkins">Registros</h3>
             <div class="tl-panel">
@@ -1604,6 +1627,7 @@
           <div class="tl-privacy-body">
             <h3>Lo que se queda en este teléfono</h3>
             <p>Lo que eliges y escribes en Tidelight se guarda solo en este teléfono: tus registros, tu diario, tu plan de seguridad, tu carta para ti, tu mensaje para un momento difícil, tus tres cosas buenas, los pasos que marcaste en Una primera semana, el recordatorio que pusiste para saber cómo está alguien, tus notas para una cita, las herramientas que fijaste en Inicio, tu Caja de esperanza, las personas y los lugares que agregas, tu historial de meditación, tu racha, tu nombre, tu grupo de edad y tu lugar de casa si los diste, y tus ajustes.</p>
+            <p>Si respondiste "¿Qué te trae por aquí?", esa respuesta también se guarda en este teléfono, para que Inicio muestre primero esas herramientas. Borrar todo la borra.</p>
             <p>Tidelight no tiene cuentas ni servidor. Tidelight nunca recibe lo que escribes, ni lo lee, ni lo analiza.</p>
             <h3>Lo que Tidelight no hace</h3>
             <ul>
@@ -1848,6 +1872,16 @@
         <span data-word="tool.ground">Volver al presente</span>
         <span data-word="tool.ride">Diez minutos a la vez</span>
         <span data-word="tool.plan">Mi plan de seguridad</span>
+        <span data-word="door.home.now">Tu plan y tus personas</span>
+        <span data-word="door.home.learn">Maneras de entender y ayudar</span>
+        <span data-word="door.tool.plan">Mi plan de seguridad</span>
+        <span data-word="door.tool.circle">Mi círculo</span>
+        <span data-word="door.tool.places">Lugares que son difíciles para mí</span>
+        <span data-word="door.tool.hope">Caja de esperanza</span>
+        <span data-word="door.tool.ride">Diez minutos a la vez</span>
+        <span data-word="door.tool.helping">Cómo ayudar a alguien que te preocupa</span>
+        <span data-word="door.tool.parents">Si es un niño o un adolescente</span>
+        <span data-word="door.tool.loss">Si perdiste a alguien por suicidio</span>
         <span data-word="tool.letter">Una carta para mí</span>
         <span data-word="tool.hope">Caja de esperanza</span>
         <span data-word="tool.good">Tres cosas buenas</span>

@@ -578,6 +578,22 @@ each covers and what only a real phone can show.
 - `BreathingAttributes.swift` is built into both the app and the widget (`tools/add-live-activity.rb`). The widget
   is now a `WidgetBundle`.
 
+## The two doors (December 7, 2026, a draft)
+
+- **Asked once, on the welcome page, and optional** (`#tl-ob-door`, kept by `src/ui/onboarding.js`): "I'm
+  struggling right now" or "I want to learn or help someone". "Let's go" with nothing chosen keeps nothing.
+  It is part of the welcome page on purpose, not a page of its own, so it never adds a screen in front of
+  anything and never changes the crisis inventory.
+- **Kept as `door` in `tidelight.profile`** ("now" or "learn"); read only through `cleanDoor` in
+  `src/logic/door.js`. Settings changes or clears it (`#tl-set-door`); Delete everything clears it with the
+  profile. The privacy screen says so.
+- **The door never decides whether crisis help shows.** Choosing "now" shows at once that help is at the top
+  of every screen, with a link to `#support`. The Home card (`#tl-home-door`, `src/ui/door.js`) only puts
+  that door's tools first (`DOOR_TOOLS`).
+- **The card's title never names the door**, and the door is never put in a notification, the widget, or
+  anything shared. `test/unit/door.test.mjs` reads the words and the code for that; `test/door-test.mjs`
+  checks the screens.
+
 ## Rules from the rundown in the iPhone Simulator (November 19, 2026)
 
 - **A screen is put in place at once, never with a slow scroll.** The website's pages scroll smoothly
