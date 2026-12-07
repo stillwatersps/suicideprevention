@@ -636,3 +636,9 @@ html .tl-legacy-head .tl-read[hidden] { display: none !important; }
    everything else. */
 .tl-ob-door { display: grid; gap: var(--space-12); width: 100%; text-align: start; }
 html.tl .tl-ob-door .tl-choice, html.tl #tl-set-door .tl-choice { width: 100%; justify-items: start; text-align: start; }
+
+/* At the largest text sizes one long Spanish word ("profesional.") is wider than the phone, and the website's
+   grid for Support grew to fit it, so every tab scrolled sideways. The app's own lists do the same, such as My
+   circle's list inside its card. The column keeps to the screen and the word
+   breaks instead (December 7, 2026). */
+html.tl .ci-support, html.tl .ci-support ul, html.tl .tl-app ul:not(.tl-list) { grid-template-columns: minmax(0, 1fr); }

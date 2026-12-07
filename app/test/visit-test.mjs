@@ -79,7 +79,10 @@ for (const lang of ['en', 'es']) {
   check(calls.length === 1 && last.length === 1 && last[0].id === 297 && new Date(last[0].at).getTime() === when.getTime(), 'a time four days ahead sets one reminder on the phone, for exactly that time');
   check(last[0] && last[0].title === 'Tidelight' && last[0].body === sample && sample.length > 8 && !/made-up/i.test(JSON.stringify(last)), `the phone is given only "Tidelight" and "${sample}": nothing the person wrote`);
   check(new Date((await stored(page)).at).getTime() === when.getTime() && (await stored(page)).notes.length === 8 && (await status(page)).length > 10, 'the time is kept, the list is untouched, and the screen says when it is set for');
-  await page.waitForTimeout(600); // a screen fades in; colors are measured once it has
+  // A screen fades in; colors are measured once it has. From the top of the page: where the last scroll stopped
+  // varied, and a line scrolled half under the pinned crisis strip read as a button too small to tap
+  // (December 7, 2026).
+  await page.evaluate(() => { document.getAnimations().forEach((a) => { try { a.finish(); } catch (e) { /* an endless one */ } }); window.scrollTo({ top: 0, behavior: 'instant' }); });
   await page.evaluate(axeSource);
   const audit = await page.evaluate(async () => { const result = await window.axe.run('#tl-visit', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }, resultTypes: ['violations'] }); return result.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id} (${v.nodes.length})`); });
   check(audit.length === 0, 'no serious accessibility finding on the screen' + (audit.length ? ': ' + audit.join(', ') : ''));
@@ -115,7 +118,7 @@ for (const lang of ['en', 'es']) {
     const wide = await page.evaluate(() => { const screen = document.getElementById('tl-visit'); const limit = window.innerWidth + 1; return Array.from(screen.querySelectorAll('*')).filter((el) => el.getClientRects().length && el.getBoundingClientRect().right > limit).map((el) => el.id || el.className).slice(0, 3); });
     check(wide.length === 0, `Spanish, dark, a small phone, text at ${size}: nothing on the screen runs off the side` + (wide.length ? ': ' + wide.join(', ') : ''));
   }
-  await page.waitForTimeout(600);
+  await page.evaluate(() => { document.getAnimations().forEach((a) => { try { a.finish(); } catch (e) { /* an endless one */ } }); window.scrollTo({ top: 0, behavior: 'instant' }); });
   await page.evaluate(axeSource);
   const audit = await page.evaluate(async () => { const result = await window.axe.run('#tl-visit', { runOnly: { type: 'tag', values: ['wcag2aa', 'wcag21aa', 'wcag22aa'] }, resultTypes: ['violations'] }); return result.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => v.id); });
   check(audit.length === 0, 'and no serious accessibility finding in dark' + (audit.length ? ': ' + audit.join(', ') : ''));
