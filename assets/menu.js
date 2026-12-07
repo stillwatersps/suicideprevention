@@ -93,6 +93,9 @@
     var now = Date.now();
     if (last && now - last <= WITHIN_MS) {
       last = 0;
+      // In a browser, Escape also means "stop loading", which could stop the trip to weather.gov this
+      // press starts. Cancel that for this press only; the page still goes blank at once.
+      event.preventDefault();
       exit.click();
     } else {
       last = now;
