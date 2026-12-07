@@ -61,6 +61,8 @@ for (const lang of ['en', 'es']) {
     const text = await page.inputValue('#app-share-text');
     check(text.includes('Made-up feeling today') && !text.includes('Made-up older feeling'), 'today\'s button fills the share box with today\'s check-ins only, to read first');
     check((await page.evaluate(() => window.__sms.length)) === 0, 'nothing is sent by opening it');
+    const placed = await page.evaluate(() => { const h = document.querySelector('#app-share-panel h2, #app-share-panel h3'); const strip = document.querySelector('.crisis-bar').getBoundingClientRect(); const r = h.getBoundingClientRect(); return r.top >= strip.bottom - 1 && r.bottom < innerHeight; });
+    check(placed, 'the share panel opens with its heading just below the crisis strip, not behind it');
     check(await page.isVisible('.app-circle-send'), 'the share panel offers "Send to my circle"');
     await page.click('.app-circle-send');
     const sms = await page.evaluate(() => window.__sms);
