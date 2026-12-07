@@ -3,12 +3,19 @@
 Checked November 11, 2026, on the task branch named below. A note inside a pull
 request can't say when it merged, so check GitHub if this looks out of date.
 
+**December 7, 2026: everything that publishes nothing is merged into `claude/jolly-mayer-2m6eno`**
+(pull request 5's branch), at one founder's request: pull requests 11 (signage), 16, 22, 23, 24, 30 to 33
+(the phone app), 34, and 35 (two doors), and the app's two doors (`app/two-doors`). Pull request 21 was
+already inside pull request 30. **Signage is now the look on pull request 5's branch**, in place of
+Shoreline. Nothing is on `main` and nothing was published: pull requests 5, 8 and 12 are still open.
+Where a row below says "not merged" for one of those branches, this paragraph is newer. See [[DECISIONS]].
+
 ## What is where
 
 | Where | What | State |
 | --- | --- | --- |
-| `site/two-doors` | Two doors on the homepage, under 988 and 911: "I'm struggling right now" and "I want to learn or help someone", leading to two new pages in English and Spanish (`right-now/`, `learn/`), at one founder's request. See [[worklogs/2026-12-07-claude-two-doors\|the handoff]] | A draft pull request into `claude/jolly-mayer-2m6eno`. Merging it there publishes nothing. **Not merged, not on the public website**, not reviewed |
-| `app/two-doors` | The same two doors in the phone app: asked once on the welcome page, kept on the phone, changeable in Settings, with a Home card that puts that door's tools first and never names the door | A draft pull request into `app/forty-features`. Publishes nothing. **Not merged**, not reviewed, never run on a phone |
+| `site/two-doors` | Two doors on the homepage, under 988 and 911: "I'm struggling right now" and "I want to learn or help someone", leading to two new pages in English and Spanish (`right-now/`, `learn/`), at one founder's request. See [[worklogs/2026-12-07-claude-two-doors\|the handoff]] | Pull request 35, merged into `claude/jolly-mayer-2m6eno` on December 7, 2026, at a founder's request. **Not on the public website**, not reviewed |
+| `app/two-doors` | The same two doors in the phone app: asked once on the welcome page, kept on the phone, changeable in Settings, with a Home card that puts that door's tools first and never names the door | Merged into `claude/jolly-mayer-2m6eno` on December 7, 2026, with the rest of the app, at a founder's request. Publishes nothing. Not reviewed, never run on a phone |
 | `main`, commit `ad0ba65` when checked | Homepage, placeholder Get Help, Help Someone, and Research pages, notes, and since November 9 the planning drafts and the November 6 notes correction (pull requests 1 and 7) | Public through GitHub Pages |
 | `claude/jolly-mayer-2m6eno` | Everything below from `site/phone-accessibility-content`, the [[RESEARCH-BRIEF]] PDF and notes, and improvement ideas one founder approved: Spanish pages, quick exit, dark mode, offline support, a shorter Get Help, automatic checks, website-only publishing, live-site monitoring, a readability report, myths and facts, printable wallet cards, and a teen page. See [[worklogs/2026-11-06-claude-approved-ideas\|first batch]] and [[worklogs/2026-11-06-claude-second-batch\|second batch]] | Draft pull request 5 into `main`, **not merged, not on the public website** |
 | `site/first-version-finish` | Everything on the branch below, renamed Tidelight, plus the November 7 work: every finding of a 14-area AI audit checked and applied in both languages, three independent code reviews and their fixes, an iPhone landscape fix found in the iOS Simulator, a stricter publish check, the audit's questions for the reviewer, and rebuilt review packets. Later on November 7 it also took in a one-page first-version description, [[FIRST-VERSION]], and review sections for the Spanish lines on English pages. See [[worklogs/2026-11-07-claude-first-version-finish\|the handoff]] | Merged into `claude/jolly-mayer-2m6eno` on November 9, 2026, at a founder's request, with pull requests 13, 14 and 15 merged into it first. Closes pull request 10. **Not on the public website** |

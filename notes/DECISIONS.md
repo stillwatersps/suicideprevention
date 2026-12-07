@@ -536,6 +536,25 @@ and after it, and either door can be changed or skipped. The pages reuse Get Hel
 the research brief's Pathway B and C wording, and their new lines are questions for the reviewer in
 [[CONTENT-REVIEW]].
 
+## December 7, 2026: everything that publishes nothing, merged, and signage chosen
+
+One founder asked to merge everything. Claude explained that merging into `main` (pull requests 5, 8 and 12)
+publishes, and that both founders had agreed nothing in pull request 5 goes live before the licensed therapist
+and a fluent Spanish reader sign off. The founder chose to merge only what publishes nothing, and to switch the
+design to signage. **The other founder's agreement isn't recorded.** Merged into `claude/jolly-mayer-2m6eno`:
+
+- 24 (approved items), after a fix the founder asked for: its new Quick exit shortcut, Escape twice, sometimes
+  didn't reach weather.gov, because a browser's own Escape means "stop loading" and could stop the trip the
+  shortcut had just started. The shortcut now cancels the browser's Escape for that press. Its browser test,
+  which had failed on GitHub, passes.
+- 22 (scroll animation), 23 (welcome screen), 34 (Spanish button spacing), 35 (two doors), 16, and the phone
+  app as one version, 30 to 33, with the app's two doors.
+- **11, signage, in place of Shoreline.** This answers, for one founder, the November 9 decision to choose the
+  design after trying both on a real phone; that phone test hasn't happened. The pages added since signage was
+  built used Shoreline's colour names, so they now use signage's own (see the merge commit).
+
+Pull requests 5, 8 and 12 stay open. Merging any of them publishes and needs the other founder's approval.
+
 ## Decision format
 
 For future decisions, add the date, what was chosen, why, who agreed, and any

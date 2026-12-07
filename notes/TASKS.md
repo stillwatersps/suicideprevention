@@ -106,7 +106,7 @@ Nothing else has been claimed. Add an owner above when you start.
 
 - [ ] Two doors, one for someone struggling now and one for learning or helping, on the website and in
   the phone app, at one founder's request. Owner: Claude. Branches: `site/two-doors` and `app/two-doors`,
-  draft pull requests, not merged. Handoff: [[worklogs/2026-12-07-claude-two-doors]]. The reviewer's
+  both merged into `claude/jolly-mayer-2m6eno` on December 7, 2026, at a founder's request; not on `main`. Handoff: [[worklogs/2026-12-07-claude-two-doors]]. The reviewer's
   questions are in [[CONTENT-REVIEW]], "Questions about the two doors".
 
 - [ ] **The phone app, as one version.** Everything in the app pull requests below, on one branch and up to
