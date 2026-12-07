@@ -1408,6 +1408,9 @@ html:not(.ci-ready) .ci-erase, html:not(.ci-ready) .ci-kept-reflection-note, htm
    assets/loader.js shows it for about a second and a half on the first page of a visit, never to
    people who ask for less motion, and never without JavaScript. Any tap or key closes it. It
    carries 988 and 911 in plain words, since it covers the crisis strip while it shows.
+   Every rule here starts with .tl-loader or html.tl-loading: the phone app uses some of the same
+   tl- class names (tl-status, tl-center, tl-crisis), and an unscoped rule here squashed the app's
+   status lines into a 3 px bar. Found December 7, 2026, in a walkthrough of the app.
    ========================================================================== */
 .tl-loader { display: none; }
 html.tl-loading .tl-loader {
@@ -1441,7 +1444,7 @@ html.tl-loading .tl-glow {
   background: radial-gradient(circle, color-mix(in srgb, var(--amber) 55%, transparent) 0%, transparent 65%);
   animation: tl-breathe 3.2s ease-in-out infinite;
 }
-.tl-waves {
+.tl-loader .tl-waves {
   position: absolute;
   left: 0;
   right: 0;
@@ -1458,8 +1461,8 @@ html.tl-loading .tl-w3 path { stroke: var(--forest-deep); stroke-width: 3; anima
 html.tl-loading .tl-w1 { animation: tl-drift 6s linear infinite; }
 html.tl-loading .tl-w2 { animation: tl-drift 8s linear infinite reverse; }
 html.tl-loading .tl-w3 { animation: tl-drift 10s linear infinite; }
-.tl-center { position: relative; text-align: center; }
-.tl-mark { width: 4.5rem; height: auto; margin: 0 auto .5rem; display: block; overflow: visible; }
+.tl-loader .tl-center { position: relative; text-align: center; }
+.tl-loader .tl-mark { width: 4.5rem; height: auto; margin: 0 auto .5rem; display: block; overflow: visible; }
 html.tl-loading .tl-leaf { fill: var(--link); opacity: 0; transform-origin: 30px 42px; animation: tl-leaf .7s ease-out forwards; }
 html.tl-loading .tl-leaf-b { fill: var(--amber); animation-delay: .2s; }
 html.tl-loading .tl-welcome { margin: 0; font-family: var(--sans); color: var(--muted); font-size: 1rem; letter-spacing: .04em;
@@ -1467,10 +1470,10 @@ html.tl-loading .tl-welcome { margin: 0; font-family: var(--sans); color: var(--
 html.tl-loading .tl-name { margin: .1em 0 .2em; font-family: var(--serif); font-size: clamp(2.6rem, 11vw, 4rem); line-height: 1.05;
   color: var(--ink); animation: tl-rise .8s ease-out .35s both; }
 html.tl-loading .tl-tag { margin: 0 0 1.4rem; font-family: var(--sans); color: var(--muted); animation: tl-rise .8s ease-out .5s both; }
-.tl-status { width: 9rem; height: 3px; margin: 0 auto; background: var(--line); overflow: hidden; }
+.tl-loader .tl-status { width: 9rem; height: 3px; margin: 0 auto; background: var(--line); overflow: hidden; }
 html.tl-loading .tl-status span { display: block; height: 100%; width: 100%; background: var(--link); transform-origin: left;
   animation: tl-fill 1.4s ease-in-out forwards; }
-.tl-crisis {
+.tl-loader .tl-crisis {
   position: absolute;
   left: 16px;
   right: 16px;
@@ -1483,9 +1486,9 @@ html.tl-loading .tl-status span { display: block; height: 100%; width: 100%; bac
   background: var(--forest-deep);
   color: #fff;
 }
-.tl-crisis a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;
+.tl-loader .tl-crisis a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;
   display: inline-block; min-height: 44px; line-height: 44px; padding: 0 2px; }
-.tl-crisis a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.tl-loader .tl-crisis a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @keyframes tl-draw { to { stroke-dashoffset: 0; } }
 @keyframes tl-drift { from { transform: translateX(0); } to { transform: translateX(-400px); } }
 @keyframes tl-breathe { 0%, 100% { opacity: .7; transform: translate(-50%, -50%) scale(.96); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
