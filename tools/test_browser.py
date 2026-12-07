@@ -203,7 +203,7 @@ AUDIT_JS = r"""
   var out = {hscroll: null, offscreen: [], clipped: [], smallTargets: [], tinyTargets: [], overlaps: [],
              brokenImages: [], contrast: [], unnamed: [], pinned: null, exitCovers: [], colorOnlyLinks: [], stripTargets: [],
              deadCrisis: [], exitCoversTop: [], stripTop: false, stripBottom: false, headerBottom: false, stripHidden: [],
-             stripRows: 0, pinnedShare: 0, compact: false, exitFixed: false, extraShown: false, runTogether: []};
+             stripRows: 0, pinnedShare: 0, compact: false, exitFixed: false, exitInStrip: false, exitFloatsAfter: null, extraShown: false, runTogether: []};
   function shown(el) {
     var s = getComputedStyle(el);
     if (s.visibility === 'hidden' || s.display === 'none') return false;
@@ -456,6 +456,19 @@ AUDIT_JS = r"""
   });
   // Whether Quick exit floats in the corner, rather than riding inside the strip.
   out.exitFixed = !!exit && getComputedStyle(exit).position === 'fixed';
+  // Where the strip scrolls away, Quick exit may ride inside it while it is on screen (html.qe-in-strip,
+  // set by menu.js), as long as it floats once the strip has gone. A browser tells the page it scrolled
+  // before it draws the next frame; the scroll event below does the same here, at once.
+  out.exitInStrip = !!exit && !!bar && !out.exitFixed && bar.contains(exit) && getComputedStyle(bar).position !== 'sticky';
+  out.exitFloatsAfter = null;
+  if (out.exitInStrip) {
+    window.scrollTo({top: window.scrollY + bar.getBoundingClientRect().bottom + 1, behavior: 'instant'});
+    window.dispatchEvent(new Event('scroll'));
+    out.exitFloatsAfter = getComputedStyle(exit).position === 'fixed';
+    window.scrollTo({top: 0, behavior: 'instant'});
+  window.dispatchEvent(new Event('scroll'));
+    window.dispatchEvent(new Event('scroll'));
+  }
   // How many rows the strip's links and Quick exit take, counting Quick exit only when it is inside the strip.
   var rows = [];
   if (bar) Array.prototype.forEach.call(bar.querySelectorAll('a[href="tel:988"], a[href="sms:988"], a[href="tel:911"], .quick-exit'), function (el) {
@@ -506,10 +519,12 @@ AUDIT_JS = r"""
     // width where the layout changes, which would leave a crisis button under the pinned strip.
     el.scrollIntoView({block: 'center', behavior: 'instant'});
     el.scrollIntoView({block: 'center', behavior: 'instant'});
+    window.dispatchEvent(new Event('scroll'));
     var dead = hitTest(el, false) || unseen(el);
     if (dead) out.deadCrisis.push(name(el) + ' ' + dead);
   });
   window.scrollTo({top: de.scrollHeight, behavior: 'instant'});
+  window.dispatchEvent(new Event('scroll'));
   // Scrolled to the end: the pinned strip, or on a wide screen the header's button, is still on screen.
   out.stripBottom = inView(call);
   out.headerBottom = inView(document.querySelector('.site-header .header-cta'));
@@ -533,6 +548,7 @@ AUDIT_JS = r"""
     });
   }
   window.scrollTo({top: 0, behavior: 'instant'});
+  window.dispatchEvent(new Event('scroll'));
   return out;
 })()
 """
@@ -845,8 +861,8 @@ def strip_problems(result, one_row=False):
         if rows != 1 or share > ONE_ROW_MAX_PERCENT:
             problems.append(f"the pinned {'compact ' if compact else ''}crisis strip takes {rows} row{'' if rows == 1 else 's'} and "
                             f"{share:g}% of the screen's height, where it must be one row of {ONE_ROW_MAX_PERCENT}% or less")
-    if not pinned and not result.get("exitFixed"):
-        problems.append("Quick exit scrolls away with the crisis strip, where it must float in the corner")
+    if not pinned and not result.get("exitFixed") and not (result.get("exitInStrip") and result.get("exitFloatsAfter")):
+        problems.append("Quick exit scrolls away with the crisis strip, where it must float in the corner once the strip has gone")
     if pinned and result.get("exitFixed"):
         problems.append("Quick exit floats over the page, where it must be inside the pinned crisis strip")
     return problems
@@ -1135,7 +1151,15 @@ def test_menu(browser, site, pages, report):
         if closed["expanded"] != "false" or closed["shown"] or not closed["focusOnButton"]:
             report.fail("menu", page, f"Escape did not close the menu and return focus: {closed}")
         guard_click(tab, ".menu-button")
-        tab.click_at(5, 800)  # outside the menu
+        # A point outside the open menu that isn't a link or a button: below the list where the screen has
+        # room, or else in the header's own margin. With every page in the menu, the list can fill a phone.
+        spot = tab.js("""(function () {
+            var list = document.getElementById('site-nav').getBoundingClientRect();
+            if (list.bottom < innerHeight - 20) return [5, Math.round(list.bottom + 10)];
+            var head = document.querySelector('.header-inner').getBoundingClientRect();
+            return [Math.round(head.left) + 2, Math.round(head.top) + 2];
+        })()""")
+        tab.click_at(spot[0], spot[1])  # outside the menu
         tab.browser.pump(0.02)
         if tab.js(state)["expanded"] != "false":
             report.fail("menu", page, "tapping outside did not close the menu")
@@ -1198,6 +1222,7 @@ JUMP_JS = """(function () {
     cover = head.getBoundingClientRect().bottom; what = 'header';
   }
   window.scrollTo({top: 0, behavior: 'instant'});
+  window.dispatchEvent(new Event('scroll'));
   return [Math.round(cover * 100) / 100, what, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, innerHeight];
 })()"""
 
@@ -1555,6 +1580,7 @@ def test_quickexit(browser, site, pages, report):
                     }
                 });
                 window.scrollTo({top: 0, behavior: 'instant'});
+  window.dispatchEvent(new Event('scroll'));
                 // A tap aimed at Call 911 must not land on Quick exit.
                 var q = e.getBoundingClientRect();
                 var c = bar.querySelector('a[href="tel:911"]').getBoundingClientRect();
