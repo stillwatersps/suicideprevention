@@ -210,6 +210,11 @@ Nothing else has been claimed. Add an owner above when you start.
 
 Move a task here when its branch is ready for the other person to review.
 
+- [ ] Welcoming language check: wording that could feel unwelcoming, labeling, or male-only in Spanish,
+  logged with each replacement and the reason. Owner: Claude, at one founder's request. Branch:
+  `claude/jolly-mayer-2m6eno`. Handoff: [[worklogs/2026-12-07-claude-welcoming-language]]. Not on
+  `main`. For the licensed therapist and a fluent Spanish reader.
+
 - [ ] Fix navigation, phone layout, and accessibility, and draft page content.
   Owner: Claude, at the user's request. Branch: `site/phone-accessibility-content`,
   pull request 6 into `claude/jolly-mayer-2m6eno`, the branch behind draft pull request 5.
