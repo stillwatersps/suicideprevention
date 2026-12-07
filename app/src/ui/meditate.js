@@ -7,7 +7,7 @@ import { suggestMeditation, typesDoneOn } from '../logic/suggest.js';
 import { dateKey } from '../logic/streaks.js';
 import { toMinutes } from '../logic/spread.js';
 import { t, lang } from './words.js';
-import { state, style } from './state.js';
+import { state, style, replace } from './state.js';
 import { choiceGroup, el } from './components.js';
 import { audioRoute, locationPermission, currentPosition, distanceMeters } from './device.js';
 import { playMeditation } from './player.js';
@@ -60,6 +60,7 @@ function optionsFor(type, over) {
   const options = { minutes: card ? Number(card.length.get()) : undefined, style: style() };
   if (card && card.world.get()) options.world = card.world.get();
   if (card && card.sound && card.sound.get()) options.sound = card.sound.get();
+  if (card && card.pattern && card.pattern.get()) options.pattern = card.pattern.get();
   if (prefs.voice === false) options.voice = false;
   if (prefs.hapticBreathing === false) options.haptics = false;
   return Object.assign(options, over || {});
@@ -69,7 +70,9 @@ export function startType(type, over) {
   const meditation = builtIn(type, options);
   const minutes = meditation.totalSeconds / 60;
   meditation.title = t('med.withLength', { name: typeName(type), minutes });
-  return playMeditation(meditation, { key: type + '-' + minutes, name: meditation.title, builtIn: { type, minutes, world: meditation.world, sound: meditation.backgroundSound } });
+  const again = { type, minutes, world: meditation.world, sound: meditation.backgroundSound };
+  if (meditation.pattern) again.pattern = meditation.pattern; // a Breathing session saved as a favorite keeps its pattern
+  return playMeditation(meditation, { key: type + '-' + minutes + (meditation.pattern ? '-' + meditation.pattern : ''), name: meditation.title, builtIn: again });
 }
 
 export async function renderSuggestion() {
@@ -117,7 +120,16 @@ export function renderHistory() {
     const text = el('span', 'tl-card-text');
     const minutes = Math.max(1, Math.round(s.completedSeconds / 60));
     text.append(el('span', 'tl-card-title', t(s.completed ? 'history.item' : 'history.partial', { name: typeName(s.type), minutes })), el('span', 'tl-card-sub', when(s.startedAt)));
-    item.append(el('span', 'tl-card-icon'), text);
+    // One session can be taken out of the history by itself.
+    const remove = el('button', 'tl-btn tl-btn-quiet tl-history-remove', t('history.remove'));
+    remove.type = 'button';
+    remove.addEventListener('click', async () => {
+      await replace('sessions', state.sessions.filter((other) => other.id !== s.id));
+      renderHistory();
+      const title = $('#tl-history-title');
+      if (title) { title.setAttribute('tabindex', '-1'); title.focus({ preventScroll: true }); }
+    });
+    item.append(el('span', 'tl-card-icon'), text, remove);
     rows.appendChild(item);
   });
   $('#tl-history-empty').hidden = state.sessions.length > 0;
@@ -138,6 +150,7 @@ export function initMeditate(shell) {
       length: choiceGroup($('[data-type-length]', card), { onChange: () => labelStart(card) }),
       world: choiceGroup($('[data-type-world]', card), {}),
       sound: $('[data-type-sound]', card) ? choiceGroup($('[data-type-sound]', card), {}) : null,
+      pattern: $('[data-type-pattern]', card) ? choiceGroup($('[data-type-pattern]', card), {}) : null,
     };
     const defaults = builtIn(type, {});
     cards[type].world.set(defaults.world);

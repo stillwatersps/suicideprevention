@@ -3,7 +3,8 @@
 import { CONFIG } from '../core/config.js';
 import { t } from './words.js';
 import { style, profile, isQuiet } from './state.js';
-import { choiceGroup } from './components.js';
+import { devLog } from '../core/dev.js';
+import { choiceGroup, toTop } from './components.js';
 import { haptic } from './haptics.js';
 import { isLowMood, isHeavyFeeling } from '../logic/safety.js';
 
@@ -13,6 +14,7 @@ let timers = [];
 let faces = null;
 let tags = null;
 let shellRef = null;
+let onSupport = false; // the support step is showing, after a very low mood
 let ctx = null;
 
 // The horizon above the check-in: light arrives as the person goes. It only ever grows; skipping
@@ -36,6 +38,10 @@ function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
 
 function start() {
   clearTimers();
+  // Back from a screen opened from the support step (the safety plan, what happens at 988) returns
+  // to the support step as it was. It never starts a new check-in in its place.
+  if (onSupport && shellRef && shellRef.isBack()) { step('support'); return; }
+  onSupport = false;
   light = 0;
   $('#tl-flow-horizon').classList.remove('tl-horizon-complete');
   arrive(0.1);
@@ -61,12 +67,14 @@ async function finish() {
   const mood = Number(faces.get());
   if (!mood) return;
   const labels = tags.get().map((id) => t('tag.' + id));
-  await ctx.addQuickCheckIn({ mood, moodLabel: t('mood.' + mood), tagIds: tags.get(), tags: labels, note: $('#tl-flow-note').value.trim().slice(0, CONFIG.checkIn.noteMaxLength) });
+  // If the phone can't save it, the app says so elsewhere (save-note.js). Support must still come.
+  try { await ctx.addQuickCheckIn({ mood, moodLabel: t('mood.' + mood), tagIds: tags.get(), tags: labels, note: $('#tl-flow-note').value.trim().slice(0, CONFIG.checkIn.noteMaxLength) }); } catch (e) { devLog('check-in not saved', e); }
   if (isLowMood(mood)) {
     // Support comes first: no celebration, no streak, and the screen stays until the person leaves it.
+    onSupport = true;
     step('support');
     const box = $('#tl-flow-support');
-    window.scrollTo(0, 0);
+    toTop(); // at once: support is never left part-way down the page
     box.focus({ preventScroll: true });
     return;
   }
@@ -80,7 +88,9 @@ async function finish() {
   if (!quiet) { arrive(1); $('#tl-flow-horizon').classList.add('tl-horizon-complete'); }
   step('done');
   $('#tl-flow-horizon').hidden = quiet;
-  window.scrollTo(0, 0);
+  toTop();
+  // The check-in is finished: the Check-in tab opens on its own first screen next time, not on a new check-in.
+  if (shellRef) shellRef.forget('flow');
 }
 
 export function initCheckin(shell, context) {
@@ -111,14 +121,29 @@ export function initCheckin(shell, context) {
 }
 
 // Today's check-ins, on the Check-in tab.
-export function renderToday(lines) {
+// Each line can be removed by itself; `remove(t)` takes that one check-in's words off the phone.
+export function renderToday(lines, remove) {
   const list = $('#tl-today-list');
   if (!list) return;
   list.textContent = '';
-  lines.forEach((line) => {
+  lines.forEach((entry) => {
     const item = document.createElement('li');
-    item.className = 'tl-sub';
-    item.textContent = line;
+    item.className = 'tl-sub tl-today-item';
+    const text = document.createElement('span');
+    text.textContent = entry.line;
+    item.appendChild(text);
+    if (remove) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'tl-btn tl-btn-quiet tl-today-remove';
+      button.textContent = t('today.remove');
+      button.addEventListener('click', async () => {
+        await remove(entry.t);
+        $('#tl-today-removed').hidden = false;
+        $('#tl-today-list-title').focus({ preventScroll: true });
+      });
+      item.appendChild(button);
+    }
     list.appendChild(item);
   });
   $('#tl-today-empty').hidden = lines.length > 0;

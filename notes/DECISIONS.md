@@ -537,3 +537,98 @@ and no reviewer or lawyer has.** On `app/review-version`, in `app/` and notes on
   assistant wrote the rest.
 
 Open: whether the other founder agrees to the plainer look, and all the earlier questions.
+
+## November 14, 2026: privacy features in the phone app, proposed
+
+The same founder asked for the privacy features Claude had listed: an app lock, removing one entry, a copy
+of your data, plainer words about backups, and a licenses screen. **The other founder hasn't seen any of it,
+and no reviewer or lawyer has.** Built as a draft on `app/privacy-package`, on top of `app/review-version`, in
+`app/` and notes only. It publishes nothing. It adds wording, so it adds questions for the reviewer and the
+lawyer; they are in [[CONTENT-REVIEW]] under "Questions about the app's privacy features". Choices, each easy
+to reverse:
+
+- **The lock uses the phone's own check** (Face ID, Touch ID, or the phone's passcode), not a code of the
+  app's own. Why: nothing to forget, so nobody is locked out of their own Hope box and plan, and the app
+  stores no code. The cost: someone who knows the phone's passcode can open the app, and the screen says so.
+  A separate code is an open question for both founders and the reviewer.
+- **The lock never covers crisis help.** Call 988, Text 988, Call 911, Quick exit, Get Support Now, the
+  Support panel, the Spanish link, the review notices, and a place alert all stay on screen and work while
+  the app is locked. It is off until turned on, and first launch is never behind it.
+- **If the phone can no longer check who is holding it** (the passcode was turned off), the app opens.
+- **Removing one check-in removes its words and leaves the day marked** on the calendar and in the streak.
+  The screen says so. Only today's check-ins are listed, so only those can be removed one at a time.
+- **A copy of your data is one plain text file,** handed to the phone's share sheet only when the person taps
+  the button, with a warning that the file isn't locked. No photos. The app keeps no record of it.
+- **The backup sentence is new and sits in Settings, in view.** The older lines that say "on this phone
+  only" were not changed, because reviewed wording is locked; whether they should change is a question for
+  the reviewer and a lawyer.
+- **License notices are read from the installed packages when the app is built,** and shown in English in
+  both languages.
+- **Two screens were added to the crisis inventory** (the licenses screen and the lock screen). Every
+  screen already in it is unchanged, which was checked entry by entry.
+
+Open: all of it, for the other founder, the reviewer, and a lawyer; and a real phone, where the lock has
+never run.
+
+## November 15, 2026: twenty more features in the phone app, proposed
+
+One founder asked Claude to list 20 features that would make the app better, then to build all of them, one at
+a time, with a full check after each. **The other founder hasn't seen any of it, and no reviewer or lawyer
+has.** Built as a draft on `app/next-features`, on top of `app/privacy-package`, as draft pull request 32.
+It publishes nothing. It adds a lot of wording; the questions are in [[CONTENT-REVIEW]] under "Questions about
+the app's next features". What that founder chose along the way, each easy to reverse:
+
+- **New screens may be added to the crisis inventory**, the recorded list of every crisis control on every
+  screen. Existing entries were compared each time and left unchanged. The one exception is the feature the
+  founder asked for by name: the Spanish text address gained AYUDA.
+- **At the largest text, the crisis strip keeps every word and stops growing at 28 points** ("full words,
+  capped"), so the strip leaves room for the screen under it. Chosen over shortening its words, which the
+  safety rules forbid.
+- **Build the widget, the Apple Watch app, and Apple Health**, all three, as drafts.
+- **Apple Health gets mindful minutes only**, off until turned on. Never a mood, a check-in, or a word, and
+  the app asks for no access to read Health. This changes what "stays on this phone" means, and the app's
+  privacy screen says so.
+
+Choices Claude made that both founders should look at: the safety plan suggests nothing and fills nothing in;
+"what tends to help" never counts or shows hard days; the summary for an appointment lists records as recorded
+and interprets nothing; the privacy screen says first that it is not a privacy policy; the shortcuts and the
+widget avoid the words mood, crisis, and safety; the watch app puts the three crisis lines on its first screen
+with no step in front of them. **Open and urgent before anyone uses the watch app:** whether a tap on "Call
+988" or "Call 911" dials at once on a watch. Nobody has seen it run.
+
+## November 16, 2026: the crisis strip on a short screen, proposed
+
+On November 15 one founder chose that the crisis strip keeps every word and stops growing at 28 points. A
+check on November 16 found a case that choice did not cover: on a short screen (320 by 568 points), in Spanish,
+with a font wider than an iPhone's, 28 points made the strip as tall as the whole screen, so "call 911" had to
+be scrolled to inside the strip. **Proposed, built, and easy to reverse:** where the strip would take more than
+70% of the screen's height, its words are set smaller a point at a time, never under 18 points (an iPhone's
+usual size is 17). Every word and every control stays, at full tap size. On an iPhone with its own font the
+strip never reaches 70% in the sizes tested, so nothing changes there. **The other founder and the reviewer
+haven't seen this.** The alternative is to leave the strip to fill a short screen.
+
+Also proposed the same day: a check-in reminder now shows as a banner while the app is open (it showed nothing
+before). For about five seconds the banner covers the strip's first line, as any notification does.
+
+## November 17, 2026: reminders in the person's own words (a proposal, not agreed)
+
+Built by Claude as feature 24 of the forty, on the unmerged branch `app/forty-features`. A person can write one
+short line for their check-in reminders to say. The app refuses words about mood, crisis, or getting help. The
+founder's rule is that notifications are discreet; whether a person's own words, inside that list, are within
+the rule is for the founders to decide. Until then this stays a draft on its branch.
+
+## November 17, 2026: an unlocked backup file (a proposal, not agreed)
+
+Built by Claude as feature 39 of the forty, on the unmerged branch `app/forty-features`. Settings can make one
+file with everything the app has saved (no photos) and read one back. The file is not locked: anyone who gets
+it can read all of it, and the screen says so. Whether an unlocked backup is acceptable, or a backup must be
+locked with a passphrase first, is for the founders (and a lawyer) to decide. Until then this stays a draft on
+its branch.
+
+## November 17, 2026: a breathing session on the Lock Screen (a proposal, not agreed)
+
+Built by Claude as feature 38 of the forty, on the unmerged branch `app/forty-features`. If a person turns it on,
+the Lock Screen shows "Tidelight", "Breathing", and the time left while a breathing session runs; and the
+widget has a button that runs a breathing minute on the widget itself. The founders' rule is that anything
+outside the app is discreet. Whether these are within it is for the founders to decide. Until then this stays
+a draft on its branch.

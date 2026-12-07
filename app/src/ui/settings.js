@@ -9,6 +9,8 @@ import { stepper, choiceGroup, el } from './components.js';
 import { haptic } from './haptics.js';
 import { isNative, notificationPermission, requestNotificationPermission, requestLocationPermission, currentPosition, pendingNotifications } from './device.js';
 import { syncReminders, sendTestReminder, reminderWords } from './reminders.js';
+import { turnLockOn, turnLockOff } from './lock.js';
+import { initExport } from './export.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
 let ctx = null;
@@ -35,8 +37,16 @@ async function afterChange() {
 
 function renderTimesEditor() {
   const list = $('#tl-set-times');
+  const times = effectiveTimes(state.settings);
+  // The same number of fields as before: only their values change, and never the one being edited.
+  // (Rebuilding them took the field away mid-edit, so the minutes could not be typed.)
+  const fields = Array.from(list.querySelectorAll('input'));
+  if (fields.length === times.length) {
+    fields.forEach((field, i) => { if (field !== document.activeElement && field.value !== times[i]) field.value = times[i]; });
+    return;
+  }
   list.textContent = '';
-  effectiveTimes(state.settings).forEach((time, i) => {
+  times.forEach((time, i) => {
     const item = el('li', 'tl-field');
     const id = 'tl-set-time-' + i;
     const label = el('label', '', t('set.timeLabel', { number: i + 1 }));
@@ -75,6 +85,7 @@ export function renderSettings(reminderResult) {
   $('#tl-set-haptics').checked = Boolean(s.haptics);
   $('#tl-set-reduce').checked = Boolean(s.reduceMotion);
   $('#tl-set-streaks').checked = Boolean(s.streaksOn);
+  $('#tl-set-lock').checked = Boolean(s.appLock);
   const home = state.home ? t('set.homeSaved') : t('set.homeNone');
   $('#tl-set-home-state').textContent = home;
   $('#tl-set-home-clear').hidden = !state.home;
@@ -145,6 +156,22 @@ export function initSettings(shell, context) {
     if (ctx.onSettings) ctx.onSettings();
   });
   $('#tl-set-home-clear').addEventListener('click', async () => { haptic('warning'); await clear('home'); renderSettings(); if (ctx.onSettings) ctx.onSettings(); });
+
+  // The app lock is off until turned on, and turning it on asks the phone first. A "no", or a
+  // phone that can't lock, turns the switch back off and says why.
+  $('#tl-set-lock').addEventListener('change', async (e) => {
+    haptic('toggle');
+    const note = $('#tl-set-lock-note');
+    note.hidden = true;
+    if (e.target.checked) {
+      const result = await turnLockOn();
+      if (result !== 'on') { note.textContent = t('lock.' + result); note.hidden = false; }
+    } else {
+      await turnLockOff();
+    }
+    renderSettings();
+  });
+  initExport(ctx);
 
   // Seven taps on the version open the Developer section.
   $('#tl-version').addEventListener('click', () => {

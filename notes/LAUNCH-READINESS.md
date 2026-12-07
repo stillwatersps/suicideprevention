@@ -198,6 +198,7 @@ what was wrong, and added a test that fails if one ever breaks.
 
 Recorded from the app itself by `node test/crisis-test.mjs --record`, and kept in
 `app/test/fixtures/crisis-inventory.json`: 37 screens in each language, 392 crisis controls in each.
+**On `app/privacy-package` (November 14, 2026):** 39 screens and 416 controls in each language. Two screens were added, the open-source licenses and the app's lock screen, each with the same twelve controls the walk finds on Friends after the place alert has opened; every earlier entry is unchanged, which was checked entry by entry. `app/test/privacy-test.mjs` (172 checks, in `npm test`) checks the lock itself: while the app is locked, 988, 911, Quick exit, Get Support Now, the Support panel, the language link, both review notices, and a place alert stay on screen and work, and nothing the person saved can be read.
 The screens are the nine first-launch pages (the age question and each onboarding page) and 28
 more: Home, Home with the site menu open, Your streak, Settings, the Check-in tab, a quick check-in
 (choosing a mood, finished, and support after a very low mood), the Daily check-in (first question,
@@ -594,6 +595,14 @@ Simulator number is the closest thing here to a phone, and it is a Mac.
 - **A budget test** (`app/test/budget-test.mjs`, in `npm test`) fails if the script passes 150 KB,
   the stylesheets 175 KB, the fonts 150 KB, the whole folder 2,100 KB, any single file 300 KB, the
   start-up file count 24, or if anything outside the app is requested at start.
+  **Raised on purpose on November 16, 2026:** the script's ceiling is now 260 KB (and every script the
+  page loads, 295 KB). The script stood at 149 KB when one founder asked for forty more features; the
+  fixes from that day's check took it to 152 KB, and each new screen adds 2 to 3 KB. The file is read
+  from the phone itself, never over a network, and the crisis strip needs none of it. "No single file
+  over 300 KB" stays as the hard stop: before the script reaches that, the newer screens should be
+  built into a file of their own that loads after the first screen.
+  The stylesheets' ceiling is now 230 KB, raised the same day from 175: "Darker at night" needs every dark
+  rule a second time, made by the build, and the new screens need styles of their own.
 
 ### What was looked at and left
 

@@ -26,6 +26,9 @@ decides.
   which the website already uses on a phone held sideways) at those sizes; cap how far the strip's
   text grows; or let the strip scroll away at those sizes. Each changes how the strip looks, so
   none was done. Who decides: both founders, with the reviewer.
+  **Built one way on November 15, 2026, as a draft:** one founder chose the third option below, every word
+  kept with the strip's words held at 28 points. The short form was not used. The other founder and the
+  reviewer still decide; the questions are in [[CONTENT-REVIEW]], "Questions about the app's next features".
   **Looked at again on November 14, 2026, and still not done.** One founder asked for the short form.
   The short form leaves out "Need help now?" and "In immediate danger,", and the app's first safety
   rule (`app/CLAUDE.md`) says never to shorten crisis wording or the 911 banner. So it stays a
@@ -101,6 +104,9 @@ decides.
   this one. Not written here on purpose: it is a lawyer's document. Who: the founders, with a lawyer.
 - **No acknowledgements screen.** The MIT license of Capacitor and its plugins asks for its notice
   to travel with the app. Usually a "Licenses" row in Settings. Needs a new screen and wording.
+  **Added on `app/privacy-package`, November 14, 2026:** Settings, About, "Open-source licenses". The
+  notices are read from the installed packages and the font's license file when the app is built,
+  never retyped, and are shown in English in both languages. A lawyer should confirm it is enough.
 - **Camera.** Adding a Hope box photo uses a web file chooser. On a real iPhone it may offer
   "Take Photo". The app declares no reason for using the camera, and iOS closes an app that opens
   the camera without one. Either add the sentence (wording needed from a founder) or limit the
@@ -115,6 +121,20 @@ decides.
 - **A single check-in can't be deleted, and nothing can be exported.** Only "Delete everything".
   Privacy laws in some states give people rights to their data; since it never leaves the phone
   this may not apply, but a lawyer should say. Would be new features.
+  **Built on `app/privacy-package`, November 14, 2026, as a draft:** Remove on each of today's
+  check-ins and each meditation in the history, and "Make a copy of my data" in Settings. Left
+  over: a check-in from an earlier day can't be removed on its own, because earlier days aren't
+  listed anywhere in the app.
+- **The app lock, new on `app/privacy-package`, has limits to decide on.** It uses the phone's own
+  check (Face ID, Touch ID, or the phone's passcode), so someone who knows the phone's passcode,
+  such as a parent, can still open the app. A code of the app's own would close that gap, but a
+  forgotten code would mean deleting everything, which is a risk for a person who keeps a Hope box
+  and a plan here. For both founders and the reviewer. Also: the lock does not encrypt what is
+  saved; if the newer screens fail to start and the app falls back to its older layout, the lock
+  is not applied; and Android has no lock yet, because the app's own plugin is iPhone only (the
+  switch says it isn't available there). The picture the phone keeps for the app switcher is
+  covered by code that has not been seen on a real phone.
+- **"Make a copy of my data" on Android** falls back to sharing the words as text, not as a file.
 
 ## Design
 
@@ -130,4 +150,15 @@ decides.
   language link, and the "Draft for review" mark take close to half the screen before a screen's
   own content starts. Shortening any of them is against a founder's safety rules, so it needs a
   decision from both founders and the reviewer, together with the strip's large-text question.
+- **The Support section at the very largest text on the smallest phone.** On a 320-point screen at
+  331% text, the Support section that sits below every screen (the website's own block, with the 988
+  panel) is 16 points wider than the screen. Its buttons stay on screen and full size. It is the
+  website's layout and reviewed markup, so it was left; found while testing the safety plan.
+- **The widget is iPhone only, iOS 17 and later,** and has never been seen on a Home Screen: only its
+  files and the app's side were checked. Android has none. It also needs its own entry in an Apple
+  Developer account (its identifier is the app's with `.widget` added) before the app can be signed
+  for a real phone. Who: a founder, with the account.
+- **The meditation voice needs a person.** The app is ready to play recordings and
+  [[VOICE-RECORDING-SHEET]] lists the 36 to make, but someone has to record them, after the
+  reviewer has approved the scripts, and agree in writing to their use. Who: the founders.
 
