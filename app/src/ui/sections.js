@@ -6,7 +6,8 @@
 // not sure a paragraph is only how-to, leave it in view.
 // Folded today, and nothing else:
 //   - Places: how to add a place (the paragraph under the heading above the list of places).
-//   - My circle: how to share something (the paragraph just before "What I've shared").
+//   - My circle: how to share something (the paragraph just before "Send my check-ins to my circle",
+//     or before "What I've shared" where that section isn't there).
 import { t } from './words.js';
 import { el, icon } from './components.js';
 
@@ -36,7 +37,7 @@ export function initSections() {
   const circle = $('#app-circle');
   if (circle) {
     circle.classList.add('tl-sectioned');
-    const shared = $('#app-circle-log-title', circle);
-    if (shared && plainParagraph(shared.previousElementSibling)) learnMore(shared.previousElementSibling);
+    const next = $('#app-circle-days-title', circle) || $('#app-circle-log-title', circle);
+    if (next && plainParagraph(next.previousElementSibling)) learnMore(next.previousElementSibling);
   }
 }
