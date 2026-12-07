@@ -185,6 +185,11 @@ Nothing else has been claimed. Add an owner above when you start.
 - [ ] Add the app's words (`app/src/text/`) to the review packets, so the reviewer's packet covers them.
   Owner: unassigned.
 
+- [ ] Two doors, one for someone struggling now and one for learning or helping, on the website and in
+  the phone app, at one founder's request. Owner: Claude. Branches: `site/two-doors` and `app/two-doors`,
+  draft pull requests, not merged. Handoff: [[worklogs/2026-12-07-claude-two-doors]]. The reviewer's
+  questions are in [[CONTENT-REVIEW]], "Questions about the two doors".
+
 - [ ] Daily check-in page, English and Spanish, at one founder's request. Owner: Claude. Branch:
   `site/daily-check-in`, merged into `claude/jolly-mayer-2m6eno` (pull request 5's branch) on
   November 9, 2026, at a founder's request. Not on `main`. Both founders decide whether typing

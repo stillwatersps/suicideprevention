@@ -1705,3 +1705,8 @@ html.tl-loading .tl-status span { display: block; height: 100%; width: 100%; bac
 @keyframes tl-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { html.tl-loading .tl-loader { display: none; } }
 @media print { .tl-loader { display: none !important; } }
+
+/* Two doors on the homepage (proposal, December 7, 2026, not agreed by both founders): the
+   homepage's own cards, two side by side wherever the card row has room, stacked otherwise. */
+@media (min-width: 640px) { .cards.cards-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 39.99em) { .cards.cards-doors { grid-template-columns: minmax(0, 1fr); } }

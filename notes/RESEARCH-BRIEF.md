@@ -37,8 +37,8 @@ the section would appear; nothing is published from this note yet.
 | 7. Statistics | Research | Not reviewed | Recheck every number before publishing |
 | 8. Technology and website design | Project guidance, not page copy | Not reviewed | |
 | Pathway A: Navigate your thoughts | Not sure page, built as a draft. Needs a product decision | Not reviewed | |
-| Pathway B: Work through your thoughts | New interactive page, needs a product decision | Not reviewed | |
-| Pathway C: Learn about suicide | Research | Not reviewed | |
+| Pathway B: Work through your thoughts | Its opening and grounding choices are on the draft struggling page (`right-now/`, December 7, 2026). The interactive journal isn't built | Not reviewed | |
+| Pathway C: Learn about suicide | Its heading and opening are on the draft learning page (`learn/`, December 7, 2026); the modules link to Research and Help Someone | Not reviewed | |
 | Universal safety requirements | Whole site; compare with [[SAFETY]] | Not reviewed | |
 
 Statuses: Not reviewed, Approved, Approved with changes, Not for the website.
