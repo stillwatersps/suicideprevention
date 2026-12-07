@@ -143,3 +143,7 @@ A visual layer only: no feature was added, removed, or renamed, and no stored da
 - Home puts that door's tools first in one card whose title never names the door: the plan, the circle,
   places, the hope box, and ten minutes at a time; or helping someone, a child or teen, and after a loss.
 - Choosing "struggling right now" says at once where help is, with a link to Support.
+
+- December 7, 2026: the tab bar on the website's pages inside the app had no background under the signage design,
+  so the page's words showed through it (seen on a phone). It now uses the pages' own background.
+  `test/tabbar-pages-test.mjs` checks all 24 pages in light and dark.

@@ -8,7 +8,9 @@ body { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
 .tl-tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: var(--bg); border-top: 1px solid var(--line);
+  /* --paper is the pages' own background. It was --bg, which the signage design doesn't define, so the bar
+     had no background and the page's words showed through it (December 7, 2026, seen on a phone). */
+  background: var(--paper); border-top: 1px solid var(--line);
 }
 .tl-tabbar ul { display: flex; margin: 0 auto; padding: 0; list-style: none; max-width: 34rem; }
 .tl-tabbar li { flex: 1 1 0; min-width: 0; margin: 0; }
