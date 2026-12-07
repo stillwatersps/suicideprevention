@@ -21,6 +21,9 @@ html.tl .ci-body { padding-top: var(--tl-space-md); }
 /* On a wide screen (an iPad, most of all on its side) the website keeps its pages to the left. In
    the app the column sits in the middle instead, in line with the tab bar under it. */
 html.tl .page-body.ci-body { margin-left: auto; margin-right: auto; }
+/* The app's column keeps its own width, the same as the tab bar under it. The website's signage design widens
+   every part of this page to 46rem with a more specific rule, which put the column out of line on an iPad. */
+html.tl .page-body.ci-body > .tl-app { max-width: var(--tl-content); }
 html.app:not(.app-ready) .tl-app,
 html.app:not(.app-ready) .tl-tabbar { visibility: hidden; }
 html:not(.tl) .tl-app,

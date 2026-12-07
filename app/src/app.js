@@ -190,8 +190,12 @@ function start() {
     if (worry) worry.checked = false; // never added unless the person asks, each time
     copied.classList.add('ci-off');
     panel.classList.remove('ci-off');
-    panel.scrollIntoView({ block: 'start' });
-    panel.focus();
+    // At once, just below the pinned crisis strip: a smooth scroll stops part-way when a phone is touched,
+    // and the panel's heading used to land behind the strip.
+    const strip = document.querySelector('.crisis-bar');
+    const below = strip && getComputedStyle(strip).position !== 'static' ? strip.getBoundingClientRect().bottom : 0;
+    window.scrollTo({ top: Math.max(0, panel.getBoundingClientRect().top + window.scrollY - below - 8), behavior: 'instant' });
+    panel.focus({ preventScroll: true });
   }
   function closeShare() {
     panel.classList.add('ci-off');

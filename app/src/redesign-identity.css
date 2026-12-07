@@ -34,6 +34,13 @@ html.tl .tl-support-actions .tl-btn-secondary { background: var(--paper); color:
    buttons are crisis controls too, so they get the same plain ink on paper (at least 7 to 1). */
 html.tl .tl-ways-body .pill, html.tl .tl-site-body .pill { background: var(--paper); color: var(--ink); border: var(--border-strong) solid var(--ink); }
 html.tl .crisis-panel { background: var(--paper); border: 0; border-radius: var(--radius-lg); }
+/* The panel is drawn light here, so its words are the app's ink. The website's signage design draws the same panel
+   dark with white words; without these, its 988 lines were white on paper in the app (1.1 to 1). */
+html.tl .crisis-panel, html.tl .crisis-panel p, html.tl .crisis-panel .provider-note { color: var(--ink-soft); }
+html.tl .crisis-panel h2, html.tl .crisis-panel strong, html.tl .crisis-panel a:not(.action) { color: var(--ink); }
+html.tl .crisis-panel .pill { color: var(--ink); border-color: var(--ink); }
+html.tl .crisis-panel :focus-visible { outline-color: var(--ink); }
+html.tl .crisis-panel .action:not(.action-primary) .action-title, html.tl .crisis-panel .action:not(.action-primary) .action-sub { color: var(--ink); }
 html.tl .crisis-panel .action { border-radius: var(--radius-md); }
 html.tl .crisis-panel .action:not(.action-primary) { border-radius: var(--radius-md); border-color: var(--ink); color: var(--ink); background: var(--paper); }
 html.tl .crisis-panel .action-primary .action-title, html.tl .crisis-panel .action-primary .action-sub { color: var(--crisis-btn-text); }

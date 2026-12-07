@@ -161,7 +161,12 @@ async function startSession(meditation, source) {
   // and the player was left low on the page with its bottom off the screen.
   // And measured against the strip itself, not left to the browser: an iPhone also leaves room for its
   // status bar, which the strip already covers, and the stage's bottom edge ended up below the screen.
+  // And with the screen's rise into place finished first: measured during the rise, the player ended up a
+  // few points under the strip, and it should be in place the moment it starts.
   const strip = document.querySelector('.crisis-bar');
+  for (let el = stage; el; el = el.parentElement) {
+    if (el.getAnimations) el.getAnimations().forEach((a) => { try { a.finish(); } catch (e) { /* an endless one */ } });
+  }
   window.scrollBy({ top: stage.getBoundingClientRect().top - (strip ? strip.getBoundingClientRect().bottom : 0), behavior: 'instant' });
 
   const world = createWorld($('#tl-world'), meditation.world, { reduced });
