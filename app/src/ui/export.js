@@ -7,8 +7,14 @@ import { Tidelight } from '../native.js';
 import { store } from '../core/device-storage.js';
 import { KEYS } from '../core/storage.js';
 import { buildExport, oneLine, listOf } from '../logic/export.js';
+import { PARTS, planLines } from '../logic/plan.js';
+import { courseLines } from '../logic/course.js';
+import { letterLines } from '../logic/letter.js';
+import { goodLines } from '../logic/good.js';
+import { sayDay } from './good.js';
 import { t, lang } from './words.js';
 import { state } from './state.js';
+import { sayWhen } from './once.js';
 import { devLog } from '../core/dev.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
@@ -53,6 +59,16 @@ export async function exportText(ctx) {
   if (photos) hope.push(t('export.photos', { count: photos }));
   sections.push({ heading: heading('#app-hope-title'), lines: hope });
 
+  const plan = planLines(state.plan, Object.fromEntries(PARTS.map((part) => [part, heading('#tl-plan-' + part + '-title')])));
+  sections.push({ heading: t('plan.title'), lines: plan });
+  sections.push({ heading: t('visit.title'), lines: state.visit.notes.map((note) => '- ' + oneLine(note)).concat(state.visit.at ? [t('visit.when', { when: sayWhen(state.visit.at) })] : []) });
+  sections.push({ heading: t('follow.title'), lines: state.follow.at || state.follow.who ? [t('follow.export', { who: oneLine(state.follow.who) || '-', when: state.follow.at ? sayWhen(state.follow.at) : '-' })] : [] });
+  sections.push({ heading: t('toolkit.title'), lines: state.toolkit.pinned.map((id) => '- ' + t('tool.' + id)) });
+  sections.push({ heading: t('course.title'), lines: courseLines(state.course, Array.from(document.querySelectorAll('#tl-course [data-course-step] h3')).map((h) => h.textContent.trim())) });
+  sections.push({ heading: t('letter.title'), lines: letterLines(state.letter) });
+  sections.push({ heading: t('good.title'), lines: goodLines(state.good, sayDay) });
+  sections.push({ heading: t('reach.title'), lines: state.reach && state.reach.message ? state.reach.message.split('\n') : [] });
+
   const circle = (await stored(KEYS.circle)) || {};
   const person = (p) => '- ' + [oneLine(p.name), oneLine(p.phone)].filter(Boolean).join(', ');
   sections.push({ heading: heading('#app-circle-title'), lines: listOf(circle.people).map(person) });
@@ -76,6 +92,7 @@ export async function exportText(ctx) {
 
   const me = [];
   if (state.profile.name) me.push(t('export.name', { name: oneLine(state.profile.name) }));
+  if (typeof state.settings.reminderWords === 'string' && state.settings.reminderWords.trim()) me.push(t('export.reminderWords', { words: oneLine(state.settings.reminderWords) }));
   const group = ctx.getGroup && ctx.getGroup();
   const groupName = group && $('.app-group-names [data-age-group="' + group + '"]');
   if (groupName) me.push(t('export.age', { group: groupName.textContent.trim() }));
@@ -87,8 +104,7 @@ export async function exportText(ctx) {
 
 // Hands the file to the phone's share sheet. 'done' when the person sent or saved it there,
 // 'cancelled' when they closed the sheet. Anything that goes wrong is thrown.
-async function hand(text) {
-  const name = t('export.fileName');
+export async function handFile(name, text) {
   let result = null;
   try { result = await Tidelight.shareFile({ name, text }); } catch (e) { devLog('share file', e); result = { unavailable: true }; }
   if (result && !result.unavailable) return result.completed === false ? 'cancelled' : 'done';
@@ -115,7 +131,7 @@ export function initExport(ctx) {
   button.addEventListener('click', async () => {
     note.hidden = true;
     let outcome = 'failed';
-    try { outcome = await hand(await exportText(ctx)); } catch (e) { devLog('export', e); }
+    try { outcome = await handFile(t('export.fileName'), await exportText(ctx)); } catch (e) { devLog('export', e); }
     if (outcome === 'cancelled') return; // the sheet was closed: nothing happened, so nothing to say
     note.textContent = t(outcome === 'done' ? 'export.done' : 'export.failed');
     note.hidden = false;

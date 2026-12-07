@@ -56,6 +56,7 @@ export const SCREENS = [
     await page.click('.ci-finish');
   } },
   // Added November 14, 2026, at the end, so the screens above keep their numbers in the reviewer packet.
+  { id: 'privacy', name: 'Your privacy in Tidelight', go: async (page) => { await openSettings(page); await page.click('#tl-settings-privacy'); } },
   { id: 'licenses', name: 'Open-source licenses', go: async (page) => { await openSettings(page); await page.click('#tl-settings-licenses'); } },
   { id: 'locked', name: 'App lock, locked', go: async (page) => {
     // A pretend phone that confirms the person once (to turn the lock on), then no more.
@@ -77,6 +78,37 @@ export const SCREENS = [
     await openSettings(page);
     if (await page.isChecked('#tl-set-lock')) await page.click('#tl-set-lock');
   } },
+  // Added November 15, 2026, at the end, so the screens above keep their numbers.
+  { id: 'kind', name: 'Being kind to yourself', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-kind'); } },
+  { id: 'course', name: 'A first week', go: async (page) => { await root(page, 'meditate'); await page.click('#tl-meditate-course'); } },
+  { id: 'toolkit', name: 'My toolkit', go: async (page) => { await root(page, 'home'); await page.click('#tl-home-toolkit-edit'); } },
+  { id: 'week', name: 'My week, in words', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-week'); } },
+  { id: 'tools', name: 'All tools', go: async (page) => { await root(page, 'home'); await page.click('#tl-home-tools'); } },
+  { id: 'tell', name: 'Words for telling someone', go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-tell'); } },
+  { id: 'follow', name: 'A reminder to check in on someone', go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-follow'); } },
+  { id: 'visit', name: 'For my next appointment', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-visit'); } },
+  { id: 'care', name: 'Support over time', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-care'); } },
+  { id: 'teens', name: "If you're a teen and things feel hard", go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-teens'); } },
+  { id: 'parents', name: "If it's a child or teen", go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-parents'); } },
+  { id: 'vets', name: "For veterans and service members", go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-vets'); } },
+  { id: 'lgbtq', name: "For LGBTQ+ young people", go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-lgbtq'); } },
+  { id: 'after', name: 'After a crisis', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-after'); } },
+  { id: 'loss', name: "If you've lost someone to suicide", go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-loss'); } },
+  { id: 'plan', name: 'My safety plan', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-plan'); } },
+  { id: 'letter', name: 'A letter to myself', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-letter'); } },
+  { id: 'ride', name: 'Ten minutes at a time', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-ride'); } },
+  { id: 'ride-step', name: 'Ten minutes at a time, a step', go: async (page) => { await page.click('#tl-ride-start'); await page.waitForSelector('#tl-ride-step-box:not([hidden])'); }, leave: async (page) => { if (await page.isVisible('#tl-ride-stop')) await page.click('#tl-ride-stop'); } },
+  { id: 'wind', name: 'Wind down for sleep', go: async (page) => { await root(page, 'meditate'); await page.click('#tl-meditate-wind'); } },
+  { id: 'reframe', name: 'Another way to see it', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-reframe'); } },
+  { id: 'good', name: 'Three good things', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-good'); } },
+  { id: 'nearby', name: 'Care near me', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-nearby'); } },
+  { id: 'reach', name: 'Reach someone I trust', go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-reach'); } },
+  { id: 'helping', name: 'Helping someone you\'re worried about', go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-helping'); } },
+  { id: 'summary', name: 'A summary for an appointment', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-summary'); } },
+  { id: 'helps', name: 'What tends to help', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-helps'); } },
+  { id: 'ways', name: 'Other ways to reach someone', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-plan'); await page.click('#tl-plan [data-plan-part="pros"] [data-tl-push="ways"]'); } },
+  { id: 'ground', name: 'Grounding', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-ground'); } },
+  { id: 'expect', name: 'What happens when you reach out to 988', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-plan'); await page.click('#tl-plan [data-plan-part="pros"] [data-tl-push="expect"]'); } },
 ];
 
 // Visits every screen in order. `each(screen, page, problem)` is called once per screen, with
