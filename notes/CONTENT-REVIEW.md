@@ -2415,6 +2415,18 @@ prevention and someone fighting thoughts of suicide right now. See [[DECISIONS]]
 - **Spanish.** "Lo estoy pasando mal ahora mismo" and "Quiero aprender o ayudar a alguien". A fluent
   reader should check both, and the rest of the two pages.
 
+## Questions about sending check-ins to My circle
+
+Built December 7, 2026, at one founder's request, on `app/circle-log`. Wording is proposed.
+
+- **Sending a week of check-ins to several people at once.** One message goes to everyone in My circle (up to 5).
+  Is that right, or should the person pick who gets each one? A circle can hold a parent and a friend together.
+- **The reminder to share.** "Remind me each day to share with my circle" is only for the person and says "A
+  reminder you set." Could a daily prompt to report feel like being watched, especially for a teen whose circle
+  is a parent? Should it be offered at all?
+- **What the circle can do with it.** The message ends with the existing line "It isn't a way to get urgent help.
+  If you're worried about me, please call me." Is that enough guidance for the people who receive a hard week?
+
 ## Human-only checklist
 
 - [ ] Founders decide what the public site shows until review. See [[DECISIONS]].

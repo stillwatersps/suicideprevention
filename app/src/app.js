@@ -341,6 +341,17 @@ function start() {
   $$('.app-share-days').forEach((button) => {
     button.addEventListener('click', () => openShare(summary(Number(button.getAttribute('data-days')) || 1), button));
   });
+  // "Send my check-ins to my circle": the same words as Share, ready in the share panel, where the
+  // person reads and can change them, then "Send to my circle" opens one message to everyone in it.
+  const circleEmpty = $('.app-circle-days-empty');
+  if (circleEmpty) circleEmpty.classList.add('ci-off');
+  $$('.app-circle-days').forEach((button) => {
+    button.addEventListener('click', () => {
+      const anyone = document.querySelectorAll('.app-circle-person').length > 0;
+      if (circleEmpty) circleEmpty.classList.toggle('ci-off', anyone);
+      if (anyone) openShare(summary(Number(button.getAttribute('data-days')) || 1), button);
+    });
+  });
 
   // ---- Places that are hard for me (idea E1). Off until turned on; the app suggests no places.
   const placesBox = $('.app-places');

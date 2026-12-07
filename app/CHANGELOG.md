@@ -143,3 +143,10 @@ A visual layer only: no feature was added, removed, or renamed, and no stored da
 - Home puts that door's tools first in one card whose title never names the door: the plan, the circle,
   places, the hope box, and ten minutes at a time; or helping someone, a child or teen, and after a loss.
 - Choosing "struggling right now" says at once where help is, with a link to Support.
+
+## Sending my check-ins to my circle (December 7, 2026, a draft)
+- My circle has "Send today's check-ins to my circle" and "Send the last 7 days to my circle": the words open
+  first to read and change, then one message to everyone in the circle, sent only by the person.
+- An optional daily reminder to share, only for the person, with the app's discreet words. It turns off when the
+  circle is emptied.
+- Check-in reminders now plan at most 57 ahead (was 60), to leave room within the iPhone's 64.

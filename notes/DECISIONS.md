@@ -555,6 +555,17 @@ design to signage. **The other founder's agreement isn't recorded.** Merged into
 
 Pull requests 5, 8 and 12 stay open. Merging any of them publishes and needs the other founder's approval.
 
+## December 7, 2026: sending check-ins to My circle, proposed
+
+One founder asked for "the system to add trust circles, to notify logs". Asked first, the founder chose the
+version with no server: from My circle, one tap opens today's check-ins, or the last 7 days, in the share panel to
+read and change, and "Send to my circle" opens one message to everyone in the circle, which the person sends from
+Messages. An optional daily reminder to share is only for the person and says only "A reminder you set."
+**The other founder hasn't agreed, and no reviewer has seen it.** On branch `app/circle-log`.
+
+Automatic alerts to the circle, without a tap, were not built: they need accounts and a server, which the
+November 9 decisions leave for both founders to choose.
+
 ## Decision format
 
 For future decisions, add the date, what was chosen, why, who agreed, and any

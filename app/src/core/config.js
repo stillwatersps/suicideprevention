@@ -27,13 +27,14 @@ export const CONFIG = deepFreeze({
   reminders: {
     firstId: 201, // local notification ids 201 and up; 101 to 104 were the four older reminders
     oldIds: [101, 102, 103, 104],
-    maxPending: 60, // iPhone keeps at most 64 pending notifications per app
+    maxPending: 57, // iPhone keeps at most 64 pending notifications per app: 57 check-in reminders, the circle's 3, and 297 to 299
     maxDays: 14,
     testDelayMs: 5000,
     testId: 299,
     ownMaxLength: 60, // the person's own words for a reminder
     followId: 298, // the one reminder to check in on someone
     visitId: 297, // the one reminder for an appointment
+    circleIds: [280, 281, 282], // the reminder to share with my circle, the next 3 days, set again each time the app opens
   },
   streak: {
     enabledDefault: true,

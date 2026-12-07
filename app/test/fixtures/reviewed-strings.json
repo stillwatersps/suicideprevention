@@ -2065,6 +2065,36 @@
    "Si alguna vez crees que estoy en peligro inmediato, llama al 911. También puedes llamar o enviar un mensaje de texto al 988, la Línea de Prevención del Suicidio y Crisis, por alguien que te preocupa.",
    "Terminar con lo que puede hacer si se preocupa: \"Si alguna vez crees que estoy en peligro inmediato, llama al 911. También puedes llamar o enviar un mensaje de texto al 988, la Línea de Prevención del Suicidio y Crisis, por alguien que te preocupa.\""
   ],
+  "extras.en.html": [
+   "Add someone to your circle first.",
+   "Add someone to your circle first.",
+   "One text message to everyone in your circle with your check-ins. You'll see the words first and can change them. Nothing is sent until you tap Send in Messages.",
+   "Remind me each day to share with my circle, at",
+   "Send my check-ins to my circle",
+   "Send the last 7 days to my circle",
+   "Send today's check-ins to my circle",
+   "The phone said no to reminders. You can change that in the phone's Settings.",
+   "The reminder is off.",
+   "The reminder is on, each day at {time}.",
+   "The reminder is only for you. It says \"A reminder you set.\" and never names anyone or says how you feel. Your circle is told nothing until you send something.",
+   "Turn it off",
+   "Turn on the reminder"
+  ],
+  "extras.es.html": [
+   "Activar el recordatorio",
+   "Desactivarlo",
+   "El recordatorio es solo para ti. Dice \"Un recordatorio que pusiste.\" y nunca nombra a nadie ni dice cómo te sientes. Tu círculo no recibe nada hasta que envíes algo.",
+   "El recordatorio está activado, cada día a las {time}.",
+   "El recordatorio está desactivado.",
+   "El teléfono no permitió los recordatorios. Puedes cambiarlo en los Ajustes del teléfono.",
+   "Enviar los registros de hoy a mi círculo",
+   "Enviar los últimos 7 días a mi círculo",
+   "Enviar mis registros a mi círculo",
+   "Primero agrega a alguien a tu círculo.",
+   "Primero agrega a alguien a tu círculo.",
+   "Recordarme cada día que comparta con mi círculo, a las",
+   "Un solo mensaje de texto a todas las personas de tu círculo con tus registros. Primero verás las palabras y podrás cambiarlas. Nada se envía hasta que toques Enviar en Mensajes."
+  ],
   "redesign.en.html": [
    "\" It never shows a name, or anything about them or about you.",
    "\" Nothing about the appointment is in it.",

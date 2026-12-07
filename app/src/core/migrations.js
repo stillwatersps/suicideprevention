@@ -7,6 +7,7 @@ const TIME = /^\d\d:\d\d$/;
 
 export function defaultSettings() {
   return {
+    circleRemindAt: null, // 'HH:MM': the reminder to share with my circle, off until turned on
     checkInsPerDay: CONFIG.checkIn.perDayDefault,
     wakeTime: CONFIG.checkIn.wakeDefault,
     sleepTime: CONFIG.checkIn.sleepDefault,
