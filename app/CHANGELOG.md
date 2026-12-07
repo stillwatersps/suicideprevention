@@ -156,3 +156,21 @@ A visual layer only: no feature was added, removed, or renamed, and no stored da
 - On a phone that can't watch places (the Android app, for now), Places that are hard for me says so with its
   existing line, instead of showing nothing. Not yet run on an Android phone.
 - My circle's "Learn more" folds the how-to for sharing again, now that "Send my check-ins" follows it.
+- "What happens to what you share here" has a screen of its own, at a founder's request after seeing it on a
+  phone. It stood as a card under every tab; a row with its heading now opens it, and Back returns to the tab.
+  Every word is unchanged. `test/share-privacy-test.mjs` checks it in both languages.
+- Home's highlighted phrase sat low in the letters' tails, with square tops and rounded bottoms, and reached into
+  the space before it (seen on a phone). It is now a band of its own size, from just under the baseline to most of
+  the lowercase height, that starts and ends with the letters. `test/highlight-test.mjs` checks where it sits.
+  A sweep of every screen in both languages, at the default, 150% and 200% text, found nothing spilling out of a
+  card, no cut-off text, and every icon centred on its words; at 200% the icons move above the words, on purpose.
+- The tab bar on the website's pages inside the app (Get help, Help someone, For teens and the rest) had no
+  background under the signage design, so the page's words showed through it (seen on a phone). It now uses the
+  pages' own background. `test/tabbar-pages-test.mjs` checks all 24 pages in light and dark.
+- The meditation suggestion said only "Silent" and "Silent and ready anywhere", which a founder couldn't read at a
+  glance on a phone. It now gives the length ("Silent, 3 min"), a sentence on what the session is, and one on why it
+  was picked ("Picked because it's late."), on Home and on Meditate, in both languages. New words, for review; the
+  earlier short reasons stay in the text, unused on the card. `test/suggest-card-test.mjs` checks all four.
+- The welcome page lost its tall horizon, which the plainer look had made two flat bands that read as an empty
+  gap (seen on a phone, in dark mode), and the empty row where Back and Skip are hidden on that page. Its heading
+  now starts about 400 points higher, and the doors and "Let's go" fit on the first screen. No words changed.

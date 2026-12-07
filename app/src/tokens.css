@@ -108,6 +108,8 @@
 
   /* ---- Space: a 4-point scale ---- */
   --space-4: 0.25rem;
+  --highlight-lift: 0.2em;     /* the highlight band: its bottom edge above the text box's bottom */
+  --highlight-height: 0.46em;  /*   its height: just under the baseline to most of the lowercase height */
   --space-8: 0.5rem;
   --space-12: 0.75rem;
   --space-16: 1rem;

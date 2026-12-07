@@ -566,6 +566,15 @@ Messages. An optional daily reminder to share is only for the person and says on
 Automatic alerts to the circle, without a tap, were not built: they need accounts and a server, which the
 November 9 decisions leave for both founders to choose.
 
+## December 7, 2026: the app's privacy card on its own screen, proposed
+
+One founder, seeing the phone app on their phone, asked for "What happens to what you share here" to have its own
+page. It had stood as a card under every tab. **The other founder hasn't agreed, and no reviewer has seen it.** Built
+on `app/circle-log`, pull request 36: the card's words are unchanged and open from a row with its heading, in the
+same place. This moves privacy words one tap away, which the earlier rule for the Location and Friends tabs ("every
+word about privacy or consent stays in view") doesn't allow there. A question for both founders and the reviewer:
+whether this card is an exception.
+
 ## Decision format
 
 For future decisions, add the date, what was chosen, why, who agreed, and any

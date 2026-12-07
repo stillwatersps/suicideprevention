@@ -79,10 +79,17 @@ export async function renderSuggestion() {
   const waiting = $$('#tl-suggest-card, #tl-home-suggest');
   if (!$('[data-suggest-title]').textContent) waiting.forEach((card) => card.classList.add('tl-shimmer'));
   try { suggestion = suggestMeditation(await suggestionContext()); } catch (e) { devLog('suggestion', e); }
-  $$('[data-suggest-title]').forEach((node) => { node.textContent = typeName(suggestion.type); });
-  $$('[data-suggest-reason]').forEach((node) => { node.textContent = t('suggest.' + suggestion.reason); });
+  // What it is and why it was picked, in plain sentences: "Silent" and "Silent and ready anywhere" didn't say
+  // either at a glance (a founder, seeing it on a phone, December 7, 2026). The short reason words stay for
+  // the developer line below.
+  const minutes = CONFIG.meditation.lengths[suggestion.type][0];
+  const what = t('suggest.what.' + suggestion.type);
+  const why = t('suggest.why.' + suggestion.reason);
+  $$('[data-suggest-title]').forEach((node) => { node.textContent = t('med.withLength', { name: typeName(suggestion.type), minutes }); });
+  $$('[data-suggest-reason]').forEach((node) => { node.textContent = what; });
+  $$('[data-suggest-why]').forEach((node) => { node.textContent = why; });
   $$('#tl-suggest-card .tl-cover, #tl-home-suggest .tl-cover').forEach((cover) => cover.setAttribute('data-cover', suggestion.type));
-  $$('#tl-suggest-card, #tl-home-suggest').forEach((card) => card.setAttribute('aria-label', t('med.startLabel', { minutes: CONFIG.meditation.lengths[suggestion.type][0], name: typeName(suggestion.type) }) + '. ' + t('suggest.' + suggestion.reason)));
+  $$('#tl-suggest-card, #tl-home-suggest').forEach((card) => card.setAttribute('aria-label', t('med.startLabel', { minutes, name: typeName(suggestion.type) }) + '. ' + what + ' ' + why));
   waiting.forEach((card) => card.classList.remove('tl-shimmer'));
   const line = $('#tl-dev-suggest');
   if (line) line.textContent = typeName(suggestion.type) + ': ' + t('suggest.' + suggestion.reason);

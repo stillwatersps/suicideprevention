@@ -71,7 +71,12 @@ html.tl .tl-sub, html.tl .tl-card-sub, html.tl .tl-status { color: var(--ink-sof
 html.tl .tl-caption { color: var(--ink-faint); font-size: var(--text-caption); line-height: var(--lh-caption); }
 .tl-app p { max-width: var(--measure); }
 /* The light-touch highlight: sunlight low behind one phrase. Never on crisis words. */
-.tl-highlight { background: linear-gradient(to top, transparent 8%, var(--dawn) 8%, var(--dawn) 50%, transparent 50%); border-radius: var(--radius-sm); padding: 0 var(--space-4); margin: 0 calc(var(--space-4) * -1); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* A band of its own size, from just under the baseline to about three quarters of the lowercase height,
+   measured in em so it keeps its place at every text size. It was a gradient over the whole text box with
+   the box's rounded corners, which sat it in the descenders with square tops and rounded bottoms
+   (December 7, 2026, seen on a phone). It starts and ends with the letters, so a wrapped line keeps the
+   paragraph's left edge, and each line gets the same band. */
+.tl-highlight { background: linear-gradient(var(--dawn), var(--dawn)) no-repeat 0 calc(100% - var(--highlight-lift)) / 100% var(--highlight-height); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* ---------- The horizon: a flat line with light gathering at its edge. No waves. ---------- */
 .tl-horizon {
@@ -430,3 +435,11 @@ html.tl body { background-image: none; }
   html.tl body { background-image: none; }
   .tl-horizon { background: linear-gradient(to bottom, var(--sand) 0%, var(--sand) var(--h-line), var(--water) var(--h-line), var(--water) 100%); }
 }
+
+/* The suggestion card's second line, why it was picked, a little apart from what it is. */
+html.tl .tl-card-why { margin-top: var(--space-4); }
+
+/* The welcome page starts with its words. Its tall horizon, flat since the plainer look, read as an empty gap
+   about 330 points tall, darkest in dark mode (a founder, on a phone, December 7, 2026), and the row for Back and
+   Skip, both hidden on that page, left 44 more. Other pages keep the row, so Back and Skip don't jump. */
+html.tl #tl-onboarding:has(.tl-ob-page[data-ob="welcome"]:not([hidden])) .tl-ob-top { display: none; }

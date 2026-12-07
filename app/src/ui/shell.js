@@ -189,6 +189,14 @@ export function initShell() {
   relocate('.app-places', '#tl-location-slot');
   relocate('.app-circle', '#tl-friends-slot');
   relocate('.app-settings', '#tl-settings-age-slot');
+  // "What happens to what you share here" has a screen of its own, opened from a row where it stood under
+  // every tab, at a founder's request after seeing it on a phone (December 7, 2026). Every word is kept.
+  relocate('.ci-privacy', '#tl-share-privacy-slot');
+  const privacyRow = $('.app-privacy-open');
+  if (privacyRow) {
+    shell.onShow('share-privacy', () => { privacyRow.hidden = true; });
+    shell.onHide('share-privacy', () => { privacyRow.hidden = false; });
+  }
   drawIcons();
 
   document.addEventListener('click', (event) => {
@@ -196,7 +204,9 @@ export function initShell() {
     if (go) { shell.go(go.getAttribute('data-tl-go')); return; }
     const push = event.target.closest('[data-tl-push]');
     if (push) {
-      if (push.hasAttribute('data-tl-over')) shell.pushOver(push.getAttribute('data-tl-push')); else shell.push(push.getAttribute('data-tl-push'));
+      const name = push.getAttribute('data-tl-push');
+      // data-tl-from: Back returns to the tab the person came from.
+      if (push.hasAttribute('data-tl-over')) shell.pushOver(name); else if (push.hasAttribute('data-tl-from')) shell.pushFrom(name); else shell.push(name);
       const anchor = push.getAttribute('data-tl-anchor') && document.getElementById(push.getAttribute('data-tl-anchor'));
       if (anchor) anchor.scrollIntoView({ block: 'start' });
       return;

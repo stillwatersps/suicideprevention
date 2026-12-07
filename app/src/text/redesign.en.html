@@ -44,7 +44,7 @@
           </button>
           <button type="button" class="tl-card tl-card-action" id="tl-home-suggest">
             <span class="tl-cover" data-cover="silent" aria-hidden="true"></span>
-            <span class="tl-card-text"><span class="tl-eyebrow">Suggested for you</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span></span>
+            <span class="tl-card-text"><span class="tl-eyebrow">Suggested for you</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span> <span class="tl-card-sub tl-card-why" data-suggest-why></span></span>
             <span class="tl-card-go">Start</span>
           </button>
           <div class="tl-card tl-step-card" id="tl-home-step" hidden>
@@ -330,7 +330,6 @@
           <p class="visually-hidden" id="tl-ob-step" role="status"></p>
 
           <div class="tl-ob-page" data-ob="welcome">
-            <div class="tl-horizon tl-horizon-hero tl-horizon-tall" aria-hidden="true"></div>
             <p class="tl-eyebrow">Tidelight</p>
             <h2 class="tl-display">Find your calm, anywhere.</h2>
             <div class="tl-ob-door">
@@ -454,7 +453,7 @@
           <div id="tl-meditate-body" class="tl-stack">
             <button type="button" class="tl-card tl-card-action tl-feature" id="tl-suggest-card">
               <span class="tl-cover" data-cover="silent" aria-hidden="true"></span>
-              <span class="tl-card-text"><span class="tl-eyebrow">Suggested for you</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span></span>
+              <span class="tl-card-text"><span class="tl-eyebrow">Suggested for you</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span> <span class="tl-card-sub tl-card-why" data-suggest-why></span></span>
               <span class="tl-card-go">Start</span>
             </button>
             <div class="tl-types" id="tl-types">
@@ -1617,6 +1616,12 @@
           <!-- HELPING -->
         </section>
 
+        <section class="tl-screen" id="tl-share-privacy" data-tl-tab="home" tabindex="-1" aria-labelledby="ci-privacy-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <div id="tl-share-privacy-slot"></div>
+        </section>
+
         <section class="tl-screen" id="tl-privacy" data-tl-tab="home" tabindex="-1" aria-labelledby="tl-privacy-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
@@ -1826,6 +1831,15 @@
         <span data-word="suggest.onTheGo">Quick reset on the go</span>
         <span data-word="suggest.anywhere">Silent and ready anywhere</span>
         <span data-word="suggest.another">Something different today</span>
+        <span data-word="suggest.what.silent">A meditation with no sound and no voice. You breathe with a circle on the screen.</span>
+        <span data-word="suggest.what.quick">A short breathing break, with a voice to guide you.</span>
+        <span data-word="suggest.what.deep">A longer meditation with a voice to guide you: slow breathing, a body scan, and quiet, with ocean sounds.</span>
+        <span data-word="suggest.what.sleep">A meditation for falling asleep, with a soft voice and rain. At the end the screen goes dark.</span>
+        <span data-word="suggest.why.anywhere">Picked because it works anywhere, even with people around.</span>
+        <span data-word="suggest.why.sleep">Picked because it's late.</span>
+        <span data-word="suggest.why.home">Picked because you're at your home spot, where sound is fine.</span>
+        <span data-word="suggest.why.onTheGo">Picked because your headphones are in.</span>
+        <span data-word="suggest.why.another">Picked because you've already done the usual one today.</span>
         <span data-word="history.total">{minutes} minutes in all</span>
         <span data-word="history.totalOne">{minutes} minute in all</span>
         <span data-word="history.item">{name} · {minutes} min</span>

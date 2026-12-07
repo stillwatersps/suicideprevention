@@ -43,7 +43,7 @@
           </button>
           <button type="button" class="tl-card tl-card-action" id="tl-home-suggest">
             <span class="tl-cover" data-cover="silent" aria-hidden="true"></span>
-            <span class="tl-card-text"><span class="tl-eyebrow">Sugerida para ti</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span></span>
+            <span class="tl-card-text"><span class="tl-eyebrow">Sugerida para ti</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span> <span class="tl-card-sub tl-card-why" data-suggest-why></span></span>
             <span class="tl-card-go">Empezar</span>
           </button>
           <div class="tl-card tl-step-card" id="tl-home-step" hidden>
@@ -329,7 +329,6 @@
           <p class="visually-hidden" id="tl-ob-step" role="status"></p>
 
           <div class="tl-ob-page" data-ob="welcome">
-            <div class="tl-horizon tl-horizon-hero tl-horizon-tall" aria-hidden="true"></div>
             <p class="tl-eyebrow">Tidelight</p>
             <h2 class="tl-display">Encuentra tu calma, donde estés.</h2>
             <div class="tl-ob-door">
@@ -453,7 +452,7 @@
           <div id="tl-meditate-body" class="tl-stack">
             <button type="button" class="tl-card tl-card-action tl-feature" id="tl-suggest-card">
               <span class="tl-cover" data-cover="silent" aria-hidden="true"></span>
-              <span class="tl-card-text"><span class="tl-eyebrow">Sugerida para ti</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span></span>
+              <span class="tl-card-text"><span class="tl-eyebrow">Sugerida para ti</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span> <span class="tl-card-sub tl-card-why" data-suggest-why></span></span>
               <span class="tl-card-go">Empezar</span>
             </button>
             <div class="tl-types" id="tl-types">
@@ -1616,6 +1615,12 @@
           <!-- HELPING -->
         </section>
 
+        <section class="tl-screen" id="tl-share-privacy" data-tl-tab="home" tabindex="-1" aria-labelledby="ci-privacy-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
+          <div id="tl-share-privacy-slot"></div>
+        </section>
+
         <section class="tl-screen" id="tl-privacy" data-tl-tab="home" tabindex="-1" aria-labelledby="tl-privacy-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
@@ -1627,7 +1632,7 @@
           <div class="tl-privacy-body">
             <h3>Lo que se queda en este teléfono</h3>
             <p>Lo que eliges y escribes en Tidelight se guarda solo en este teléfono: tus registros, tu diario, tu plan de seguridad, tu carta para ti, tu mensaje para un momento difícil, tus tres cosas buenas, los pasos que marcaste en Una primera semana, el recordatorio que pusiste para saber cómo está alguien, tus notas para una cita, las herramientas que fijaste en Inicio, tu Caja de esperanza, las personas y los lugares que agregas, tu historial de meditación, tu racha, tu nombre, tu grupo de edad y tu lugar de casa si los diste, y tus ajustes.</p>
-            <p>Si respondiste "¿Qué te trae por aquí?", esa respuesta también se guarda en este teléfono, para que Inicio muestre primero esas herramientas. Borrar todo la borra.</p>
+            <p>Si respondiste "¿Qué te trae por aquí?", esa respuesta también se guarda en este teléfono, para que Inicio muestre primero esas herramientas. Borrar todo, en Tu camino, la borra.</p>
             <p>Tidelight no tiene cuentas ni servidor. Tidelight nunca recibe lo que escribes, ni lo lee, ni lo analiza.</p>
             <h3>Lo que Tidelight no hace</h3>
             <ul>
@@ -1825,6 +1830,15 @@
         <span data-word="suggest.onTheGo">Pausa rápida sobre la marcha</span>
         <span data-word="suggest.anywhere">En silencio y lista donde sea</span>
         <span data-word="suggest.another">Algo distinto hoy</span>
+        <span data-word="suggest.what.silent">Una meditación sin sonido ni voz. Respiras al ritmo de un círculo en la pantalla.</span>
+        <span data-word="suggest.what.quick">Una pausa corta para respirar, con una voz que te guía.</span>
+        <span data-word="suggest.what.deep">Una meditación más larga con una voz que te guía: respiración lenta, un recorrido del cuerpo y silencio, con sonido del mar.</span>
+        <span data-word="suggest.what.sleep">Una meditación para dormirte, con una voz suave y lluvia. Al final la pantalla se apaga.</span>
+        <span data-word="suggest.why.anywhere">Elegida porque sirve en cualquier lugar, incluso con gente alrededor.</span>
+        <span data-word="suggest.why.sleep">Elegida porque es tarde.</span>
+        <span data-word="suggest.why.home">Elegida porque estás en tu lugar de casa, donde el sonido no molesta.</span>
+        <span data-word="suggest.why.onTheGo">Elegida porque tienes los audífonos puestos.</span>
+        <span data-word="suggest.why.another">Elegida porque ya hiciste hoy la de siempre.</span>
         <span data-word="history.total">{minutes} minutos en total</span>
         <span data-word="history.totalOne">{minutes} minuto en total</span>
         <span data-word="history.item">{name} · {minutes} min</span>

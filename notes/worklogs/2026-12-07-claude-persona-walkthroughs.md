@@ -165,6 +165,18 @@ meditation player in place at once. New for the places step:
   covers a crisis link on the Spanish homepage and the Spanish Help Someone page. That needs the founders'
   choice of where Quick exit goes, so it was not changed.
 
+- **"What happens to what you share here" now has its own screen,** at a founder's request after seeing the
+  app on their phone. A row with its heading stands where the card was, under every tab. Words unchanged. A
+  proposal in [[DECISIONS]], because it moves privacy words one tap away.
+
+- **Home's highlight** was low and lopsided on a phone; it is now an even band from just under the baseline, checked
+  by `app/test/highlight-test.mjs`. A sweep of every screen at three text sizes found nothing else spilling, cut
+  off, or off centre. Desktop Chromium, not a phone.
+
+- **The tab bar on the website's pages inside the app** was see-through under signage; now solid (also on pull
+  request 5's branch, commit `26d290c`). **The meditation suggestion** now says what the session is and why it was
+  picked, in new words for the reviewer.
+
 ## Next step
 
 Both founders read this list and choose which to change; the reviewer answers the wording questions (2, 4, 13, 15).

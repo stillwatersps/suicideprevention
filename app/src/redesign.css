@@ -642,3 +642,7 @@ html.tl .tl-ob-door .tl-choice, html.tl #tl-set-door .tl-choice { width: 100%; j
    circle's list inside its card. The column keeps to the screen and the word
    breaks instead (December 7, 2026). */
 html.tl .ci-support, html.tl .ci-support ul, html.tl .tl-app ul:not(.tl-list) { grid-template-columns: minmax(0, 1fr); }
+
+/* At the largest text sizes the reminder time box in My circle grew wider than the phone (331%, December 7, 2026).
+   No box is ever wider than the space it sits in. */
+html.tl .tl-app input { max-width: 100%; min-width: 0; box-sizing: border-box; }
