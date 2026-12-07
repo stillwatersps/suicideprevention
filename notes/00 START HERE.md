@@ -45,6 +45,7 @@ Our shared notebook for building a suicide prevention website.
 | [[REVIEWER-NOTES\|Reviewer notes]] | Drafts to send each reviewer |
 | [[SHORTER-SENTENCES\|Shorter sentences]] | Proposed plain-language rewrites, for the reviewer |
 | [[UPKEEP\|Upkeep]] | Monthly checks, and what to do if a crisis number changes |
+| [[NAME-CHECK\|Name check]] | An AI assistant's first scan of the name Tidelight. Not a trademark search |
 | [[PHONE-TEST\|Phone test]] | How to open the draft site on your own phone |
 | [[FOUNDER-SUMMARY\|Phone app: founder summary]] | One page: what's ready, what's blocked and on whom, the top risks, and what to do next. A draft |
 | [[LAUNCH-READINESS\|Phone app: launch readiness]] | What was tested, measured, and fixed in the phone app, with the evidence |
