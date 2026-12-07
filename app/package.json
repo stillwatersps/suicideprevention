@@ -1,0 +1,37 @@
+{
+  "name": "tidelight-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tidelight phone app: the website's pages in a Capacitor shell, with on-phone saving, age setup, and sharing for the Daily check-in. Draft, not reviewed.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/build.mjs && node tools/serve.mjs",
+    "test": "node tools/lint.mjs && node --test test/unit/*.test.mjs && node tools/build.mjs && node test/logic-test.mjs && node test/app-test.mjs && node test/extras-test.mjs && node test/redesign-test.mjs && node test/privacy-test.mjs && node test/privacy-screen-test.mjs && node test/plan-test.mjs && node test/letter-test.mjs && node test/reach-test.mjs && node test/good-test.mjs && node test/reframe-test.mjs && node test/step-test.mjs && node test/ride-test.mjs && node test/sound-test.mjs && node test/wind-test.mjs && node test/nearby-test.mjs && node test/night-test.mjs && node test/scan-test.mjs && node test/kind-test.mjs && node test/walk-test.mjs && node test/course-test.mjs && node test/breathe-test.mjs && node test/toolkit-test.mjs && node test/reminder-words-test.mjs && node test/week-test.mjs && node test/tools-test.mjs && node test/tell-test.mjs && node test/plan-page-test.mjs && node test/follow-test.mjs && node test/visit-test.mjs && node test/site-test.mjs && node test/after-test.mjs && node test/backup-test.mjs && node test/comfort-test.mjs && node test/live-test.mjs && node test/strip-test.mjs && node test/expect-test.mjs && node test/ways-test.mjs && node test/helping-test.mjs && node test/ground-test.mjs && node test/helps-test.mjs && node test/summary-test.mjs && node test/health-test.mjs && node test/ipad-test.mjs && node test/faults-test.mjs && node test/save-test.mjs && node test/share-note-test.mjs && node test/open-test.mjs && node test/crisis-test.mjs && node test/safety-test.mjs && node test/a11y-test.mjs && node test/budget-test.mjs && node test/resilience-test.mjs && node test/network-test.mjs && node test/pages-test.mjs && node test/door-test.mjs && node test/tabbar-pages-test.mjs",
+    "words": "node tools/make-words-packet.mjs",
+    "sync": "node tools/build.mjs && npx cap sync",
+    "test:ios": "cd ios/TidelightLogic && swift test",
+    "lint": "node tools/lint.mjs",
+    "test:unit": "node --test test/unit/*.test.mjs",
+    "words:es": "node tools/make-redesign-es.mjs",
+    "test:crisis": "node test/crisis-test.mjs",
+    "test:a11y": "node test/a11y-test.mjs",
+    "test:pages": "node test/pages-test.mjs",
+    "test:safety": "node tools/lint.mjs && node --test test/unit/safety-rules.test.mjs test/unit/streaks.test.mjs test/unit/reviewed-strings.test.mjs test/unit/tokens.test.mjs test/unit/quiet.test.mjs && node tools/build.mjs && node test/crisis-test.mjs && node test/safety-test.mjs",
+    "sim:launch": "xcrun simctl launch --terminate-running-process booted org.tidelight.app -TidelightQuiet YES"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/preferences": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "axe-core": "^4.14.0",
+    "esbuild": "^0.25.0",
+    "playwright": "^1.52.0"
+  }
+}

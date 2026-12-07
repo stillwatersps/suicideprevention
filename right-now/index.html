@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Nothing loads from other sites, and other sites aren't told a visitor came from here. See notes/SAFETY.md rule 5. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jJgppaw/ROKUt26E91bQINVcw+2cGxN/JkDIQKSSKU0=' 'sha256-NXgJIJJYQbjLZDdAmJyEXQ0ldk+Rf0iQY7WdZ1mQrZ4=' 'unsafe-hashes'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>If you're struggling right now — Tidelight</title>
+  <meta name="description" content="Support for getting through this moment. Call or text 988 any time, or call 911 in immediate danger. Nothing on this page is saved.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131915" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <!-- Not for search engines until the content has had professional review. See notes/DECISIONS.md. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="es" href="../es/ahora-mismo/">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.tidelightMenuReady)document.documentElement.classList.remove('js');},3000);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.quick-exit');if(a){e.preventDefault();document.title='';document.documentElement.hidden=true;try{top.location.replace(a.href);}catch(_){location.replace(a.href);}}});</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Always-visible crisis line, required by notes/SAFETY.md rule 1. On phones Quick exit sits inside it, so nothing is ever underneath Quick exit. -->
+  <aside class="crisis-bar" aria-label="Crisis help and quick exit">
+    <a class="quick-exit" href="https://www.weather.gov/" target="_top" rel="noreferrer" aria-label="Quick exit: leave this site now for the weather.gov home page"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 5 L15 15 M15 5 L5 15"/></svg><span class="exit-extra">Quick </span>exit</a>
+    <p class="strip-988"><span class="strip-lead">Need help now? </span><a href="tel:988" aria-label="Call 988, the Suicide and Crisis Lifeline">Call 988</a><span class="strip-or"> or </span><a href="sms:988" aria-label="Text 988, the Suicide and Crisis Lifeline">text 988</a><span class="strip-extra"> any time</span><span class="strip-end">.</span></p>
+    <p class="strip-911"><span class="strip-lead">In immediate danger, </span><a href="tel:911" aria-label="Call 911, emergency services">call 911</a><span class="strip-end">.</span></p>
+  </aside>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 70 50" width="44" height="32" aria-hidden="true" focusable="false">
+          <path d="M20 8 C-3 1 -4 28 27 42 C28 27 26 17 20 8Z" fill="#718974"/>
+          <path d="M31 38 C30 13 48 1 59 0 C64 21 50 37 31 43Z" fill="#B6C4AE"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Tidelight</span>
+          <span class="brand-tag">Suicide prevention &amp; support</span>
+        </span>
+        <span class="visually-hidden">, home</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-nav">
+          <li class="nav-more"><a href="../">Home</a></li>
+          <li class="nav-more"><a href="../right-now/" aria-current="page">If you're struggling right now</a></li>
+          <li class="nav-more"><a href="../learn/">Learn about suicide prevention</a></li>
+          <li><a href="../get-help/">Get Help</a></li>
+          <li><a href="../help-someone/">Help Someone</a></li>
+          <li><a href="../teens/">For Teens</a></li>
+          <li><a href="../research/">Research</a></li>
+          <li class="nav-more"><a href="../card/">Wallet card</a></li>
+          <li class="nav-more"><a href="../check-in/">Daily check-in</a></li>
+          <li class="nav-more"><a href="../not-sure/">Not sure what you're feeling?</a></li>
+          <li class="nav-more"><a href="../after-a-loss/">After a loss</a></li>
+          <li class="nav-more"><a href="../safety-plan/">Make a safety plan</a></li>
+          <li class="nav-more"><a href="../after-an-attempt/">After an attempt</a></li>
+          <li><a href="../about/">About</a></li>
+        </ul>
+      </nav>
+
+      <a class="button button-plum header-cta" href="#support">Get Support Now</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="page-hero-inner">
+        <p class="lang-switch"><a href="../es/ahora-mismo/" hreflang="es" lang="es">Leer en español</a></p>
+        <p class="breadcrumb"><a href="../"><span aria-hidden="true">←</span> Home</a></p>
+        <p class="eyebrow">Support for this moment</p>
+        <h1 id="page-title">If you're struggling right now</h1>
+        <p class="hero-lead">When thoughts feel overwhelming, it may help to slow down and focus on what you need in this moment. Try naming what is difficult, what might help you feel supported, and one small, safe next step. You do not have to handle everything alone.</p>
+      </div>
+    </section>
+
+    <div class="page-body">
+      <section class="crisis-panel" id="support" tabindex="-1" aria-labelledby="crisis-title">
+        <h2 id="crisis-title">Need to talk to someone now?</h2>
+        <ul class="crisis-actions" aria-label="Reach the 988 Suicide and Crisis Lifeline">
+          <li>
+            <a class="action action-primary" href="tel:988">
+              <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><path d="M7 5 q-5 10 8 23 q13 13 22 7 l-7-8 -6 4 q-8-4-12-12 l4-6 -8-8Z"/></svg>
+              <span><span class="action-title">Call 988</span><span class="action-sub">Talk to a counselor</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="action" href="sms:988">
+              <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><path d="M9 7 h22 q7 0 7 7 v7 q0 7-7 7 h-10 l-9 7 v-7 h-3 q-7 0-7-7 v-7 q0-7 7-7Z"/></svg>
+              <span><span class="action-title">Text 988</span><span class="action-sub">Send any message</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="action" href="https://chat.988lifeline.org/">
+              <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><rect x="8" y="9" width="24" height="18" rx="2"/><path d="M4 32 H36"/></svg>
+              <span><span class="action-title">Chat Online</span><span class="action-sub">Web chat with 988</span></span>
+            </a>
+          </li>
+        </ul>
+
+        <p>988 says a text starts with a few steps. Reply NEXT to accept its terms, answer a brief survey, and wait for a counselor.</p>
+        <p>The 988 Suicide &amp; Crisis Lifeline is free, confidential, and available any time. It is a separate service from Tidelight.</p>
+        <p class="fallback">On a device that can't call or text? Call or text <strong>988</strong> from a phone, or go to <a href="https://988lifeline.org/">988lifeline.org</a>. In immediate danger, call <strong>911</strong>.</p>
+        <p class="lang-link" lang="es"><a href="../get-help/#en-espanol">Ayuda en español</a></p>
+        <p class="access-link"><a href="../get-help/#deaf-hoh">Deaf or hard of hearing</a></p>
+      </section>
+
+      <section class="right-now" aria-labelledby="right-now-title">
+        <h2 id="right-now-title">Right now</h2>
+        <ol>
+          <li><strong>Reach out to 988:</strong> <a class="tel-link" href="tel:988">call 988</a>, <a class="tel-link" href="sms:988">text 988</a>, or <a class="tel-link" href="https://chat.988lifeline.org/">chat online</a>. You don't need to be sure it's an emergency. It's free and confidential.</li>
+          <li><strong>In immediate danger?</strong> <a class="tel-link" href="tel:911">Call 911</a>.</li>
+          <li><strong>If one way doesn't connect,</strong> try another: call, text, or chat.</li>
+          <li>The rest of this page can wait. Open a section below when you're ready.</li>
+        </ol>
+      </section>
+
+      <aside class="page-status review-note" aria-label="Review status">
+        <p><strong>Draft for review.</strong> A suicide prevention professional has not reviewed this page yet. An AI assistant drafted it from a founder's brief and other pages on this site. It is not a diagnosis or a replacement for care. <a href="../about/#review-status">See the review status of each page</a>.</p>
+      </aside>
+
+      <!-- Draft (two doors, December 7, 2026). The door for someone struggling now. Nothing to type, nothing saved. -->
+      <div class="prose">
+        <section id="next-minutes" aria-labelledby="next-minutes-title">
+          <h2 id="next-minutes-title">Get through the next few minutes</h2>
+          <p>Choose one, if it helps. You can stop at any time and reach out instead.</p>
+          <ul class="next-steps">
+            <li><strong>Notice your surroundings.</strong> Name a few things you can see, hear, or feel around you.</li>
+            <li><strong>Take a break.</strong> Step away from whatever is weighing on you, even for a few minutes.</li>
+            <li><strong>Reach out to someone you trust.</strong> You don't have to explain everything. You can say you're having a hard time. If no one comes to mind, 988 is there for this too.</li>
+          </ul>
+        </section>
+
+        <section id="plan" aria-labelledby="plan-title">
+          <h2 id="plan-title">Planning for a hard moment</h2>
+          <p>A safety plan is a short written list of what to do when things get hard, made ahead of time so you don't have to work it out during a crisis. A therapist or other mental health professional can help you make one. A plan does not replace professional care.</p>
+          <p><a href="../get-help/#hard-moment">What a safety plan usually includes</a></p>
+        </section>
+
+        <section id="feelings" aria-labelledby="feelings-title">
+          <h2 id="feelings-title">Not sure what you're feeling?</h2>
+          <p><a href="../not-sure/">Start here, at your own pace.</a> What you open isn't saved, and there's no score.</p>
+        </section>
+
+        <section id="in-the-app" aria-labelledby="in-the-app-title">
+          <h2 id="in-the-app-title">Your own tools, in the Tidelight app</h2>
+          <p>A Tidelight phone app is being built. It isn't available yet, and no qualified person has reviewed it. It is meant to keep these on your phone only, with no account:</p>
+          <ul>
+            <li><strong>Your safety plan</strong> and the things that help you, in your own words.</li>
+            <li><strong>My circle:</strong> a few people you trust. You choose what to send them, and they see only that.</li>
+            <li><strong>Places that are hard for you:</strong> if you turn it on, the app can notice when you stay near a place you chose and bring up your plan and your people.</li>
+            <li><strong>A hope box:</strong> photos and words that remind you why you keep going.</li>
+          </ul>
+          <p>None of these is a way to get urgent help. If you need help now, <a href="tel:988">call 988</a> or <a href="sms:988">text 988</a>. In immediate danger, <a href="tel:911">call 911</a>.</p>
+        </section>
+
+        <section id="other-door" aria-labelledby="other-door-title">
+          <h2 id="other-door-title">Here to learn, or to help someone else?</h2>
+          <p><a href="../learn/">Learn about suicide prevention</a> has the facts, the signs to look for, and ways to help.</p>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Sources</h2>
+          <p>The opening and the three ideas for the next few minutes come from a founder's research brief (Pathway B), which a licensed therapist has not reviewed yet. The steps under Right now and the safety plan paragraph are the Get Help page's, which lists its sources. The organizations listed here have not reviewed or endorsed this page.</p>
+          <details class="source-toggle">
+            <summary>Show sources (2)</summary>
+            <ul class="sources">
+              <li><a href="https://www.samhsa.gov/mental-health/988/faqs">988 Frequently Asked Questions</a>, Substance Abuse and Mental Health Services Administration (SAMHSA)</li>
+              <li><a href="https://988lifeline.org/get-help/what-to-expect/">What to Expect</a>, 988 Suicide &amp; Crisis Lifeline</li>
+            </ul>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="about">
+    <div class="footer-inner">
+      <h2>About Tidelight</h2>
+      <p>Tidelight is an early project to help people in the United States find suicide prevention support. Tidelight is not a crisis service. The call, text, and chat links on this site connect you to outside services, such as the 988 Suicide &amp; Crisis Lifeline. If you or someone else is in immediate danger, call 911.</p>
+      <p>Privacy: this site has no sign-ups, forms, analytics, or cookies. It is hosted on GitHub Pages, and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub says it logs and stores visitors' IP addresses</a> for security. Quick exit and saved offline copies have limits. <a href="../about/#privacy">Read about privacy and what this site can't hide</a>.</p>
+      <p class="footer-note">Early preview. A suicide prevention professional has not reviewed this content yet. An AI assistant compared crisis numbers and links with each provider's website on November 6, 2026. No person has confirmed them or tried them on a phone. <a href="../about/#review-status">See the review status of each page</a>.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/menu.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
