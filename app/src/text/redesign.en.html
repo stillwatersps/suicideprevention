@@ -32,6 +32,11 @@
             <h2 class="tl-display tl-greeting" id="tl-home-title">Hello</h2>
             <p class="tl-hero-line" id="tl-home-line"></p>
           </div>
+          <div class="tl-card tl-step-card tl-door-card" id="tl-home-door" hidden>
+            <span class="tl-card-icon" data-tl-icon="path"></span>
+            <span class="tl-card-text"><span class="tl-eyebrow" id="tl-home-door-title"></span></span>
+            <span class="tl-row tl-toolkit-row" id="tl-home-door-list" role="group" aria-labelledby="tl-home-door-title"></span>
+          </div>
           <button type="button" class="tl-card tl-card-action" id="tl-home-next" data-tl-push="flow" aria-label="Start a check-in">
             <span class="tl-card-icon" data-tl-icon="heart"></span>
             <span class="tl-card-text"><span class="tl-card-title">Next check-in</span> <span class="tl-card-sub" id="tl-home-next-when">Any time you like</span></span>
@@ -328,6 +333,15 @@
             <div class="tl-horizon tl-horizon-hero tl-horizon-tall" aria-hidden="true"></div>
             <p class="tl-eyebrow">Tidelight</p>
             <h2 class="tl-display">Find your calm, anywhere.</h2>
+            <div class="tl-ob-door">
+              <p class="tl-sub" id="tl-ob-door-title">What brings you here? Choose one if you like. Home will show those tools first.</p>
+              <div class="tl-stack" id="tl-ob-door" role="group" aria-labelledby="tl-ob-door-title">
+                <button type="button" class="tl-choice" data-value="now" aria-pressed="false"><span class="tl-choice-title">I'm struggling right now</span><span class="tl-choice-sub">Your plan and your people first</span></button>
+                <button type="button" class="tl-choice" data-value="learn" aria-pressed="false"><span class="tl-choice-title">I want to learn or help someone</span><span class="tl-choice-sub">Ways to understand and help first</span></button>
+              </div>
+              <p class="tl-sub">Your answer stays on this phone. You can change it in Settings.</p>
+              <p class="tl-status" id="tl-ob-door-now" role="status" hidden>Help is at the top of every screen, any time. <a href="#support">Get help now</a></p>
+            </div>
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Let's go</button>
           </div>
 
@@ -793,6 +807,15 @@
             <a class="tl-btn tl-crisis-btn tl-btn-wide" href="#support">Get Support Now</a>
             <h3 class="tl-section-title">You</h3>
             <p class="tl-field"><label for="tl-set-name">Your name (optional, stays on this phone)</label><input class="tl-input" id="tl-set-name" type="text" maxlength="30" autocomplete="off"></p>
+            <div class="tl-panel">
+              <span class="tl-label" id="tl-set-door-title">What Home shows first</span>
+              <div class="tl-stack" id="tl-set-door" role="group" aria-labelledby="tl-set-door-title">
+                <button type="button" class="tl-choice" data-value="now" aria-pressed="false"><span class="tl-choice-title">Your plan and your people</span></button>
+                <button type="button" class="tl-choice" data-value="learn" aria-pressed="false"><span class="tl-choice-title">Ways to understand and help</span></button>
+                <button type="button" class="tl-choice" data-value="none" aria-pressed="false"><span class="tl-choice-title">Neither</span></button>
+              </div>
+              <p class="tl-sub">This choice stays on this phone. Delete everything, in Your journey, clears it.</p>
+            </div>
 
             <h3 class="tl-section-title" id="tl-set-checkins">Check-ins</h3>
             <div class="tl-panel">
@@ -1605,6 +1628,7 @@
           <div class="tl-privacy-body">
             <h3>What stays on this phone</h3>
             <p>What you choose and write in Tidelight is saved on this phone only: your check-ins, your journal, your safety plan, your letter to yourself, your message for a hard moment, your three good things, the steps you ticked in A first week, the tools you pinned to Home, the reminder you set to check in on someone, your notes for an appointment, your Hope box, the people and places you add, your meditation history, your streak, your name, your age group, and your home spot if you gave them, and your settings.</p>
+            <p>If you answered "What brings you here?", that answer is saved on this phone too, so Home can show those tools first. Delete everything clears it.</p>
             <p>Tidelight has no accounts and no server. Tidelight never receives what you enter, reads it, or analyzes it.</p>
             <h3>What Tidelight doesn't do</h3>
             <ul>
@@ -1849,6 +1873,16 @@
         <span data-word="tool.ground">Grounding</span>
         <span data-word="tool.ride">Ten minutes at a time</span>
         <span data-word="tool.plan">My safety plan</span>
+        <span data-word="door.home.now">Your plan and your people</span>
+        <span data-word="door.home.learn">Ways to understand and help</span>
+        <span data-word="door.tool.plan">My safety plan</span>
+        <span data-word="door.tool.circle">My circle</span>
+        <span data-word="door.tool.places">Places that are hard for me</span>
+        <span data-word="door.tool.hope">Hope box</span>
+        <span data-word="door.tool.ride">Ten minutes at a time</span>
+        <span data-word="door.tool.helping">Helping someone you're worried about</span>
+        <span data-word="door.tool.parents">If it's a child or teen</span>
+        <span data-word="door.tool.loss">If you've lost someone to suicide</span>
         <span data-word="tool.letter">A letter to myself</span>
         <span data-word="tool.hope">Hope box</span>
         <span data-word="tool.good">Three good things</span>

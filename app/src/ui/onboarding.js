@@ -10,6 +10,7 @@ import { stepper, choiceGroup, el, toTop } from './components.js';
 import { haptic } from './haptics.js';
 import { locationPermission, requestLocationPermission, currentPosition, requestNotificationPermission } from './device.js';
 import { syncReminders } from './reminders.js';
+import { keepDoor, chosenDoor } from './door.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
 const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
@@ -21,6 +22,8 @@ let shellRef = null;
 let ctx = null;
 let pickedCount = CONFIG.checkIn.perDayDefault;
 let pickedStyle = null;
+let pickedDoor = null;
+let doorGroup = null;
 let previewTimer = null;
 
 const screen = () => $('#tl-onboarding');
@@ -59,6 +62,8 @@ function show(i, focus) {
 
 // Leaving a page forward keeps what was chosen on it.
 async function keep(name) {
+  // The door is optional: "Let's go" with nothing chosen keeps nothing, and Settings can change it.
+  if (name === 'welcome' && pickedDoor) await keepDoor(pickedDoor);
   if (name === 'name') await save('profile', { name: $('#tl-ob-name').value.trim() });
   // Times the person set by hand (or that came over from the older app) are kept unless this page
   // changes what they depend on.
@@ -120,6 +125,9 @@ export function startOnboarding() {
   pages = ALL.filter((name) => name !== 'age' || !ctx.getGroup());
   pickedCount = state.settings.checkInsPerDay;
   pickedStyle = null;
+  pickedDoor = chosenDoor();
+  if (doorGroup) doorGroup.set(pickedDoor || '');
+  $('#tl-ob-door-now').hidden = pickedDoor !== 'now';
   $('#tl-ob-name').value = state.profile.name || '';
   $('#tl-ob-wake').value = state.settings.wakeTime;
   $('#tl-ob-sleep').value = state.settings.sleepTime;
@@ -162,6 +170,9 @@ export function initOnboarding(shell, context) {
   });
   ['#tl-ob-wake', '#tl-ob-sleep'].forEach((sel) => $(sel).addEventListener('change', refreshPreviews));
   choiceGroup($('#tl-ob-style'), { onChange: (value) => { pickedStyle = value; previewStyle(value); } });
+  // The door. Choosing "struggling right now" says at once where help is, with a way to it; it never
+  // stands between the person and the crisis strip, which stays on screen above this page.
+  doorGroup = choiceGroup($('#tl-ob-door'), { onChange: (value) => { pickedDoor = value; $('#tl-ob-door-now').hidden = value !== 'now'; } });
 
   box.addEventListener('click', (event) => { if (event.target.closest('[data-ob-next]')) next(true); });
   $('#tl-ob-skip').addEventListener('click', () => next(false));

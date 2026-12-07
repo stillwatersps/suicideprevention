@@ -136,3 +136,10 @@ A visual layer only: no feature was added, removed, or renamed, and no stored da
 - New: `src/ui/lock.js`, `src/ui/export.js`, `src/logic/export.js`, `test/privacy-test.mjs`,
   `test/unit/export.test.mjs`; four methods in the iPhone plugin; a Face ID sentence in `Info.plist`.
 
+
+## Two doors (December 7, 2026, a draft)
+- The welcome page asks, optionally, "What brings you here?": "I'm struggling right now" or "I want to learn
+  or help someone". The answer stays on this phone and can be changed in Settings or cleared.
+- Home puts that door's tools first in one card whose title never names the door: the plan, the circle,
+  places, the hope box, and ten minutes at a time; or helping someone, a child or teen, and after a loss.
+- Choosing "struggling right now" says at once where help is, with a link to Support.

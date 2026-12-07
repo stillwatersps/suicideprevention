@@ -1913,6 +1913,35 @@ without a question, except the first.
 - "Setup complete" now waits for another day when the day has a very low check-in. No wording changed.
 - The map for choosing a place now opens below the crisis strip. No wording changed.
 
+## Questions about the two doors
+
+Built December 7, 2026, at one founder's request, on `site/two-doors` and `app/two-doors`. Wording is
+proposed. The founder asked for a clear way, at the start, to tell apart someone learning about suicide
+prevention and someone fighting thoughts of suicide right now. See [[DECISIONS]].
+
+- **Should a crisis site ask people to choose at all?** The homepage keeps 988 and 911 first, then offers
+  two doors: "I'm struggling right now" and "I want to learn or help someone". Could someone at risk pick
+  "learn", out of stigma or because they don't see themselves as "struggling"? The learning page shows the
+  full 988 panel and a link to the other door, and the crisis strip is on every page.
+- **The door words.** "I'm struggling right now", with "If you're having thoughts of suicide or finding it
+  hard to cope, start here. Support comes first." Is naming suicide on the door right? Is "struggling" the
+  right word for someone actively fighting the thought?
+- **The struggling page's order:** 988 panel, Get Help's Right now steps, then three ideas for the next few
+  minutes from Pathway B (notice your surroundings, take a break, reach out to someone you trust), the
+  safety plan paragraph, Not sure, and the app. Are the three ideas safe and useful for someone in
+  crisis? Should anything come before them, or be left out?
+- **Pathway B's opening** ("one small, safe next step", "You do not have to handle everything alone") is
+  the page's opening, word for word from the brief. Is it right for this page?
+- **Describing app tools that aren't available.** The struggling page lists the app's safety plan, My
+  circle, places that are hard for you, and the hope box, and says the app isn't available and nobody
+  qualified has reviewed it. Should a page for people in crisis mention tools they can't use yet? Is
+  the line about places (location) worded safely?
+- **The app's door** (on `app/two-doors`): the same question once at setup, kept on the phone, with a
+  Home screen that never names the door, and a way to change it in Settings. On a shared or checked
+  phone, such as a teen's, is remembering it safe enough? Which tools should each door put first?
+- **Spanish.** "Lo estoy pasando mal ahora mismo" and "Quiero aprender o ayudar a alguien". A fluent
+  reader should check both, and the rest of the two pages.
+
 ## Human-only checklist
 
 - [ ] Founders decide what the public site shows until review. See [[DECISIONS]].

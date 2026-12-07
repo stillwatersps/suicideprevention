@@ -35,7 +35,7 @@ key-value storage. Formats are JSON unless marked plain text. The stored format'
 | Stored as | What it holds | Why | Entered by | Leaves the phone? |
 | --- | --- | --- | --- | --- |
 | `tidelight.agegroup.v1` (plain text) | An age group, such as "adult". The date of birth itself is used once to work out the group and is not kept | To show ideas suited to the person's age | The person, once | No |
-| `tidelight.profile` | An optional first name | The greeting on Home | The person | No |
+| `tidelight.profile` | An optional first name, and which door the person chose at the start (`door`: "now" or "learn"), if any | The greeting on Home; which tools Home shows first | The person | No |
 | `tidelight.settings` | Check-ins per day, wake and bed times, check-in times, check-in style, reminders on or off, haptics, sound, reduce motion, streaks on or off, (on `app/privacy-package`) the app lock on or off, and (on `app/next-features`) Apple Health on or off | To run the app the way the person set it | The person | No |
 | `tidelight.textsize.v1` (plain text) | "large" or "regular" | Text size | The person | No |
 | `tidelight.language` (plain text) | "en" or "es" | To open in the chosen language | The person | No |
