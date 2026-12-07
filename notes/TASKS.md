@@ -72,7 +72,8 @@ Planning tasks below are suggestions; ownership has not been agreed.
   latest Site run. Owner: the repository owner. Steps in pull request 12's description and
   [[worklogs/2026-11-06-claude-approved-ideas]].
 - [ ] A fluent Spanish reader checks all nine pages in `es/` and the Spanish lines on the English pages, using
-  `notes/review-packet/tidelight-spanish-review-packet.pdf`. Owner: unassigned.
+  `notes/review-packet/tidelight-spanish-review-packet.pdf`. Owner: unassigned. A machine check on December 7, 2026, fixed four
+  things and left seven questions for the reader: [[worklogs/2026-12-07-claude-spanish-check]].
 - [ ] Give `notes/review-packet/tidelight-review-packet.pdf` to the licensed therapist, and
   record the results in [[CONTENT-REVIEW]]. Owner: the founder arranging the review.
 - [ ] Someone with lived experience of a suicide loss reads After a loss. Owner: unassigned.

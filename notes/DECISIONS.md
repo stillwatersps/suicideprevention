@@ -574,6 +574,23 @@ on `app/circle-log`, pull request 36: the card's words are unchanged and open fr
 same place. This moves privacy words one tap away, which the earlier rule for the Location and Friends tabs ("every
 word about privacy or consent stays in view") doesn't allow there. A question for both founders and the reviewer:
 whether this card is an exception.
+## December 7, 2026: one menu for every page, and Quick exit on the smallest screens, proposed
+
+One founder asked for a dropdown menu instead of the list of pages at the bottom of every page, and suggested
+putting Quick exit inside it. Claude advised keeping Quick exit as its own button, always on screen and one tap
+away, because someone hiding the page has no time to open a menu, and the founder agreed. **The other founder
+hasn't agreed, and no reviewer has seen it.** Built on pull request 5's branch:
+
+- **Menu.** The Menu button opens a dropdown of all 14 pages at every screen size, in two columns on wide
+  screens. The footer no longer lists the pages. Before, the desktop header showed a row of links and five pages
+  were only in the footer. Without JavaScript the menu shows as a row of links, as before.
+- **Quick exit where the crisis strip can't stay pinned** (screens about 250 points wide or very short, or with
+  large text). It used to float at the bottom right from the start, and on a 250-point Spanish page with small
+  text it sat on "Llamar al 988". Now it rides inside the strip while the strip is on screen, and floats at the
+  bottom right once the strip has scrolled away. Every other screen is unchanged. Without JavaScript it floats
+  from the start, as before.
+- `tools/test_browser.py` now checks the new rule: where the strip isn't pinned, Quick exit floats, or rides in
+  the strip and floats once the strip has gone. A deliberately broken script failed it on every page.
 
 ## Decision format
 

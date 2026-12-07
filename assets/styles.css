@@ -446,24 +446,27 @@ h1 {
 .site-footer .footer-note { font-weight: 700; color: var(--plum); }
 .site-footer .credit { color: var(--muted); font-size: .85rem; }
 
-/* Phone menu: hidden only when JavaScript can open it */
+/* The menu: a dropdown behind the Menu button at every screen size, hidden only when JavaScript can open
+   it. The button sits inside the navigation landmark, so a screen reader finds the landmark even when the
+   list is folded away. It lists every page, so the footer no longer repeats them (December 7, 2026, at a founder's request).
+   It was a row of links in the desktop header, with the other pages in the footer. Phone and tablet sizes
+   keep the rules they always had; wide screens get the same dropdown below, only where JavaScript runs. */
 @media (max-width: 959px), (max-width: 59.9375em) {
   .js .menu-button { display: inline-flex; }
-  .js .site-nav { display: none; }
-  .js .site-nav.is-open { display: block; }
-  .site-nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); border-bottom: 3px solid var(--ink); }
+  .js .site-nav > ul { display: none; }
+  .js .site-nav > ul.is-open { display: block; }
+  .site-nav > ul { position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); border-bottom: 3px solid var(--ink); }
   .header-inner { flex-wrap: wrap; }
   .site-nav ul { flex-direction: column; gap: 0; padding: 0 var(--gutter) 12px; }
   .site-nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
   .site-nav a:hover { border-bottom-color: var(--ink); }
   .header-cta { min-height: 44px; padding: 0 14px; font-size: .9rem; }
 }
-/* Wide screens with large text get this menu under a header that stays put, so the menu
-   scrolls inside itself there, or its last items would be out of reach. */
-@media (min-width: 960px) and (max-width: 59.9375em) {
-  .site-nav { max-height: calc(100vh - 100%); max-height: calc(100dvh - 100%); overflow-y: auto; }
+/* Under a header that stays put the menu scrolls inside itself, or its last items would be out of reach. */
+@media all {
+  .js .site-nav > ul { max-height: calc(100vh - 100%); max-height: calc(100dvh - 100%); overflow-y: auto; }
 }
-html:not(.js) .site-nav { position: static; border: 0; }
+html:not(.js) .site-nav > ul { position: static; border: 0; }
 @media (max-width: 959px), (max-width: 59.9375em) {
   html:not(.js) .header-inner { flex-wrap: wrap; }
   html:not(.js) .site-nav { order: 3; width: 100%; }
@@ -610,6 +613,7 @@ html:not(.js) .site-nav { position: static; border: 0; }
   .resources { grid-template-columns: minmax(16rem, 5fr) minmax(0, 7fr); column-gap: 72px; align-items: start; padding: 80px var(--gutter); }
 }
 
+
 @media (min-width: 960px) and (min-width: 60em) and (max-width: 1199px),
        (min-width: 960px) and (min-width: 60em) and (max-width: 74.9375em) {
   .site-nav a { padding: 10px 8px; }
@@ -621,11 +625,6 @@ html:not(.js) .site-nav { position: static; border: 0; }
   main { padding-right: min(16rem, 26%); }
 }
 
-/* Extra menu items that only fit in the phone and tablet menu. They stay in the desktop footer. */
-.nav-home, .nav-phone { display: none; }
-@media (max-width: 959px), (max-width: 59.9375em) {
-  .nav-home, .nav-phone { display: block; }
-}
 
 /* Current page in the navigation */
 .site-nav a[aria-current="page"] {
@@ -1503,3 +1502,29 @@ html.tl-loading .tl-status span { display: block; height: 100%; width: 100%; bac
    homepage's own cards, two side by side wherever the card row has room, stacked otherwise. */
 @media (min-width: 640px) { .cards.cards-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 640px) and (max-width: 39.99em) { .cards.cards-doors { grid-template-columns: minmax(0, 1fr); } }
+
+/* Wide screens, where JavaScript runs: the same dropdown as on phones, with the 14 pages in two columns within
+   the page's width, so the list isn't one tall column across the whole screen. Without JavaScript, wide screens
+   keep the row of links in the header, as before. */
+@media (min-width: 960px) and (min-width: 60em) {
+  .js .menu-button { display: inline-flex; }
+  .js .site-nav > ul { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); border-bottom: 3px solid var(--ink); flex-direction: column; gap: 0; padding: 0 var(--gutter) 12px; }
+  .js .site-nav > ul.is-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; max-width: var(--wide); margin: 0 auto; }
+  .js .site-nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+  .js .site-nav a:hover { border-bottom-color: var(--ink); }
+  .js .site-nav a[aria-current="page"] { border-bottom: 1px solid var(--line); box-shadow: inset 4px 0 0 var(--amber-deep); padding-left: 14px; }
+}
+
+/* Quick exit inside the crisis strip while the strip is on screen, on screens too small to pin the strip
+   (html.qe-in-strip, set by menu.js). It sits after the strip's words, in a place of its own, as it does
+   where the strip is pinned, so on the first screen it covers nothing. Once the strip has scrolled away,
+   menu.js removes the class and it floats at the bottom right as before. December 7, 2026. */
+html.qe-in-strip .quick-exit { position: static; order: 3; flex: none; margin: 6px 0 0 auto; min-height: 44px; padding: 0 12px; gap: 6px; font-size: .9rem; box-shadow: none; border-color: #9FB2A6; }
+html.qe-in-strip .crisis-bar { flex-wrap: wrap; }
+
+/* Without JavaScript the list can't fold away. On screens 960px wide or more it sits in a header that stays
+   put, so only the five pages that were always in that row are shown there, and the header stays as short as
+   it was. The rest are on the homepage, and in the menu wherever JavaScript runs. */
+@media (min-width: 960px) {
+  html:not(.js) .nav-more { display: none; }
+}

@@ -2,7 +2,7 @@
 // folded sections, and offline support. It sends nothing anywhere. The only thing it asks a browser
 // to keep is the offline copy of this site's own files. See sw.js.
 
-// Opens and closes the phone navigation menu.
+// Opens and closes the navigation menu, at every screen size.
 (function () {
   // The head script waits 3 seconds for this, then shows the page list as plain links instead.
   window.tidelightMenuReady = true;
@@ -53,15 +53,14 @@
   nav.addEventListener('focusout', closeIfFocusLeft);
   button.addEventListener('focusout', closeIfFocusLeft);
 
-  // The desktop header has no menu button, so reset the state when the layout changes.
+  // The layout changes between the phone and desktop menus' sizes: close the menu, so it never opens
+  // somewhere the person didn't open it.
   var desktop = window.matchMedia('(min-width: 960px) and (min-width: 60em)');
-  function resetOnDesktop() {
-    if (desktop.matches) setOpen(false);
-  }
+  function resetOnChange() { setOpen(false); }
   if (desktop.addEventListener) {
-    desktop.addEventListener('change', resetOnDesktop);
+    desktop.addEventListener('change', resetOnChange);
   } else if (desktop.addListener) {
-    desktop.addListener(resetOnDesktop);
+    desktop.addListener(resetOnChange);
   }
 })();
 
@@ -101,6 +100,41 @@
       last = now;
     }
   }, true);
+})();
+
+// Quick exit on screens too small to pin the crisis strip. There it used to float at the bottom right from
+// the start, over whatever lay beneath on the first screen, such as the big "Call 988" button on a
+// 250-point-wide screen with small text. Now, while the crisis strip is on screen, Quick exit sits inside it,
+// in a place of its own, and once the strip has scrolled away it floats at the bottom right as before. It is
+// always on screen and one tap away. Without this script it floats from the start, as before. December 7,
+// 2026, at a founder's request.
+(function () {
+  var strip = document.querySelector('.crisis-bar');
+  var exit = strip && strip.querySelector('.quick-exit');
+  if (!exit || !window.getComputedStyle) return;
+  var root = document.documentElement;
+  var floats = false;
+  // Whether this screen and text size leave Quick exit floating. Read without the class, on load and resize.
+  // While it can float, the strip keeps its height with Quick exit inside, so nothing on the page moves when
+  // Quick exit leaves the strip to float.
+  function measure() {
+    root.classList.remove('qe-in-strip');
+    strip.style.minHeight = '';
+    floats = getComputedStyle(exit).position === 'fixed' && window.innerWidth < 960;
+    if (floats) {
+      root.classList.add('qe-in-strip');
+      strip.style.minHeight = strip.getBoundingClientRect().height + 'px';
+    }
+    place();
+  }
+  function place() {
+    var inStrip = floats && strip.getBoundingClientRect().bottom > 0;
+    root.classList.toggle('qe-in-strip', inStrip);
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('scroll', place, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
 })();
 
 // The Spanish link for Spanish browsers: when the browser's first preferred language is Spanish, an
