@@ -1215,7 +1215,11 @@ JUMP_TEXT = (12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 32)
 # What stays pinned when the page is scrolled to its end: the crisis strip, or the sticky header on wide screens.
 JUMP_JS = """(function () {
   var bar = document.querySelector('.crisis-bar'), head = document.querySelector('.site-header');
+  // The browser tells the page about a new size just before it next draws, which is after this script
+  // when the size was set a moment ago, so tell it now, as Quick exit's place in the strip depends on it.
+  window.dispatchEvent(new Event('resize'));
   window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'});
+  window.dispatchEvent(new Event('scroll'));
   var cover = 0, what = '';
   if (getComputedStyle(bar).position === 'sticky') { cover = bar.getBoundingClientRect().bottom; what = 'crisis strip'; }
   if (getComputedStyle(head).position === 'sticky' && head.getBoundingClientRect().bottom > cover) {
