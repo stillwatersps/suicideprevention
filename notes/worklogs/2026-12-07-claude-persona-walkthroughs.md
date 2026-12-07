@@ -106,6 +106,50 @@ Ordered by how much they could get in the way of someone in a hard moment.
 - The walkthrough script first tapped "Great" instead of "Very low", because it read the colour swatch's number
   (`data-mood`) instead of the mood (`data-value`). Fixed in the script before the results above.
 
+## Second run, after the places work (December 7, 2026, later the same morning)
+
+At a founder's scheduled request: join the trust circle to Places that are hard for me, finish how the phone
+identifies those places and alerts the circle, then run the same six people again.
+
+**What was built.** In Places that are hard for me, a new button, "Add the people in My circle", copies the
+circle's people into the people a place alert goes to, in one tap. My circle already had the mirror button. Each
+list stays the person's own, and nothing is sent. `app/test/circle-log-test.mjs` checks it in both languages.
+
+**How the phone identifies a place and alerts the circle, as built (iPhone only, never run on a phone):**
+
+1. The person chooses each place on a map; the app suggests none and keeps no list of places of its own.
+2. iOS region monitoring watches up to 20 of them (`PlaceWatcher.swift`). The app doesn't read the location
+   continuously; the phone reports entering and leaving.
+3. On entering, `DwellTracker` schedules a notification for the dwell time (10, 20 or 30 minutes). Leaving
+   cancels it. It keeps no history of visits.
+4. The notification says only the app's discreet words unless the person chose to show the place on the Lock
+   Screen. It offers "I'm okay", send my message, Call 988 and Call 911.
+5. Opening it shows the alert screen with Call 988 and Call 911. After a 30-second countdown, or at once on
+   "send", Messages opens with the person's message, a map link to the place, and their people filled in.
+   **The person still taps Send in Messages**; iOS doesn't let an app send a text on its own. Without Messages,
+   the share sheet opens instead.
+6. "I'm okay" or sending stops a second alert until the phone leaves the place.
+
+**Not built, for both founders:**
+- **Android.** No part of places runs on Android yet. It would use Android's geofencing in the same way, and
+  needs a decision and a real Android phone to test. Until then the Android app should say places aren't
+  available there.
+- **Sending without a tap.** An automatic text would need a server and accounts (open decision 8). Not built,
+  as the founders' rules say.
+
+**Results.** All six journeys ran with no script errors. Call 988 and Call 911 were in view at every step.
+Fixes on pull request 5's branch since the first run (commit `05d6f84`): the support panel's colours under
+signage, the share panel's placement, the iPad column, the website's welcome screen kept out of the app, and the
+meditation player in place at once. New for the places step:
+
+16. **Turning on Places that are hard for me shows about 210 words before the first choice** (218 for the man,
+    206 at 125% text). Same as problem 9: the explanation is the consent, but it could come in two short steps.
+17. **The man and the person of 76 both reached the new button, and it worked**: one tap and their circle's
+    person was the alert's person too. Without the button, they would have chosen the same person twice from
+    their contacts.
+18. The other problems from the first run (1 to 15) are unchanged: setup is still 11 or 12 taps before Home,
+    and the privacy screen's longest sentence is still 97 words.
+
 ## Next step
 
 Both founders read this list and choose which to change; the reviewer answers the wording questions (2, 4, 13, 15).

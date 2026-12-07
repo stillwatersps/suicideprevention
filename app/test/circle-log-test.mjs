@@ -111,6 +111,32 @@ for (const lang of ['en', 'es']) {
     check(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
     await context.close();
   }
+  // Places that are hard for me can take the same people from My circle in one tap, and tells nobody.
+  {
+    const { context, page, errors, outside } = await newPage(browser, lang);
+    await tab(page, 'location');
+    await page.check('.app-places-on');
+    await page.waitForTimeout(300);
+    check(await page.isVisible('.app-people-import'), 'Places that are hard for me offers to add the people in My circle');
+    await page.click('.app-people-import');
+    await page.waitForTimeout(300);
+    const people = await page.textContent('.app-people-list');
+    check(people.includes('Ana Example') && people.includes('Sam Example'), 'one tap adds both people from the circle');
+    check(!(await page.isVisible('.app-people-import')), 'then the button goes, with nobody left to add');
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('tidelight.places.v1') || '{}'));
+    check(saved.contacts && saved.contacts.length === 2 && saved.places.length === 0, 'they are kept with the places, on this phone, and no place is added');
+    check((await page.evaluate(() => window.__sms.length)) === 0 && outside.length === 0, 'nothing is sent and nothing leaves the app');
+    check(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
+    await context.close();
+  }
+  {
+    const { context, page } = await newPage(browser, lang, { circle: null });
+    await tab(page, 'location');
+    await page.check('.app-places-on');
+    await page.waitForTimeout(300);
+    check(!(await page.isVisible('.app-people-import')), 'with nobody in the circle, the button isn\'t shown');
+    await context.close();
+  }
   // With nobody in the circle, both say so and nothing opens or is set.
   {
     const { context, page, errors } = await newPage(browser, lang, { circle: null });

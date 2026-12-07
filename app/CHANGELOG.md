@@ -150,3 +150,6 @@ A visual layer only: no feature was added, removed, or renamed, and no stored da
 - An optional daily reminder to share, only for the person, with the app's discreet words. It turns off when the
   circle is emptied.
 - Check-in reminders now plan at most 57 ahead (was 60), to leave room within the iPhone's 64.
+- Places that are hard for me can add the people in My circle in one tap ("Add the people in My circle"), the
+  mirror of My circle's own button. It copies names and numbers on this phone and tells nobody. A place alert is
+  not added to "What I've shared with my circle", because that would keep a record of being at a place.

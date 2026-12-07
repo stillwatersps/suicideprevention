@@ -27,6 +27,7 @@ const GROUP_KEY = 'tidelight.agegroup.v1';
 const TEXT_KEY = 'tidelight.textsize.v1';
 const LOG_KEY = 'tidelight.log.v1';
 const PLACES_KEY = 'tidelight.places.v1';
+const CIRCLE_KEY = 'tidelight.circle.v1';
 const GROUPS = ['child', 'teen', 'young', 'adult', 'older'];
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
@@ -428,6 +429,7 @@ function start() {
     $('.app-people-empty').classList.toggle('ci-off', places.contacts.length > 0);
     $('.app-people-full').classList.toggle('ci-off', places.contacts.length < MAX_PEOPLE);
     $('.app-person-add').disabled = places.contacts.length >= MAX_PEOPLE;
+    renderPeopleImport();
 
     dwellSelect.value = String(places.dwellMinutes);
     $('.app-places-lock').checked = places.showPlaceOnLockScreen;
@@ -502,6 +504,26 @@ function start() {
     places.contacts.push({ name: picked.name || picked.phone, phone: picked.phone });
     await applyPlaces();
   });
+  // The people in My circle can be added here in one tap, and My circle can add these (src/extras.js).
+  // Each list stays the person's own: adding copies names and numbers on this phone, and tells nobody.
+  const samePhone = (a, b) => String(a).replace(/\D/g, '') === String(b).replace(/\D/g, '');
+  async function circlePeople() {
+    let circle = null;
+    try { circle = JSON.parse((await load(CIRCLE_KEY)) || 'null'); } catch (e) { circle = null; }
+    const list = circle && Array.isArray(circle.people) ? circle.people : [];
+    return list.filter((p) => p && p.phone && !places.contacts.some((mine) => samePhone(mine.phone, p.phone)));
+  }
+  async function renderPeopleImport() {
+    $('.app-people-import').classList.toggle('ci-off', places.contacts.length >= MAX_PEOPLE || (await circlePeople()).length === 0);
+  }
+  $('.app-people-import').addEventListener('click', async () => {
+    (await circlePeople()).forEach((p) => {
+      if (places.contacts.length < MAX_PEOPLE) places.contacts.push({ name: p.name || p.phone, phone: p.phone });
+    });
+    await applyPlaces();
+    $('.app-person-add').focus();
+  });
+  document.addEventListener('tidelight-circle-changed', renderPeopleImport);
   dwellSelect.addEventListener('change', () => {
     const minutes = Number(dwellSelect.value);
     places.dwellMinutes = DWELL_CHOICES.indexOf(minutes) >= 0 || minutes === 1 ? minutes : 20;
