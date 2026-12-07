@@ -268,7 +268,8 @@ BUGS = [
     ("a link to a section on another page that isn't there", replace("teens/index.html", 'href="../help-someone/#online"', 'href="../help-someone/#posts-online"'), "links", "teens", "points to a missing section"),
     ("something loaded from another site", regex("get-help/index.html", r'<meta name="referrer"', '<link rel="prefetch" href="https://example.com/x.css"><meta name="referrer"'), "matrix", "get-help", "contacted another site"),
     ("a script error", replace("assets/menu.js", "// Opens and closes the phone navigation menu.", "throw new Error('planted');"), "matrix", "get-help", "script error"),
-    ("overlapping controls", append_css(".lang-switch { margin-bottom: -40px; }"), "matrix", "get-help", "controls overlap"),
+    # The language switch and the way home share one row, so pull the second link over the first.
+    ("overlapping controls", append_css(".page-hero .lang-switch { margin-right: -80px; }"), "matrix", "get-help", "controls overlap"),
     ("a small tap target", append_css(".pill { min-height: 0; padding: 0 2px; font-size: 8px; }"), "matrix", "get-help", "tap target"),
     ("a link without an underline", append_css(".prose a:not([class]) { text-decoration: none; }"), "matrix", "get-help", "no underline"),
     ("words in a button running together", append_css(".pill > span[lang] { margin: 0; }"), "matrix", "es/obtener-ayuda", "words run together"),
