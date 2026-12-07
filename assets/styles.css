@@ -1408,3 +1408,8 @@ html:not(.ci-ready) .ci-erase, html:not(.ci-ready) .ci-kept-reflection-note, htm
   .pc-card .pc-kicker { font-size: 9pt; }
   .pc-card .pc-big { font-size: 15pt; }
 }
+
+/* Two doors on the homepage (proposal, December 7, 2026, not agreed by both founders): the
+   homepage's own cards, two side by side wherever the card row has room, stacked otherwise. */
+@media (min-width: 640px) { .cards.cards-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 39.99em) { .cards.cards-doors { grid-template-columns: minmax(0, 1fr); } }

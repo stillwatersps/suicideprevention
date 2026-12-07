@@ -47,6 +47,10 @@ One founder asked that this come first, November 9, 2026.
 | Spanish wallet card (`es/tarjeta/`) | AI translation | [[SAFETY]] | Not reviewed; no fluent reader yet |
 | Not sure (`not-sure/`) | Draft, from Pathway A and NIMH and SAMHSA pages | On the page | Not reviewed |
 | Spanish Not sure (`es/que-siento/`) | AI translation | On the page | Not reviewed; no fluent reader yet |
+| If you're struggling right now (`right-now/`) | Draft door page: Pathway B's opening, Get Help's own Right now steps and safety plan paragraph, three short ideas, and a description of the app's tools | On the page | Not reviewed |
+| Spanish struggling page (`es/ahora-mismo/`) | AI translation | On the page | Not reviewed; no fluent reader yet |
+| Learn about suicide prevention (`learn/`) | Draft door page: Pathway C's heading and opening, then links to existing pages | Pathway C; each linked page has its own | Not reviewed |
+| Spanish learn page (`es/aprender/`) | AI translation | Pathway C | Not reviewed; no fluent reader yet |
 | After a loss (`after-a-loss/`) | Draft, from AFSP, SAVE, TAPS and the CDC | On the page | Not reviewed; needs someone with lived experience of loss |
 | Spanish After a loss (`es/despues-de-una-perdida/`) | AI translation | On the page | Not reviewed; no fluent reader yet |
 | About and privacy (`about/`) | Draft; behavior described was tested in a browser | On the page | Not reviewed; needs a lawyer |
@@ -791,6 +795,35 @@ Built November 9, 2026, at one founder's request, from their written spec. Wordi
   reflection to a person the user picks, through the phone's share sheet. What should the app say
   next to it, so people know who will see it and that it isn't a way to get urgent help?
   See [[IDEAS]].
+
+## Questions about the two doors
+
+Built December 7, 2026, at one founder's request, on `site/two-doors` and `app/two-doors`. Wording is
+proposed. The founder asked for a clear way, at the start, to tell apart someone learning about suicide
+prevention and someone fighting thoughts of suicide right now. See [[DECISIONS]].
+
+- **Should a crisis site ask people to choose at all?** The homepage keeps 988 and 911 first, then offers
+  two doors: "I'm struggling right now" and "I want to learn or help someone". Could someone at risk pick
+  "learn", out of stigma or because they don't see themselves as "struggling"? The learning page shows the
+  full 988 panel and a link to the other door, and the crisis strip is on every page.
+- **The door words.** "I'm struggling right now", with "If you're having thoughts of suicide or finding it
+  hard to cope, start here. Support comes first." Is naming suicide on the door right? Is "struggling" the
+  right word for someone actively fighting the thought?
+- **The struggling page's order:** 988 panel, Get Help's Right now steps, then three ideas for the next few
+  minutes from Pathway B (notice your surroundings, take a break, reach out to someone you trust), the
+  safety plan paragraph, Not sure, and the app. Are the three ideas safe and useful for someone in
+  crisis? Should anything come before them, or be left out?
+- **Pathway B's opening** ("one small, safe next step", "You do not have to handle everything alone") is
+  the page's opening, word for word from the brief. Is it right for this page?
+- **Describing app tools that aren't available.** The struggling page lists the app's safety plan, My
+  circle, places that are hard for you, and the hope box, and says the app isn't available and nobody
+  qualified has reviewed it. Should a page for people in crisis mention tools they can't use yet? Is
+  the line about places (location) worded safely?
+- **The app's door** (on `app/two-doors`): the same question once at setup, kept on the phone, with a
+  Home screen that never names the door, and a way to change it in Settings. On a shared or checked
+  phone, such as a teen's, is remembering it safe enough? Which tools should each door put first?
+- **Spanish.** "Lo estoy pasando mal ahora mismo" and "Quiero aprender o ayudar a alguien". A fluent
+  reader should check both, and the rest of the two pages.
 
 ## Human-only checklist
 

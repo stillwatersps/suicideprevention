@@ -347,6 +347,30 @@ in the Daily check-in. Who owns each step isn't named yet.
 14. **Upkeep is split:** one founder rechecks the crisis numbers monthly; the other gets GitHub's
     failed-check emails and looks at the Actions tab on a set day. Who does which isn't named.
 
+## December 7, 2026: two doors, one for someone struggling now and one for learning, proposed
+
+One founder asked for a clear way, at the start, to tell apart someone trying to learn about suicide
+prevention and someone fighting thoughts of suicide right now, with the strategies, circles, and location
+features in the second, as two very different pages and a one-time login. **The other founder hasn't
+agreed, and no reviewer has seen it.** Asked first, the founder chose:
+
+- **Both the website and the app.** On `site/two-doors`, the homepage keeps 988 and 911 first, then shows
+  two doors, "I'm struggling right now" and "I want to learn or help someone", leading to two new pages
+  in English and Spanish: `right-now/` (`es/ahora-mismo/`) and `learn/` (`es/aprender/`). The website still
+  asks nothing and saves nothing: the doors are links. The strategies, circle, places, and hope box are
+  in the app; the struggling page describes them and says the app isn't available.
+- **"One-time login" means a one-time setup, not an account.** On `app/two-doors`, the app asks the same
+  question once, during setup, and keeps the answer on the phone. No account, password, or server, which
+  keeps the November 9 decision that Claude builds neither kind of account until both founders choose.
+  The person can change it in Settings at any time.
+- **Remembered, with a neutral look.** Home puts that door's tools first but never names the door, and
+  notifications are unchanged. The app lock, already in the app draft, stays in Settings.
+
+Rules kept: crisis help never waits for the choice. 988, 911, and Quick exit are on screen before, during,
+and after it, and either door can be changed or skipped. The pages reuse Get Help's own crisis steps and
+the research brief's Pathway B and C wording, and their new lines are questions for the reviewer in
+[[CONTENT-REVIEW]].
+
 ## Decision format
 
 For future decisions, add the date, what was chosen, why, who agreed, and any
