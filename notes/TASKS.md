@@ -215,6 +215,11 @@ Move a task here when its branch is ready for the other person to review.
   request 36). Handoff: [[worklogs/2026-12-08-claude-doors-exit-return]]. Exit no longer hides the app: a proposal
   for the other founder and the reviewer, in [[DECISIONS]].
 
+- [ ] App: My growth (counts only, shared by the person as a text), reflections with starter ideas, and a walkthrough
+  as someone severely depressed. Owner: Claude, at one founder's request. Branch: `app/circle-log` (pull request 36).
+  Handoff: [[worklogs/2026-12-08-claude-growth-reflections]]. Seven things that might hurt are listed there for both
+  founders and the reviewer, starting with "Good morning" after a very low check-in and the "0 day streak".
+
 - [ ] App: trust circles on the phones only (Option A, one founder's choice): "People I support" for someone in a
   circle, and "Let them know" beside each person in My circle. Owner: Claude, at one founder's request. Branch:
   `app/circle-log` (pull request 36). Handoff: [[worklogs/2026-12-08-claude-trust-circles]]. A proposal for the other

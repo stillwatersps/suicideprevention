@@ -116,4 +116,6 @@ export const CONFIG = deepFreeze({
   ride: { steps: 5, stepSeconds: 120 },
   // People I support: the other side of a trust circle, on the supporter's own phone.
   supporting: { maxPeople: 10, nameMax: 40, helpsMax: 300 },
+  // My growth: how often, never what. Four weeks shown; the small tally (Hope box, reflections) keeps 120 days.
+  growth: { weeks: 4, keepDays: 120 },
 });

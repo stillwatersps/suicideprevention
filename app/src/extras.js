@@ -131,6 +131,7 @@ function start() {
     if (!text) { box.focus(); return; }
     const kind = ($('input[name="app-hope-kind"]:checked', hopeBox) || {}).value || 'other';
     words.push({ id: newId(), kind, text, when: Date.now() });
+    window.dispatchEvent(new CustomEvent('tidelight-activity', { detail: { kind: 'hope' } })); // a count only (My growth)
     await save(HOPE_KEY, JSON.stringify(words));
     box.value = '';
     await renderHope();
@@ -143,6 +144,7 @@ function start() {
     try {
       const blob = await smallCopy(file);
       await photoStore('readwrite', (store) => store.put({ id: newId(), blob, when: Date.now() }));
+      window.dispatchEvent(new CustomEvent('tidelight-activity', { detail: { kind: 'hope' } })); // a count only (My growth)
       await renderHope();
     } catch (e) {
       show(photoProblem, true);

@@ -30,6 +30,7 @@ const COVERED = {
   reach: 'your message for a hard moment',
   good: 'your three good things',
   supporting: 'a list of people you support',
+  activity: 'a count per day of things added to your Hope box and reflections kept',
   hope: 'your Hope box',
   circle: 'the people and places you add',
   places: 'the people and places you add',

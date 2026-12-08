@@ -154,7 +154,7 @@
             </button></li>
             <li><button type="button" class="tl-card tl-card-action" data-tl-legacy="ci-rediscover">
               <span class="tl-card-icon" data-tl-icon="spark"></span>
-              <span class="tl-card-text"><span class="tl-card-title">Rediscover</span> <span class="tl-card-sub">Find your way back</span></span>
+              <span class="tl-card-text"><span class="tl-card-title">Reflections</span> <span class="tl-card-sub">Gentle questions, with ideas to start</span></span>
               <span class="tl-card-go" data-tl-icon="next"></span>
             </button></li>
             <li><button type="button" class="tl-card tl-card-action" data-tl-legacy="app-hope">
@@ -797,6 +797,11 @@
             <p class="tl-say-line">Who would you like to keep close? You choose who is here, and what they see.</p>
           </div>
           <div id="tl-friends-slot"></div>
+          <button type="button" class="tl-card tl-card-action" data-tl-push="growth" id="tl-friends-growth">
+            <span class="tl-card-icon" data-tl-icon="horizon"></span>
+            <span class="tl-card-text"><span class="tl-card-title">My growth</span> <span class="tl-card-sub">How often, never what. Yours to share, if you like</span></span>
+            <span class="tl-card-go" data-tl-icon="next"></span>
+          </button>
           <!-- People I support: the other side of a trust circle, on the supporter's own phone. No account, nothing sent. -->
           <section class="tl-panel tl-supporting" id="tl-supporting" aria-labelledby="tl-supporting-title">
             <h3 class="tl-headline" id="tl-supporting-title" tabindex="-1">People I support</h3>
@@ -1700,6 +1705,43 @@
           </div>
         </section>
 
+        <!-- My growth: counts only, by week (src/logic/growth.js), and a message for the circle the person sees first. -->
+        <section class="tl-screen" id="tl-growth" data-tl-tab="friends" tabindex="-1" aria-labelledby="tl-growth-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <h2 class="tl-title" id="tl-growth-title">My growth</h2>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">Here is how often you've used Tidelight lately. It counts how often, never what you wrote or how you felt.</p>
+          </div>
+          <p class="tl-sub">There's no goal here and nothing to keep up. A quiet week is fine.</p>
+          <ul class="tl-list tl-growth-list" id="tl-growth-list" aria-label="The last four weeks"></ul>
+          <template id="tl-growth-row">
+            <li class="tl-growth-row">
+              <span class="tl-growth-name"></span>
+              <span class="tl-growth-now"></span>
+              <span class="tl-growth-bars" role="img"></span>
+            </li>
+          </template>
+          <div class="tl-panel" id="tl-growth-share">
+            <h3 class="tl-headline" id="tl-growth-share-title">Share this week with my circle</h3>
+            <p class="tl-sub">Choose what to include. You'll see the exact message first, and nothing is sent until you tap Send in Messages. Your words, moods and Hope box stay private. To share the exact words of a journal entry or a check-in, use Share on it.</p>
+            <fieldset class="tl-growth-pick" id="tl-growth-pick">
+              <legend class="visually-hidden">What to include</legend>
+              <label><input type="checkbox" value="checkins" checked> <span>Check-ins</span></label>
+              <label><input type="checkbox" value="meditations" checked> <span>Meditations</span></label>
+              <label><input type="checkbox" value="hope" checked> <span>Added to my Hope box</span></label>
+              <label><input type="checkbox" value="reflections" checked> <span>Reflections kept</span></label>
+              <label><input type="checkbox" value="journal" checked> <span>Journal entries</span></label>
+              <label><input type="checkbox" value="goodDays" checked> <span>Days with good things noted</span></label>
+            </fieldset>
+            <p class="tl-label">The message</p>
+            <p class="tl-growth-preview" id="tl-growth-preview"></p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-primary" id="tl-growth-send">Open Messages to my circle</button></p>
+            <p class="tl-status" id="tl-growth-status" role="status" tabindex="-1" hidden></p>
+            <p class="tl-row" id="tl-growth-nocircle" hidden><button type="button" class="tl-btn tl-btn-secondary" data-tl-go="friends">Add someone to My circle first</button></p>
+          </div>
+        </section>
+
         <section class="tl-screen" id="tl-helping" data-tl-tab="friends" tabindex="-1" aria-labelledby="tl-helping-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
@@ -1737,6 +1779,7 @@
             <p>What you choose and write in Tidelight is saved on this phone only: your check-ins, your journal, your safety plan, your letter to yourself, your message for a hard moment, your three good things, the steps you ticked in A first week, the tools you pinned to Home, the reminder you set to check in on someone, your notes for an appointment, your Hope box, the people and places you add, your meditation history, your streak, your name, your age group, and your home spot if you gave them, and your settings.</p>
             <p>If you answered "What brings you here?", that answer is saved on this phone too, so Home can show those tools first. Delete everything clears it.</p>
             <p>If you keep a list of people you support, their names and what you wrote about them are saved on this phone too. Nobody is told. Delete everything clears it.</p>
+            <p>For My growth, the app also keeps a count per day of things added to your Hope box and reflections kept, never the words. Delete everything clears it.</p>
             <p>Tidelight has no accounts and no server. Tidelight never receives what you enter, reads it, or analyzes it.</p>
             <h3>What Tidelight doesn't do</h3>
             <ul>
@@ -2052,6 +2095,59 @@
         <span data-word="tool.reach">Reach someone I trust</span>
         <span data-word="tool.reach.about">A message ready for a hard moment</span>
         <span data-word="tool.circle">My circle</span>
+        <!-- The Check-in tab's card was called Rediscover, Find your way back, until December 8, 2026; a founder couldn't find the reflections. -->
+        <!-- The two reviewed words stay here, unused, until the reviewer approves the new name and the word lock is rewritten. -->
+        <span data-word="retired.rediscover">Rediscover</span>
+        <span data-word="retired.findWayBack">Find your way back</span>
+        <!-- Reflections: starter ideas under each question, only suggestions. src/ui/reflect.js puts them in. -->
+        <span data-word="reflect.ideas">Ideas to start, if you like:</span>
+        <span data-word="reflect.light">Only if you'd like. A few words is plenty, and you can skip any question.</span>
+        <span data-word="reflect.excited.1">Weekends, because…</span>
+        <span data-word="reflect.excited.2">When I was younger, I loved…</span>
+        <span data-word="reflect.excited.3">Something small, like…</span>
+        <span data-word="reflect.peace.1">It was a while ago, but…</span>
+        <span data-word="reflect.peace.2">A quiet moment when…</span>
+        <span data-word="reflect.peace.3">I'm not sure. Maybe…</span>
+        <span data-word="reflect.try.1">Something small, like…</span>
+        <span data-word="reflect.try.2">I've always been curious about…</span>
+        <span data-word="reflect.try.3">One day, maybe…</span>
+        <span data-word="reflect.understood.1">A friend who…</span>
+        <span data-word="reflect.understood.2">Music or shows like…</span>
+        <span data-word="reflect.understood.3">Being somewhere like…</span>
+        <span data-word="reflect.appreciate.1">I keep going, even when…</span>
+        <span data-word="reflect.appreciate.2">I'm good at…</span>
+        <span data-word="reflect.appreciate.3">People have told me I'm…</span>
+        <span data-word="reflect.again.1">A place like…</span>
+        <span data-word="reflect.again.2">Time with…</span>
+        <span data-word="reflect.again.3">A feeling like…</span>
+        <span data-word="growth.checkins">Check-ins</span>
+        <span data-word="growth.meditations">Meditations</span>
+        <span data-word="growth.hope">Added to my Hope box</span>
+        <span data-word="growth.reflections">Reflections kept</span>
+        <span data-word="growth.journal">Journal entries</span>
+        <span data-word="growth.goodDays">Days with good things noted</span>
+        <span data-word="growth.bars">The last four weeks, oldest first: {list}</span>
+        <span data-word="growth.days">on {n} days</span>
+        <span data-word="growth.minutes">{n} minutes</span>
+        <span data-word="growth.lead">My week in Tidelight (how often, not what):</span>
+        <span data-word="growth.none">A quiet week, and that's okay.</span>
+        <span data-word="growth.notYet">Not this week</span>
+        <span data-word="growth.day1">on 1 day</span>
+        <span data-word="growth.minute1">1 minute</span>
+        <span data-word="growth.say.checkins1">1 check-in on 1 day</span>
+        <span data-word="growth.say.checkinsDay1">{n} check-ins on 1 day</span>
+        <span data-word="growth.say.meditations1">1 meditation ({minutes} minutes)</span>
+        <span data-word="growth.say.hope1">1 thing added to my Hope box</span>
+        <span data-word="growth.say.reflections1">1 reflection kept</span>
+        <span data-word="growth.say.journal1">1 journal entry</span>
+        <span data-word="growth.say.goodDays1">good things noted on 1 day</span>
+        <span data-word="growth.say.checkins">{n} check-ins on {days} days</span>
+        <span data-word="growth.say.meditations">{n} meditations ({minutes} minutes)</span>
+        <span data-word="growth.say.hope">{n} things added to my Hope box</span>
+        <span data-word="growth.say.reflections">{n} reflections kept</span>
+        <span data-word="growth.say.journal">{n} journal entries</span>
+        <span data-word="growth.say.goodDays">good things noted on {n} days</span>
+        <span data-word="growth.opened">Messages opened with this message for your circle. Nothing is sent until you tap Send there.</span>
         <span data-word="supporting.added">{name} is on your list.</span>
         <span data-word="supporting.saved">Saved on this phone.</span>
         <span data-word="supporting.removed">{name} is no longer on your list.</span>

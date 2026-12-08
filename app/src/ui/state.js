@@ -16,6 +16,7 @@ import { emptyLetter, cleanLetter } from '../logic/letter.js';
 import { emptyReach, cleanReach } from '../logic/reach.js';
 import { emptyGood, cleanGood } from '../logic/good.js';
 import { emptySupporting, cleanSupporting } from '../logic/supporting.js';
+import { emptyTally, cleanTally } from '../logic/growth.js';
 import { CONFIG } from '../core/config.js';
 
 export const state = {
@@ -36,6 +37,7 @@ export const state = {
   reach: emptyReach(), // a message for a hard moment (src/logic/reach.js)
   good: emptyGood(), // three good things (src/logic/good.js)
   supporting: emptySupporting(), // people I support (src/logic/supporting.js)
+  activity: emptyTally(), // how often, never what (src/logic/growth.js)
 };
 
 const DEFAULTS = {
@@ -56,6 +58,7 @@ const DEFAULTS = {
   reach: () => emptyReach(),
   good: () => emptyGood(),
   supporting: () => emptySupporting(),
+  activity: () => emptyTally(),
 };
 const listeners = [];
 
@@ -74,6 +77,7 @@ export async function loadState() {
   state.reach = cleanReach(state.reach, CONFIG.reach);
   state.good = cleanGood(state.good, CONFIG.good);
   state.supporting = cleanSupporting(state.supporting, CONFIG.supporting);
+  state.activity = cleanTally(state.activity, CONFIG.growth.keepDays, new Date());
   applyStyle();
 }
 // save('settings', { checkInsPerDay: 4 }) lays the change over what's there; arrays and null replace.

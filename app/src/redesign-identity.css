@@ -693,3 +693,23 @@ html.tl #tl-onboarding .tl-ob-page[data-ob="done"] .tl-horizon-complete::before 
 /* On the My circle tab the tab's own title already says "My circle", so the section's heading of the same name is
    kept for screen readers (it names the section) but not shown twice. */
 html.tl #tl-friends #app-circle-title { position: absolute; width: var(--hairline); height: var(--hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* My growth: one row per kind, this week's count, and four small bars for the last four weeks. Calm colors only:
+   no red, no arrows, nothing that reads as falling behind. */
+html.tl .tl-growth-list { display: grid; gap: var(--space-8); padding: 0; margin: 0; list-style: none; }
+html.tl .tl-growth-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-12); min-height: var(--tap); padding: var(--space-8) var(--space-12); background: var(--paper); border: var(--hairline) solid var(--rule); border-radius: var(--radius-md); }
+html.tl .tl-growth-name { font-size: var(--text-body); }
+html.tl .tl-growth-now { font-weight: var(--wt-strong); font-size: var(--text-label); text-align: end; }
+html.tl .tl-growth-bars { display: inline-flex; align-items: flex-end; gap: var(--space-4); height: var(--icon); }
+html.tl .tl-growth-bar { display: block; width: var(--space-8); height: calc(var(--icon) * max(var(--h, 0), 0.12)); background: var(--seafoam); border-radius: var(--radius-sm); opacity: 0.85; }
+html.tl .tl-growth-bar:last-child { background: var(--seafoam-deep); opacity: 1; }
+html.tl .tl-growth-pick { display: grid; gap: var(--space-4); border: 0; padding: 0; margin: 0; }
+html.tl .tl-growth-pick label { display: flex; align-items: center; gap: var(--space-12); min-height: var(--tap); }
+html.tl .tl-growth-preview { white-space: pre-line; margin: 0; padding: var(--space-12) var(--space-16); background: var(--paper); border: var(--hairline) solid var(--rule); border-radius: var(--radius-md); font-size: var(--text-label); }
+@media (max-width: 22em) { html.tl .tl-growth-row { grid-template-columns: minmax(0, 1fr) auto; } html.tl .tl-growth-bars { grid-column: 1 / -1; } }
+/* Reflections: starter ideas, small and optional, between each question and its box. */
+html.tl .tl-reflect-ideas { display: grid; gap: var(--space-4); margin-block: var(--space-8); }
+html.tl .tl-reflect-label { margin: 0; font-size: var(--text-caption); color: var(--ink-soft); }
+html.tl .tl-reflect-row { flex-wrap: wrap; gap: var(--space-8); margin: 0; }
+html.tl .tl-reflect-chip { min-height: var(--tap); text-align: start; }
+html.tl .tl-growth-row.is-quiet .tl-growth-now { font-weight: var(--wt-regular); color: var(--ink-soft); }

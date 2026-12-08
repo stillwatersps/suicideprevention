@@ -870,3 +870,13 @@ for both founders. **The other founder and the reviewer haven't agreed to A.** C
   to support someone" and a reminder to check in.
 - Questions for the reviewer: the wording of the note and the supporter's line, and whether a teen's circle should
   ask for an adult. For both founders: whether B is wanted later, for messages inside the app.
+
+## December 8, 2026: My growth, counts only, proposed
+
+One founder asked for a dashboard for the circle on tracking growth, counting only what isn't sensitive. Built on the
+app, not merged. **The other founder and the reviewer haven't agreed.** With no server (Option A), it lives on the
+person's phone and they choose to send it to their circle as a text: how often, never what; no moods, words, places or
+the safety plan. A per-day tally now counts Hope box additions and kept reflections. **Not done:** sharing a Hope box
+item's exact words, because the reviewed Hope box wording promises Share never includes it; it needs the reviewer's
+approval of new wording first. The Check-in tab's "Rediscover" card is now "Reflections", with starter ideas; the
+reviewed old words stay unused until the reviewer approves. See [[worklogs/2026-12-08-claude-growth-reflections]].

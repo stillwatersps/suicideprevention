@@ -241,3 +241,10 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
   sent until Send.
 - The privacy screen says the list is kept on this phone. English and Spanish. `test/supporting-test.mjs`,
   `test/unit/supporting.test.mjs`.
+
+## My growth and reflections with starter ideas (December 8, 2026, a draft)
+- My growth, from the My circle tab: how often, never what (check-ins, meditations, Hope box additions, reflections
+  kept, journal entries, days with good things), this week and the last four, with a message for the circle the person
+  sees first and sends from Messages. A small per-day tally counts Hope box additions and kept reflections, never words.
+- Reflections are easier to find (the Check-in tab's card says Reflections) and each question has three starter ideas.
+- A walkthrough as someone severely depressed and sensitive: `notes/worklogs/2026-12-08-claude-growth-reflections.md`.
