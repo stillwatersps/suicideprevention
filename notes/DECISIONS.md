@@ -790,3 +790,17 @@ the Lock Screen shows "Tidelight", "Breathing", and the time left while a breath
 widget has a button that runs a breathing minute on the widget itself. The founders' rule is that anything
 outside the app is discreet. Whether these are within it is for the founders to decide. Until then this stays
 a draft on its branch.
+
+## December 8, 2026: signage confirmed, and motion for the website, proposed
+
+One founder confirmed **signage** as the design ("Signage is going to be the UI we go with"). It has been the look on
+pull request 5's branch since pull request 11 merged on December 7. **The other founder's agreement isn't recorded**,
+and the November 9 plan to try both on a real phone first hasn't happened. Whether the phone app, which has its own
+paper-and-ink look, moves to signage too is open.
+
+The same founder asked for a design review of the website, then for its changes in a new pull request. Built on
+`site/motion-and-type`, into pull request 5's branch, so nothing is published. **Neither founder has agreed, and no
+reviewer has seen it.** It retires the welcome screen of November 10 (it covered the homepage for up to 2.6 seconds),
+adds the tide line as the site's mark, and makes rows and folds answer a touch. A fade between pages was tried and taken out, because Quick exit couldn't be tapped during it. Signage's type,
+words, links, crisis panels and addresses are unchanged. The review's bigger changes, which move where help sits, wait
+for the reviewer. See [[worklogs/2026-12-08-claude-motion-and-type]].

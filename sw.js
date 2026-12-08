@@ -8,7 +8,7 @@
 // 10 minutes to appear, because the host lets browsers reuse a file for that long. A saved copy is
 // used if the network fails, answers with a server error, or takes longer than WAIT_MS.
 // Change VERSION whenever the list of core files changes, or a crisis detail is corrected.
-var VERSION = 'tidelight-v9';
+var VERSION = 'tidelight-v10';
 var CORE = [
   './',
   'get-help/',
@@ -40,6 +40,7 @@ var CORE = [
   'es/acerca-de/',
   '404.html',
   'assets/styles.css',
+  'assets/tide.svg',
   'assets/menu.js',
   'assets/check-in.js',
   'assets/favicon.svg',

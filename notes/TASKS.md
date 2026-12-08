@@ -105,6 +105,10 @@ Nothing else has been claimed. Add an owner above when you start.
 
 ## Ready for review
 
+- [ ] Website motion, from a design review: no welcome screen in front of the homepage, the tide line, rows that answer a touch, folds that ease open. Owner: Claude, at one founder's request. Branch:
+  `site/motion-and-type`, a pull request into `claude/jolly-mayer-2m6eno`. Handoff:
+  [[worklogs/2026-12-08-claude-motion-and-type]]. Publishes nothing.
+
 - [ ] Two doors, one for someone struggling now and one for learning or helping, on the website and in
   the phone app, at one founder's request. Owner: Claude. Branches: `site/two-doors` and `app/two-doors`,
   both merged into `claude/jolly-mayer-2m6eno` on December 7, 2026, at a founder's request; not on `main`. Handoff: [[worklogs/2026-12-07-claude-two-doors]]. The reviewer's
