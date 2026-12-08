@@ -232,3 +232,12 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
 - Check-ins, the calendar and the Daily check-in's times are kept in a compact form on the phone: a heavy year takes 143 KB
   instead of 383 KB. Every screen and backup sees the ordinary form, and nothing a person wrote is changed. Hope box photos
   are kept at 1080 pixels. See `notes/worklogs/2026-12-08-claude-lean-storage.md`.
+
+## Trust circles on the phones only (December 8, 2026, a draft)
+- "People I support" on the My circle tab, for someone who was added to a person's circle: a list of up to 10 names,
+  each with what helps them, saved on this phone only. Off until "Someone added me to their circle". "Remove this
+  list" and Delete everything clear it; backups include it.
+- "Let them know" beside each person in My circle: Messages opens with a short note about being added; nothing is
+  sent until Send.
+- The privacy screen says the list is kept on this phone. English and Spanish. `test/supporting-test.mjs`,
+  `test/unit/supporting.test.mjs`.

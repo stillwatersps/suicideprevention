@@ -73,8 +73,11 @@
           <p class="ci-empty app-circle-empty">No one yet.</p>
           <ul class="ci-list app-circle-list" aria-labelledby="app-circle-people-title"></ul>
           <template class="app-circle-person-template">
-            <li class="app-circle-person"><span class="app-circle-name"></span> <span class="app-circle-phone"></span> <button type="button" class="app-circle-remove">Remove</button></li>
+            <li class="app-circle-person"><span class="app-circle-name"></span> <span class="app-circle-phone"></span> <button type="button" class="app-circle-invite">Let them know</button> <button type="button" class="app-circle-remove">Remove</button></li>
           </template>
+          <!-- "Let them know": a short note the person can send to someone they added. Sent only when they tap Send. -->
+          <p class="app-circle-invite-text" hidden>I've added you to my circle in Tidelight, an app I'm using. You don't need to do anything, and you don't need the app. If you'd like ideas for supporting me, it has a part for that: in Tidelight, open My circle and choose "Someone added me to their circle".</p>
+          <p class="app-circle-invited" role="status" hidden data-words="Messages opened with a short note for {name}. Nothing is sent until you tap Send there."></p>
           <p class="ci-step-buttons"><button type="button" class="app-circle-add">Choose someone from my contacts</button> <button type="button" class="app-circle-import">Add the people from "Places that are hard for me"</button></p>
           <p class="app-circle-full" role="status">A circle can have up to 5 people. Remove one to add another.</p>
           <p class="app-circle-no-phone" role="status">That contact has no phone number, so they can't be added.</p>

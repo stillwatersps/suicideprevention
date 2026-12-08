@@ -851,3 +851,22 @@ if the app wants people to have followers. "My circle" is the feature's own name
 **The other founder and the reviewer haven't agreed.** "Friends" and its Spanish were reviewed wording, so they stay
 in the word file, unused and marked as retired, until the reviewer approves the rename and the word lock is
 rewritten. The public website has no such tab.
+
+## December 8, 2026: trust circles on the phones only (Option A), proposed
+
+One founder asked for a way to save trust circles and to tell apart the person being supported from someone in
+their circle. Claude set out three options: **A**, on the phones only, with no accounts and nothing reaching Tidelight;
+**B**, phone to phone, end-to-end encrypted, through a small Tidelight relay that can't read messages; **C**, Tidelight
+accounts on a server. **The founder chose A.** B and C both need a server, which the November 9 decision says waits
+for both founders. **The other founder and the reviewer haven't agreed to A.** Choices Claude made, all easy to reverse:
+
+- **Roles, never diagnoses.** No one is labelled as struggling. A phone can hold the person's own circle (My circle,
+  as before) and, if they turn it on, "People I support": the people who added them to their circle.
+- **Saved on each phone only:** the person's circle on theirs; the supporter's list, with what helps each person in
+  the supporter's words, on theirs. Backups include it; Delete everything clears it; nobody is told.
+- **"Let them know":** beside each person in My circle, it opens Messages with a short note saying they were added and
+  where supporters find ideas. It says nothing about suicide or crisis, and nothing is sent until the person taps Send.
+- **Supporters are told they're not on call around the clock,** with 911 and 988 as links, and are pointed to "How
+  to support someone" and a reminder to check in.
+- Questions for the reviewer: the wording of the note and the supporter's line, and whether a teen's circle should
+  ask for an adult. For both founders: whether B is wanted later, for messages inside the app.

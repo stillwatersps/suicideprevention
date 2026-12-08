@@ -74,8 +74,11 @@
           <p class="ci-empty app-circle-empty">Todavía nadie.</p>
           <ul class="ci-list app-circle-list" aria-labelledby="app-circle-people-title"></ul>
           <template class="app-circle-person-template">
-            <li class="app-circle-person"><span class="app-circle-name"></span> <span class="app-circle-phone"></span> <button type="button" class="app-circle-remove">Quitar</button></li>
+            <li class="app-circle-person"><span class="app-circle-name"></span> <span class="app-circle-phone"></span> <button type="button" class="app-circle-invite">Avisarle</button> <button type="button" class="app-circle-remove">Quitar</button></li>
           </template>
+          <!-- "Let them know": a short note the person can send to someone they added. Sent only when they tap Send. -->
+          <p class="app-circle-invite-text" hidden>Te agregué a mi círculo en Tidelight, una app que estoy usando. No tienes que hacer nada, y no necesitas la app. Si quieres ideas para apoyarme, tiene una parte para eso: en Tidelight, abre Mi círculo y elige "Alguien me agregó a su círculo".</p>
+          <p class="app-circle-invited" role="status" hidden data-words="Se abrió Mensajes con una nota breve para {name}. No se envía nada hasta que toques Enviar ahí."></p>
           <p class="ci-step-buttons"><button type="button" class="app-circle-add">Elegir a alguien de mis contactos</button> <button type="button" class="app-circle-import">Agregar a las personas de "Lugares que son difíciles para mí"</button></p>
           <p class="app-circle-full" role="status">Un círculo puede tener hasta 5 personas. Quita a una para agregar a otra.</p>
           <p class="app-circle-no-phone" role="status">Ese contacto no tiene número de teléfono, así que no se puede agregar.</p>

@@ -797,6 +797,34 @@
             <p class="tl-say-line">Who would you like to keep close? You choose who is here, and what they see.</p>
           </div>
           <div id="tl-friends-slot"></div>
+          <!-- People I support: the other side of a trust circle, on the supporter's own phone. No account, nothing sent. -->
+          <section class="tl-panel tl-supporting" id="tl-supporting" aria-labelledby="tl-supporting-title">
+            <h3 class="tl-headline" id="tl-supporting-title" tabindex="-1">People I support</h3>
+            <div class="tl-stack" id="tl-supporting-off">
+              <p class="tl-sub">If someone added you to their circle, you can keep a short list here of the people you support, and what helps each of them. It stays on this phone, and nobody is told.</p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-start">Someone added me to their circle</button></p>
+            </div>
+            <div class="tl-stack" id="tl-supporting-on" hidden>
+              <p class="tl-sub">You're not on call around the clock, and nobody expects you to be. If someone might be in danger, <a class="tel-link" href="tel:911">call 911</a>. For support, you or they can <a class="tel-link" href="tel:988">call 988</a> or <a class="tel-link" href="sms:988">text 988</a> at any time.</p>
+              <ul class="tl-list tl-supporting-list" id="tl-supporting-list" aria-labelledby="tl-supporting-title"></ul>
+              <p class="tl-sub" id="tl-supporting-empty">No one on your list yet.</p>
+              <p class="tl-field"><label for="tl-supporting-name">Their first name, or a name only you would know</label><span class="tl-row"><input class="tl-input" id="tl-supporting-name" type="text" maxlength="40" autocomplete="off"> <button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-add">Add</button></span></p>
+              <p class="tl-status" id="tl-supporting-status" role="status" tabindex="-1" hidden></p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="helping">How to support someone</button> <button type="button" class="tl-btn tl-btn-quiet" data-tl-push="follow">A reminder to check in</button></p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-supporting-stop">Remove this list</button></p>
+              <div class="tl-stack" id="tl-supporting-stop-ask" hidden>
+                <p class="tl-sub">This removes everyone on this list, and what you wrote about them, from this phone. Nobody is told.</p>
+                <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-stop-yes">Remove the list</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-supporting-stop-no">Keep the list</button></p>
+              </div>
+            </div>
+            <template id="tl-supporting-person">
+              <li class="tl-supporting-person">
+                <p class="tl-card-title tl-supporting-who"></p>
+                <p class="tl-field"><label class="tl-supporting-helps-label">What helps them, in their words</label><textarea class="tl-input tl-supporting-helps" rows="3" maxlength="300"></textarea></p>
+                <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary tl-supporting-save">Save</button> <button type="button" class="tl-btn tl-btn-quiet tl-supporting-remove">Remove</button></p>
+              </li>
+            </template>
+          </section>
           <button type="button" class="tl-card tl-card-action" data-tl-push="reach" id="tl-friends-reach">
             <span class="tl-card-icon" data-tl-icon="heart"></span>
             <span class="tl-card-text"><span class="tl-card-title">Reach someone I trust</span> <span class="tl-card-sub">A message ready for a hard moment</span></span>
@@ -1708,6 +1736,7 @@
             <h3>What stays on this phone</h3>
             <p>What you choose and write in Tidelight is saved on this phone only: your check-ins, your journal, your safety plan, your letter to yourself, your message for a hard moment, your three good things, the steps you ticked in A first week, the tools you pinned to Home, the reminder you set to check in on someone, your notes for an appointment, your Hope box, the people and places you add, your meditation history, your streak, your name, your age group, and your home spot if you gave them, and your settings.</p>
             <p>If you answered "What brings you here?", that answer is saved on this phone too, so Home can show those tools first. Delete everything clears it.</p>
+            <p>If you keep a list of people you support, their names and what you wrote about them are saved on this phone too. Nobody is told. Delete everything clears it.</p>
             <p>Tidelight has no accounts and no server. Tidelight never receives what you enter, reads it, or analyzes it.</p>
             <h3>What Tidelight doesn't do</h3>
             <ul>
@@ -2023,6 +2052,12 @@
         <span data-word="tool.reach">Reach someone I trust</span>
         <span data-word="tool.reach.about">A message ready for a hard moment</span>
         <span data-word="tool.circle">My circle</span>
+        <span data-word="supporting.added">{name} is on your list.</span>
+        <span data-word="supporting.saved">Saved on this phone.</span>
+        <span data-word="supporting.removed">{name} is no longer on your list.</span>
+        <span data-word="supporting.empty">Type a name first.</span>
+        <span data-word="supporting.full">You can keep up to 10 people here. Remove one to add another.</span>
+        <span data-word="supporting.helpsFor">What helps {name}, in their words</span>
         <span data-word="tool.circle.about">People you can reach out to</span>
         <span data-word="tool.rediscover">Rediscover</span>
         <span data-word="tool.rediscover.about">Find your way back</span>

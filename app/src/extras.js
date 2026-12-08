@@ -183,6 +183,16 @@ function start() {
       const item = $('.app-circle-person-template', circleBox).content.firstElementChild.cloneNode(true);
       $('.app-circle-name', item).textContent = person.name;
       $('.app-circle-phone', item).textContent = person.phone;
+      // "Let them know": Messages opens with a short note to this one person; nothing is sent until they tap Send.
+      $('.app-circle-invite', item).addEventListener('click', () => {
+        const words = $('.app-circle-invite-text', circleBox).textContent.trim();
+        const link = smsLink([person.phone], words, Capacitor.getPlatform());
+        const note = $('.app-circle-invited', circleBox);
+        note.textContent = (note.getAttribute('data-words') || '').replace('{name}', person.name);
+        note.hidden = false;
+        const hook = window.__tidelight && window.__tidelight.onSms;
+        if (hook) hook(link); else window.location.href = link;
+      });
       $('.app-circle-remove', item).addEventListener('click', async () => {
         circle.people = circle.people.filter((other) => other !== person);
         await saveCircle();

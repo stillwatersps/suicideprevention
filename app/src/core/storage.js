@@ -37,6 +37,7 @@ export const KEYS = Object.freeze({
   letter: 'tidelight.letter.v1', // a letter to myself: one letter in the person's own words
   good: 'tidelight.good.v1', // three good things: up to three short lines a day, in the person's own words
   reach: 'tidelight.reach.v1', // a message for a hard moment, if the person changed the words
+  supporting: 'tidelight.supporting.v1', // people I support: names and what helps them, on the supporter's own phone
 });
 
 export function memoryBackend(initial) {

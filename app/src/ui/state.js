@@ -15,6 +15,7 @@ import { emptyCourse, cleanCourse } from '../logic/course.js';
 import { emptyLetter, cleanLetter } from '../logic/letter.js';
 import { emptyReach, cleanReach } from '../logic/reach.js';
 import { emptyGood, cleanGood } from '../logic/good.js';
+import { emptySupporting, cleanSupporting } from '../logic/supporting.js';
 import { CONFIG } from '../core/config.js';
 
 export const state = {
@@ -34,6 +35,7 @@ export const state = {
   letter: emptyLetter(), // a letter to myself (src/logic/letter.js)
   reach: emptyReach(), // a message for a hard moment (src/logic/reach.js)
   good: emptyGood(), // three good things (src/logic/good.js)
+  supporting: emptySupporting(), // people I support (src/logic/supporting.js)
 };
 
 const DEFAULTS = {
@@ -53,6 +55,7 @@ const DEFAULTS = {
   letter: () => emptyLetter(),
   reach: () => emptyReach(),
   good: () => emptyGood(),
+  supporting: () => emptySupporting(),
 };
 const listeners = [];
 
@@ -70,6 +73,7 @@ export async function loadState() {
   state.letter = cleanLetter(state.letter, CONFIG.letter); // the same care: it is read in a hard moment too
   state.reach = cleanReach(state.reach, CONFIG.reach);
   state.good = cleanGood(state.good, CONFIG.good);
+  state.supporting = cleanSupporting(state.supporting, CONFIG.supporting);
   applyStyle();
 }
 // save('settings', { checkInsPerDay: 4 }) lays the change over what's there; arrays and null replace.

@@ -29,6 +29,7 @@ const COVERED = {
   letter: 'your letter to yourself',
   reach: 'your message for a hard moment',
   good: 'your three good things',
+  supporting: 'a list of people you support',
   hope: 'your Hope box',
   circle: 'the people and places you add',
   places: 'the people and places you add',

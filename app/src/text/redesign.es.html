@@ -796,6 +796,34 @@
             <p class="tl-say-line">¿A quién te gustaría tener cerca? Tú eliges quién está aquí y qué ve.</p>
           </div>
           <div id="tl-friends-slot"></div>
+          <!-- People I support: the other side of a trust circle, on the supporter's own phone. No account, nothing sent. -->
+          <section class="tl-panel tl-supporting" id="tl-supporting" aria-labelledby="tl-supporting-title">
+            <h3 class="tl-headline" id="tl-supporting-title" tabindex="-1">Personas a las que apoyo</h3>
+            <div class="tl-stack" id="tl-supporting-off">
+              <p class="tl-sub">Si alguien te agregó a su círculo, puedes guardar aquí una lista breve de las personas a las que apoyas y de lo que ayuda a cada una. Se queda en este teléfono, y no se le avisa a nadie.</p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-start">Alguien me agregó a su círculo</button></p>
+            </div>
+            <div class="tl-stack" id="tl-supporting-on" hidden>
+              <p class="tl-sub">No tienes que estar disponible a toda hora, y nadie espera que lo estés. Si alguien podría estar en peligro, <a class="tel-link" href="tel:911">llama al 911</a>. Para recibir apoyo, tú o esa persona pueden <a class="tel-link" href="tel:988">llamar al 988 y marcar 2</a>, o <a class="tel-link" href="sms:988">enviar AYUDA al 988</a>, en cualquier momento.</p>
+              <ul class="tl-list tl-supporting-list" id="tl-supporting-list" aria-labelledby="tl-supporting-title"></ul>
+              <p class="tl-sub" id="tl-supporting-empty">Todavía no hay nadie en tu lista.</p>
+              <p class="tl-field"><label for="tl-supporting-name">Su nombre, o un nombre que solo tú reconozcas</label><span class="tl-row"><input class="tl-input" id="tl-supporting-name" type="text" maxlength="40" autocomplete="off"> <button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-add">Agregar</button></span></p>
+              <p class="tl-status" id="tl-supporting-status" role="status" tabindex="-1" hidden></p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="helping">Cómo apoyar a alguien</button> <button type="button" class="tl-btn tl-btn-quiet" data-tl-push="follow">Un recordatorio para saber cómo está</button></p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-supporting-stop">Quitar esta lista</button></p>
+              <div class="tl-stack" id="tl-supporting-stop-ask" hidden>
+                <p class="tl-sub">Esto quita de este teléfono a todas las personas de esta lista y lo que escribiste sobre ellas. No se le avisa a nadie.</p>
+                <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-stop-yes">Quitar la lista</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-supporting-stop-no">Conservar la lista</button></p>
+              </div>
+            </div>
+            <template id="tl-supporting-person">
+              <li class="tl-supporting-person">
+                <p class="tl-card-title tl-supporting-who"></p>
+                <p class="tl-field"><label class="tl-supporting-helps-label">Lo que le ayuda, en sus palabras</label><textarea class="tl-input tl-supporting-helps" rows="3" maxlength="300"></textarea></p>
+                <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary tl-supporting-save">Guardar</button> <button type="button" class="tl-btn tl-btn-quiet tl-supporting-remove">Quitar</button></p>
+              </li>
+            </template>
+          </section>
           <button type="button" class="tl-card tl-card-action" data-tl-push="reach" id="tl-friends-reach">
             <span class="tl-card-icon" data-tl-icon="heart"></span>
             <span class="tl-card-text"><span class="tl-card-title">Contactar a alguien de confianza</span> <span class="tl-card-sub">Un mensaje listo para un momento difícil</span></span>
@@ -1707,6 +1735,7 @@
             <h3>Lo que se queda en este teléfono</h3>
             <p>Lo que eliges y escribes en Tidelight se guarda solo en este teléfono: tus registros, tu diario, tu plan de seguridad, tu carta para ti, tu mensaje para un momento difícil, tus tres cosas buenas, los pasos que marcaste en Una primera semana, el recordatorio que pusiste para saber cómo está alguien, tus notas para una cita, las herramientas que fijaste en Inicio, tu Caja de esperanza, las personas y los lugares que agregas, tu historial de meditación, tu racha, tu nombre, tu grupo de edad y tu lugar de casa si los diste, y tus ajustes.</p>
             <p>Si respondiste "¿Qué te trae por aquí?", esa respuesta también se guarda en este teléfono, para que Inicio muestre primero esas herramientas. Borrar todo, en Tu camino, la borra.</p>
+            <p>Si guardas una lista de personas a las que apoyas, sus nombres y lo que escribiste sobre ellas también se guardan en este teléfono. No se le avisa a nadie. Borrar todo lo elimina.</p>
             <p>Tidelight no tiene cuentas ni servidor. Tidelight nunca recibe lo que escribes, ni lo lee, ni lo analiza.</p>
             <h3>Lo que Tidelight no hace</h3>
             <ul>
@@ -2022,6 +2051,12 @@
         <span data-word="tool.reach">Contactar a alguien de confianza</span>
         <span data-word="tool.reach.about">Un mensaje listo para un momento difícil</span>
         <span data-word="tool.circle">Mi círculo</span>
+        <span data-word="supporting.added">{name} está en tu lista.</span>
+        <span data-word="supporting.saved">Guardado en este teléfono.</span>
+        <span data-word="supporting.removed">{name} ya no está en tu lista.</span>
+        <span data-word="supporting.empty">Primero escribe un nombre.</span>
+        <span data-word="supporting.full">Puedes guardar hasta 10 personas aquí. Quita una para agregar otra.</span>
+        <span data-word="supporting.helpsFor">Lo que le ayuda a {name}, en sus palabras</span>
         <span data-word="tool.circle.about">Personas a las que puedes acudir</span>
         <span data-word="tool.rediscover">Redescubrir</span>
         <span data-word="tool.rediscover.about">Encuentra tu camino de vuelta</span>

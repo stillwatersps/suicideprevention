@@ -215,6 +215,11 @@ Move a task here when its branch is ready for the other person to review.
   request 36). Handoff: [[worklogs/2026-12-08-claude-doors-exit-return]]. Exit no longer hides the app: a proposal
   for the other founder and the reviewer, in [[DECISIONS]].
 
+- [ ] App: trust circles on the phones only (Option A, one founder's choice): "People I support" for someone in a
+  circle, and "Let them know" beside each person in My circle. Owner: Claude, at one founder's request. Branch:
+  `app/circle-log` (pull request 36). Handoff: [[worklogs/2026-12-08-claude-trust-circles]]. A proposal for the other
+  founder and the reviewer, in [[DECISIONS]].
+
 - [ ] App: talks like an assistant (Tidelight's lines in bubbles, a slim app bar, "Skip the rest for now"), with six
   persona walkthroughs on how it feels. Owner: Claude, at one founder's request. Branch: `app/circle-log` (pull
   request 36). Handoff: [[worklogs/2026-12-08-claude-assistant-feel]]. The biggest flaw found: the tools still read

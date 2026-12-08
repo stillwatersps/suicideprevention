@@ -1,0 +1,93 @@
+// "People I support" (#tl-supporting, on the My circle tab): the other side of a trust circle, on the supporter's own
+// phone. Turned on by "Someone added me to their circle". A short list of names, each with what helps them, in the
+// supporter's words. Saved on this phone only (src/logic/supporting.js); never sent, and nobody is told.
+// A draft: no licensed reviewer has seen it.
+import { CONFIG } from '../core/config.js';
+import { addSupported, updateSupported, removeSupported } from '../logic/supporting.js';
+import { state, replace } from './state.js';
+import { t } from './words.js';
+
+const $ = (sel, scope) => (scope || document).querySelector(sel);
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+function say(key, values) {
+  const status = $('#tl-supporting-status');
+  status.textContent = key ? t(key, values) : '';
+  status.hidden = !key;
+}
+
+export function renderSupporting() {
+  const box = $('#tl-supporting');
+  if (!box) return;
+  const kept = state.supporting;
+  $('#tl-supporting-off').hidden = kept.on;
+  $('#tl-supporting-on').hidden = !kept.on;
+  const list = $('#tl-supporting-list');
+  list.textContent = '';
+  kept.people.forEach((person) => {
+    const item = $('#tl-supporting-person').content.firstElementChild.cloneNode(true);
+    item.dataset.id = person.id;
+    $('.tl-supporting-who', item).textContent = person.name;
+    const field = $('.tl-supporting-helps', item);
+    const fieldId = 'tl-supporting-helps-' + person.id;
+    field.id = fieldId;
+    field.value = person.helps;
+    const label = $('.tl-supporting-helps-label', item);
+    label.setAttribute('for', fieldId);
+    label.textContent = t('supporting.helpsFor', { name: person.name });
+    list.appendChild(item);
+  });
+  $('#tl-supporting-empty').hidden = kept.people.length > 0;
+  $('#tl-supporting-add').disabled = kept.people.length >= CONFIG.supporting.maxPeople;
+}
+
+export function initSupporting() {
+  const box = $('#tl-supporting');
+  if (!box) return;
+  const limits = CONFIG.supporting;
+  $('#tl-supporting-start').addEventListener('click', async () => {
+    await replace('supporting', Object.assign({}, state.supporting, { on: true }));
+    renderSupporting();
+    $('#tl-supporting-name').focus();
+  });
+  const add = async () => {
+    const input = $('#tl-supporting-name');
+    const { list, problem } = addSupported(state.supporting, input.value, { id: newId(), now: new Date(), limits });
+    if (problem) { say(problem === 'full' ? 'supporting.full' : 'supporting.empty'); input.focus(); return; }
+    await replace('supporting', list);
+    const name = list.people[list.people.length - 1].name;
+    input.value = '';
+    renderSupporting();
+    say('supporting.added', { name });
+    input.focus();
+  };
+  $('#tl-supporting-add').addEventListener('click', add);
+  $('#tl-supporting-name').addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); add(); } });
+  $('#tl-supporting-list').addEventListener('click', async (event) => {
+    const item = event.target.closest('.tl-supporting-person');
+    if (!item) return;
+    const id = item.dataset.id;
+    const person = state.supporting.people.find((p) => p.id === id);
+    if (!person) return;
+    if (event.target.closest('.tl-supporting-save')) {
+      await replace('supporting', updateSupported(state.supporting, id, $('.tl-supporting-helps', item).value, limits));
+      say('supporting.saved');
+    }
+    if (event.target.closest('.tl-supporting-remove')) {
+      await replace('supporting', removeSupported(state.supporting, id));
+      renderSupporting();
+      say('supporting.removed', { name: person.name });
+      $('#tl-supporting-title').focus({ preventScroll: true });
+    }
+  });
+  $('#tl-supporting-stop').addEventListener('click', () => { $('#tl-supporting-stop-ask').hidden = false; $('#tl-supporting-stop-no').focus(); });
+  $('#tl-supporting-stop-no').addEventListener('click', () => { $('#tl-supporting-stop-ask').hidden = true; $('#tl-supporting-stop').focus(); });
+  $('#tl-supporting-stop-yes').addEventListener('click', async () => {
+    await replace('supporting', { on: false, people: [] });
+    $('#tl-supporting-stop-ask').hidden = true;
+    say('');
+    renderSupporting();
+    $('#tl-supporting-title').focus({ preventScroll: true });
+  });
+  renderSupporting();
+}

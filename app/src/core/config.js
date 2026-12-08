@@ -114,4 +114,6 @@ export const CONFIG = deepFreeze({
   good: { perDay: 3, maxLength: 140, keepDays: 90, showDays: 7 },
   // Ten minutes at a time: five steps of two minutes. The screen's words say the same numbers.
   ride: { steps: 5, stepSeconds: 120 },
+  // People I support: the other side of a trust circle, on the supporter's own phone.
+  supporting: { maxPeople: 10, nameMax: 40, helpsMax: 300 },
 });

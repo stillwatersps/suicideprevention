@@ -22,6 +22,7 @@ import { initComfort } from './ui/comfort.js';
 import { initBackup } from './ui/backup.js';
 import { initVisit, renderVisit } from './ui/visit.js';
 import { initFollow, renderFollow } from './ui/follow.js';
+import { initSupporting, renderSupporting } from './ui/supporting.js';
 import { initTell } from './ui/tell.js';
 import { initToolsList } from './ui/tools-list.js';
 import { initWeek } from './ui/week.js';
@@ -118,6 +119,7 @@ export async function initRedesign(context) {
   initBackup();
   initVisit(shell);
   initFollow(shell);
+  initSupporting();
   initTell(shell);
   initToolsList(shell);
   initWeek(shell, ctx);
@@ -182,10 +184,11 @@ export async function initRedesign(context) {
   // Delete everything also removes the name, the home spot, the streak, meditation history, and
   // the safety plan.
   window.addEventListener('tidelight-erased', async () => {
-    for (const name of ['profile', 'home', 'days', 'streak', 'sessions', 'plan', 'letter', 'reach', 'good', 'course', 'toolkit', 'follow', 'visit']) await clear(name);
+    for (const name of ['profile', 'home', 'days', 'streak', 'sessions', 'plan', 'letter', 'reach', 'good', 'course', 'toolkit', 'follow', 'visit', 'supporting']) await clear(name);
     renderPlan();
     renderVisit();
     renderFollow();
+    renderSupporting();
     renderToolkit();
     renderCourse();
     renderLetter();
