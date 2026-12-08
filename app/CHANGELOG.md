@@ -217,3 +217,13 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
   and the menu keeps About. The About page already says everything the footer did. The public website keeps its
   footer.
 - Six persona walkthroughs before and after: `notes/worklogs/2026-12-08-claude-assistant-feel.md`.
+- The same day, the personas' flaws: each tool opens with one line from Tidelight and folds its explanation under
+  "How this works" (crisis lines stay in view); a child or teen on Helping someone is told first to tell a trusted
+  adult; "Draft for review" shares the Back row; "Hi there" after 10 pm; the date of birth asks first and folds
+  "Why I ask"; the welcome page asks before explaining. No reviewed word changed.
+- The Hope box's "What is it?" choices are full-width rows at least 44 points tall; the whole row is the button.
+- First setup moves: Tidelight's lines arrive one after another, the answers follow, a chosen card settles, the
+  progress line fills, Next and Start stay on screen, and a sun rises on "You're all set". Nothing moves with Reduce
+  Motion. A six-persona walkthrough of setup found five problems, all fixed (see the handoff).
+- The Friends tab is "My circle" ("Mi círculo"), everywhere it is named, at one founder's request: "Friends" sounded
+  like followers. The reviewed word "Friends" stays in the word file, unused, until the reviewer approves.

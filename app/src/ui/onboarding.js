@@ -5,7 +5,7 @@ import { CONFIG } from '../core/config.js';
 import { spreadTimes } from '../logic/spread.js';
 import { profileFor } from '../logic/style-profile.js';
 import { t, clockText } from './words.js';
-import { state, save, applyStyle, todayKey } from './state.js';
+import { state, save, applyStyle, todayKey, reducedMotion } from './state.js';
 import { stepper, choiceGroup, el, toTop } from './components.js';
 import { haptic } from './haptics.js';
 import { locationPermission, requestLocationPermission, currentPosition, requestNotificationPermission } from './device.js';
@@ -41,7 +41,10 @@ function refreshPreviews() {
 }
 
 function show(i, focus) {
+  // Which way the person is going, for the motion: forward rises from below, back settles from above.
+  const before = index;
   index = Math.max(0, Math.min(pages.length - 1, i));
+  screen().setAttribute('data-ob-dir', index < before ? 'back' : 'forward');
   const name = current();
   $$('.tl-ob-page', screen()).forEach((page) => { page.hidden = page.getAttribute('data-ob') !== name; });
   const fixed = name === 'welcome' || name === 'done' || name === 'age';
@@ -51,10 +54,12 @@ function show(i, focus) {
   // was skipped stays on Home's "Finish setting up" list.
   $('#tl-ob-later').hidden = fixed || ageOnly;
   $('#tl-ob-later-note').hidden = fixed || ageOnly;
+  // They stay on screen from page to page, so their arrival is played again with each new page.
+  [$('#tl-ob-later').parentElement, $('#tl-ob-later-note')].forEach((part) => { part.style.animation = 'none'; void part.offsetWidth; part.style.animation = ''; });
   const dots = $('#tl-ob-dots');
   dots.textContent = '';
   dots.hidden = ageOnly;
-  pages.forEach((page, n) => dots.appendChild(el('li', n === index ? 'is-on' : '')));
+  pages.forEach((page, n) => dots.appendChild(el('li', n === index ? 'is-on' : (n < index ? 'is-done' : ''))));
   $('#tl-ob-step').textContent = ageOnly ? '' : t('ob.step', { step: index + 1, total: pages.length });
   if (name === 'location') refreshLocation();
   if (focus !== false) {
@@ -177,7 +182,12 @@ export function initOnboarding(shell, context) {
   choiceGroup($('#tl-ob-style'), { onChange: (value) => { pickedStyle = value; previewStyle(value); } });
   // The door. Choosing "struggling right now" says at once where help is, with a way to it; it never
   // stands between the person and the crisis strip, which stays on screen above this page.
-  doorGroup = choiceGroup($('#tl-ob-door'), { onChange: (value) => { pickedDoor = value; $('#tl-ob-door-now').hidden = value !== 'now'; } });
+  doorGroup = choiceGroup($('#tl-ob-door'), { onChange: (value) => {
+    pickedDoor = value;
+    $('#tl-ob-door-now').hidden = value !== 'now';
+    const go = $('.tl-ob-page[data-ob="welcome"] [data-ob-next]');
+    if (go) go.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'instant' : 'smooth' });
+  } });
 
   box.addEventListener('click', (event) => { if (event.target.closest('[data-ob-next]')) next(true); });
   $('#tl-ob-skip').addEventListener('click', () => next(false));
@@ -197,6 +207,8 @@ export function initOnboarding(shell, context) {
     const permission = await requestLocationPermission();
     if (permission === 'unavailable') $('#tl-ob-location-note').textContent = t('ob.locationUnavailable');
     else await refreshLocation();
+    // The Allow button may have gone: keep the person's place on the line that says what happened.
+    if ($('#tl-ob-location').hidden) { const where = $('#tl-ob-home').hidden ? $('#tl-ob-location-note') : $('#tl-ob-home'); if (where === $('#tl-ob-location-note')) where.setAttribute('tabindex', '-1'); where.focus({ preventScroll: true }); }
     if (ctx.onPermission) ctx.onPermission();
   });
   $('#tl-ob-home').addEventListener('click', async () => {
@@ -213,6 +225,8 @@ export function initOnboarding(shell, context) {
       await syncReminders(ctx.checkInsToday());
       note.textContent = t('ob.notifyGranted');
       $('#tl-ob-notify').hidden = true;
+      note.setAttribute('tabindex', '-1');
+      note.focus({ preventScroll: true });
       haptic('success');
     } else {
       note.textContent = t(permission === 'denied' ? 'ob.notifyDenied' : 'ob.notifyUnavailable');

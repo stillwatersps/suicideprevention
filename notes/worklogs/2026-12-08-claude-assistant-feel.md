@@ -124,3 +124,100 @@ Files: `app/src/text/redesign.en.html` and its Spanish, `app/src/redesign-identi
   an app is enough.
 - Flaw 1 is the big one: the tools still read as website pages.
 - Nothing here has run on a real phone or with VoiceOver.
+
+## Fixed the same day, at the founder's request ("Fix the flaws please")
+
+Every reviewed word is unchanged: the lock shows none changed or removed. New lines are drafts for the reviewer.
+
+1. **Tools open with one line from Tidelight**, and their longer explanation folds under "How this works", one tap
+   away. Crisis lines stay in view ("You don't have to work through this list…", the Hope box's "not a way to get
+   help", My circle's "It isn't a way to get urgent help"). Done for the safety plan, Ten minutes at a time, the
+   Hope box, My circle, Privacy (a short summary first; the full description stays open), Helping someone, the
+   parents' section, After a loss, For teens, and the Friends and Places tabs. Places keeps its explanation open,
+   because it is the consent.
+2. **For a child or teen on Helping someone, the first line says to tell a trusted adult right away**: "a grown-up
+   … such as a parent, a teacher, or a school counselor" for children, and "an adult you trust … It doesn't have to
+   be a parent" for teens. New crisis-related wording: the reviewer's first look.
+3. **"Draft for review" shares the row with Back**, or with a tab's title, instead of a row of its own.
+4. **After 10 pm Home says "Hi there"**, not "Good night". The old word stays in the file, unused.
+5. **One voice:** "I" when Tidelight does something, "we" only for something done together. Three reviewed lines
+   still use "we" for Tidelight ("What should we call you?", "So we can suggest the right meditation…", "We'll
+   gently remind you to check in."). Changing them needs the reviewer, so they stay.
+6. **The date of birth asks first**: the question, the "real date" line, the field, Continue, and "You don't need
+   to answer this to get help", with why it's asked under "Why I ask". Still required (open decision 6).
+7. **The welcome page asks sooner**: hello, the question, the doors, then one quiet line under them: "I'm an app,
+   not a person or a crisis service. Nothing here is required…". At 125% text the doors start about 160 px higher.
+
+Not changed: the Hope box's small radio buttons, Places' long explanation, the 11 setup taps for someone who doesn't
+skip, and After a loss as one of the helping door's first tools (a question for the reviewer).
+
+## Third persona run (after the fixes)
+
+All six again, on the build in the preview. No script errors, no sideways scrolling, and Call 988 and Call 911
+were in view at every step of every journey. Someone who skips setup reaches Home in 6 taps.
+
+- The age check now has "Yes, that's right" and "No, change the date" on the first screen, because the question
+  and field come first.
+- Every tool screen the six opened started with Tidelight's line.
+- **Found and fixed:** After a loss repeated itself. Tidelight's line ended "There's no right way to grieve", and
+  the page's own first line begins "There is no right way to grieve". Tidelight's line is now "I'm so sorry. Take
+  this at your own pace."
+- Kept in view, after the tests caught them folded: the safety plan's line about where it is kept, and all five
+  My circle points. Both were earlier decisions that those lines are never behind a tap; only their openings fold.
+- **The Hope box's choices are now full-width rows,** each at least 44 points tall, with the real radio button
+  spread over the row, so a tap anywhere on it, the keyboard and screen readers all work. The chosen row is filled
+  and ticked, in light and dark.
+- Still as before: Helping someone is long once scrolled (it is the website
+  page); Places' explanation stays open, as consent; 11 setup taps for those who don't skip.
+
+## Setup in motion, then a thorough six-persona walkthrough of setup (same day, at the founder's request)
+
+**Motion added to first setup** (`app/src/redesign-identity.css`, `app/src/ui/onboarding.js`, `app/src/ui/components.js`):
+
+- Tidelight's lines arrive one after another, each with a small greeting from the leaf; the answers follow (the
+  doors, the field, then the button). Going forward, things rise from below; going back, they settle from above.
+- A chosen card settles with a small give, and its colors ease in. The progress line fills in as the person moves
+  along, and pages already done stay filled.
+- The times a person picks arrive one by one when they change. The date of birth's check rises into place.
+- "You're all set": a sun rises over the horizon, once, then the words, then Start.
+- Home's question and doors arrive in order too, more quickly, after setup and after Exit.
+- Nothing moves sideways, nothing loops, and the crisis strip, Exit and the tab bar never move. With the phone's
+  Reduce Motion, or Tidelight's own, nothing moves; everything is simply there. The speed follows the person's style
+  (Calm or Straightforward).
+
+**The walkthrough.** Each of the six went through every setup page, with choices that fit them: the 11-year-old
+typed a name, chose Straightforward and turned reminders on; the man of 48 left his name blank, chose one check-in
+a day at 5:30 and 23:30, then "Skip the rest for now"; the person of 76 (125% text) went back a page to check,
+allowed location and turned reminders on; the 12-year-old skipped every page but the name; the man helping his son
+did it all in Spanish; the person of 76 helping someone chose neither door, with 125% text and Reduce Motion on.
+On every page it recorded how long until the main button was fully there, whether it was on the first screen, where
+focus was, the smallest control, sideways scrolling, and whether Call 988, Call 911 and Exit were in view, with a
+frame mid-motion and one settled.
+
+**First run, five problems, all fixed:**
+
+1. Too slow: about 1.6 seconds before each page's button was fully there (2.2 on the welcome page), about 15
+   seconds over a whole setup. Now about 0.9 seconds on average over 53 pages (1.4 on the welcome page, 0.6 in the
+   Straightforward style, 0.3 with Reduce Motion). The button can be tapped while it fades in.
+2. "Let's go" was below the first screen on the welcome page for all six. It now comes right after the doors, and
+   choosing a door brings it into view.
+3. At 125% text, Next and Start fell below the first screen on three pages. In setup, Next and Start now stay at the
+   bottom of the screen.
+4. Focus fell to the top of the page three times: after "Turn on reminders" and "Allow location" (their buttons go
+   away) and when "one fewer" reached its limit. Focus now moves to what happened, or to the other button.
+5. "Yes, that's right" and "No, change the date" were under 44 points. They are full size now.
+
+**Final run:** no script errors, no requests outside the app, no sideways scrolling, focus never lost, the main
+button on the first screen on every page, and Call 988, Call 911 and Exit in view at every step, for all six.
+The walkthrough didn't count the reminders the phone stand-in scheduled; the reminder tests cover that.
+
+Not a phone, not real people, and not a screen reader. Motion on a real phone may feel different, especially on an
+older one.
+
+## The Friends tab became "My circle" (same day, at the founder's request)
+
+"Friends" made it feel like the app wants people to have followers. The tab, its title, the toolkit's name for it,
+"Go to My circle" and the empty-circle line now say "My circle" ("Mi círculo"), in the tab bar on every page. The
+section heading "My circle" under the tab's own title is kept for screen readers but not shown twice. The two
+reviewed "Friends" words stay in `app/src/text/redesign.en.html`, unused, marked retired, until the reviewer
+approves; see [[DECISIONS]].

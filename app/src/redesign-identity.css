@@ -487,12 +487,12 @@ html.tl #tl-home .tl-horizon-hero { display: none; }
 
 /* Tidelight's lines: a small leaf, then short bubbles. */
 html.tl .tl-say { display: grid; grid-template-columns: var(--icon-lg) minmax(0, 1fr); gap: var(--space-12); align-items: start; margin-block: var(--space-12); text-align: start; }
-html.tl .tl-say-mark, html.tl #tl-onboarding .tl-ob-page > .tl-title::before, html.tl #tl-flow .tl-flow-step > h2.tl-title::before {
+html.tl .tl-say::before, html.tl #tl-onboarding .tl-ob-page > .tl-title::before, html.tl #tl-flow .tl-flow-step > h2.tl-title::before {
   display: block; position: relative; width: var(--icon-lg); height: var(--icon-lg); border-radius: var(--radius-pill);
   background: var(--seafoam-soft); border: var(--hairline) solid var(--rule);
 }
 /* The leaf from Tidelight's own mark, in the middle of the circle. */
-html.tl .tl-say-mark::after, html.tl #tl-onboarding .tl-ob-page > .tl-title::after, html.tl #tl-flow .tl-flow-step > h2.tl-title::after {
+html.tl .tl-say::after, html.tl #tl-onboarding .tl-ob-page > .tl-title::after, html.tl #tl-flow .tl-flow-step > h2.tl-title::after {
   content: ""; position: absolute; inset: 22%; background: var(--seafoam-deep);
   -webkit-mask: url("icon-leaf.svg") center / contain no-repeat; mask: url("icon-leaf.svg") center / contain no-repeat;
 }
@@ -565,3 +565,131 @@ html.tl #tl-onboarding #app-age-title { position: relative; margin: 0 0 var(--sp
 html.tl #tl-onboarding #app-age-title::before { content: ""; position: absolute; inset-inline-start: calc(-1 * (var(--icon-lg) + var(--space-12))); inset-block-start: 0; width: var(--icon-lg); height: var(--icon-lg); border-radius: var(--radius-pill); background: var(--seafoam-soft); border: var(--hairline) solid var(--rule); }
 html.tl #tl-onboarding #app-age-title::after { content: ""; position: absolute; inset-inline-start: calc(-1 * (var(--icon-lg) + var(--space-12)) + var(--icon-lg) * 0.22); inset-block-start: calc(var(--icon-lg) * 0.22); width: calc(var(--icon-lg) * 0.56); height: calc(var(--icon-lg) * 0.56); background: var(--seafoam-deep); -webkit-mask: url("icon-leaf.svg") center / contain no-repeat; mask: url("icon-leaf.svg") center / contain no-repeat; }
 html.tl #tl-onboarding .app-age-accuracy { background: var(--paper); border: var(--hairline) solid var(--rule); color: var(--ink); }
+
+/* ---------- The flaws the six personas found in how it feels (December 8, 2026) ---------- */
+/* Less above the first line: "Draft for review" shares the row with Back, or with a tab's title. */
+html.tl .tl-screen { position: relative; }
+/* A tool opens with one line from Tidelight. Its longer explanation is one tap away, under "How this works". */
+html.tl .tl-say-lead { margin-block: 0; }
+html.tl .tl-how { border-block: var(--hairline) solid var(--rule); padding-block: var(--space-4); }
+html.tl .tl-how > summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; color: var(--seafoam-deep); font-weight: var(--wt-strong); font-size: var(--text-label); }
+html.tl .tl-how > summary:focus-visible { outline: var(--focus-ring) solid var(--focus); outline-offset: var(--focus-offset); }
+html.tl .tl-how[open] > summary { margin-block-end: var(--space-8); }
+html.tl .tl-how > :not(summary) { margin-block: 0 var(--space-12); }
+/* On the welcome page, what Tidelight is comes right under the doors, in one quiet line. */
+html.tl .tl-ob-what { margin: 0; font-size: var(--text-label); color: var(--ink-soft); text-align: start; }
+/* The date of birth: the question, the field and the way to help first. */
+html.tl #app-age .app-age-why { margin-block-start: var(--space-12); }
+/* The room beside a title or Back for that tag must never widen the screen, and nothing in the Back row
+   (Back, Read aloud) sits under the tag. */
+html.tl .tl-screen { grid-template-columns: minmax(0, 1fr); }
+/* Tidelight's leaf, drawn by the line itself: the circle in the first column, the leaf over it. */
+html.tl .tl-say { position: relative; }
+html.tl .tl-say::before { content: ""; }
+html.tl .tl-say::after { inset: auto; inset-inline-start: calc(var(--icon-lg) * 0.22); inset-block-start: calc(var(--icon-lg) * 0.22); width: calc(var(--icon-lg) * 0.56); height: calc(var(--icon-lg) * 0.56); }
+html.tl .tl-say > .tl-say-line, html.tl .tl-say > .tl-say-lines { grid-column: 2; }
+/* The first row holds two columns: Back (or a tab's title) and the tag. Both shrink and wrap with large
+   text, and nothing sits on top of anything. */
+html.tl .tl-screen:has(> .tl-draft-tag:first-child + .tl-legacy-head), html.tl .tl-screen:has(> .tl-draft-tag:first-child + .tl-title) { grid-template-columns: minmax(0, 1fr) auto; }
+html.tl .tl-screen:has(> .tl-draft-tag:first-child + .tl-legacy-head) > *, html.tl .tl-screen:has(> .tl-draft-tag:first-child + .tl-title) > * { grid-column: 1 / -1; }
+html.tl .tl-screen > .tl-draft-tag:first-child:has(+ .tl-legacy-head), html.tl .tl-screen > .tl-draft-tag:first-child:has(+ .tl-title) { grid-column: 2; grid-row: 1; align-self: center; }
+html.tl .tl-screen > .tl-draft-tag:first-child + .tl-legacy-head, html.tl .tl-screen > .tl-draft-tag:first-child + .tl-title { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; }
+html.tl .tl-screen > .tl-draft-tag:first-child a { max-width: 100%; text-align: center; }
+
+/* The Hope box's "What is it?" choices: each a full-width row at least one touch target tall, so the whole
+   row is the button. The real radio button stays inside it, spread over the row, so screen readers, the
+   keyboard and a tap anywhere on the row all work the same. The chosen row is filled and ticked. */
+html.tl .app-hope-kinds { display: grid; gap: var(--space-8); border: 0; padding: 0; margin: var(--space-12) 0; }
+html.tl .app-hope-kinds legend { padding: 0; margin-block-end: var(--space-8); font-weight: var(--wt-strong); }
+html.tl .app-hope-kinds label { position: relative; display: flex; align-items: center; gap: var(--space-12); min-height: var(--tap); padding: var(--space-8) var(--space-16); background: var(--paper); border: var(--border-strong) solid var(--rule); border-radius: var(--radius-md); cursor: pointer; }
+html.tl .app-hope-kinds label::before { content: ""; flex: none; width: var(--icon); height: var(--icon); border-radius: var(--radius-pill); border: var(--border-strong) solid var(--ink-soft); background: var(--paper); }
+html.tl .app-hope-kinds input[type="radio"] { position: absolute; inset: calc(-1 * var(--border-strong)); width: calc(100% + 2 * var(--border-strong)); height: calc(100% + 2 * var(--border-strong)); margin: 0; opacity: 0; cursor: pointer; }
+html.tl .app-hope-kinds label:has(input:checked) { background: var(--seafoam-soft); border-color: var(--seafoam-deep); }
+html.tl .app-hope-kinds label:has(input:checked)::before { border-color: var(--seafoam-deep); background: radial-gradient(circle, var(--seafoam-deep) 45%, var(--seafoam-soft) 50%); }
+html.tl .app-hope-kinds label:has(input:focus-visible) { outline: var(--focus-ring) solid var(--focus); outline-offset: var(--focus-offset); }
+
+/* ---------- Setup in motion (a founder, December 8, 2026): nothing feels flat ----------
+   Tidelight's lines arrive one after another, its leaf greets each one, and what the person can answer
+   follows. Going forward, things rise from below; going back, they settle from above. Nothing moves
+   sideways, nothing loops, and the crisis strip, Exit and the tab bar never move. With the phone's Reduce
+   Motion, or Tidelight's own, there is no movement at all: everything is simply there. The speed follows
+   the person's style, Calm or Straightforward. */
+@keyframes tl-line-in { from { opacity: 0; transform: translateY(var(--drift)); } to { opacity: 1; transform: none; } }
+/* Only Tidelight's own lines grow a little as they arrive; buttons and fields are full size from the start. */
+@keyframes tl-bubble-in { from { opacity: 0; transform: translateY(var(--drift)) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes tl-down-in { from { opacity: 0; transform: translateY(calc(-1 * var(--drift))); } to { opacity: 1; transform: none; } }
+@keyframes tl-leaf-in { 0% { opacity: 0; transform: scale(0.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: none; } }
+@keyframes tl-settle { 0% { transform: scale(0.98); } 55% { transform: scale(1.015); } 100% { transform: none; } }
+@keyframes tl-fill { from { transform: scaleX(0); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.tl:not(.tl-reduce) #tl-onboarding { --say-step: calc(var(--tl-normal) * 0.85); --step: calc(var(--tl-normal) * 0.25); --arrive: calc(var(--tl-normal) * 1.4); }
+  /* The page itself fades; its parts arrive in order. */
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page:not([hidden]) { animation: tl-appear var(--tl-normal) var(--ease-tide) both; }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page:not([hidden]) > *,
+  html.tl:not(.tl-reduce) #tl-onboarding #app-age > *,
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-door > *:not(.tl-say),
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-later-row:not(:has([hidden])),
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-later-note:not([hidden]) { animation: tl-line-in var(--arrive) var(--ease-tide) both; }
+  html.tl:not(.tl-reduce) #tl-onboarding[data-ob-dir="back"] .tl-ob-page:not([hidden]) > *,
+  html.tl:not(.tl-reduce) #tl-onboarding[data-ob-dir="back"] #app-age > * { animation-name: tl-down-in; }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page > :nth-child(2 of :not(.tl-art)), html.tl:not(.tl-reduce) #tl-onboarding #app-age > :nth-child(2) { animation-delay: calc(var(--say-step) * 1); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page > :nth-child(3 of :not(.tl-art)), html.tl:not(.tl-reduce) #tl-onboarding #app-age > :nth-child(3) { animation-delay: calc(var(--say-step) + var(--step) * 1); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page > :nth-child(4 of :not(.tl-art)), html.tl:not(.tl-reduce) #tl-onboarding #app-age > :nth-child(4) { animation-delay: calc(var(--say-step) + var(--step) * 2); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page > :nth-child(5 of :not(.tl-art)), html.tl:not(.tl-reduce) #tl-onboarding #app-age > :nth-child(5) { animation-delay: calc(var(--say-step) + var(--step) * 3); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page > :nth-child(n+6 of :not(.tl-art)), html.tl:not(.tl-reduce) #tl-onboarding #app-age > :nth-child(n+6) { animation-delay: calc(var(--say-step) + var(--step) * 4); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-later-row:not(:has([hidden])), html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-later-note:not([hidden]) { animation-delay: calc(var(--say-step) + var(--step) * 5); }
+  /* Tidelight's lines, one after another, each with a small greeting from the leaf. */
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-say .tl-say-line { animation: tl-bubble-in var(--arrive) var(--ease-tide) both; transform-origin: left top; }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-say-lines > .tl-say-line:nth-child(2) { animation-delay: var(--say-step); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-say-lines > .tl-say-line:nth-child(3) { animation-delay: calc(var(--say-step) * 2); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-say::before, html.tl:not(.tl-reduce) #tl-onboarding .tl-say::after,
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page > .tl-title::before, html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page > .tl-title::after,
+  html.tl:not(.tl-reduce) #tl-onboarding #app-age-title::before, html.tl:not(.tl-reduce) #tl-onboarding #app-age-title::after { animation: tl-leaf-in var(--arrive) var(--ease-tide) both; }
+  /* On the welcome page the doors follow the question, then the line about what Tidelight is. */
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-door > .tl-doors > .tl-door { animation: tl-line-in var(--arrive) var(--ease-tide) both; }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-door > .tl-doors { animation: none; }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-door > .tl-doors > .tl-door:nth-child(1) { animation-delay: calc(var(--say-step) * 2 + var(--step)); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-door > .tl-doors > .tl-door:nth-child(2) { animation-delay: calc(var(--say-step) * 2 + var(--step) * 2); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-door > :nth-child(n+3), html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page[data-ob="welcome"] > :nth-child(n+2) { animation-delay: calc(var(--say-step) * 2 + var(--step) * 3); }
+  /* Choosing answers back: the chosen card settles, its colors ease in, and a status line rises. */
+  html.tl:not(.tl-reduce) .tl-choice { transition: background-color var(--tl-normal) var(--ease-tide), border-color var(--tl-normal) var(--ease-tide), box-shadow var(--tl-normal) var(--ease-tide); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-choice[aria-pressed="true"] { animation: tl-settle var(--tl-normal) var(--ease-tide); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-door > .tl-doors > .tl-door[aria-pressed="true"] { animation: tl-settle var(--tl-normal) var(--ease-tide); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-status:not([hidden]) { animation: tl-line-in var(--tl-normal) var(--ease-tide) both; }
+  /* The times a person picks arrive one by one, each time they change. */
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-times > li { animation: tl-line-in var(--tl-normal) var(--ease-tide) both; }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-times > li:nth-child(2) { animation-delay: calc(var(--stagger) * 2); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-times > li:nth-child(3) { animation-delay: calc(var(--stagger) * 4); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-times > li:nth-child(n+4) { animation-delay: calc(var(--stagger) * 6); }
+  /* The progress line fills in as the person moves along. */
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-dots li.is-on { animation: tl-fill var(--tl-slow) var(--ease-tide) both; transform-origin: left center; }
+  /* The date of birth's check, after Continue, rises into place. */
+  html.tl:not(.tl-reduce) #tl-onboarding .app-age-confirm { animation: tl-line-in var(--arrive) var(--ease-tide) both; }
+  /* "You're all set": the dawn first, then the words, then Start. */
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page[data-ob="done"] > .tl-display { animation-delay: calc(var(--tl-slow) * 0.6); }
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page[data-ob="done"] > .tl-btn { animation-delay: calc(var(--tl-slow) * 0.9); }
+  /* Home, after setup and whenever Exit brings a person back: the lines and doors arrive in order too, quicker. */
+  html.tl:not(.tl-reduce) #tl-home:not([hidden]) .tl-home-doors > .tl-say-ask { animation: tl-line-in var(--arrive) var(--ease-tide) both; animation-delay: calc(var(--stagger) * 6); }
+  html.tl:not(.tl-reduce) #tl-home:not([hidden]) .tl-home-doors .tl-door { animation: tl-line-in var(--arrive) var(--ease-tide) both; }
+  html.tl:not(.tl-reduce) #tl-home:not([hidden]) .tl-home-doors .tl-door:nth-child(1) { animation-delay: calc(var(--stagger) * 8); }
+  html.tl:not(.tl-reduce) #tl-home:not([hidden]) .tl-home-doors .tl-door:nth-child(2) { animation-delay: calc(var(--stagger) * 10); }
+}
+
+/* In setup, the main button stays on screen at the bottom, even with larger text, so the next step is always one
+   tap away; what's above it scrolls under a soft edge. */
+html.tl #tl-onboarding .tl-ob-page > [data-ob-next], html.tl #tl-onboarding .tl-ob-page > #tl-ob-start { position: sticky; inset-block-end: calc(env(safe-area-inset-bottom, 0px) + var(--space-8)); z-index: 2; box-shadow: 0 0 0 var(--space-8) var(--sand); }
+/* The date of birth's last two buttons are full-size touch targets. */
+html.tl .app-age-confirm button, html.tl .app-age-ask .app-age-save { min-height: var(--tap); min-width: var(--tap); }
+/* "You're all set": a sun rises over the horizon, slowly, once. With Reduce Motion it is simply there. */
+@keyframes tl-sunrise { from { transform: translate(-50%, -50%) scale(0.3); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+html.tl #tl-onboarding .tl-ob-page[data-ob="done"] .tl-horizon-complete::before {
+  background: radial-gradient(closest-side, var(--dawn-core) 0%, var(--dawn) 55%, transparent 100%);
+  width: 40%; aspect-ratio: 1 / 1; opacity: 1; clip-path: inset(0 0 50% 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page[data-ob="done"] .tl-horizon-complete::before { animation: tl-sunrise var(--dur-dawn) var(--ease-tide) both; }
+}
+
+/* On the My circle tab the tab's own title already says "My circle", so the section's heading of the same name is
+   kept for screen readers (it names the section) but not shown twice. */
+html.tl #tl-friends #app-circle-title { position: absolute; width: var(--hairline); height: var(--hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -843,3 +843,11 @@ and the reviewer haven't agreed.** Choices Claude made, all easy to reverse:
   of them is still there.
 - **"Skip the rest for now"** after the date of birth goes straight to Home, and what was skipped waits on Home's
   "Finish setting up" list. The date of birth itself still can't be skipped (open decision 6).
+
+## December 8, 2026: the Friends tab is now "My circle", proposed
+
+One founder renamed the app's Friends tab to "My circle" (Spanish "Mi círculo"), because "Friends" made it feel as
+if the app wants people to have followers. "My circle" is the feature's own name: a few people the person trusts.
+**The other founder and the reviewer haven't agreed.** "Friends" and its Spanish were reviewed wording, so they stay
+in the word file, unused and marked as retired, until the reviewer approves the rename and the word lock is
+rewritten. The public website has no such tab.

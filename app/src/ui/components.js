@@ -48,6 +48,10 @@ export function stepper(root, { min, max, value, onChange }) {
     current = next;
     haptic('sliderTick');
     show();
+    // A button that has just switched itself off would drop focus to the top of the page: move it across.
+    const here = document.activeElement;
+    if (here === less && less.disabled) more.focus();
+    if (here === more && more.disabled) less.focus();
     onChange(current);
   }
   less.addEventListener('click', () => step(-1));

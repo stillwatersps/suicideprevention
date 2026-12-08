@@ -19,13 +19,9 @@
 <!-- BLOCK:age -->
       <section class="app-age" id="app-age" tabindex="-1" aria-labelledby="app-age-title">
         <h2 id="app-age-title">Before you start: your date of birth</h2>
-        <p>Tidelight shows different ideas for different ages, because research finds that different things help at different ages. Your date of birth is asked once.</p>
         <div class="app-age-accuracy">
           <p><strong>Please enter your real date of birth. It matters.</strong></p>
-          <p>The app uses it to choose the kinds of help that research supports for your age. A wrong date means ideas meant for a different age, and some may not fit you or be safe for you.</p>
         </div>
-        <p>The app works out your age group, keeps only the group on this phone, and forgets the date. It never leaves the phone.</p>
-        <p class="app-age-crisis">You don't need to answer this to get help. You can <a class="tel-link" href="tel:988">call 988</a> or <a class="tel-link" href="sms:988">text 988</a> at any time. In immediate danger, <a class="tel-link" href="tel:911">call 911</a>.</p>
         <div class="app-age-ask">
           <p class="ci-field"><label for="app-birth-date">Date of birth</label></p>
           <input type="date" id="app-birth-date" autocomplete="off" required>
@@ -33,6 +29,13 @@
           <p class="ci-step-buttons"><button type="button" class="app-age-save">Continue</button></p>
           <p class="app-age-under13">If you're under 13, please use Tidelight with a parent, carer, or another adult you trust.</p>
         </div>
+        <p class="app-age-crisis">You don't need to answer this to get help. You can <a class="tel-link" href="tel:988">call 988</a> or <a class="tel-link" href="sms:988">text 988</a> at any time. In immediate danger, <a class="tel-link" href="tel:911">call 911</a>.</p>
+        <details class="tl-how app-age-why">
+          <summary>Why I ask</summary>
+        <p>Tidelight shows different ideas for different ages, because research finds that different things help at different ages. Your date of birth is asked once.</p>
+          <p>The app uses it to choose the kinds of help that research supports for your age. A wrong date means ideas meant for a different age, and some may not fit you or be safe for you.</p>
+        <p>The app works out your age group, keeps only the group on this phone, and forgets the date. It never leaves the phone.</p>
+        </details>
         <div class="app-age-confirm" tabindex="-1">
           <h3 class="app-age-confirm-title">Please check your age group</h3>
           <p>From that date, you're in the group for <strong class="app-group-name"></strong>. Is that right?</p>

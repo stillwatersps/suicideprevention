@@ -47,7 +47,7 @@ export const SCREENS = [
     await page.evaluate(() => { window.__tidelight.pendingAlert = { placeId: 'x', placeName: 'A made-up place', since: Date.now() - 600000, minutes: 10 }; window.dispatchEvent(new CustomEvent('tidelight-launch', { detail: '#app-place-alert' })); });
     await page.waitForSelector('#app-place-alert:not([hidden])', { timeout: 4000 });
   }, leave: async (page) => { await page.evaluate(() => { delete window.__tidelight.pendingAlert; }); } },
-  { id: 'friends', name: 'Friends', go: (page) => root(page, 'friends') },
+  { id: 'friends', name: 'My circle', go: (page) => root(page, 'friends') },
   { id: 'flow-support', name: 'Quick check-in, support after a very low mood', go: async (page) => { await startFlow(page); await page.click('#tl-flow-faces [data-value="1"]'); await page.click('#tl-flow-done'); await page.waitForSelector('#tl-flow-support:not([hidden])'); } },
   { id: 'daily-result-heavy', name: 'Daily check-in, result after a heavy feeling', go: async (page) => {
     await startDaily(page); if (await page.isVisible('.ci-restart')) await page.click('.ci-restart');

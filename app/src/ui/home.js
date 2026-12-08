@@ -11,7 +11,7 @@ export function greetingKey(hour) {
   if (hour >= 5 && hour < 12) return 'greet.morning';
   if (hour >= 12 && hour < 18) return 'greet.afternoon';
   if (hour >= 18 && hour < 22) return 'greet.evening';
-  return 'greet.night';
+  return 'greet.late'; // after 10 pm, a plain hello: "Good night" read as goodbye (December 8, 2026)
 }
 
 export function renderHome(ctx) {
