@@ -263,3 +263,12 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
 - The app bar's menu shows the word "Menu" under the three lines, without the bar growing taller.
 - The appointment summary has one line per day, and an optional "In my own words" line at the top. Nothing is counted.
 - Each chosen from five versions tried by all eleven test people: `notes/worklogs/2026-12-08-claude-bot-fixes.md`.
+
+## The app in Signage (December 8, 2026, a draft)
+- A founder saw the colors and type switch while clicking through: the app's own screens were "Dawn at the
+  Shoreline" (warm sand, serif headlines, coral buttons, rounded) and the website pages it opens were Signage.
+  The founder chose Signage everywhere. The tokens now hold Signage's colors in light and dark, square corners,
+  heavy headlines in the phone's own font, and no paper grain. Wording, layout and behavior are unchanged.
+- "Menu" under the three lines on the website pages inside the app too.
+- Every screen and in-app page, clicked through in light and dark: one background, one crisis strip, one app bar,
+  one heading style (`notes/worklogs/2026-12-08-claude-app-signage.md`).

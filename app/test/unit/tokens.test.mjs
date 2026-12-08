@@ -62,10 +62,12 @@ test('there is one accent, no pure black or white surfaces, and red is for error
   assert.equal(Object.keys(light).filter((k) => /^mood-\d$/.test(k)).length, 5);
 });
 
-test('the scales are the brief\'s: 4-point spacing, four radii, tide easing, the heading font bundled', () => {
+test('the scales: 4-point spacing, Signage\'s square corners (round only for dots and marks), tide easing', () => {
   const rem = (name) => Number((css.match(new RegExp(`--${name}:\\s*([0-9.]+)rem`)) || [])[1]) * 16;
   assert.deepEqual([4, 8, 12, 16, 20, 24, 32, 40, 56, 72].map((n) => rem('space-' + n)), [4, 8, 12, 16, 20, 24, 32, 40, 56, 72]);
-  assert.deepEqual(['sm', 'md', 'lg'].map((n) => rem('radius-' + n)), [10, 18, 28]);
+  // Signage, the website's look since December 8, 2026: square corners, as on the website's own pages.
+  for (const n of ['sm', 'md', 'lg', 'pill']) assert.match(css, new RegExp(`--radius-${n}:\\s*0;`), `--radius-${n} is square`);
+  assert.match(css, /--radius-round:\s*50%;/);
   assert.deepEqual(['display', 'title', 'heading', 'body-lg', 'body', 'label', 'caption', 'eyebrow'].map((n) => rem('text-' + n)), [34, 26, 20, 18, 16, 14, 13, 12]);
   assert.equal(rem('tap'), 44);
   assert.equal(rem('button'), 52);

@@ -891,3 +891,12 @@ own words". **Not changed, on purpose:** Quick exit still leaves at once with no
 tapped it by mistake, because a way back would show where someone was; the summary still counts nothing, though a
 counted overview was tried, because its rule is that nothing is counted or interpreted; and nothing lets a parent see a
 teen's check-ins. See [[worklogs/2026-12-08-claude-bot-fixes]].
+
+## December 8, 2026: the app in Signage, a founder's choice
+
+A founder saw the app switch colors and type while clicking through: its own screens used the app's earlier look
+("Dawn at the Shoreline") and the website pages it opens used Signage. Asked which one the whole app should use, the
+founder chose **Signage everywhere**. Done on the app branch (pull request 36), not merged: only the design tokens and
+two stylesheets changed; no wording, layout or behavior. **The other founder hasn't agreed**, and it hasn't been seen on
+a real phone. The bundled Literata font is no longer used but stays, with its license, until both founders agree.
+See [[worklogs/2026-12-08-claude-app-signage]].

@@ -57,7 +57,7 @@ html.tl-style-straightforward .tl-fade { animation-name: tl-slide; }
 
 /* Headings */
 .tl-head { display: flex; align-items: center; justify-content: space-between; gap: var(--tl-space-sm); }
-.tl-title { margin: 0; font-family: var(--font-display); font-variation-settings: var(--display-settings); font-size: var(--text-title); line-height: var(--lh-title); font-weight: var(--wt-title); letter-spacing: 0; color: var(--ink); }
+.tl-title { margin: 0; font-family: var(--font-display); font-variation-settings: var(--display-settings); font-size: var(--text-title); line-height: var(--lh-title); font-weight: var(--wt-title); letter-spacing: var(--track-display); color: var(--ink); }
 .tl-display { margin: 0; font-family: var(--font-display); font-variation-settings: var(--display-settings); font-size: var(--text-display); line-height: var(--lh-display); font-weight: var(--wt-display); letter-spacing: 0; color: var(--ink); }
 .tl-headline { margin: 0; font-family: var(--font-display); font-variation-settings: var(--display-settings); font-size: var(--text-heading); line-height: var(--lh-heading); font-weight: var(--wt-heading); letter-spacing: 0; color: var(--ink); }
 .tl-sub { margin: 0; color: var(--tl-text-secondary); font-size: var(--tl-font-label); }
@@ -425,7 +425,7 @@ html.tl body { touch-action: manipulation; }
 
 /* ==== Visual identity ("Dawn at the Shoreline"), phase 2: type ==== */
 /* The phone's own font for everything read or tapped; Literata, bundled, for headlines only. */
-html.tl body { font-family: var(--font-body); color: var(--ink); background: var(--sand); }
+html.tl body { font-family: var(--font-body); color: var(--ink-body); background: var(--sand); }
 html.tl h1, html.tl h2, html.tl h3 { font-family: var(--font-display); font-variation-settings: var(--display-settings); font-weight: var(--wt-heading); letter-spacing: 0; }
 html.tl .tl-stat, html.tl .tl-stepper-value, html.tl .tl-slider-value { font-variant-numeric: tabular-nums; }
 

@@ -8430,7 +8430,7 @@
       "href": "#support",
       "text": "Obtén apoyo ahora",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-stage|#support|1",
