@@ -48,7 +48,12 @@ export function initSupporting() {
   $('#tl-supporting-start').addEventListener('click', async () => {
     await replace('supporting', Object.assign({}, state.supporting, { on: true }));
     renderSupporting();
-    $('#tl-supporting-name').focus();
+    // First what they will and won't see, on screen and read out, then the name field below it. Focusing
+    // the field instead scrolled that line out of sight with larger text (the test with every bot).
+    const see = $('#tl-supporting-see');
+    see.setAttribute('tabindex', '-1');
+    see.focus({ preventScroll: true });
+    see.scrollIntoView({ block: 'center', behavior: 'instant' });
   });
   const add = async () => {
     const input = $('#tl-supporting-name');

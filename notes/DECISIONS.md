@@ -880,3 +880,14 @@ the safety plan. A per-day tally now counts Hope box additions and kept reflecti
 item's exact words, because the reviewed Hope box wording promises Share never includes it; it needs the reviewer's
 approval of new wording first. The Check-in tab's "Rediscover" card is now "Reflections", with starter ideas; the
 reviewed old words stay unused until the reviewer approves. See [[worklogs/2026-12-08-claude-growth-reflections]].
+
+## December 8, 2026: fixes from the test with every bot, proposed
+
+A founder scheduled this: weigh the cons worth fixing against the pros, try five approaches for each, test each with
+every test person, and build the best. Built on the app, not merged. **The other founder and the reviewer haven't
+agreed.** Four were built: helpers are asked once about check-ins for themselves; People I support says what a
+supporter won't see; "Menu" under the three lines; the appointment summary has one line per day and an optional "In my
+own words". **Not changed, on purpose:** Quick exit still leaves at once with no way back to the screen, though a father
+tapped it by mistake, because a way back would show where someone was; the summary still counts nothing, though a
+counted overview was tried, because its rule is that nothing is counted or interpreted; and nothing lets a parent see a
+teen's check-ins. See [[worklogs/2026-12-08-claude-bot-fixes]].

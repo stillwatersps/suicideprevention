@@ -384,6 +384,16 @@
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Next</button>
           </div>
 
+          <!-- Only for someone who chose "I want to learn or help someone": the check-in pages are for the
+               person themselves, so they're offered once, not walked through. Helpers can be struggling too. -->
+          <div class="tl-ob-page" data-ob="helper" hidden>
+            <div class="tl-art" aria-hidden="true"><span data-tl-icon="horizon" data-tl-large></span></div>
+            <h2 class="tl-title" id="tl-ob-helper-title">Would you like check-ins for yourself too?</h2>
+            <p class="tl-sub">They're for anyone, people who help others included. You can set them up later from Home.</p>
+            <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" id="tl-ob-helper-no">Not now</button>
+            <button type="button" class="tl-btn tl-btn-secondary tl-btn-wide" data-ob-next>Yes, set them up</button>
+          </div>
+
           <div class="tl-ob-page" data-ob="count" hidden>
             <h2 class="tl-title" id="tl-ob-count-title">Check-ins per day</h2>
             <div class="tl-stepper" id="tl-ob-count" role="group" aria-labelledby="tl-ob-count-title">
@@ -800,7 +810,7 @@
           <div id="tl-friends-slot"></div>
           <button type="button" class="tl-card tl-card-action" data-tl-push="growth" id="tl-friends-growth">
             <span class="tl-card-icon" data-tl-icon="horizon"></span>
-            <span class="tl-card-text"><span class="tl-card-title">My growth</span> <span class="tl-card-sub">How often, never what. Yours to share, if you like</span></span>
+            <span class="tl-card-text"><span class="tl-card-title">My own growth</span> <span class="tl-card-sub">How often you use Tidelight. Yours to share, if you like</span></span>
             <span class="tl-card-go" data-tl-icon="next"></span>
           </button>
           <!-- People I support: the other side of a trust circle, on the supporter's own phone. No account, nothing sent. -->
@@ -811,6 +821,7 @@
               <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-start">Someone added me to their circle</button></p>
             </div>
             <div class="tl-stack" id="tl-supporting-on" hidden>
+              <p class="tl-sub" id="tl-supporting-see">You won't see their check-ins, journal or moods. Those stay on their phone. If they want to, they can send you a message from Tidelight.</p>
               <p class="tl-sub">You're not on call around the clock, and nobody expects you to be. If someone might be in danger, <a class="tel-link" href="tel:911">call 911</a>. For support, you or they can <a class="tel-link" href="tel:988">call 988</a> or <a class="tel-link" href="sms:988">text 988</a> at any time.</p>
               <ul class="tl-list tl-supporting-list" id="tl-supporting-list" aria-labelledby="tl-supporting-title"></ul>
               <p class="tl-sub" id="tl-supporting-empty">No one on your list yet.</p>
@@ -1693,6 +1704,7 @@
               <label class="tl-switch"><span>My journal entries</span><input type="checkbox" id="tl-summary-journal"></label>
               <label class="tl-switch"><span>My safety plan</span><input type="checkbox" id="tl-summary-plan"></label>
             </div>
+            <p class="tl-field"><label for="tl-summary-own">In my own words, how these weeks have been (optional)</label><textarea class="tl-input" id="tl-summary-own" rows="2" maxlength="300" autocomplete="off"></textarea></p>
             <p class="tl-field"><label for="tl-summary-ask">Something I want to ask or say (optional)</label><textarea class="tl-input" id="tl-summary-ask" rows="3" maxlength="300" autocomplete="off"></textarea></p>
           </div>
           <p class="tl-sub" id="tl-summary-empty" hidden>Nothing is chosen yet. Choose something above, or write something you want to ask or say.</p>
@@ -2028,6 +2040,7 @@
         <span data-word="summary.title">A summary for my appointment</span>
         <span data-word="summary.made">Made on {date}, from what I recorded in the Tidelight app over the last {days} days.</span>
         <span data-word="summary.note">These are my own notes. They are not a medical record or a diagnosis.</span>
+        <span data-word="summary.own">In my own words</span>
         <span data-word="summary.ask">What I want to ask or say</span>
         <span data-word="summary.none">Nothing recorded.</span>
         <span data-word="summary.fileName">tidelight-summary.txt</span>
@@ -2105,6 +2118,9 @@
         <!-- Changed December 8, 2026, after a walkthrough as someone severely depressed; kept unused until the reviewer approves. -->
         <span data-word="retired.nobodySees">Your check-in is saved on this phone. Nobody at Tidelight sees it, so it isn't a way to ask for help.</span>
         <span data-word="retired.letsGo">Let's go</span>
+        <!-- The My circle card for My growth, renamed December 8, 2026, after a parent took it for their teen's numbers. -->
+        <span data-word="retired.growthTitle">My growth</span>
+        <span data-word="retired.growthSub">How often, never what. Yours to share, if you like</span>
         <span data-word="reflect.title">Reflections</span>
         <span data-word="reflect.another">A different question</span>
         <!-- Reflections: starter ideas under each question, only suggestions. src/ui/reflect.js puts them in. -->

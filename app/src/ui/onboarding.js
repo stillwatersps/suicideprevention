@@ -14,7 +14,7 @@ import { keepDoor, chosenDoor } from './door.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
 const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
-const ALL = ['welcome', 'age', 'name', 'count', 'times', 'style', 'location', 'notifications', 'done'];
+const ALL = ['welcome', 'age', 'name', 'helper', 'count', 'times', 'style', 'location', 'notifications', 'done'];
 let pages = ALL;
 let index = 0;
 let ageOnly = false;
@@ -25,6 +25,10 @@ let pickedStyle = null;
 let pickedDoor = null;
 let doorGroup = null;
 let previewTimer = null;
+
+// The pages for this person: the date of birth only if no age group is kept yet, and the one question
+// for helpers ("check-ins for yourself too?") only after "I want to learn or help someone".
+const pagesFor = (door) => ALL.filter((name) => (name !== 'age' || !ctx.getGroup()) && (name !== 'helper' || door === 'learn'));
 
 const screen = () => $('#tl-onboarding');
 const pageEl = (name) => $('.tl-ob-page[data-ob="' + name + '"]', screen());
@@ -47,7 +51,7 @@ function show(i, focus) {
   screen().setAttribute('data-ob-dir', index < before ? 'back' : 'forward');
   const name = current();
   $$('.tl-ob-page', screen()).forEach((page) => { page.hidden = page.getAttribute('data-ob') !== name; });
-  const fixed = name === 'welcome' || name === 'done' || name === 'age';
+  const fixed = name === 'welcome' || name === 'done' || name === 'age' || name === 'helper';
   $('#tl-ob-back').hidden = index === 0 || ageOnly;
   $('#tl-ob-skip').hidden = fixed;
   // After the door and the date of birth, the rest of setup can wait: one tap goes to Home, and what
@@ -73,6 +77,7 @@ function show(i, focus) {
 async function keep(name) {
   // The door is optional: "Let's go" with nothing chosen keeps nothing, and Settings can change it.
   if (name === 'welcome' && pickedDoor) await keepDoor(pickedDoor);
+  if (name === 'welcome') pages = pagesFor(pickedDoor);
   if (name === 'name') await save('profile', { name: $('#tl-ob-name').value.trim() });
   // Times the person set by hand (or that came over from the older app) are kept unless this page
   // changes what they depend on.
@@ -132,10 +137,10 @@ async function finish() {
 
 export function startOnboarding() {
   ageOnly = false;
-  pages = ALL.filter((name) => name !== 'age' || !ctx.getGroup());
+  pickedDoor = chosenDoor();
+  pages = pagesFor(pickedDoor);
   pickedCount = state.settings.checkInsPerDay;
   pickedStyle = null;
-  pickedDoor = chosenDoor();
   if (doorGroup) doorGroup.set(pickedDoor || '');
   $('#tl-ob-door-now').hidden = pickedDoor !== 'now';
   $('#tl-ob-name').value = state.profile.name || '';
@@ -194,6 +199,8 @@ export function initOnboarding(shell, context) {
   $('#tl-ob-back').addEventListener('click', back);
   $('#tl-ob-start').addEventListener('click', finish);
   $('#tl-ob-later').addEventListener('click', () => { haptic('select'); finish(); });
+  // "Not now" on the helpers' question: straight to Home. What was skipped waits under Finish setting up.
+  $('#tl-ob-helper-no').addEventListener('click', () => { haptic('select'); finish(); });
 
   // The date of birth: confirming it moves on. Asked again from Settings, it returns there.
   document.addEventListener('click', (event) => {

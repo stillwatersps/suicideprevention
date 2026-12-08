@@ -43,7 +43,7 @@ for (const lang of ['en', 'es']) {
   check(await page.isVisible('#tl-supporting-start') && !(await page.isVisible('#tl-supporting-on')), 'off until the person turns it on, with one button to start');
   check((await stored(page)) === null, 'and nothing is saved before then');
   await page.click('#tl-supporting-start');
-  check(await page.isVisible('#tl-supporting-on') && (await page.evaluate(() => document.activeElement.id)) === 'tl-supporting-name', 'turning it on shows the list and puts the cursor in the name field');
+  check(await page.isVisible('#tl-supporting-on') && (await page.evaluate(() => { const n = document.querySelector('#tl-supporting-see'); const r = n.getBoundingClientRect(); const bar = document.querySelector('.crisis-bar').getBoundingClientRect(); return document.activeElement === n && r.top >= bar.bottom - 1 && r.bottom <= innerHeight; })), 'turning it on shows the list and starts at what a supporter will and won\'t see, on screen and below the crisis strip');
   check(await page.isVisible('#tl-supporting-on a[href="tel:911"]') && await page.isVisible('#tl-supporting-on a[href="tel:988"]') && await page.isVisible('#tl-supporting-on a[href^="sms:988"]'), 'it says the supporter isn\'t on call, with 911, 988 by call, and 988 by text as links');
   await page.click('#tl-supporting-add');
   check(await page.isVisible('#tl-supporting-status') && (await stored(page)).people.length === 0, 'an empty name adds nobody, and says why');

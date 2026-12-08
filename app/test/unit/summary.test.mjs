@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildSummary, sincePeriod, periodDays } from '../../src/logic/summary.js';
+import { buildSummary, sincePeriod, periodDays, dayLines } from '../../src/logic/summary.js';
 import { CONFIG } from '../../src/core/config.js';
 
 const WORDS = { title: 'TITLE', made: 'MADE', note: 'NOTE', none: 'NONE', ask: 'Ask', checkins: 'Check-ins', journal: 'Journal', plan: 'Plan' };
@@ -79,4 +79,27 @@ test('the screen offers the lengths and the limit that the configuration holds',
   assert.deepEqual(offered, CONFIG.summary.days);
   for (const days of CONFIG.summary.days) assert.ok(html.includes(`The last ${days} days`), `the words say ${days} days`);
   assert.ok(html.includes(`id="tl-summary-ask" rows="3" maxlength="${CONFIG.summary.maxAsk}"`), 'the field holds what the configuration allows');
+});
+
+test('one line per day: every check-in kept, in order, in the person\'s words, nothing counted', () => {
+  const lines = dayLines([
+    { day: 'Monday, November 9', line: 'Morning, 9:00 AM: feeling: Low.' },
+    { day: 'Monday, November 9', line: 'Evening, 8:00 PM: feeling: Okay. Work.' },
+    { day: 'Tuesday, November 10', line: 'Morning, 9:00 AM: feeling: Very low.' },
+    null, { day: 'Tuesday, November 10', line: '' },
+  ]);
+  assert.deepEqual(lines, [
+    'Monday, November 9 · Morning, 9:00 AM: feeling: Low. · Evening, 8:00 PM: feeling: Okay. Work.',
+    'Tuesday, November 10 · Morning, 9:00 AM: feeling: Very low.',
+  ]);
+  assert.deepEqual(dayLines(undefined), []);
+});
+
+test('"In my own words" goes first, only when typed, and only as typed', () => {
+  const words = { title: 'T', made: 'M', note: 'N', none: 'None', own: 'In my own words', ask: 'Ask', checkins: 'Check-ins' };
+  const withOwn = buildSummary({ words, choices: { checkins: true }, checkins: ['Monday · Low.'], own: '  Hard at first.  ', ask: 'Sleep?' });
+  assert.ok(withOwn.text.indexOf('IN MY OWN WORDS\nHard at first.') < withOwn.text.indexOf('ASK'));
+  const without = buildSummary({ words, choices: { checkins: true }, checkins: ['Monday · Low.'], own: '   ' });
+  assert.ok(!without.text.includes('IN MY OWN WORDS'));
+  assert.equal(buildSummary({ words, choices: {}, own: 'Only this' }).empty, false);
 });

@@ -253,3 +253,13 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
   private on this phone…" with "Tell someone I trust"; the Hope box asks what brings a little comfort, nothing chosen
   first; reflections one at a time, gentlest first; "Continue" for "Let's go". Each chosen from five versions.
 - The app's words move to `assets/words-<lang>.js`, so the check-in pages stay under 300 KB.
+
+## After the test with every bot (December 8, 2026, a draft)
+- Someone who chose "I want to learn or help someone" is asked once, after their name, "Would you like check-ins for
+  yourself too?", with "Not now" as the big button: 7 taps to Home instead of 12. "Yes" goes through the check-in pages
+  as before, and what's skipped waits on Home.
+- People I support says first what a supporter won't see (check-ins, journal, moods) and that the person can send a
+  message, and opens at that line. My circle's card is "My own growth".
+- The app bar's menu shows the word "Menu" under the three lines, without the bar growing taller.
+- The appointment summary has one line per day, and an optional "In my own words" line at the top. Nothing is counted.
+- Each chosen from five versions tried by all eleven test people: `notes/worklogs/2026-12-08-claude-bot-fixes.md`.

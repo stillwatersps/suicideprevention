@@ -540,6 +540,10 @@ html.tl .tl-bar-long { display: none; }
   html.tl .site-header .brand-name { position: absolute; width: var(--hairline); height: var(--hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 html.tl .site-header .menu-button { flex: none; min-width: var(--tap); min-height: var(--tap); }
+/* The word "Menu" under the three lines, in the smallest type, so someone new to phones knows what the
+   button is without the bar growing taller (December 8, 2026, from the test with every bot). */
+html.tl .site-header .menu-button { flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+html.tl .site-header .menu-button span { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: var(--text-caption); line-height: 1; }
 html.tl .site-header .brand { flex: none; }
 
 /* The draft notes stay, in full, as quiet cards rather than alarms. */

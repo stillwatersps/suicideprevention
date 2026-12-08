@@ -383,6 +383,16 @@
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Siguiente</button>
           </div>
 
+          <!-- Only for someone who chose "I want to learn or help someone": the check-in pages are for the
+               person themselves, so they're offered once, not walked through. Helpers can be struggling too. -->
+          <div class="tl-ob-page" data-ob="helper" hidden>
+            <div class="tl-art" aria-hidden="true"><span data-tl-icon="horizon" data-tl-large></span></div>
+            <h2 class="tl-title" id="tl-ob-helper-title">¿Te gustaría hacer registros para ti también?</h2>
+            <p class="tl-sub">Son para cualquier persona, también para quienes ayudan a otros. Puedes configurarlos más tarde desde Inicio.</p>
+            <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" id="tl-ob-helper-no">Ahora no</button>
+            <button type="button" class="tl-btn tl-btn-secondary tl-btn-wide" data-ob-next>Sí, configurarlos</button>
+          </div>
+
           <div class="tl-ob-page" data-ob="count" hidden>
             <h2 class="tl-title" id="tl-ob-count-title">Registros por día</h2>
             <div class="tl-stepper" id="tl-ob-count" role="group" aria-labelledby="tl-ob-count-title">
@@ -799,7 +809,7 @@
           <div id="tl-friends-slot"></div>
           <button type="button" class="tl-card tl-card-action" data-tl-push="growth" id="tl-friends-growth">
             <span class="tl-card-icon" data-tl-icon="horizon"></span>
-            <span class="tl-card-text"><span class="tl-card-title">Mi crecimiento</span> <span class="tl-card-sub">Con qué frecuencia, nunca qué. Es tuyo para compartir, si quieres</span></span>
+            <span class="tl-card-text"><span class="tl-card-title">Mi propio crecimiento</span> <span class="tl-card-sub">Con qué frecuencia usas Tidelight. Es tuyo para compartir, si quieres</span></span>
             <span class="tl-card-go" data-tl-icon="next"></span>
           </button>
           <!-- People I support: the other side of a trust circle, on the supporter's own phone. No account, nothing sent. -->
@@ -810,6 +820,7 @@
               <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-start">Alguien me agregó a su círculo</button></p>
             </div>
             <div class="tl-stack" id="tl-supporting-on" hidden>
+              <p class="tl-sub" id="tl-supporting-see">No verás sus registros, su diario ni cómo se sienten. Eso se queda en su teléfono. Si quieren, pueden enviarte un mensaje desde Tidelight.</p>
               <p class="tl-sub">No tienes que estar disponible a toda hora, y nadie espera que lo estés. Si alguien podría estar en peligro, <a class="tel-link" href="tel:911">llama al 911</a>. Para recibir apoyo, tú o esa persona pueden <a class="tel-link" href="tel:988">llamar al 988 y marcar 2</a>, o <a class="tel-link" href="sms:988">enviar AYUDA al 988</a>, en cualquier momento.</p>
               <ul class="tl-list tl-supporting-list" id="tl-supporting-list" aria-labelledby="tl-supporting-title"></ul>
               <p class="tl-sub" id="tl-supporting-empty">Todavía no hay nadie en tu lista.</p>
@@ -1692,6 +1703,7 @@
               <label class="tl-switch"><span>Mis entradas del diario</span><input type="checkbox" id="tl-summary-journal"></label>
               <label class="tl-switch"><span>Mi plan de seguridad</span><input type="checkbox" id="tl-summary-plan"></label>
             </div>
+            <p class="tl-field"><label for="tl-summary-own">En mis propias palabras, cómo han sido estas semanas (opcional)</label><textarea class="tl-input" id="tl-summary-own" rows="2" maxlength="300" autocomplete="off"></textarea></p>
             <p class="tl-field"><label for="tl-summary-ask">Algo que quiero preguntar o decir (opcional)</label><textarea class="tl-input" id="tl-summary-ask" rows="3" maxlength="300" autocomplete="off"></textarea></p>
           </div>
           <p class="tl-sub" id="tl-summary-empty" hidden>Aún no hay nada elegido. Elige algo arriba, o escribe algo que quieras preguntar o decir.</p>
@@ -2027,6 +2039,7 @@
         <span data-word="summary.title">Un resumen para mi cita</span>
         <span data-word="summary.made">Creado el {date}, con lo que registré en la app Tidelight durante los últimos {days} días.</span>
         <span data-word="summary.note">Estas son mis propias notas. No son un expediente médico ni un diagnóstico.</span>
+        <span data-word="summary.own">En mis propias palabras</span>
         <span data-word="summary.ask">Lo que quiero preguntar o decir</span>
         <span data-word="summary.none">Nada registrado.</span>
         <span data-word="summary.fileName">tidelight-resumen.txt</span>
@@ -2104,6 +2117,9 @@
         <!-- Changed December 8, 2026, after a walkthrough as someone severely depressed; kept unused until the reviewer approves. -->
         <span data-word="retired.nobodySees">Tu registro se guarda en este teléfono. Nadie en Tidelight lo ve, así que no es una forma de pedir ayuda.</span>
         <span data-word="retired.letsGo">Vamos</span>
+        <!-- The My circle card for My growth, renamed December 8, 2026, after a parent took it for their teen's numbers. -->
+        <span data-word="retired.growthTitle">Mi crecimiento</span>
+        <span data-word="retired.growthSub">Con qué frecuencia, nunca qué. Es tuyo para compartir, si quieres</span>
         <span data-word="reflect.title">Reflexiones</span>
         <span data-word="reflect.another">Otra pregunta</span>
         <!-- Reflections: starter ideas under each question, only suggestions. src/ui/reflect.js puts them in. -->
