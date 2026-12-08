@@ -1371,131 +1371,8 @@ html:not(.ci-ready) .ci-erase, html:not(.ci-ready) .ci-kept-reflection-note, htm
   .sp-line { height: 9mm; border-bottom-color: #555; }
 }
 
-/* ==========================================================================
-   Soothing scroll. Asked for by one founder on November 10, 2026; a proposal.
-   Cards, research findings, and the closing banner rise gently into place as
-   they scroll into view, like a page settling. Rules that keep it safe:
-   - Nothing fades. Ink stays at full strength the whole time, so text is never
-     harder to read and no link is ever see-through. The browser tests check this.
-   - Crisis help never moves: the crisis strip, Quick exit, the header, the
-     "Right now" box, the 988 panel, every support-service card, and the Daily
-     check-in are left alone.
-   - People who ask their device for less motion get none of it.
-   - Browsers without scroll-driven animations show the page as it always was.
-   No script: this is CSS only.
-   ========================================================================== */
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .card,
-    .trust,
-    .finding,
-    .closing {
-      animation: settle-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-    @keyframes settle-in {
-      from { transform: translateY(18px) scale(.985); }
-      to { transform: none; }
-    }
-  }
-}
 
 
-/* ==========================================================================
-   Welcome screen (homepage only). Asked for by one founder on November 10, 2026; a proposal.
-   assets/loader.js shows it for about a second and a half on the first page of a visit, never to
-   people who ask for less motion, and never without JavaScript. Any tap or key closes it. It
-   carries 988 and 911 in plain words, since it covers the crisis strip while it shows.
-   Every rule here starts with .tl-loader or html.tl-loading: the phone app uses some of the same
-   tl- class names (tl-status, tl-center, tl-crisis), and an unscoped rule here squashed the app's
-   status lines into a 3 px bar. Found December 7, 2026, in a walkthrough of the app.
-   ========================================================================== */
-.tl-loader { display: none; }
-html.tl-loading .tl-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 24px 16px;
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-  opacity: 1;
-  transition: opacity .45s ease;
-}
-html.tl-loading { overflow: hidden; }
-html.tl-leaving .tl-loader { opacity: 0; }
-html.tl-loading .tl-glow {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: 34rem;
-  height: 34rem;
-  max-width: 140vw;
-  max-height: 140vw;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--amber) 55%, transparent) 0%, transparent 65%);
-  animation: tl-breathe 3.2s ease-in-out infinite;
-}
-.tl-loader .tl-waves {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 34vh;
-  fill: none;
-  stroke-linecap: round;
-}
-html.tl-loading .tl-waves path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tl-draw 1.4s ease-out forwards; }
-html.tl-loading .tl-w1 path { stroke: var(--amber); stroke-width: 2; }
-html.tl-loading .tl-w2 path { stroke: var(--link); stroke-width: 2.5; animation-delay: .15s; }
-html.tl-loading .tl-w3 path { stroke: var(--forest-deep); stroke-width: 3; animation-delay: .3s; }
-html.tl-loading .tl-w1 { animation: tl-drift 6s linear infinite; }
-html.tl-loading .tl-w2 { animation: tl-drift 8s linear infinite reverse; }
-html.tl-loading .tl-w3 { animation: tl-drift 10s linear infinite; }
-.tl-loader .tl-center { position: relative; text-align: center; }
-.tl-loader .tl-mark { width: 4.5rem; height: auto; margin: 0 auto .5rem; display: block; overflow: visible; }
-html.tl-loading .tl-leaf { fill: var(--link); opacity: 0; transform-origin: 30px 42px; animation: tl-leaf .7s ease-out forwards; }
-html.tl-loading .tl-leaf-b { fill: var(--amber); animation-delay: .2s; }
-html.tl-loading .tl-welcome { margin: 0; font-family: var(--sans); color: var(--muted); font-size: 1rem; letter-spacing: .04em;
-  animation: tl-rise .7s ease-out .2s both; }
-html.tl-loading .tl-name { margin: .1em 0 .2em; font-family: var(--serif); font-size: clamp(2.6rem, 11vw, 4rem); line-height: 1.05;
-  color: var(--ink); animation: tl-rise .8s ease-out .35s both; }
-html.tl-loading .tl-tag { margin: 0 0 1.4rem; font-family: var(--sans); color: var(--muted); animation: tl-rise .8s ease-out .5s both; }
-.tl-loader .tl-status { width: 9rem; height: 3px; margin: 0 auto; background: var(--line); overflow: hidden; }
-html.tl-loading .tl-status span { display: block; height: 100%; width: 100%; background: var(--link); transform-origin: left;
-  animation: tl-fill 1.4s ease-in-out forwards; }
-.tl-loader .tl-crisis {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  margin: 0 auto;
-  max-width: 34rem;
-  padding: .7em 1em;
-  text-align: center;
-  font-family: var(--sans);
-  background: var(--forest-deep);
-  color: #fff;
-}
-.tl-loader .tl-crisis a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;
-  display: inline-block; min-height: 44px; line-height: 44px; padding: 0 2px; }
-.tl-loader .tl-crisis a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-@keyframes tl-draw { to { stroke-dashoffset: 0; } }
-@keyframes tl-drift { from { transform: translateX(0); } to { transform: translateX(-400px); } }
-@keyframes tl-breathe { 0%, 100% { opacity: .7; transform: translate(-50%, -50%) scale(.96); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
-@keyframes tl-leaf { from { opacity: 0; transform: scale(.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
-@keyframes tl-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes tl-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { html.tl-loading .tl-loader { display: none; } }
-@media print { .tl-loader { display: none !important; } }
 
 
 /* Two doors on the homepage (proposal, December 7, 2026, not agreed by both founders): the
@@ -1528,3 +1405,66 @@ html.qe-in-strip .crisis-bar { flex-wrap: wrap; }
 @media (min-width: 960px) {
   html:not(.js) .nav-more { display: none; }
 }
+
+/* ==========================================================================
+   Type and motion (a proposal, December 8, 2026, from a design review; see the pull request).
+   One voice for headings, one signature (the tide line), and motion that calms: short, never in the way of
+   help, never on the crisis strip, the call and text links, or Quick exit. With reduced motion, nothing moves.
+   CSS only, apart from assets/loader.js marking the first page of a visit.
+   ========================================================================== */
+/* Signage keeps its bold system type (a founder confirmed signage on December 8, 2026), so headings are
+   unchanged here; only motion and the tide line are added. */
+:root { --tide: var(--link); }
+
+/* The tide line: a short hand-drawn wave under each page's headline and each section's heading. The name is
+   about light on water; this is that line. Decoration only. */
+h1::after,
+main section[id]:not(#support):not(.crisis-panel) > h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: .5rem;
+  margin-top: .45em;
+  background: var(--tide);
+  -webkit-mask: url("tide.svg") left center / 100% 100% no-repeat;
+  mask: url("tide.svg") left center / 100% 100% no-repeat;
+}
+h1::after { width: 5rem; height: .7rem; }
+.hero h1::after { background: var(--amber); }
+
+/* Rows that answer a touch: an edge in the tide color fills in, and, unless motion is reduced, the arrow
+   moves a little and both ease. */
+.card:hover, .card:focus-within { box-shadow: inset 3px 0 0 var(--tide); }
+.card:active { background: var(--sand); }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .card { transition: background-color .15s ease, box-shadow .2s ease; }
+  .card-arrow { transition: transform .2s ease; }
+  .card:hover .card-arrow, .card:focus-within .card-arrow { transform: translateX(4px); }
+  /* No fade between pages: while a browser runs one, a tap on Quick exit lands on the fade instead of the button
+     (found by tools/test_browser.py), and Quick exit must work at every moment. */
+  /* The homepage's arrival, on the first page of a visit only (assets/loader.js): the words are readable at
+     once and simply settle; the tide line draws in under the headline. */
+  /* Only the words move; the Call, Text and Chat buttons are there at full strength from the first moment. */
+  html.tl-arrive .hero-content > :is(.eyebrow, h1, .hero-lead) { animation: tl-settle-up .6s cubic-bezier(.2, .7, .2, 1) both; }
+  html.tl-arrive .hero-content > h1 { animation-delay: .06s; }
+  html.tl-arrive .hero-content > .hero-lead { animation-delay: .12s; }
+  html.tl-arrive .hero h1::after { animation: tl-draw-line 1.1s .35s cubic-bezier(.4, 0, .2, 1) both; }
+  @keyframes tl-settle-up { from { opacity: .4; transform: translateY(10px); } }
+
+  /* Each section's tide line draws itself once, as it comes into view. */
+  @supports (animation-timeline: view()) {
+    main section[id]:not(#support):not(.crisis-panel) > h2::after {
+      animation: tl-draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
+  @keyframes tl-draw-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+  /* A fold's + turns as it opens. The fold itself opens at once: an eased height left its links
+     on top of the next ones while it moved, and Quick exit over the last of them. */
+  .source-toggle summary::after, .more > summary::after, .feeling > summary::after { transition: transform .25s ease; }
+  .source-toggle[open] summary::after, .more[open] > summary::after, .feeling[open] > summary::after { transform: rotate(180deg); }
+}
+@media print { h1::after, main section > h2::after { display: none; } }

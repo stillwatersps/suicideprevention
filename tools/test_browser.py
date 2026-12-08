@@ -2071,49 +2071,41 @@ def test_reducedmotion(browser, site, pages, report):
 
 
 def test_welcome(browser, site, pages, report):
-    """The homepage's welcome screen: it shows on the first page of a visit, carries working 988 and
-    911 links, gets out of the way on its own or on a tap, and never shows with reduced motion."""
+    """The homepage's arrival (December 8, 2026; it replaced the welcome screen). Nothing covers the page: the
+    crisis strip and the headline are there and can be tapped from the first moment. On the first page of a visit
+    the headline area plays one short arrival; it doesn't play again on the next page, and never with reduced
+    motion."""
     for page in [p for p in pages if p in ("index.html", "es/index.html")]:
         tab = new_tab(browser, 390, 844, True, welcome=True)
         tab.goto(site.url(page))
         state = tab.js("""(function () {
-            var l = document.getElementById('tl-loader');
-            if (!l) return null;
-            var links = Array.prototype.map.call(l.querySelectorAll('.tl-crisis a'), function (a) { return a.getAttribute('href'); });
-            var c = l.querySelector('.tl-crisis a'), r = c && c.getBoundingClientRect();
-            var hit = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
-            return {shown: getComputedStyle(l).display !== 'none', links: links, onTop: !!hit && (hit === c || c.contains(hit))};
+            var c = document.querySelector('.crisis-bar a[href="tel:988"]'), r = c.getBoundingClientRect();
+            var hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            var h = document.querySelector('.hero h1'), hr = h.getBoundingClientRect();
+            return {overlay: !!document.getElementById('tl-loader'), stripOnTop: !!hit && (hit === c || c.contains(hit)),
+                    headline: hr.height > 0 && hr.top < innerHeight, arrive: document.documentElement.classList.contains('tl-arrive')};
         })()""")
-        if not state:
-            report.fail("welcome", page, "the page has no welcome screen")
-            tab.close()
-            continue
         problems = []
-        if not state["shown"]:
-            problems.append("it doesn't show on the first page of a visit")
-        if sorted(state["links"]) != ["sms:988", "tel:911", "tel:988"]:
-            problems.append(f"its crisis links are {state['links']}, not call 988, text 988, and call 911")
-        if state["shown"] and not state["onTop"]:
-            problems.append("its 988 link can't be tapped")
-        tab.browser.pump(2.9)
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("it is still on screen after 2.9 seconds")
+        if state["overlay"]:
+            problems.append("the page still has a welcome screen covering it")
+        if not state["stripOnTop"]:
+            problems.append("something covers the crisis strip's Call 988 when the page opens")
+        if not state["headline"]:
+            problems.append("the headline isn't on the first screen when the page opens")
+        if not state["arrive"]:
+            problems.append("the arrival doesn't play on the first page of a visit")
+        tab.browser.pump(2.6)
+        if tab.js("document.documentElement.classList.contains('tl-arrive')"):
+            problems.append("the arrival is still marked after 2.6 seconds")
         tab.goto(site.url(page))
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("it shows again on the next page of the same visit")
-        tab.close()
-        tab = new_tab(browser, 390, 844, True, welcome=True)
-        tab.goto(site.url(page))
-        tab.js("document.getElementById('tl-loader').click()")
-        tab.browser.pump(0.6)
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("a tap doesn't close it")
+        if tab.js("document.documentElement.classList.contains('tl-arrive')"):
+            problems.append("it plays again on the next page of the same visit")
         tab.close()
         tab = new_tab(browser, 390, 844, True, welcome=True)
         tab.media(reduced=True)
         tab.goto(site.url(page))
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("it shows with reduced motion on")
+        if tab.js("document.documentElement.classList.contains('tl-arrive')"):
+            problems.append("it plays with reduced motion on")
         tab.close()
         for problem in problems:
             report.fail("welcome", page, problem)
