@@ -969,6 +969,12 @@
   "1 thing added to my Hope box": "1 cosa agregada a mi Caja de esperanza",
   "1 reflection kept": "1 reflexión guardada",
   "1 journal entry": "1 entrada del diario",
-  "good things noted on 1 day": "cosas buenas anotadas en 1 día"
+  "good things noted on 1 day": "cosas buenas anotadas en 1 día",
+  "Hi. I'm glad you're here.": "Hola. Me alegra que estés aquí.",
+  "Hi, {name}. I'm glad you're here.": "Hola, {name}. Me alegra que estés aquí.",
+  "This stays private on this phone. If you'd like someone to know how you're doing, you could tell a person you trust.": "Esto queda en privado en este teléfono. Si quieres que alguien sepa cómo estás, puedes contárselo a una persona de confianza.",
+  "Tell someone I trust": "Contárselo a alguien de confianza",
+  "Continue": "Continuar",
+  "A different question": "Otra pregunta"
  }
 }

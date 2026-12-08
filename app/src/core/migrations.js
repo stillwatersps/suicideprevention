@@ -18,6 +18,7 @@ export function defaultSettings() {
     reminderWords: '', // the person's own words for a reminder; empty means the app's usual words
     customTimes: null, // null: spread evenly between wake and sleep
     streaksOn: CONFIG.streak.enabledDefault,
+    streaksChosen: false, // true once the person turns streaks on or off themself; the door no longer changes it
     haptics: true,
     reduceMotion: false,
     appLock: false, // ask the phone to confirm who it is before showing anything saved

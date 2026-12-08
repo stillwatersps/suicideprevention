@@ -6,6 +6,7 @@ import { t } from './words.js';
 import { state, save, onChange } from './state.js';
 import { el, icon, choiceGroup } from './components.js';
 import { cleanDoor, toolsForDoor } from '../logic/door.js';
+import { CONFIG } from '../core/config.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
 let shellRef = null;
@@ -17,6 +18,10 @@ export const chosenDoor = () => cleanDoor(state.profile && state.profile.door);
 // Keeps a door, or clears it with null. Used by the welcome page and by Settings.
 export async function keepDoor(door) {
   await save('profile', { door: cleanDoor(door) });
+  // For someone who chose "I'm struggling right now", a streak and its zero can read as failing (a walkthrough as
+  // someone severely depressed, December 8, 2026), so streaks start off for them. The other door, or no door, starts
+  // with the usual setting. Once the person turns streaks on or off in Settings, their choice is kept.
+  if (!state.settings.streaksChosen) await save('settings', { streaksOn: cleanDoor(door) === 'now' ? false : CONFIG.streak.enabledDefault });
 }
 
 function openDoorTool(tool) {

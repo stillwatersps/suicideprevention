@@ -303,7 +303,8 @@
               <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="tel:911">In immediate danger, call 911</a></li>
             </ul>
             <p class="tl-sub">The 988 Suicide &amp; Crisis Lifeline is free, confidential, and available any time. It is a separate service from Tidelight.</p>
-            <p class="tl-sub">Your check-in is saved on this phone. Nobody at Tidelight sees it, so it isn't a way to ask for help.</p>
+            <p class="tl-sub">This stays private on this phone. If you'd like someone to know how you're doing, you could tell a person you trust.</p>
+            <p class="tl-row tl-row-center tl-tell-someone"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="reach" data-tl-over>Tell someone I trust</button></p>
             <div class="tl-row tl-row-center">
               <a class="tl-btn tl-btn-secondary" href="#support">More ways to get support</a>
               <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="plan" data-tl-over data-plan-open hidden>Open my safety plan</button>
@@ -366,7 +367,7 @@
               <p class="tl-say-aside tl-ob-what">I'm an app, not a person or a crisis service. Nothing here is required: choose one, or neither. Your answer stays on this phone, and you can change it any time.</p>
               <p class="tl-status" id="tl-ob-door-now" role="status" hidden>Help is at the top of every screen, any time. <a href="#support">Get help now</a></p>
             </div>
-            <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Let's go</button>
+            <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Continue</button>
             <p class="tl-eyebrow">Tidelight</p>
             <p class="tl-display tl-ob-tagline">Find your calm, anywhere.</p>
           </div>
@@ -1859,6 +1860,8 @@
         <span data-word="greet.evening">Good evening</span>
         <span data-word="greet.night">Good night</span>
         <span data-word="greet.late">Hi there</span>
+        <span data-word="greet.gentle">Hi. I'm glad you're here.</span>
+        <span data-word="greet.gentleName">Hi, {name}. I'm glad you're here.</span>
         <span data-word="greet.withName">{greeting}, {name}</span>
         <span data-word="more.summary">How this works</span>
         <span data-word="home.nextAt">At {time}</span>
@@ -2099,6 +2102,11 @@
         <!-- The two reviewed words stay here, unused, until the reviewer approves the new name and the word lock is rewritten. -->
         <span data-word="retired.rediscover">Rediscover</span>
         <span data-word="retired.findWayBack">Find your way back</span>
+        <!-- Changed December 8, 2026, after a walkthrough as someone severely depressed; kept unused until the reviewer approves. -->
+        <span data-word="retired.nobodySees">Your check-in is saved on this phone. Nobody at Tidelight sees it, so it isn't a way to ask for help.</span>
+        <span data-word="retired.letsGo">Let's go</span>
+        <span data-word="reflect.title">Reflections</span>
+        <span data-word="reflect.another">A different question</span>
         <!-- Reflections: starter ideas under each question, only suggestions. src/ui/reflect.js puts them in. -->
         <span data-word="reflect.ideas">Ideas to start, if you like:</span>
         <span data-word="reflect.light">Only if you'd like. A few words is plenty, and you can skip any question.</span>

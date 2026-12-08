@@ -2,7 +2,7 @@
 // meditation each have their own slot and their own file.
 import { effectiveTimes, nextCheckInTime } from '../logic/spread.js';
 import { t, clockText } from './words.js';
-import { state } from './state.js';
+import { state, isQuiet } from './state.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
 
@@ -17,9 +17,13 @@ export function greetingKey(hour) {
 export function renderHome(ctx) {
   const line = $('.tl-greeting');
   if (!line) return;
-  const hello = t(greetingKey(new Date().getHours()));
   const name = (state.profile.name || '').trim();
-  line.textContent = name ? t('greet.withName', { greeting: hello, name }) : hello;
+  // After a very low check-in today (a quiet day), no "Good morning": a plain hello that doesn't ask anything of them.
+  if (isQuiet()) line.textContent = name ? t('greet.gentleName', { name }) : t('greet.gentle');
+  else {
+    const hello = t(greetingKey(new Date().getHours()));
+    line.textContent = name ? t('greet.withName', { greeting: hello, name }) : hello;
+  }
 
   // The line under the greeting is the Daily check-in's own headline, already on this page.
   const lineBox = $('#tl-home-line');

@@ -49,14 +49,17 @@ for (const lang of ['en', 'es']) {
   await openPanel(page, 'ci-rediscover');
   const chips = await page.locator('#ci-rediscover .tl-reflect-chip').count();
   check(chips === 18, `each of the six questions has three starter ideas (${chips})`);
+  check(/Reflections|Reflexiones/.test(await page.textContent('#ci-rediscover-title')), 'the section is called Reflections, as on its card');
   check(await page.isVisible('#ci-rediscover .tl-reflect-light'), 'and a line saying it is only if they would like');
-  const first = page.locator('#ci-rediscover .ci-card').first();
+  const first = page.locator('#ci-rediscover .ci-card:not([hidden])').first();
+  check((await page.locator('#ci-rediscover .ci-card:not([hidden])').count()) === 1 && (await first.getAttribute('data-reflection')) === 'try', 'one question at a time, the gentlest first');
   await first.locator('.tl-reflect-chip').first().click();
   const started = await first.locator('textarea').inputValue();
   check(started.length > 3 && !started.includes('…') && started.endsWith(' ') && (await page.evaluate(() => document.activeElement.tagName)) === 'TEXTAREA', `a starter puts its first words in the box, ready to finish: "${started}"`);
   await first.locator('textarea').fill(started + 'the sea.');
   await first.locator('.ci-keep-reflection').click();
-  await page.locator('#ci-rediscover .ci-card').nth(1).locator('.ci-keep-reflection').click(); // empty: not counted
+  await page.click('#ci-rediscover .tl-reflect-next');
+  await page.locator('#ci-rediscover .ci-card:not([hidden]) .ci-keep-reflection').click(); // the next question, empty: not counted
   // The Hope box: one thing added.
   await openPanel(page, 'app-hope');
   await page.fill('#app-hope-text', 'Words kept private'); await page.click('.app-hope-add');

@@ -248,3 +248,8 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
   sees first and sends from Messages. A small per-day tally counts Hope box additions and kept reflections, never words.
 - Reflections are easier to find (the Check-in tab's card says Reflections) and each question has three starter ideas.
 - A walkthrough as someone severely depressed and sensitive: `notes/worklogs/2026-12-08-claude-growth-reflections.md`.
+- After a walkthrough as someone severely depressed: "Hi. I'm glad you're here." after a very low check-in; streaks off by
+  default for "I'm struggling right now"; the date of birth asks "When were you born?"; after "Very low", "This stays
+  private on this phone…" with "Tell someone I trust"; the Hope box asks what brings a little comfort, nothing chosen
+  first; reflections one at a time, gentlest first; "Continue" for "Let's go". Each chosen from five versions.
+- The app's words move to `assets/words-<lang>.js`, so the check-in pages stay under 300 KB.

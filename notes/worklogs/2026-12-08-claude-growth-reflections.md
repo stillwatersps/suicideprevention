@@ -73,3 +73,33 @@ screen reader. Ordered by how much it could hurt:
   out; the message has counts and no notes, moods or words; unticking a kind; one tap opens Messages to the circle;
   Delete everything clears the tally; with nobody in the circle the button waits.
 - Desktop Chromium only; not a phone.
+
+## Fixes for what might hurt Riley (same day, at the founder's request)
+
+**Built as suggested:** after a very low check-in that day, Home says "Hi. I'm glad you're here." (or "Hi, {name}…")
+instead of "Good morning"; and choosing "I'm struggling right now" turns streaks off, so no streak card or zero shows,
+unless the person turns streaks on or off themselves in Settings, which is then kept (`streaksChosen`).
+
+**Five possible fixes for each of the other five issues, each shown to Riley on the real screen** (screenshots and
+the words measured: length, demanding words, isolating words, whether the honest facts and crisis links survive), then
+judged through Riley's sensitivities. The winners, now built:
+
+| Issue | Versions tried | Chosen, and why |
+| --- | --- | --- |
+| Date of birth opened with "Please enter your real date of birth. It matters." | A plain why; B Tidelight asks; C "One question, and then we can start"; D why ages differ; E short with a way out | **B: "When were you born?" / "It helps me show ideas that fit your age. Only your age group is kept."** No command, short, adds reassurance. C was close; D was long and clinical; E repeated the 988 line already below |
+| After "Very low": "Nobody at Tidelight sees it, so it isn't a way to ask for help." | A private, reach out; B private plus a button; C only you can see it; D no one is notified; E just for you | **B: "This stays private on this phone. If you'd like someone to know how you're doing, you could tell a person you trust." with "Tell someone I trust"**. Still honest that nothing is sent, and gives a next step. C and E dropped that it is kept on the phone; D felt isolating |
+| Hope box: "why you keep going", "A reason I keep going" chosen | A nothing chosen; B comfort line, nothing chosen; C calming kind first and chosen; D "something that helps" first; E comfort line and a softer safety line | **B: "What's something that brings you a little comfort? You can keep it here.", nothing chosen.** E also removed "suicide" from the safety line; saying it plainly is safer, and that is the reviewer's call |
+| Reflections: six at once, some heavy, old name inside | A gentlest first; B one at a time; C one at a time, gentlest first, same name; D "pick any that feels okay"; E heavy ones folded | **C: one question at a time with "A different question", starting with "What's something you've always wanted to try?", the heavier ones last, and the heading "Reflections"** |
+| "Let's go" | A "Continue"; B "Start slowly"; C "When you're ready"; D "Next"; E "Okay" | **A: "Continue"**. Neutral, no pep. "When you're ready" is unclear as a button; "Okay" is passive |
+
+Reviewed words replaced here ("Before you start: your date of birth", "Please enter your real date of birth. It
+matters.", "Nobody at Tidelight sees it…", "Let's go") stay in their files, never shown, until the reviewer approves.
+The doors repeating on Home after a very low check-in is left as it is: the doors are the first thing on Home by a
+founder's choice, and the gentle greeting now sits above them.
+
+Riley's second walkthrough had all of them in place, with no script errors. Desktop Chromium; not a real person or a
+phone. Judging which version "works best" was done by an AI assistant playing Riley, not by people with depression:
+[[USER-TEST]] is still the plan for real people, after the reviewer approves it.
+
+**Also in this commit:** the app's own words (about 32 KB) moved from the check-in pages into `assets/words-<lang>.js`,
+put back into the page as the app starts, so the Spanish page went from 317 KB to 287 KB, under its 300 KB limit.

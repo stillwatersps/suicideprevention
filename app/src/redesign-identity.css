@@ -713,3 +713,5 @@ html.tl .tl-reflect-label { margin: 0; font-size: var(--text-caption); color: va
 html.tl .tl-reflect-row { flex-wrap: wrap; gap: var(--space-8); margin: 0; }
 html.tl .tl-reflect-chip { min-height: var(--tap); text-align: start; }
 html.tl .tl-growth-row.is-quiet .tl-growth-now { font-weight: var(--wt-regular); color: var(--ink-soft); }
+/* After a very low check-in: one way to tell someone, unless "Message someone I trust" is already there. */
+html.tl #tl-flow-support:has([data-reach-open]:not([hidden])) .tl-tell-someone { display: none; }

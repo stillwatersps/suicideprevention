@@ -224,6 +224,26 @@ export function exitToDoors(html, lang, up) {
     `<a class="quick-exit" href="${doors}" data-exit-doors aria-label="${exitLabel(lang)}">`, 'exit to the doors');
 }
 const appPages = PAGES.map((page) => join(www, page.file));
+// The app's own words (the hidden .tl-words table, about 32 KB) move to a file of their own, assets/words-<lang>.js, as
+// plain data, so the page stays under its 300 KB limit (test/budget-test.mjs). src/ui/words.js puts them back in the
+// page as it starts, element by element, so everything that reads them finds them where it always did.
+export function wordsToFile(html, lang, up) {
+  const start = html.indexOf('<div class="tl-words" hidden');
+  if (start === -1) throw new Error('build-redesign: no word table to move');
+  const open = html.indexOf('>', start) + 1;
+  const end = html.indexOf('</div>', open);
+  const inner = html.slice(open, end);
+  const list = [];
+  const span = /<span data-word="([^"]+)"(?: data-style="([^"]+)")?>([^<]*)<\/span>/g;
+  let m;
+  while ((m = span.exec(inner))) list.push(m[2] ? [m[1], m[3], m[2]] : [m[1], m[3]]);
+  const rest = inner.replace(span, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+  if (rest) throw new Error('build-redesign: the word table holds something other than words: ' + rest.slice(0, 80));
+  writeFileSync(join(www, 'assets', 'words-' + lang + '.js'), '// The app\'s words in ' + lang + ', from src/text/redesign.' + lang + '.html. Made by tools/build-redesign.mjs; do not edit.\nwindow.__tlWords = ' + JSON.stringify(list) + ';\n');
+  let out = html.slice(0, open) + html.slice(end);
+  out = once(out, '<script src="' + up + 'assets/check-in.js" defer></script>', '<script src="' + up + 'assets/words-' + lang + '.js" defer></script>\n<script src="' + up + 'assets/check-in.js" defer></script>', 'words script in ' + lang);
+  return out;
+}
 // On the app's own page, the link to the other language moves from above the page into the app bar,
 // beside the menu, so the page starts with what Tidelight says. Its words and address stay the same.
 export function languageInBar(html) {
@@ -254,7 +274,7 @@ for (const page of everyPage(www, 0)) {
   // page (a founder, December 8, 2026). The About page already says all of it: that Tidelight is not a crisis
   // service, what the web host logs, and the review status. The public website keeps its footer.
   html = html.replace(/\n *<footer class="site-footer"[\s\S]*?<\/footer>\n/, '\n');
-  if (appPages.includes(page.path)) html = languageInBar(unindent(html));
+  if (appPages.includes(page.path)) html = wordsToFile(languageInBar(unindent(html)), page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en', page.up);
   writeFileSync(page.path, html);
 }
 mkdirSync(join(www, 'assets'), { recursive: true });
