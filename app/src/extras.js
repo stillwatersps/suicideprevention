@@ -15,7 +15,7 @@ const CIRCLE_KEY = 'tidelight.circle.v1';
 const PLACES_KEY = 'tidelight.places.v1'; // read only, to offer the same people
 const MAX_CIRCLE = 5;
 const MAX_LOG = 30;
-const PHOTO_EDGE = 1280;
+const PHOTO_EDGE = 1080; // the longest edge of the copy kept; a phone screen shows it full width
 const DB_NAME = 'tidelight-hope';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
@@ -74,7 +74,7 @@ async function smallCopy(file) {
   canvas.width = size.width;
   canvas.height = size.height;
   canvas.getContext('2d').drawImage(bitmap, 0, 0, size.width, size.height);
-  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('no image'))), 'image/jpeg', 0.82));
+  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('no image'))), 'image/jpeg', 0.8));
 }
 
 function start() {

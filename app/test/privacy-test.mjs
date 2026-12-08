@@ -3,7 +3,7 @@
 // licenses screen, and the app lock. Everything a phone does is a stand-in here (the phone's
 // own check of who is holding it most of all): this is not a phone test. No test may contact a
 // crisis service; crisis links are only checked for being on screen.
-import { tab, openPanel, openSettings, safetyFrame, serve, counter, pagePath, noSideways, SEEDED } from './helpers.mjs';
+import { tab, openPanel, openSettings, safetyFrame, serve, counter, pagePath, noSideways, SEEDED, readStored } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -26,7 +26,7 @@ async function newPage(browser, lang, { seed = true, hooks = {}, storage = {} } 
   await page.waitForSelector('html.app-ready');
   return { context, page, errors, outside };
 }
-const stored = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), key);
+const stored = (page, key) => readStored(page, key);
 const name = (lang) => (lang === 'es' ? 'Spanish' : 'English');
 // The app going to the background and coming back, the way the page hears of it. `asPhone` is
 // what the phone does meanwhile: it forgets that it had confirmed the person.

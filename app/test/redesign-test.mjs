@@ -1,7 +1,7 @@
 // Tests the redesigned app (tabs, onboarding, check-in, streaks, meditation) in desktop Chromium,
 // after `node tools/build.mjs`. Everything a phone does is a stand-in here: this is not a phone
 // test. No test may contact a crisis service; links are only checked for being on screen.
-import { tab, openPanel, openSettings, startDaily, safetyFrame, serve, counter, birthDateYearsAgo, pagePath, noSideways, skipOnboarding, SEEDED } from './helpers.mjs';
+import { tab, openPanel, openSettings, startDaily, safetyFrame, serve, counter, birthDateYearsAgo, pagePath, noSideways, skipOnboarding, SEEDED, readStored } from './helpers.mjs';
 
 import { isoWeek } from '../src/logic/streaks.js';
 import { openBrowser } from './quiet.mjs';
@@ -37,7 +37,7 @@ async function newPage(browser, lang, { seed = true, hooks = {}, storage = {}, .
   await page.waitForSelector('html.app-ready');
   return { context, page, errors, outside };
 }
-const stored = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), key);
+const stored = (page, key) => readStored(page, key);
 const DISCREET = /suicid|crisis|mood|feeling|sad|988|ánimo|sentir/i;
 
 async function shellTests(browser, lang) {

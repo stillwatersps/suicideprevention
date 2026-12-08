@@ -3,7 +3,7 @@
 // blank. Either puts it away for today. A check-in added for yesterday is kept on yesterday.
 //   node test/welcome-back-test.mjs      (after a build; part of `npm test`)
 // Desktop Chromium at phone size, with stand-ins for the phone. Not a phone.
-import { serve, SEEDED, counter } from './helpers.mjs';
+import { serve, SEEDED, counter, readStored } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -75,7 +75,7 @@ for (const lang of ['en', 'es']) {
     await page.click('#tl-flow-faces [data-value="3"]');
     await page.click('#tl-flow-done');
     await page.waitForTimeout(500);
-    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('tidelight.log.v1') || '[]'));
+    const kept = (await readStored(page, 'tidelight.log.v1')) || [];
     const yesterday = dayKey(daysAgo(1));
     const last = kept.filter((item) => item.late);
     check(last.length === 1 && dayKey(new Date(last[0].t)) === yesterday, `${lang}: it is kept on yesterday's date (${last.length ? dayKey(new Date(last[0].t)) : 'nothing kept'})`);

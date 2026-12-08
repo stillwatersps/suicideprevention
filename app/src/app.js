@@ -630,6 +630,7 @@ function start() {
   (async () => {
     panel.classList.add('ci-off');
     try { await store.migrate(); } catch (e) { /* storage blocked: start with defaults */ }
+    try { await store.compact(); } catch (e) { /* left as it is; read the same either way */ }
     try { log = JSON.parse((await load(LOG_KEY)) || '[]'); } catch (e) { log = []; }
     // Whatever was stored, the log is a list of check-ins, each with a time that can be read. A
     // damaged entry is left out here, once, so nothing later has to guard against it: one bad

@@ -227,3 +227,8 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
   Motion. A six-persona walkthrough of setup found five problems, all fixed (see the handoff).
 - The Friends tab is "My circle" ("Mi círculo"), everywhere it is named, at one founder's request: "Friends" sounded
   like followers. The reviewed word "Friends" stays in the word file, unused, until the reviewer approves.
+
+## Lean storage (December 8, 2026)
+- Check-ins, the calendar and the Daily check-in's times are kept in a compact form on the phone: a heavy year takes 143 KB
+  instead of 383 KB. Every screen and backup sees the ordinary form, and nothing a person wrote is changed. Hope box photos
+  are kept at 1080 pixels. See `notes/worklogs/2026-12-08-claude-lean-storage.md`.
