@@ -809,3 +809,18 @@ the Lock Screen shows "Tidelight", "Breathing", and the time left while a breath
 widget has a button that runs a breathing minute on the widget itself. The founders' rule is that anything
 outside the app is discreet. Whether these are within it is for the founders to decide. Until then this stays
 a draft on its branch.
+
+## December 8, 2026: in the app, Exit goes straight to the two doors (one founder's choice, not agreed)
+
+Asked by one founder, on `app/circle-log` (pull request 36), not merged. In the app, Exit no longer swaps Tidelight
+for weather.gov: it goes straight back to the two doors at the top of Home. Claude explained first that Exit
+exists so someone watching sees nothing about suicide, and that this change means a watcher would still see
+Tidelight. The founder chose it over two alternatives: keeping the weather.gov swap and opening on the doors when
+the person comes back, or keeping Exit and adding a separate "Start over" button. **The other founder and the
+reviewer haven't agreed.** The public website's Quick exit still goes to weather.gov. Inside the app, the About and
+For Teens pages and the check-in's privacy note now say what Exit does there, and that it doesn't hide Tidelight. A question for the reviewer: should the app
+keep any one-tap way to hide itself, and if so, where?
+
+Also proposed the same day, at the same founder's request: the doors are the first thing on the welcome page and on
+Home, with gentler, voluntary wording; a welcome back on Home after a day with no check-in, with "Add yesterday" or
+"Leave it blank"; and reminders that thin out while the app goes unopened. See `app/CHANGELOG.md`.

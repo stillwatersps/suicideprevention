@@ -443,3 +443,20 @@ html.tl .tl-card-why { margin-top: var(--space-4); }
    about 330 points tall, darkest in dark mode (a founder, on a phone, December 7, 2026), and the row for Back and
    Skip, both hidden on that page, left 44 more. Other pages keep the row, so Back and Skip don't jump. */
 html.tl #tl-onboarding:has(.tl-ob-page[data-ob="welcome"]:not([hidden])) .tl-ob-top { display: none; }
+
+/* The two doors, on the welcome page and at the top of Home: the first things a person sees, as large,
+   calm cards rather than small choices (a founder, December 8, 2026). Each is at least two touch targets
+   tall, with its title in the heading size and its line in body text, so neither needs a second look. */
+html.tl .tl-doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
+html.tl .tl-door { display: grid; gap: var(--space-8); align-content: center; justify-items: start; min-height: calc(var(--row) * 2); padding: var(--space-20); text-align: start; border-radius: var(--radius-lg); }
+html.tl .tl-door .tl-choice-title { font-family: var(--font-display); font-size: var(--text-heading); line-height: var(--lh-heading); font-weight: var(--wt-heading); }
+html.tl .tl-door .tl-choice-sub { font-size: var(--text-body); line-height: var(--lh-body); color: var(--ink); }
+html.tl .tl-doors-ask { margin: 0; }
+html.tl .tl-ob-door { display: grid; gap: var(--space-16); }
+html.tl .tl-ob-tagline { margin: 0; font-size: var(--text-title); line-height: var(--lh-title); }
+html.tl .tl-home-doors { display: grid; gap: var(--space-12); margin-block: var(--space-16); }
+html.tl .tl-home-doors .tl-label:focus { outline: none; }
+html.tl .tl-home-doors .tl-label:focus-visible { outline: var(--focus-ring) solid var(--focus); outline-offset: var(--focus-offset); }
+/* Home's greeting stays, smaller and shorter, so the doors sit near the top of the screen. */
+html.tl #tl-home .tl-hero { min-height: 0; padding-bottom: var(--space-56); }
+html.tl #tl-home .tl-greeting { font-size: var(--text-title); line-height: var(--lh-title); }

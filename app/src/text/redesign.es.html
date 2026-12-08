@@ -31,11 +31,26 @@
             <h2 class="tl-display tl-greeting" id="tl-home-title">Hola</h2>
             <p class="tl-hero-line" id="tl-home-line"></p>
           </div>
+          <!-- The two doors, first on Home and where Exit brings a person back to. Both are always
+               here, and choosing one only changes which tools come first below. -->
+          <div class="tl-home-doors" id="tl-home-doors-box">
+            <h3 class="tl-label" id="tl-home-doors-title" tabindex="-1">¿Por dónde te gustaría empezar?</h3>
+            <div class="tl-doors" id="tl-home-doors" role="group" aria-labelledby="tl-home-doors-title">
+              <button type="button" class="tl-choice tl-door" data-value="now" aria-pressed="false"><span class="tl-choice-title">Lo estoy pasando mal ahora mismo</span><span class="tl-choice-sub">Podemos hacer un plan con personas de tu confianza, a tu ritmo.</span></button>
+              <button type="button" class="tl-choice tl-door" data-value="learn" aria-pressed="false"><span class="tl-choice-title">Quiero aprender o ayudar a alguien</span><span class="tl-choice-sub">Conoce las señales y las maneras de ayudar, cuando quieras.</span></button>
+            </div>
+          </div>
           <div class="tl-card tl-step-card tl-door-card" id="tl-home-door" hidden>
             <span class="tl-card-icon" data-tl-icon="path"></span>
             <span class="tl-card-text"><span class="tl-eyebrow" id="tl-home-door-title"></span></span>
             <span class="tl-row tl-toolkit-row" id="tl-home-door-list" role="group" aria-labelledby="tl-home-door-title"></span>
           </div>
+          <!-- After a day with no check-in: a welcome back, never a reminder of what was missed. -->
+          <section class="tl-card tl-welcome-back" id="tl-home-back" aria-labelledby="tl-home-back-title" hidden>
+            <h3 class="tl-card-title" id="tl-home-back-title">Qué bueno verte.</h3>
+            <p class="tl-sub">Ayer no tiene registro. Puedes agregarlo ahora o dejar el día en blanco. Las dos opciones están bien.</p>
+            <p class="tl-row tl-welcome-back-buttons"><button type="button" class="tl-btn tl-btn-secondary" id="tl-home-back-add">Agregar el de ayer</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-back-blank">Dejarlo en blanco</button></p>
+          </section>
           <button type="button" class="tl-card tl-card-action" id="tl-home-next" data-tl-push="flow" aria-label="Empezar un registro">
             <span class="tl-card-icon" data-tl-icon="heart"></span>
             <span class="tl-card-text"><span class="tl-card-title">Próximo registro</span> <span class="tl-card-sub" id="tl-home-next-when">Cuando quieras</span></span>
@@ -237,6 +252,7 @@
         <section class="tl-screen tl-center" id="tl-flow" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-flow-prompt" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
+          <p class="tl-eyebrow" id="tl-flow-for" hidden>Para ayer</p>
           <div class="tl-horizon tl-horizon-progress" id="tl-flow-horizon" aria-hidden="true"></div>
           <div class="tl-flow-step" data-flow="breath" hidden>
             <div class="tl-breath" aria-hidden="true"><span class="tl-breath-dot"></span></div>
@@ -329,17 +345,18 @@
           <p class="visually-hidden" id="tl-ob-step" role="status"></p>
 
           <div class="tl-ob-page" data-ob="welcome">
-            <p class="tl-eyebrow">Tidelight</p>
-            <h2 class="tl-display">Encuentra tu calma, donde estés.</h2>
+            <!-- The two doors come first, before anything else on the page. Both are optional. -->
             <div class="tl-ob-door">
-              <p class="tl-sub" id="tl-ob-door-title">¿Qué te trae por aquí? Elige una si quieres. Inicio mostrará primero esas herramientas.</p>
-              <div class="tl-stack" id="tl-ob-door" role="group" aria-labelledby="tl-ob-door-title">
-                <button type="button" class="tl-choice" data-value="now" aria-pressed="false"><span class="tl-choice-title">Lo estoy pasando mal ahora mismo</span><span class="tl-choice-sub">Primero, tu plan y tus personas</span></button>
-                <button type="button" class="tl-choice" data-value="learn" aria-pressed="false"><span class="tl-choice-title">Quiero aprender o ayudar a alguien</span><span class="tl-choice-sub">Primero, maneras de entender y ayudar</span></button>
+              <h2 class="tl-title tl-doors-ask" id="tl-ob-door-title">¿Por dónde te gustaría empezar?</h2>
+              <div class="tl-doors" id="tl-ob-door" role="group" aria-labelledby="tl-ob-door-title">
+                <button type="button" class="tl-choice tl-door" data-value="now" aria-pressed="false"><span class="tl-choice-title">Lo estoy pasando mal ahora mismo</span><span class="tl-choice-sub">Podemos hacer un plan con personas de tu confianza, a tu ritmo.</span></button>
+                <button type="button" class="tl-choice tl-door" data-value="learn" aria-pressed="false"><span class="tl-choice-title">Quiero aprender o ayudar a alguien</span><span class="tl-choice-sub">Conoce las señales y las maneras de ayudar, cuando quieras.</span></button>
               </div>
-              <p class="tl-sub">Tu respuesta se queda en este teléfono. Puedes cambiarla en Ajustes.</p>
+              <p class="tl-sub">Nada de esto es obligatorio. Elige una, o ninguna. Tu respuesta se queda en este teléfono y puedes cambiarla cuando quieras.</p>
               <p class="tl-status" id="tl-ob-door-now" role="status" hidden>La ayuda está arriba en cada pantalla, a cualquier hora. <a href="#support">Obtén ayuda ahora</a></p>
             </div>
+            <p class="tl-eyebrow">Tidelight</p>
+            <p class="tl-display tl-ob-tagline">Encuentra tu calma, donde estés.</p>
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Vamos</button>
           </div>
 
@@ -1737,6 +1754,8 @@
         <span data-word="rem.title">Tidelight</span>
         <span data-word="rem.body" data-style="calm">Un momento para registrarte, si quieres.</span>
         <span data-word="rem.body" data-style="straightforward">Hora de tu registro.</span>
+        <span data-word="checkin.promptYesterday">Mirando atrás, ¿cómo fue ayer?</span>
+        <span data-word="rem.away">No hace falta ponerte al día. Tidelight está aquí cuando quieras.</span>
         <span data-word="ob.step">Paso {step} de {total}</span>
         <span data-word="ob.locationGranted">La ubicación está activada.</span>
         <span data-word="ob.locationDenied">La ubicación está desactivada. Puedes activarla después en los Ajustes del teléfono.</span>

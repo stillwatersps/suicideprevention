@@ -5,7 +5,7 @@ import { CONFIG } from '../core/config.js';
 import { spreadTimes } from '../logic/spread.js';
 import { profileFor } from '../logic/style-profile.js';
 import { t, clockText } from './words.js';
-import { state, save, applyStyle } from './state.js';
+import { state, save, applyStyle, todayKey } from './state.js';
 import { stepper, choiceGroup, el, toTop } from './components.js';
 import { haptic } from './haptics.js';
 import { locationPermission, requestLocationPermission, currentPosition, requestNotificationPermission } from './device.js';
@@ -112,7 +112,8 @@ function previewStyle(value) {
 }
 
 async function finish() {
-  await save('onboarding', { completed: true });
+  // The day setup was finished: the welcome back on Home waits until the person has had a day here.
+  await save('onboarding', { completed: true, firstDay: state.onboarding.firstDay || todayKey() });
   haptic('success');
   shellRef.setFull(false);
   shellRef.go('home');

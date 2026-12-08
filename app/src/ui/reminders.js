@@ -17,7 +17,7 @@ function allIds() {
 export function reminderWords() {
   // The person's own words, if they wrote some and they are discreet; else the app's.
   const own = ownWords(state.settings.reminderWords, CONFIG.reminders.ownMaxLength);
-  return { title: t('rem.title'), body: own || t('rem.body', null, style()) };
+  return { title: t('rem.title'), body: own || t('rem.body', null, style()), away: own || t('rem.away') };
 }
 
 // Sets the reminders again from the settings. Call it whenever a related setting changes, the app
@@ -31,9 +31,10 @@ export async function syncReminders(checkInsToday) {
   const words = reminderWords();
   const plan = planReminders({
     now: new Date(), times: effectiveTimes(settings), checkInsToday: checkInsToday || 0,
-    days: CONFIG.reminders.maxDays, maxPending: CONFIG.reminders.maxPending, firstId: CONFIG.reminders.firstId,
+    days: CONFIG.reminders.maxDays, maxPending: CONFIG.reminders.maxPending, firstId: CONFIG.reminders.firstId, easeOff: true,
   });
-  await setNotifications(plan.map((p) => ({ id: p.id, at: p.at, title: words.title, body: words.body })), allIds());
+  // After two days without the app, the softer words (rem.away): no catching up, nothing owed.
+  await setNotifications(plan.map((p) => ({ id: p.id, at: p.at, title: words.title, body: p.away ? words.away : words.body })), allIds());
   return { set: plan.length };
 }
 

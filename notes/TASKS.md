@@ -210,6 +210,11 @@ Nothing else has been claimed. Add an owner above when you start.
 
 Move a task here when its branch is ready for the other person to review.
 
+- [ ] App: the doors first and bigger, Exit straight to the doors, a gentle welcome back after a day with no
+  check-in, and reminders that ease off. Owner: Claude, at one founder's request. Branch: `app/circle-log` (pull
+  request 36). Handoff: [[worklogs/2026-12-08-claude-doors-exit-return]]. Exit no longer hides the app: a proposal
+  for the other founder and the reviewer, in [[DECISIONS]].
+
 - [ ] Welcoming language check: wording that could feel unwelcoming, labeling, or male-only in Spanish,
   logged with each replacement and the reason. Owner: Claude, at one founder's request. Branch:
   `claude/jolly-mayer-2m6eno`. Handoff: [[worklogs/2026-12-07-claude-welcoming-language]]. Not on

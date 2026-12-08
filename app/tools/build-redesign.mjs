@@ -190,10 +190,45 @@ export function fillInAyuda(html) {
 export function unindent(html) {
   return html.split(/(<(script|style|textarea|pre)\b[\s\S]*?<\/\2>)/).map((part, i) => (i % 3 === 0 ? part.replace(/^[ \t]+/gm, '') : i % 3 === 1 ? part : '')).join('');
 }
+// Exit, in the app, goes straight to the two doors on Home instead of weather.gov (src/app-return.js
+// says why). Its words for screen readers come from src/text/en.html and es.html.
+const exitLabel = (lang) => {
+  const found = readFileSync(join(appDir, 'src', 'text', lang + '.html'), 'utf8').match(/<!-- BLOCK:exit-label -->([\s\S]*?)<!-- END -->/);
+  if (!found) throw new Error('exit-label: missing from src/text/' + lang + '.html');
+  return found[1].replace(/<[^>]+>/g, '').trim();
+};
+const appBlock = (lang, name) => {
+  const found = readFileSync(join(appDir, 'src', 'text', lang + '.html'), 'utf8').match(new RegExp('<!-- BLOCK:' + name + ' -->([\\s\\S]*?)<!-- END -->'));
+  if (!found) throw new Error(name + ': missing from src/text/' + lang + '.html');
+  return found[1].replace(/<[^>]+>/g, '').trim();
+};
+// The website's pages say Quick exit opens weather.gov. Inside the app that is no longer true, so those
+// sentences say what Exit does there instead; the public website keeps its own.
+const EXIT_WORDS = {
+  en: { short: 'The Quick exit button hides this page at once and opens weather.gov, but it can\'t clear your history.',
+    about: /<p>The Quick exit button hides this page at once, then opens the weather\.gov home page in the same tab\.[^<]*<\/p>/,
+    noScript: /\n *<p>If JavaScript is turned off, Quick exit is an ordinary link[^\n]*<\/p>/ },
+  es: { short: 'El botón de Salida rápida oculta esta página al instante y abre weather.gov, pero no puede borrar tu historial.',
+    about: /<p>El botón de Salida rápida oculta esta página al instante y luego abre la página principal de weather\.gov en la misma pestaña\.[^<]*<\/p>/,
+    noScript: /\n *<p>Si JavaScript está desactivado, la Salida rápida es un enlace común[^\n]*<\/p>/ },
+};
+export function exitWordsForApp(html, lang) {
+  const words = EXIT_WORDS[lang];
+  let out = html.split(words.short).join(appBlock(lang, 'exit-short'));
+  out = out.replace(words.about, `<p>${appBlock(lang, 'exit-about')}</p>`).replace(words.noScript, '');
+  return out;
+}
+export function exitToDoors(html, lang, up) {
+  const doors = up + (lang === 'es' ? 'es/registro-diario/index.html' : 'check-in/index.html') + '#doors';
+  return once(html, /<a class="quick-exit" href="https:\/\/www\.weather\.gov\/" target="_top" rel="noreferrer" aria-label="[^"]*">/,
+    `<a class="quick-exit" href="${doors}" data-exit-doors aria-label="${exitLabel(lang)}">`, 'exit to the doors');
+}
 const appPages = PAGES.map((page) => join(www, page.file));
 for (const page of everyPage(www, 0)) {
   let html = readFileSync(page.path, 'utf8');
   html = fillInAyuda(html);
+  html = exitToDoors(html, page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en', page.up);
+  html = exitWordsForApp(html, page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en');
   if (!appPages.includes(page.path)) {
     const lang = page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en';
     const bar = siteTabBar(lang, page.up);

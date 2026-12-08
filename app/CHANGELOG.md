@@ -174,3 +174,30 @@ A visual layer only: no feature was added, removed, or renamed, and no stored da
 - The welcome page lost its tall horizon, which the plainer look had made two flat bands that read as an empty
   gap (seen on a phone, in dark mode), and the empty row where Back and Skip are hidden on that page. Its heading
   now starts about 400 points higher, and the doors and "Let's go" fit on the first screen. No words changed.
+
+## The doors first, Exit to the doors, and a gentle return (December 8, 2026, a draft)
+
+At a founder's request. New words wait for the reviewer and a fluent Spanish reader; none is reviewed.
+- The two doors are the first thing on the welcome page and at the top of Home: large cards, each title in the
+  heading size with one line under it. "I'm struggling right now" now reads "We can make a plan with people you
+  trust, at your own pace", and "I want to learn or help someone" reads "Learn the signs and ways to help,
+  whenever you're ready". Under them: "Nothing here is required. Choose one, or neither." The welcome page's
+  "Find your calm, anywhere." moved below the doors, unchanged. On Home both doors are always there, and choosing
+  one shows its tools underneath.
+- Exit, in the app, goes straight back to those doors on Home, with no weather.gov. It closes what was open (a
+  meditation stops, the menu closes) and keeps the strip. From the website's pages inside the app it opens the
+  app's own page at the doors. **This means Exit no longer hides Tidelight from someone watching**; the founder
+  chose it knowing that (`notes/DECISIONS.md`). Inside the app, the About and For Teens pages and the check-in's
+  privacy note now say what Exit does there, and that it doesn't hide Tidelight. The public website's Quick exit
+  and its pages are unchanged.
+- A welcome back on Home after a day with no check-in, for someone who was using the app before: "Good to see
+  you. Yesterday has no check-in. You can add one now, or leave the day blank. Either is okay." Add yesterday
+  opens the quick check-in marked "For yesterday", kept at midday yesterday and counted toward no streak and no
+  today. Leave it blank puts the card away for the day. It never says "missed". A very low mood for yesterday
+  still shows support at once.
+- Reminders ease off instead of piling up while the app goes unopened: every check-in time today and tomorrow,
+  then one a day to day 6, then one every third day, then none. Two weeks unopened with three check-ins a day is
+  now 14 reminders, not 42. From day 2 they say "No catching up needed. Tidelight is here whenever you'd like."
+  unless the person wrote their own words.
+- Tests: `test/welcome-back-test.mjs` (30 checks), `test/unit/missed.test.mjs`, and the Exit checks in
+  `test/crisis-test.mjs`, rewritten for the new Exit, with its inventory re-recorded for Exit's new link only.

@@ -19,6 +19,7 @@ import './extras.js'; // Hope box and My circle, in their own file
 import { initRedesign } from './redesign.js'; // tabs, onboarding, streaks, meditation
 import { store } from './core/device-storage.js';
 import { devLog } from './core/dev.js';
+import { yesterdayNoon } from './logic/missed.js';
 import { stayPut } from './ui/components.js';
 import { fill, MAX_PLACES, MAX_PEOPLE, DWELL_CHOICES, defaultPlacesConfig, newId, joinNames } from './logic.js';
 
@@ -312,12 +313,16 @@ function start() {
     try { await saveLog(); } finally { window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'daily', feeling: current.feeling || '' } })); }
   });
   // The redesign's quick check-in: a mood, optional tags, and a note, kept the same way.
+  // With `yesterday`, from the welcome back on Home, it is kept at midday yesterday and marked late.
   async function addQuickCheckIn(entry) {
-    const now = new Date();
-    log.push({ t: now.toISOString(), slot: slotFor(now), feeling: entry.moodLabel, needs: [], kind: 'quick', mood: entry.mood, tags: entry.tags || [], note: entry.note || '' });
+    const now = entry.yesterday ? yesterdayNoon(new Date()) : new Date();
+    const item = { t: now.toISOString(), slot: slotFor(now), feeling: entry.moodLabel, needs: [], kind: 'quick', mood: entry.mood, tags: entry.tags || [], note: entry.note || '' };
+    if (entry.yesterday) item.late = true;
+    log.push(item);
+    log.sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
     if (api.addCheckIn) api.addCheckIn(now);
     renderLog();
-    try { await saveLog(); await persist(); } finally { window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'quick', mood: entry.mood } })); }
+    try { await saveLog(); await persist(); } finally { window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'quick', mood: entry.mood, late: Boolean(entry.yesterday) } })); }
   }
   const todaysLog = () => { const today = new Date(); return log.filter((item) => sameDay(new Date(item.t), today)); };
   document.addEventListener('click', async (event) => {

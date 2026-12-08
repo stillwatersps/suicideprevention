@@ -27,7 +27,8 @@ import { initToolsList } from './ui/tools-list.js';
 import { initWeek } from './ui/week.js';
 import { initReminderWords } from './ui/reminder-words.js';
 import { initToolkit, renderToolkit } from './ui/toolkit.js';
-import { initDoor } from './ui/door.js';
+import { initDoor, showDoors } from './ui/door.js';
+import { initWelcomeBack, renderWelcomeBack } from './ui/welcome-back.js';
 import { initCircleRemind } from './ui/circle-remind.js';
 import { initCourse, renderCourse } from './ui/course.js';
 import { initLetter, renderLetter } from './ui/letter.js';
@@ -95,6 +96,7 @@ export async function initRedesign(context) {
   });
   const refresh = () => {
     renderHome(ctx);
+    renderWelcomeBack(ctx);
     renderToday(context.todayLines(), context.removeCheckIn);
     renderSettings();
     renderSetup().catch((e) => devLog('setup list', e));
@@ -122,6 +124,7 @@ export async function initRedesign(context) {
   initReminderWords(shell, ctx);
   initToolkit(shell);
   initDoor(shell);
+  initWelcomeBack(shell, ctx);
   initCircleRemind();
   initCourse(shell);
   initLetter(shell);
@@ -166,7 +169,8 @@ export async function initRedesign(context) {
     const detail = event.detail || {};
     // A very low check-in: nothing celebrates for the rest of today.
     if (showsSupport(detail)) await goQuiet();
-    await addCheckInToStreak();
+    // A check-in added for yesterday counts toward nothing: no streak, no today count.
+    if (!detail.late) await addCheckInToStreak();
     await syncReminders(ctx.checkInsToday());
     refresh();
   });
@@ -215,9 +219,31 @@ export async function initRedesign(context) {
     refresh();
   });
 
+  // Exit, in the app, comes here: the two doors at the top of Home (src/app-return.js). During first
+  // setup the doors are its welcome page, so setup starts again there; what was saved stays saved.
+  const toDoors = () => {
+    // Whatever was open is put away first, as after the old Quick exit: a meditation stops, a share
+    // is cleared, and an open menu closes.
+    const menu = document.querySelector('.menu-button[aria-expanded="true"]');
+    if (menu) menu.click();
+    try { document.dispatchEvent(new Event('tidelight-back-from-exit')); } catch (e) { /* the doors still open */ }
+    if (!state.onboarding.completed) { startOnboarding(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    leaveAgeOnly();
+    showDoors();
+  };
+  window.tidelightShowDoors = toDoors;
+
   await refreshStreak();
   await syncReminders(ctx.checkInsToday());
   refresh();
   if (!state.onboarding.completed) startOnboarding();
+  // Opened by Exit from another page in the app: the doors, and the address loses its #doors.
+  else if (location.hash === '#doors') {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the hash stays; harmless */ }
+    toDoors();
+    // The rest of the page finishes starting after this, so the doors take focus again once it has.
+    const again = () => setTimeout(() => { if (!document.getElementById('tl-home').hidden) showDoors(); }, 0);
+    if (document.readyState === 'complete') again(); else window.addEventListener('load', again, { once: true });
+  }
   return true; // the newer screens are up (false above: not on this page, or leaving for the other language)
 }
