@@ -28,13 +28,18 @@
               <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
               <button type="button" class="tl-icon-btn" data-tl-push="settings" aria-label="Abrir los ajustes"><span data-tl-icon="gear"></span></button>
             </div>
-            <h2 class="tl-display tl-greeting" id="tl-home-title">Hola</h2>
-            <p class="tl-hero-line" id="tl-home-line"></p>
           </div>
-          <!-- The two doors, first on Home and where Exit brings a person back to. Both are always
-               here, and choosing one only changes which tools come first below. -->
+          <!-- Home reads as Tidelight talking, one short line at a time, and the two doors are the replies. -->
+          <!-- Exit brings a person back here. Choosing a door only changes which tools come first below. -->
+          <div class="tl-say">
+            <span class="tl-say-mark" aria-hidden="true"></span>
+            <div class="tl-say-lines">
+              <h2 class="tl-say-line tl-greeting" id="tl-home-title">Hola</h2>
+              <p class="tl-say-line" id="tl-home-line"></p>
+            </div>
+          </div>
           <div class="tl-home-doors" id="tl-home-doors-box">
-            <h3 class="tl-label" id="tl-home-doors-title" tabindex="-1">¿Por dónde te gustaría empezar?</h3>
+            <h3 class="tl-say-line tl-say-ask" id="tl-home-doors-title" tabindex="-1">¿Por dónde te gustaría empezar?</h3>
             <div class="tl-doors" id="tl-home-doors" role="group" aria-labelledby="tl-home-doors-title">
               <button type="button" class="tl-choice tl-door" data-value="now" aria-pressed="false"><span class="tl-choice-title">Lo estoy pasando mal ahora mismo</span><span class="tl-choice-sub">Podemos hacer un plan con personas de tu confianza, a tu ritmo.</span></button>
               <button type="button" class="tl-choice tl-door" data-value="learn" aria-pressed="false"><span class="tl-choice-title">Quiero aprender o ayudar a alguien</span><span class="tl-choice-sub">Conoce las señales y las maneras de ayudar, cuando quieras.</span></button>
@@ -51,6 +56,10 @@
             <p class="tl-sub">Ayer no tiene registro. Puedes agregarlo ahora o dejar el día en blanco. Las dos opciones están bien.</p>
             <p class="tl-row tl-welcome-back-buttons"><button type="button" class="tl-btn tl-btn-secondary" id="tl-home-back-add">Agregar el de ayer</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-back-blank">Dejarlo en blanco</button></p>
           </section>
+          <div class="tl-say tl-say-next">
+            <span class="tl-say-mark" aria-hidden="true"></span>
+            <p class="tl-say-line">Cuando quieras, aquí tienes algunas cosas que podemos hacer. Todas son opcionales.</p>
+          </div>
           <button type="button" class="tl-card tl-card-action" id="tl-home-next" data-tl-push="flow" aria-label="Empezar un registro">
             <span class="tl-card-icon" data-tl-icon="heart"></span>
             <span class="tl-card-text"><span class="tl-card-title">Próximo registro</span> <span class="tl-card-sub" id="tl-home-next-when">Cuando quieras</span></span>
@@ -347,7 +356,14 @@
           <div class="tl-ob-page" data-ob="welcome">
             <!-- The two doors come first, before anything else on the page. Both are optional. -->
             <div class="tl-ob-door">
-              <h2 class="tl-title tl-doors-ask" id="tl-ob-door-title">¿Por dónde te gustaría empezar?</h2>
+              <div class="tl-say">
+                <span class="tl-say-mark" aria-hidden="true"></span>
+                <div class="tl-say-lines">
+                  <p class="tl-say-line">Hola, soy Tidelight. Podemos ir paso a paso, poco a poco.</p>
+                  <p class="tl-say-line tl-say-aside">Soy una app, no una persona ni un servicio de crisis. Todo aquí es opcional.</p>
+                  <h2 class="tl-say-line tl-say-ask tl-doors-ask" id="tl-ob-door-title">¿Por dónde te gustaría empezar?</h2>
+                </div>
+              </div>
               <div class="tl-doors" id="tl-ob-door" role="group" aria-labelledby="tl-ob-door-title">
                 <button type="button" class="tl-choice tl-door" data-value="now" aria-pressed="false"><span class="tl-choice-title">Lo estoy pasando mal ahora mismo</span><span class="tl-choice-sub">Podemos hacer un plan con personas de tu confianza, a tu ritmo.</span></button>
                 <button type="button" class="tl-choice tl-door" data-value="learn" aria-pressed="false"><span class="tl-choice-title">Quiero aprender o ayudar a alguien</span><span class="tl-choice-sub">Conoce las señales y las maneras de ayudar, cuando quieras.</span></button>
@@ -424,6 +440,9 @@
             <p class="tl-status" id="tl-ob-notify-note" role="status"></p>
             <button type="button" class="tl-btn tl-btn-secondary tl-btn-wide" data-ob-next>Siguiente</button>
           </div>
+
+          <p class="tl-ob-later-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-ob-later" hidden>Omitir el resto por ahora</button></p>
+          <p class="tl-sub tl-ob-later-note" id="tl-ob-later-note" hidden>Lo que omitas te espera en Inicio, en Termina de configurar.</p>
 
           <div class="tl-ob-page" data-ob="done" hidden>
             <div class="tl-horizon tl-horizon-complete" aria-hidden="true"></div>
@@ -973,6 +992,11 @@
             <span class="tl-card-text"><span class="tl-card-title">Tu privacidad</span> <span class="tl-card-sub">Lo que la app guarda y adónde va</span></span>
             <span class="tl-card-go" data-tl-icon="next"></span>
           </button>
+          <a class="tl-card tl-card-action" href="../acerca-de/" id="tl-settings-about">
+            <span class="tl-card-icon" data-tl-icon="info"></span>
+            <span class="tl-card-text"><span class="tl-card-title">Acerca de Tidelight</span> <span class="tl-card-sub">Qué es Tidelight y qué no es</span></span>
+            <span class="tl-card-go" data-tl-icon="next"></span>
+          </a>
           <button type="button" class="tl-card tl-card-action" data-tl-push="licenses" id="tl-settings-licenses">
             <span class="tl-card-icon" data-tl-icon="info"></span>
             <span class="tl-card-text"><span class="tl-card-title">Licencias de código abierto</span> <span class="tl-card-sub">Código y fuentes dentro de la app</span></span>

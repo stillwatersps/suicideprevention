@@ -29,7 +29,9 @@ for (const [lang, scheme, size] of [['en', 'light', ''], ['en', 'dark', ''], ['e
     // The baseline: a probe after the last letter sits on the last line's baseline. Every line of the phrase
     // has the same font, so the same distance from its box's bottom to its baseline.
     mark.append(probe); const descent = lines[lines.length - 1].bottom - probe.getBoundingClientRect().bottom; probe.remove();
-    const box = mark.parentElement.getBoundingClientRect();
+    // The paragraph's text edge: inside its padding and border, since Home's line is now a bubble (December 8, 2026).
+    const pcs = getComputedStyle(mark.parentElement);
+    const box = { left: mark.parentElement.getBoundingClientRect().left + parseFloat(pcs.paddingLeft) + parseFloat(pcs.borderLeftWidth) };
     return { fs, lines: lines.map((r) => ({ below: (descent - lift) / fs, above: (height - (descent - lift)) / fs, left: r.left - box.left })), radius: cs.borderTopLeftRadius, padding: cs.paddingLeft };
   });
   check(m && m.lines.length >= 1, `${label}: the phrase is highlighted`);

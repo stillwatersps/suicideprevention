@@ -1678,7 +1678,7 @@
       "href": "tel:988",
       "text": "call 988",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "app-hope|sms:988|1",
@@ -2114,7 +2114,7 @@
       "href": "#support",
       "text": "Get Support Now",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-stage|#support|1",
@@ -2559,7 +2559,7 @@
       "href": "https://988lifeline.org/",
       "text": "988lifeline.org",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "app-place-alert|tel:988|1",
@@ -4961,7 +4961,7 @@
       "href": "tel:988",
       "text": "Call 988",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-ride|sms:988|1",
@@ -5949,7 +5949,7 @@
       "href": "sms:988?&body=AYUDA",
       "text": "Enviar AYUDA al 988",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "en-espanol|https://chat.988lifeline.org/?lang=es|1",
@@ -7994,7 +7994,7 @@
       "href": "tel:988",
       "text": "llama al 988",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "app-hope|sms:988?&body=AYUDA|1",
@@ -8008,7 +8008,7 @@
       "href": "tel:911",
       "text": "llama al 911",
       "fullTarget": false,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "support|tel:988|1",
@@ -8430,7 +8430,7 @@
       "href": "#support",
       "text": "Obtén apoyo ahora",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-stage|#support|1",
@@ -8875,7 +8875,7 @@
       "href": "https://chat.988lifeline.org/?lang=es",
       "text": "chat.988lifeline.org",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "app-place-alert|tel:988|1",
@@ -10652,14 +10652,14 @@
       "href": "tel:988",
       "text": "Llamar al 988 y marcar 1",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-vets|sms:838255|1",
       "href": "sms:838255",
       "text": "Texto al 838255",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "support|tel:988|1",
@@ -10755,14 +10755,14 @@
       "href": "tel:988",
       "text": "Llamar al 988 y marcar 3",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-lgbtq|sms:988|1",
       "href": "sms:988",
       "text": "Enviar PRIDE al 988",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-lgbtq|tel:+18664887386|1",
@@ -11277,7 +11277,7 @@
       "href": "tel:988",
       "text": "Llamar al 988 y marcar 2",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-ride|sms:988?&body=AYUDA|1",
@@ -11977,7 +11977,7 @@
       "href": "sms:988?&body=AYUDA",
       "text": "envía AYUDA al 988",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-helping|https://988lifeline.org/help-someone-else/support-on-social-media/|1",
@@ -12265,7 +12265,7 @@
       "href": "sms:988?&body=AYUDA",
       "text": "Enviar AYUDA al 988",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "en-espanol|https://chat.988lifeline.org/?lang=es|1",

@@ -215,6 +215,11 @@ Move a task here when its branch is ready for the other person to review.
   request 36). Handoff: [[worklogs/2026-12-08-claude-doors-exit-return]]. Exit no longer hides the app: a proposal
   for the other founder and the reviewer, in [[DECISIONS]].
 
+- [ ] App: talks like an assistant (Tidelight's lines in bubbles, a slim app bar, "Skip the rest for now"), with six
+  persona walkthroughs on how it feels. Owner: Claude, at one founder's request. Branch: `app/circle-log` (pull
+  request 36). Handoff: [[worklogs/2026-12-08-claude-assistant-feel]]. The biggest flaw found: the tools still read
+  as website pages. Whether the app says "I" is a question for both founders and the reviewer.
+
 - [ ] Welcoming language check: wording that could feel unwelcoming, labeling, or male-only in Spanish,
   logged with each replacement and the reason. Owner: Claude, at one founder's request. Branch:
   `claude/jolly-mayer-2m6eno`. Handoff: [[worklogs/2026-12-07-claude-welcoming-language]]. Not on

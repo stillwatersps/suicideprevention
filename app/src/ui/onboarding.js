@@ -47,6 +47,10 @@ function show(i, focus) {
   const fixed = name === 'welcome' || name === 'done' || name === 'age';
   $('#tl-ob-back').hidden = index === 0 || ageOnly;
   $('#tl-ob-skip').hidden = fixed;
+  // After the door and the date of birth, the rest of setup can wait: one tap goes to Home, and what
+  // was skipped stays on Home's "Finish setting up" list.
+  $('#tl-ob-later').hidden = fixed || ageOnly;
+  $('#tl-ob-later-note').hidden = fixed || ageOnly;
   const dots = $('#tl-ob-dots');
   dots.textContent = '';
   dots.hidden = ageOnly;
@@ -179,6 +183,7 @@ export function initOnboarding(shell, context) {
   $('#tl-ob-skip').addEventListener('click', () => next(false));
   $('#tl-ob-back').addEventListener('click', back);
   $('#tl-ob-start').addEventListener('click', finish);
+  $('#tl-ob-later').addEventListener('click', () => { haptic('select'); finish(); });
 
   // The date of birth: confirming it moves on. Asked again from Settings, it returns there.
   document.addEventListener('click', (event) => {

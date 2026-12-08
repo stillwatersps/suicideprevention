@@ -824,3 +824,22 @@ keep any one-tap way to hide itself, and if so, where?
 Also proposed the same day, at the same founder's request: the doors are the first thing on the welcome page and on
 Home, with gentler, voluntary wording; a welcome back on Home after a day with no check-in, with "Add yesterday" or
 "Leave it blank"; and reminders that thin out while the app goes unopened. See `app/CHANGELOG.md`.
+
+## December 8, 2026: the app talks like an assistant, proposed
+
+One founder asked for the app to flow more and feel like a personal assistant, not a website. Built on
+`app/circle-log` (pull request 36), not merged, in the app only; the public website is unchanged. **The other founder
+and the reviewer haven't agreed.** Choices Claude made, all easy to reverse:
+
+- **Tidelight speaks in the first person, in short bubbles beside a small leaf,** on the welcome page, Home, every
+  setup question, the date of birth and the check-in's question. The doors stay the first replies.
+- **It says what it is, first:** "I'm an app, not a person or a crisis service. Everything here is optional." An
+  assistant voice could be mistaken for a person or a counselor ([[SAFETY]] rule 3). A question for the reviewer:
+  is that line enough, and should the app say "I" at all?
+- **A slim app bar** in place of the website's header: the leaf, the other language, the menu and Get Support Now.
+  The crisis strip, Exit and the 988 panel are unchanged. The website's footer and its general Support list are
+  hidden in the app; About, Privacy and the 988 panel cover them.
+- **Draft labels stay on every screen,** as a small "Draft for review" tag and quieter review cards. Every word
+  of them is still there.
+- **"Skip the rest for now"** after the date of birth goes straight to Home, and what was skipped waits on Home's
+  "Finish setting up" list. The date of birth itself still can't be skipped (open decision 6).

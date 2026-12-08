@@ -224,6 +224,15 @@ export function exitToDoors(html, lang, up) {
     `<a class="quick-exit" href="${doors}" data-exit-doors aria-label="${exitLabel(lang)}">`, 'exit to the doors');
 }
 const appPages = PAGES.map((page) => join(www, page.file));
+// On the app's own page, the link to the other language moves from above the page into the app bar,
+// beside the menu, so the page starts with what Tidelight says. Its words and address stay the same.
+export function languageInBar(html) {
+  const found = html.match(/\n *<p class="lang-switch">(<a [^>]*>)(Leer en español|Read in English)<\/a><\/p>/);
+  if (!found) throw new Error('build-redesign: no language link to move into the app bar');
+  const words = found[2] === 'Leer en español' ? '<span class="tl-bar-long">Leer en </span>español' : '<span class="tl-bar-long">Read in </span>English';
+  const out = html.replace(found[0], '');
+  return once(out, '\n<nav class="site-nav"', `\n<p class="lang-switch tl-bar-lang">${found[1]}${words}</a></p>\n<nav class="site-nav"`, 'language in the app bar');
+}
 for (const page of everyPage(www, 0)) {
   let html = readFileSync(page.path, 'utf8');
   html = fillInAyuda(html);
@@ -241,13 +250,17 @@ for (const page of everyPage(www, 0)) {
   html = once(html, '</head>', `  <link rel="stylesheet" href="${page.up}assets/app-safe-area.css">\n</head>`, 'safe-area stylesheet in ' + page.path);
   // After Quick exit, coming back to the app must show the page again (src/app-return.js says why).
   html = once(html, '</head>', `  <script src="${page.up}assets/app-return.js"></script>\n</head>`, 'return-from-exit script in ' + page.path);
-  if (appPages.includes(page.path)) html = unindent(html);
+  // About Tidelight is its own page in the app (About, from the menu and Settings), not a footer under every
+  // page (a founder, December 8, 2026). The About page already says all of it: that Tidelight is not a crisis
+  // service, what the web host logs, and the review status. The public website keeps its footer.
+  html = html.replace(/\n *<footer class="site-footer"[\s\S]*?<\/footer>\n/, '\n');
+  if (appPages.includes(page.path)) html = languageInBar(unindent(html));
   writeFileSync(page.path, html);
 }
 mkdirSync(join(www, 'assets'), { recursive: true });
 cpSync(join(appDir, 'src', 'tokens.css'), join(www, 'assets', 'tokens.css'));
 cpSync(join(appDir, 'src', 'redesign.css'), join(www, 'assets', 'redesign.css'));
-for (const name of ['redesign-identity.css', 'grain.svg', 'grain-dark.svg', 'icon-info.svg']) cpSync(join(appDir, 'src', name), join(www, 'assets', name));
+for (const name of ['redesign-identity.css', 'grain.svg', 'grain-dark.svg', 'icon-info.svg', 'icon-leaf.svg']) cpSync(join(appDir, 'src', name), join(www, 'assets', name));
 cpSync(join(appDir, 'src', 'app-safe-area.css'), join(www, 'assets', 'app-safe-area.css'));
 cpSync(join(appDir, 'src', 'app-return.js'), join(www, 'assets', 'app-return.js'));
 cpSync(join(appDir, 'src', 'app-tabbar.css'), join(www, 'assets', 'app-tabbar.css'));

@@ -287,7 +287,7 @@ console.log('\nThe inventory');
   // "Other ways" screen is that page's list of services, which differs by language on the page itself
   // (English has a Spanish block; Spanish has SAMHSA's Spanish line), so it is compared with its
   // page, in test/ways-test.mjs, and not with the other language.
-  const same = (lang) => Object.fromEntries(Object.entries(inventory.languages[lang]).map(([id, s]) => [id, s.controls.filter((c) => !c.key.startsWith('tl-expect|https://') && !c.key.startsWith('tl-ways|') && !c.key.startsWith('tl-helping|https://') && !Object.keys(SITE_SCREENS).some((name) => c.key.startsWith('tl-' + name + '|'))).map((c) => c.key.replace(TEXT_AYUDA, 'sms:988').replace('?lang=es', '').replace('support|https://988lifeline.org/|1', 'support|https://chat.988lifeline.org/|2')).sort().join(' ')]));
+  const same = (lang) => Object.fromEntries(Object.entries(inventory.languages[lang]).map(([id, s]) => [id, s.controls.filter((c) => !c.key.startsWith('tl-expect|https://') && !c.key.startsWith('tl-ways|') && !c.key.startsWith('tl-helping|https://') && !Object.keys(SITE_SCREENS).some((name) => c.key.startsWith('tl-' + name + '|'))).map((c) => c.key.replace(EXIT_TO[lang], 'exit-to-the-doors').replace(TEXT_AYUDA, 'sms:988').replace('?lang=es', '').replace('support|https://988lifeline.org/|1', 'support|https://chat.988lifeline.org/|2')).sort().join(' ')]));
   const en = same('en');
   const es = same('es');
   const differs = Object.keys(en).filter((id) => en[id] !== es[id]);

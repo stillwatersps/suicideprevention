@@ -201,3 +201,19 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
   unless the person wrote their own words.
 - Tests: `test/welcome-back-test.mjs` (30 checks), `test/unit/missed.test.mjs`, and the Exit checks in
   `test/crisis-test.mjs`, rewritten for the new Exit, with its inventory re-recorded for Exit's new link only.
+
+## The app talks like an assistant (December 8, 2026, a draft)
+- Tidelight speaks in short bubbles beside a small leaf: on the welcome page ("Hi, I'm Tidelight…", then that it is
+  an app, not a person or a crisis service), at the top of Home, on every setup question, the date of birth, and
+  the check-in's question. The two doors are the replies, with their corner toward the person.
+- A slim app bar replaces the website's header: the leaf (its name is still read out), the other language, the
+  menu, and Get Support Now. The website's footer and general Support list are hidden in the app.
+- "Draft for review" is a small tag at the top of each screen, and the review notes are quiet cards. Every word
+  stays.
+- "Skip the rest for now" after the date of birth: Home in 6 taps instead of 12, with what was skipped left on
+  "Finish setting up".
+- The check-in starts nearer the top, without the progress band.
+- About Tidelight is its own page in the app, not a footer under every page: Settings has "About Tidelight",
+  and the menu keeps About. The About page already says everything the footer did. The public website keeps its
+  footer.
+- Six persona walkthroughs before and after: `notes/worklogs/2026-12-08-claude-assistant-feel.md`.

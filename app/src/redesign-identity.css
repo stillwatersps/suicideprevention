@@ -460,3 +460,108 @@ html.tl .tl-home-doors .tl-label:focus-visible { outline: var(--focus-ring) soli
 /* Home's greeting stays, smaller and shorter, so the doors sit near the top of the screen. */
 html.tl #tl-home .tl-hero { min-height: 0; padding-bottom: var(--space-56); }
 html.tl #tl-home .tl-greeting { font-size: var(--text-title); line-height: var(--lh-title); }
+
+/* ---------- The app as a companion, not a website (a founder, December 8, 2026) ----------
+   Tidelight speaks in short lines, one at a time, like an assistant, and the person answers by tapping.
+   The website's header, footer and long notes give way to a slim app bar. The crisis strip, Exit, Get
+   Support Now and the 988 panel stay exactly where they were. */
+
+/* A slim app bar: the leaf, the other language, the menu, and Get Support Now, on one row. */
+html.tl .site-header .brand-tag { display: none; }
+html.tl .site-header .header-inner { flex-wrap: wrap; gap: var(--space-8); padding-block: var(--space-4); }
+html.tl .site-header .brand { gap: var(--space-8); min-width: 0; }
+html.tl .site-header .brand-name { font-size: var(--text-body-lg); }
+html.tl .site-header .header-cta { padding-inline: var(--space-12); font-size: var(--text-label); }
+html.tl .tl-bar-lang { margin: 0 0 0 auto; }
+html.tl .tl-bar-lang a { font-size: var(--text-label); padding-inline: var(--space-4); }
+html.tl .page-hero:not(:has(.lang-switch)) { display: none; }
+/* The website's own footer and its general Support list are the website's; the app has About, Privacy
+   and the 988 panel for those. */
+html.tl .site-footer, html.tl .ci-support { display: none; }
+
+/* The "Draft for review" label: still on every screen, now a small tag at its top corner. */
+html.tl .tl-screen > .tl-draft-tag, html.tl .tl-hero-top > .tl-draft-tag { justify-self: start; align-self: start; text-align: start; margin: 0; }
+html.tl .tl-draft-tag a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-12); border: var(--hairline) solid var(--rule); border-radius: var(--radius-pill); text-decoration: none; }
+html.tl #tl-home .tl-hero { padding: 0; min-height: 0; background: none; }
+html.tl #tl-home .tl-horizon-hero { display: none; }
+
+/* Tidelight's lines: a small leaf, then short bubbles. */
+html.tl .tl-say { display: grid; grid-template-columns: var(--icon-lg) minmax(0, 1fr); gap: var(--space-12); align-items: start; margin-block: var(--space-12); text-align: start; }
+html.tl .tl-say-mark, html.tl #tl-onboarding .tl-ob-page > .tl-title::before, html.tl #tl-flow .tl-flow-step > h2.tl-title::before {
+  display: block; position: relative; width: var(--icon-lg); height: var(--icon-lg); border-radius: var(--radius-pill);
+  background: var(--seafoam-soft); border: var(--hairline) solid var(--rule);
+}
+/* The leaf from Tidelight's own mark, in the middle of the circle. */
+html.tl .tl-say-mark::after, html.tl #tl-onboarding .tl-ob-page > .tl-title::after, html.tl #tl-flow .tl-flow-step > h2.tl-title::after {
+  content: ""; position: absolute; inset: 22%; background: var(--seafoam-deep);
+  -webkit-mask: url("icon-leaf.svg") center / contain no-repeat; mask: url("icon-leaf.svg") center / contain no-repeat;
+}
+html.tl .tl-say-lines { display: grid; gap: var(--space-8); justify-items: start; min-width: 0; }
+html.tl .tl-say-line, html.tl #tl-onboarding .tl-ob-page > .tl-title, html.tl #tl-flow .tl-flow-step > h2.tl-title {
+  margin: 0; max-width: 100%; padding: var(--space-12) var(--space-16);
+  background: var(--paper); color: var(--ink); border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-lg); font-family: var(--font-body); font-size: var(--text-body-lg); line-height: var(--lh-body); font-weight: var(--wt-regular);
+  text-align: start; overflow-wrap: anywhere;
+}
+html.tl .tl-say-lines > .tl-say-line:first-child, html.tl .tl-say > .tl-say-line { border-start-start-radius: var(--radius-sm); }
+html.tl .tl-say-line.tl-greeting { font-family: var(--font-display); font-size: var(--text-title); line-height: var(--lh-title); }
+html.tl .tl-say-ask, html.tl #tl-onboarding .tl-ob-page > .tl-title, html.tl #tl-flow .tl-flow-step > h2.tl-title { font-family: var(--font-display); font-size: var(--text-heading); line-height: var(--lh-heading); font-weight: var(--wt-heading); }
+html.tl .tl-say-aside { font-size: var(--text-body); color: var(--ink-soft); }
+/* On Home, the question sits under Tidelight's other lines, and the doors are the replies. */
+html.tl .tl-home-doors { margin-block: var(--space-8) var(--space-24); }
+html.tl .tl-home-doors > .tl-say-ask { justify-self: start; margin-inline-start: calc(var(--icon-lg) + var(--space-12)); }
+html.tl .tl-say-next { margin-block-start: var(--space-24); }
+
+/* Setup reads the same way: each page's question is Tidelight's line, on the left, and the big
+   pictures above them are gone. */
+html.tl #tl-onboarding .tl-ob-page { text-align: start; }
+html.tl #tl-onboarding .tl-ob-page > .tl-art { display: none; }
+html.tl #tl-onboarding .tl-ob-page > .tl-title, html.tl #tl-flow .tl-flow-step > h2.tl-title { position: relative; justify-self: start; margin-inline-start: calc(var(--icon-lg) + var(--space-12)); border-start-start-radius: var(--radius-sm); }
+html.tl #tl-onboarding .tl-ob-page > .tl-title::before, html.tl #tl-flow .tl-flow-step > h2.tl-title::before { content: ""; position: absolute; inset-inline-start: calc(-1 * (var(--icon-lg) + var(--space-12))); inset-block-start: 0; }
+html.tl #tl-onboarding .tl-ob-page > .tl-title::after, html.tl #tl-flow .tl-flow-step > h2.tl-title::after { inset: auto; inset-inline-start: calc(-1 * (var(--icon-lg) + var(--space-12)) + var(--icon-lg) * 0.22); inset-block-start: calc(var(--icon-lg) * 0.22); width: calc(var(--icon-lg) * 0.56); height: calc(var(--icon-lg) * 0.56); }
+html.tl #tl-onboarding .tl-ob-page > .tl-sub { margin-inline-start: calc(var(--icon-lg) + var(--space-12)); }
+html.tl .tl-ob-later-row { margin: var(--space-8) 0 0; text-align: center; }
+html.tl .tl-ob-later-note { margin: 0; text-align: center; font-size: var(--text-caption); }
+
+/* Lines arrive one after another, the way a person would say them. Not with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.tl .tl-say-line, html.tl #tl-onboarding .tl-ob-page > .tl-title, html.tl #tl-flow .tl-flow-step > h2.tl-title { animation: tl-rise var(--tl-normal) var(--ease-tide) both; }
+  html.tl .tl-say-lines > .tl-say-line:nth-child(2) { animation-delay: calc(var(--stagger) * 2); }
+  html.tl .tl-say-lines > .tl-say-line:nth-child(3), html.tl .tl-home-doors > .tl-say-ask { animation-delay: calc(var(--stagger) * 4); }
+}
+/* At phone width the language link says just "español" or "English"; its whole name returns when there
+   is room. */
+html.tl .tl-bar-long { display: none; }
+@media (min-width: 48em) { html.tl .tl-bar-long { display: inline; } }
+
+/* The app bar at phone width: the leaf alone stands for Tidelight (its name is still read out), so the
+   language, the menu and Get Support Now fit on one row. */
+@media (max-width: 47.99em) {
+  html.tl .site-header .brand-name { position: absolute; width: var(--hairline); height: var(--hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+html.tl .site-header .menu-button { flex: none; min-width: var(--tap); min-height: var(--tap); }
+html.tl .site-header .brand { flex: none; }
+
+/* The draft notes stay, in full, as quiet cards rather than alarms. */
+html.tl .review-note, html.tl .tl-review { background: var(--paper); border: var(--hairline) solid var(--rule); font-size: var(--text-label); }
+html.tl .review-note::before, html.tl .tl-review::before { background: var(--ink-soft); }
+html.tl .review-note strong, html.tl .tl-review strong { color: var(--ink); }
+
+/* The check-in's breath: Back at the start of its row, and less room above the circle. */
+html.tl #tl-flow .tl-legacy-head { justify-content: flex-start; width: 100%; }
+html.tl #tl-flow { padding-top: 0; gap: var(--space-16); }
+
+/* The doors are the person's replies: tinted, with their corner toward the person, not toward Tidelight. */
+html.tl .tl-door { background: var(--paper); border: var(--border-strong) solid var(--seafoam); border-end-end-radius: var(--radius-sm); }
+html.tl .tl-door[aria-pressed="true"] { background: var(--seafoam-soft); border-color: var(--seafoam-deep); }
+html.tl #tl-flow .tl-flow-step > h2.tl-title { position: relative; justify-self: start; align-self: start; margin-inline-start: calc(var(--icon-lg) + var(--space-12)); border-start-start-radius: var(--radius-sm); }
+html.tl #tl-flow .tl-flow-step > h2.tl-title::before { content: ""; position: absolute; inset-inline-start: calc(-1 * (var(--icon-lg) + var(--space-12))); inset-block-start: 0; }
+html.tl #tl-flow .tl-flow-step > h2.tl-title::after { inset: auto; inset-inline-start: calc(-1 * (var(--icon-lg) + var(--space-12)) + var(--icon-lg) * 0.22); inset-block-start: calc(var(--icon-lg) * 0.22); width: calc(var(--icon-lg) * 0.56); height: calc(var(--icon-lg) * 0.56); }
+
+/* The date of birth, in setup: Tidelight asks it as one of its lines, the card around it goes, and the
+   "real date" note is a quiet card, not an alarm. Every word stays. */
+html.tl #tl-onboarding .app-age { background: none; border: 0; box-shadow: none; padding: 0; text-align: start; }
+html.tl #tl-onboarding #app-age-title { position: relative; margin: 0 0 var(--space-12) calc(var(--icon-lg) + var(--space-12)); padding: var(--space-12) var(--space-16); background: var(--paper); border: var(--hairline) solid var(--rule); border-radius: var(--radius-lg); border-start-start-radius: var(--radius-sm); font-family: var(--font-display); font-size: var(--text-heading); line-height: var(--lh-heading); font-weight: var(--wt-heading); }
+html.tl #tl-onboarding #app-age-title::before { content: ""; position: absolute; inset-inline-start: calc(-1 * (var(--icon-lg) + var(--space-12))); inset-block-start: 0; width: var(--icon-lg); height: var(--icon-lg); border-radius: var(--radius-pill); background: var(--seafoam-soft); border: var(--hairline) solid var(--rule); }
+html.tl #tl-onboarding #app-age-title::after { content: ""; position: absolute; inset-inline-start: calc(-1 * (var(--icon-lg) + var(--space-12)) + var(--icon-lg) * 0.22); inset-block-start: calc(var(--icon-lg) * 0.22); width: calc(var(--icon-lg) * 0.56); height: calc(var(--icon-lg) * 0.56); background: var(--seafoam-deep); -webkit-mask: url("icon-leaf.svg") center / contain no-repeat; mask: url("icon-leaf.svg") center / contain no-repeat; }
+html.tl #tl-onboarding .app-age-accuracy { background: var(--paper); border: var(--hairline) solid var(--rule); color: var(--ink); }

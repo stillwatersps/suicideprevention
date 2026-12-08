@@ -212,7 +212,10 @@ for (const lang of ['en', 'es']) {
     const sent = await page.evaluate(() => (window.__tidelight.scheduled || []).map((n) => n.title + ' | ' + n.body));
     const loud = sent.filter((line) => NEVER_ON_A_NOTIFICATION.test(line));
     check(sent.length > 0 && loud.length === 0, `${style}: every reminder the app schedules (${sent.length}) is free of suicide, crisis, mood, 988, and 911` + (loud.length ? ': ' + loud[0] : ''));
-    check(new Set(sent).size === 1, `${style}: and they all say the same neutral line ("${(sent[0] || '').split(' | ')[1] || ''}")`);
+    // One neutral line, and after two quiet days the one other fixed line, that no catching up is needed.
+    const away = await page.evaluate(() => (document.querySelector('[data-word="rem.away"]') || {}).textContent);
+    const lines = new Set(sent.map((line) => line.split(' | ')[1]));
+    check(lines.size === 2 && lines.has(away), `${style}: and they all say the same neutral line ("${(sent[0] || '').split(' | ')[1] || ''}"), or after quiet days "${away}"`);
     await context.close();
   }
 
