@@ -272,3 +272,8 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
 - "Menu" under the three lines on the website pages inside the app too.
 - Every screen and in-app page, clicked through in light and dark: one background, one crisis strip, one app bar,
   one heading style (`notes/worklogs/2026-12-08-claude-app-signage.md`).
+
+## The Hope box doesn't put itself down (December 9, 2026, a draft)
+- The Hope box's line now starts "If you're thinking about suicide, call 988 or text 988…", without "A hope box is
+  not a way to get help." A founder: it made the strategies feel worthless. The same in Spanish. The old reviewed
+  words are kept unused until the reviewer approves.

@@ -900,3 +900,11 @@ founder chose **Signage everywhere**. Done on the app branch (pull request 36), 
 two stylesheets changed; no wording, layout or behavior. **The other founder hasn't agreed**, and it hasn't been seen on
 a real phone. The bundled Literata font is no longer used but stays, with its license, until both founders agree.
 See [[worklogs/2026-12-08-claude-app-signage]].
+
+## December 9, 2026: coping tools aren't put down next to crisis help, a founder's request
+
+A founder saw "A hope box is not a way to get help. If you're thinking about suicide, call 988…" and said it makes
+the strategies feel worthless. The line now keeps only the crisis help: "If you're thinking about suicide, call 988 or
+text 988 at any time. In immediate danger, call 911." Done on the app branch (pull request 36), English and Spanish,
+not merged. **The other founder and the reviewer haven't agreed.** Similar lines elsewhere are listed for the founders
+in [[worklogs/2026-12-08-claude-app-signage]], not changed yet.

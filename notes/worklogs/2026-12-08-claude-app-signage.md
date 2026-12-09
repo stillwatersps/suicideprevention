@@ -55,3 +55,13 @@ after the fix.
 
 - The other founder's agreement. The earlier look's brief, `app/DESIGN-BRIEF.md`, now describes the past.
 - Literata is bundled but unused. Remove it, with its license entry, once both founders agree.
+
+## December 9, 2026: the Hope box line
+
+At a founder's request, the Hope box no longer says "A hope box is not a way to get help." before 988 and 911. Lines
+like it that were not changed, for the founders to decide:
+
+- The privacy note: "Nobody at Tidelight sees what you write, so it isn't a way to ask for help." It is about the app
+  not watching, but it reads like the same put-down.
+- My circle, three places: a message "isn't a way to get urgent help" because the person may not see it for hours.
+  These are about a text arriving late, not about the strategy's worth.
