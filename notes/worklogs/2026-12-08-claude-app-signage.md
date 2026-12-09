@@ -41,6 +41,16 @@ The founder chose Signage everywhere.
 - Lint, 353 unit tests, and the whole app suite (65 files, 5,554 checks) pass on this build.
 - Desktop Chromium only. Not a real phone.
 
+## Persona tests on the Signage build (December 9, 2026)
+
+All eleven test people ran again: the six personas, the bug hunter (all 15 checks pass, focus rings still
+visible), Riley, and Dana, Walt and the therapist. No script errors, nothing sent outside the app, nothing
+running off the side, no small targets. The screenshots showed one problem: the breathing dot ("One slow breath
+first") had become a large flat square, because round shapes shared the button corner setting. The breathing
+dot, icon circles, progress dots, calendar days, the guide circle and slider handles now use `--radius-round`;
+buttons, chips and cards stay square. The six personas, the redesign test (940) and the breathing test (35) pass
+after the fix.
+
 ## Open
 
 - The other founder's agreement. The earlier look's brief, `app/DESIGN-BRIEF.md`, now describes the past.

@@ -85,7 +85,7 @@ html.tl .tl-btn:disabled { opacity: 0.5; cursor: default; }
 html.tl .tl-icon-btn {
   display: inline-flex; align-items: center; justify-content: center;
   width: var(--tl-tap); height: var(--tl-tap); padding: 0; flex: none;
-  border: var(--tl-border) solid var(--tl-line); border-radius: var(--tl-radius-full);
+  border: var(--tl-border) solid var(--tl-line); border-radius: var(--radius-round);
   background: var(--tl-surface); color: var(--tl-text-primary); cursor: pointer;
   transition: transform var(--tl-fast) var(--tl-ease);
 }
@@ -109,7 +109,7 @@ html.tl .tl-card {
   text-align: left; font: inherit; text-decoration: none;
 }
 html.tl .tl-card-action { width: 100%; cursor: pointer; transition: transform var(--tl-fast) var(--tl-ease); -webkit-tap-highlight-color: transparent; }
-.tl-card-icon { display: inline-flex; align-items: center; justify-content: center; width: var(--tl-tap); height: var(--tl-tap); border-radius: var(--tl-radius-full); background: var(--tl-secondary-soft); color: var(--tl-secondary); }
+.tl-card-icon { display: inline-flex; align-items: center; justify-content: center; width: var(--tl-tap); height: var(--tl-tap); border-radius: var(--radius-round); background: var(--tl-secondary-soft); color: var(--tl-secondary); }
 .tl-card-warm .tl-card-icon { background: var(--tl-accent-warm-soft); color: var(--tl-accent-warm); }
 .tl-card-text { display: grid; gap: 0; min-width: 0; }
 .tl-card-title { font-weight: var(--tl-weight-strong); font-size: var(--tl-font-headline); line-height: var(--tl-line-tight); overflow-wrap: anywhere; }
@@ -218,7 +218,7 @@ html.tl-reduce.tl-style-straightforward .tl-fade { animation-name: tl-fade; }
 html.tl .tl-ob-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; min-height: var(--tl-tap); }
 html.tl .tl-ob-top > :last-child { justify-self: end; }
 .tl-dots { display: flex; gap: var(--tl-space-sm); margin: 0; padding: 0; list-style: none; }
-.tl-dots li { width: var(--tl-space-sm); height: var(--tl-space-sm); border-radius: var(--tl-radius-full); background: var(--tl-line); transition: background-color var(--tl-normal) var(--tl-ease), transform var(--tl-normal) var(--tl-ease); }
+.tl-dots li { width: var(--tl-space-sm); height: var(--tl-space-sm); border-radius: var(--radius-round); background: var(--tl-line); transition: background-color var(--tl-normal) var(--tl-ease), transform var(--tl-normal) var(--tl-ease); }
 .tl-dots li.is-on { background: var(--tl-primary); transform: scale(1.4); }
 .tl-ob-page { display: grid; gap: var(--tl-space-md); justify-items: center; width: 100%; text-align: center; animation: tl-fade var(--tl-normal) var(--tl-ease); }
 html.tl-style-straightforward .tl-ob-page { animation-name: tl-slide; }
@@ -229,7 +229,7 @@ html.tl .tl-ob-page .app-age { margin: 0; border-radius: var(--tl-radius-lg); }
 .tl-times-edit { display: grid; grid-template-columns: 1fr 1fr; justify-content: stretch; }
 .tl-style-preview { display: grid; justify-items: center; gap: var(--tl-space-sm); min-height: calc(var(--tl-ring) + var(--tl-space-xl)); }
 .tl-breath { display: grid; place-items: center; width: var(--tl-guide); height: var(--tl-guide); }
-.tl-breath-dot { display: block; width: var(--tl-icon-lg); height: var(--tl-icon-lg); border-radius: var(--tl-radius-full); background: var(--tl-primary); opacity: 0.85; }
+.tl-breath-dot { display: block; width: var(--tl-icon-lg); height: var(--tl-icon-lg); border-radius: var(--radius-round); background: var(--tl-primary); opacity: 0.85; }
 .tl-breath .tl-breath-dot { animation: tl-breathe var(--tl-breath-once) var(--tl-ease) both; }
 .tl-style-preview.is-playing .tl-breath-dot { animation: tl-breathe calc(var(--tl-breath-demo) * var(--tl-speed)) var(--tl-ease) both; }
 @keyframes tl-breathe { 0% { transform: scale(1); } 45% { transform: scale(3.6); } 55% { transform: scale(3.6); } 100% { transform: scale(1); } }
@@ -279,7 +279,7 @@ html.tl-reduce html.tl-reduce .tl-breath .tl-breath-dot, html.tl-reduce .tl-styl
 /* Each kind of day has its own shape or mark, not only its own color. */
 .tl-day {
   display: grid; place-items: center; width: var(--tl-dot); height: var(--tl-dot); justify-self: center;
-  border-radius: var(--tl-radius-full); border: var(--tl-border-strong) solid var(--tl-line);
+  border-radius: var(--radius-round); border: var(--tl-border-strong) solid var(--tl-line);
   font-size: var(--tl-font-caption); line-height: 1; color: var(--tl-text-secondary); font-variant-numeric: tabular-nums;
 }
 .tl-day.is-complete { background: var(--tl-primary); border-color: var(--tl-primary); color: var(--tl-on-primary); font-weight: var(--tl-weight-strong); }
@@ -327,7 +327,7 @@ html.tl .tl-scene-btn:disabled { opacity: 0.3; }
 .tl-stage :focus-visible { outline-color: var(--tl-on-scene); }
 .tl-guide { width: var(--tl-guide); height: var(--tl-guide); display: grid; place-items: center; transition: opacity var(--tl-slow) var(--tl-ease); }
 .tl-guide.is-resting { opacity: 0.35; }
-.tl-guide-circle { display: block; width: 100%; height: 100%; border-radius: var(--tl-radius-full); border: var(--tl-border-strong) solid var(--tl-on-scene); background: var(--tl-scene-shade); opacity: 0.85; will-change: transform; }
+.tl-guide-circle { display: block; width: 100%; height: 100%; border-radius: var(--radius-round); border: var(--tl-border-strong) solid var(--tl-on-scene); background: var(--tl-scene-shade); opacity: 0.85; will-change: transform; }
 .tl-guide-words { position: absolute !important; top: calc(50% + var(--tl-guide) * 0.55); left: 0; right: 0; margin: 0; text-align: center; font-family: var(--tl-font); font-size: var(--tl-font-title); font-weight: var(--tl-weight-strong); }
 .tl-guide-word { transition: opacity var(--tl-slow) var(--tl-ease); }
 .tl-guide-word.is-faded { opacity: 0; }
@@ -370,9 +370,9 @@ html.tl .tl-type [data-type-start] { width: 100%; }
 .tl-slider-value { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-size: var(--tl-font-display); line-height: var(--tl-line-tight); font-weight: var(--tl-weight-strong); font-variant-numeric: tabular-nums; color: var(--tl-primary); }
 .tl-slider input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: calc(100% + var(--tl-thumb)); margin: 0 calc(var(--tl-thumb) * -0.5); height: var(--tl-tap); background: transparent; cursor: pointer; }
 .tl-slider input[type="range"]::-webkit-slider-runnable-track { height: var(--tl-track); border-radius: var(--tl-radius-full); background: var(--tl-line); }
-.tl-slider input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: var(--tl-thumb); height: var(--tl-thumb); margin-top: calc((var(--tl-track) - var(--tl-thumb)) / 2); border-radius: var(--tl-radius-full); background: var(--tl-primary); border: var(--tl-border-strong) solid var(--tl-surface); box-shadow: var(--tl-elev-1); }
+.tl-slider input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: var(--tl-thumb); height: var(--tl-thumb); margin-top: calc((var(--tl-track) - var(--tl-thumb)) / 2); border-radius: var(--radius-round); background: var(--tl-primary); border: var(--tl-border-strong) solid var(--tl-surface); box-shadow: var(--tl-elev-1); }
 .tl-slider input[type="range"]::-moz-range-track { height: var(--tl-track); border-radius: var(--tl-radius-full); background: var(--tl-line); }
-.tl-slider input[type="range"]::-moz-range-thumb { width: var(--tl-thumb); height: var(--tl-thumb); border-radius: var(--tl-radius-full); background: var(--tl-primary); border: var(--tl-border-strong) solid var(--tl-surface); }
+.tl-slider input[type="range"]::-moz-range-thumb { width: var(--tl-thumb); height: var(--tl-thumb); border-radius: var(--radius-round); background: var(--tl-primary); border: var(--tl-border-strong) solid var(--tl-surface); }
 .tl-scroll-row { display: flex; gap: var(--tl-space-sm); overflow-x: auto; padding: var(--tl-space-xs) var(--tl-space-xs) var(--tl-space-sm); margin: 0; list-style: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
 .tl-scroll-row > * { flex: 0 0 auto; scroll-snap-align: start; }
 html.tl .tl-scroll-row .tl-choice { min-width: calc(var(--tl-ring) * 1.5); }
