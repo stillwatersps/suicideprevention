@@ -14,6 +14,7 @@ Read these short shared notes at the start of a session:
 @notes/DECISIONS.md
 
 Read other notes and design files only when relevant to the current task.
+For persona walkthroughs or app testing, read notes/PERSONAS.md (35 fictional test personas).
 Inspect notes/ and design/ for existing project material before creating new files.
 Use notes/worklogs/ for concise task handoffs, with one file per task.
 Shared notes are the handoff between collaborators; conversations are separate.
