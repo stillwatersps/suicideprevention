@@ -15,6 +15,10 @@ import { keepDoor, chosenDoor } from './door.js';
 const $ = (sel, scope) => (scope || document).querySelector(sel);
 const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const ALL = ['welcome', 'age', 'name', 'helper', 'count', 'times', 'style', 'location', 'notifications', 'done'];
+// Under 13 (the founders, November 9, 2026: the app isn't offered to under-13s until a lawyer has advised). Never in
+// the setup pages: it replaces them, at the age check and at every later launch.
+const STOP = 'under13';
+let stopped = false;
 let pages = ALL;
 let index = 0;
 let ageOnly = false;
@@ -51,8 +55,8 @@ function show(i, focus) {
   screen().setAttribute('data-ob-dir', index < before ? 'back' : 'forward');
   const name = current();
   $$('.tl-ob-page', screen()).forEach((page) => { page.hidden = page.getAttribute('data-ob') !== name; });
-  const fixed = name === 'welcome' || name === 'done' || name === 'age' || name === 'helper';
-  $('#tl-ob-back').hidden = index === 0 || ageOnly;
+  const fixed = name === 'welcome' || name === 'done' || name === 'age' || name === 'helper' || name === STOP;
+  $('#tl-ob-back').hidden = index === 0 || ageOnly || stopped;
   $('#tl-ob-skip').hidden = fixed;
   // After the door and the date of birth, the rest of setup can wait: one tap goes to Home, and what
   // was skipped stays on Home's "Finish setting up" list.
@@ -62,9 +66,9 @@ function show(i, focus) {
   [$('#tl-ob-later').parentElement, $('#tl-ob-later-note')].forEach((part) => { part.style.animation = 'none'; void part.offsetWidth; part.style.animation = ''; });
   const dots = $('#tl-ob-dots');
   dots.textContent = '';
-  dots.hidden = ageOnly;
+  dots.hidden = ageOnly || stopped;
   pages.forEach((page, n) => dots.appendChild(el('li', n === index ? 'is-on' : (n < index ? 'is-done' : ''))));
-  $('#tl-ob-step').textContent = ageOnly ? '' : t('ob.step', { step: index + 1, total: pages.length });
+  $('#tl-ob-step').textContent = ageOnly || stopped ? '' : t('ob.step', { step: index + 1, total: pages.length });
   if (name === 'location') refreshLocation();
   if (focus !== false) {
     toTop();
@@ -91,13 +95,13 @@ async function keep(name) {
   if (name === 'style' && pickedStyle) await save('settings', { checkInStyle: pickedStyle, styleChosen: true });
 }
 async function next(keepIt) {
-  if (current() === 'age') return; // the date of birth has its own buttons, and can't be skipped
+  if (current() === 'age' || stopped) return; // the date of birth has its own buttons, and can't be skipped
   if (keepIt) await keep(current());
   haptic('select');
   show(index + 1);
 }
 function back() {
-  if (index === 0 || ageOnly) return;
+  if (index === 0 || ageOnly || stopped) return;
   haptic('select');
   show(index - 1);
 }
@@ -135,7 +139,22 @@ async function finish() {
   if (ctx.onFinished) ctx.onFinished();
 }
 
+// True while the person's age group is under 13: the app shows only the stop page (and the crisis strip above it).
+export const heldBack = () => Boolean(ctx && ctx.getGroup && ctx.getGroup() === 'child');
+// The stop page, full screen, with no way past it but "My date of birth is wrong". Crisis help stays above it.
+export function holdBack() {
+  ageOnly = false;
+  stopped = true;
+  pages = [STOP];
+  index = 0;
+  shellRef.setFull(true);
+  if (screen().hidden) shellRef.push('onboarding');
+  show(0);
+}
+
 export function startOnboarding() {
+  if (heldBack()) { holdBack(); return; }
+  stopped = false;
   ageOnly = false;
   pickedDoor = chosenDoor();
   pages = pagesFor(pickedDoor);
@@ -199,12 +218,24 @@ export function initOnboarding(shell, context) {
   $('#tl-ob-back').addEventListener('click', back);
   $('#tl-ob-start').addEventListener('click', finish);
   $('#tl-ob-later').addEventListener('click', () => { haptic('select'); finish(); });
+  // "My date of birth is wrong": back to the date of birth, then on through setup as usual.
+  $('#tl-ob-under13-redo').addEventListener('click', () => {
+    haptic('select');
+    stopped = false;
+    pages = ALL.filter((name) => name !== 'helper' || pickedDoor === 'learn');
+    const redo = $('.app-age-redo');
+    if (redo) redo.click();
+    show(pages.indexOf('age'));
+  });
   // "Not now" on the helpers' question: straight to Home. What was skipped waits under Finish setting up.
   $('#tl-ob-helper-no').addEventListener('click', () => { haptic('select'); finish(); });
 
   // The date of birth: confirming it moves on. Asked again from Settings, it returns there.
   document.addEventListener('click', (event) => {
     if (event.target.closest('.app-age-yes')) {
+      // app.js has already taken the group from this tap: under 13, the stop page, wherever the age was asked.
+      if (heldBack()) { holdBack(); return; }
+      stopped = false;
       if (ageOnly) { ageOnly = false; shell.setFull(false); shell.back(); } else if (current() === 'age' && !screen().hidden) show(index + 1);
     }
     if (event.target.closest('.app-age-change')) startAgeOnly();

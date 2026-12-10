@@ -193,9 +193,20 @@ founders' November 9 decision, and the app doesn't follow it yet (issue 1). Sugg
 crisis or health wording, so they need the licensed reviewer, and 8, 12, 22, 30 and 35 need the resource checked on
 the provider's own site first.
 
+## Built afterwards
+
+- **Issue 1, the under-13 stop page**, at a founder's request the same day. After the age check an under-13 sees a
+  kind stop page (tell a grown-up you trust today; a promise not to tell is one to break; call or text 988, call 911),
+  on every later launch too. `test/under13-test.mjs` checks it in English and Spanish. Noah's pass check now passes.
+
+- **Issue 3, Veterans and LGBTQ+ young people in Get Support Now**, from a founder's research brief on December 9 and
+  10. Two cards under the 988 actions on every page, opening each provider's own page. Rechecked on December 10: Kai now finds the LGBTQ+
+  option in Get Support Now without searching (pass). Tyler finds the Veterans card there too, but below the 988
+  buttons, as the brief asks, so it needs a short scroll; his check "visible without scrolling" still doesn't pass.
+
 ## Not done
 
-- Nothing was changed in the app. Fixes wait for the founders to choose.
+- Nothing else was changed in the app. The other fixes wait for the founders to choose.
 - Not tried with real people, on a real phone, or with VoiceOver or TalkBack.
 - Source links on Expect and Research weren't opened one by one.
 

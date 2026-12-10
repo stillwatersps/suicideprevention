@@ -908,3 +908,19 @@ the strategies feel worthless. The line now keeps only the crisis help: "If you'
 text 988 at any time. In immediate danger, call 911." Done on the app branch (pull request 36), English and Spanish,
 not merged. **The other founder and the reviewer haven't agreed.** Similar lines elsewhere are listed for the founders
 in [[worklogs/2026-12-08-claude-app-signage]], not changed yet.
+
+## December 9, 2026: the under-13 stop page, built
+
+A founder asked Claude to build it after the 35-persona walkthrough found the app let a 12-year-old through. It carries
+out decision 7 of November 9 (the app isn't released to under-13s until a lawyer has advised). Built on the app branch
+(pull request 36), English and Spanish, not merged. **The wording is a draft for the licensed reviewer**, the Spanish an
+unreviewed AI translation. Open: whether "Tidelight is for people 13 and older" is the right way to say it, and what a
+lawyer says about asking a child's age at all. See [[worklogs/2026-12-09-claude-35-persona-walkthroughs]].
+
+## December 10, 2026: Veterans and LGBTQ+ youth cards in Get Support Now, built
+
+From one founder's research brief (`notes/research/2026-12-09-get-support-now-brief.pdf`). Built on the app branch
+(pull request 36), on every page, English and Spanish, not merged. **The other founder and the reviewer haven't agreed**,
+and the Spanish is an unreviewed AI translation. **Open, for both founders:** the brief says SAMHSA ended 988's LGBTQ+
+youth option (press 3, PRIDE) in July 2025; 988's own pages, read December 9, 2026, say it has been restored. The site
+keeps it as 988 describes it until a person reads SAMHSA's statement. See [[SAFETY]].

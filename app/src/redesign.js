@@ -4,7 +4,7 @@ import { initShell, shell } from './ui/shell.js';
 import { initHome, renderHome } from './ui/home.js';
 import { initCheckin, renderToday } from './ui/checkin.js';
 import { showsSupport } from './logic/safety.js';
-import { initOnboarding, startOnboarding, leaveAgeOnly } from './ui/onboarding.js';
+import { initOnboarding, startOnboarding, leaveAgeOnly, heldBack, holdBack } from './ui/onboarding.js';
 import { initSetup, renderSetup } from './ui/setup.js';
 import { initSettings, renderSettings } from './ui/settings.js';
 import { syncReminders } from './ui/reminders.js';
@@ -209,16 +209,16 @@ export async function initRedesign(context) {
     if (target !== '#tl-plan' && target !== '#tl-breathe') return;
     // The phone keeps the place until the page takes it; taking it here means it is used once.
     try { Promise.resolve(Tidelight.takeLaunchTarget()).catch(() => {}); } catch (e) { /* web */ }
-    if (!state.onboarding.completed) return;
+    if (!state.onboarding.completed || heldBack()) return;
     leaveAgeOnly();
     if (target === '#tl-plan') shell.pushOver('plan');
     else if (!isLocked()) ctx.startReset();
   });
   // A tapped check-in reminder opens the Check-in tab (shell.js listens). Never during first setup.
-  onReminderTap(() => { if (!state.onboarding.completed) return; leaveAgeOnly(); window.dispatchEvent(new CustomEvent('tidelight-launch', { detail: '#ci-today' })); });
+  onReminderTap(() => { if (!state.onboarding.completed || heldBack()) return; leaveAgeOnly(); window.dispatchEvent(new CustomEvent('tidelight-launch', { detail: '#ci-today' })); });
   // After Quick exit the app opens on Home, never on the entry or check-in that had been open
   // (app-return.js says when). Setting up for the first time stays where it was.
-  document.addEventListener('tidelight-back-from-exit', () => { if (state.onboarding.completed) { leaveAgeOnly(); shell.home(); } });
+  document.addEventListener('tidelight-back-from-exit', () => { if (heldBack()) { holdBack(); return; } if (state.onboarding.completed) { leaveAgeOnly(); shell.home(); } });
   document.addEventListener('visibilitychange', async () => {
     if (document.visibilityState !== 'visible') return;
     await refreshStreak(); // days that ended while the app was away
@@ -234,6 +234,7 @@ export async function initRedesign(context) {
     const menu = document.querySelector('.menu-button[aria-expanded="true"]');
     if (menu) menu.click();
     try { document.dispatchEvent(new Event('tidelight-back-from-exit')); } catch (e) { /* the doors still open */ }
+    if (heldBack()) { holdBack(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     if (!state.onboarding.completed) { startOnboarding(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     leaveAgeOnly();
     showDoors();
@@ -243,7 +244,9 @@ export async function initRedesign(context) {
   await refreshStreak();
   await syncReminders(ctx.checkInsToday());
   refresh();
-  if (!state.onboarding.completed) startOnboarding();
+  // Under 13 (founders, November 9, 2026): every launch opens on the stop page, even after setup was finished before.
+  if (heldBack()) holdBack();
+  else if (!state.onboarding.completed) startOnboarding();
   // Opened by Exit from another page in the app: the doors, and the address loses its #doors.
   else if (location.hash === '#doors') {
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the hash stays; harmless */ }

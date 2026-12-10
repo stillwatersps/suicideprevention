@@ -60,10 +60,10 @@ column. Recheck close to publication and at least monthly (proposed).
 | 988 in Spanish | Call 988, then press 2; text AYUDA to 988; chat at chat.988lifeline.org/?lang=es | https://988lifeline.org/get-help/ (Spanish: https://988lifeline.org/es/obten-ayuda/) | Nov 8, 9 and 10, 2026 | |
 | 988 in other languages | Call 988 and ask for an interpreter or say the language. More than 240 languages, voice only | https://988lifeline.org/faq/calling-the-988-lifeline/faq-is-the-988-lifeline-available-in-other-languages-for-non-english-speakers/ | Nov 8, 2026 | |
 | 988 for Deaf and hard of hearing people | Dial 988 from a videophone; TTY users use a relay service or dial 711, then 988; text; chat | https://988lifeline.org/deaf-hard-of-hearing-hearing-loss/ | Nov 8, 2026 | |
-| 988 for LGBTQ+ youth (see the note below) | Call 988, then press 3; text PRIDE to 988 | https://988lifeline.org/get-help/what-to-expect/ | Nov 8, 2026 | |
-| Veterans Crisis Line | Dial 988, then press 1; text 838255; chat | https://www.veteranscrisisline.net | Nov 8, 2026 | |
+| 988 for LGBTQ+ youth (see the note below) | Call 988, then press 3; text PRIDE to 988 | https://988lifeline.org/get-help/what-to-expect/ | Nov 8 and Dec 9, 2026 | |
+| Veterans Crisis Line | Dial 988, then press 1; text 838255; chat | https://www.veteranscrisisline.net | Nov 8 and Dec 10, 2026 | |
 | Crisis Text Line | Text HOME to 741741. Its FAQ says free on AT&T, T-Mobile, Sprint, and Verizon, and standard text rates on other carriers. Its terms and privacy policy say message and data rates may apply. A person should ask which holds | https://www.crisistextline.org/about-us/faq/ | Nov 8, 2026 | |
-| The Trevor Project (LGBTQ+ young people) | Call 1-866-488-7386; text START to 678-678; chat; TTY 1-866-803-3699 | https://www.thetrevorproject.org/get-help/ | Nov 8, 2026 | |
+| The Trevor Project (LGBTQ+ young people) | Call 1-866-488-7386; text START to 678-678; chat; TTY 1-866-803-3699 | https://www.thetrevorproject.org/get-help/ | Nov 8 and Dec 9, 2026 | |
 | SAMHSA National Helpline (referrals, not a crisis line) | 1-800-662-4357; TTY 1-800-487-4889. English and Spanish, 24/7 | https://www.samhsa.gov/find-help/helplines/national-helpline | Nov 8, 2026 | |
 | TAPS (support after a military suicide loss) | Call 1-800-959-8277, 24/7 | https://www.taps.org/suicide | Nov 8, 2026 | |
 | National Maternal Mental Health Hotline (HRSA; for people who are pregnant or just had a baby, and their partners and families. Its pages don't call it a crisis line) | Call or text 1-833-852-6262, also written with letters (see below); chat from its page. 24/7, English and Spanish; interpreters for over sixty languages; TTY or another relay service | https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline (Spanish: https://mchb.hrsa.gov/es/programas-impacto/linea-nacional-asistencia-salud-mental-materna) | Nov 9 and 10, 2026 | |
@@ -82,6 +82,33 @@ Spanish, text AYUDA to 988, and chat in Spanish. The November 8 and 10 reads and
 of the Spanish page found Chatea buttons leading to chat.988lifeline.org/?lang=es, read from the
 page's code, not clicked. See [[worklogs/2026-11-08-claude-recheck]],
 [[worklogs/2026-11-09-claude-founder-decisions]], and [[worklogs/2026-11-09-claude-sources]].
+
+### Get Support Now cards, December 9, 2026 (a founder's research brief)
+
+A founder's brief, "Tidelight Get Support Now research", dated December 9, 2026, asked for two cards under the 988
+actions in Get Support Now on every page: Veterans, opening https://www.veteranscrisisline.net/about/about-us/ with a
+second link to https://www.va.gov/health-care/health-needs-conditions/mental-health/suicide-prevention/, and LGBTQ+
+young people, opening https://www.thetrevorproject.org/get-help/. The cards use the brief's wording and link to the
+providers' pages; they list no numbers of their own.
+
+- **The Trevor Project, read December 9, 2026.** Its Get Help page says its crisis services are "24/7/365, nationwide,
+  100% free & confidential", for LGBTQ+ young people, by call, text and chat, and that "In very specific instances of
+  abuse or a clear concern of an in-progress or imminent suicide, Trevor counselors may need to contact a child welfare
+  agency or emergency service." Its terms are at https://www.thetrevorproject.org/terms-of-service/#crisis-services-terms.
+- **Veterans Crisis Line and VA, read December 10, 2026** (after a founder allowed both sites in the network
+  settings). About Us (https://www.veteranscrisisline.net/about/about-us/, "Data last updated 09/2026"): "The Veterans
+  Crisis Line is for all Veterans", "Responders are also available 24/7 to help active-duty service members and their
+  families and friends", service members "including members of the National Guard and Reserves", "You don't have to be
+  enrolled in VA benefits or health care to connect", free and confidential. The home page lists "Dial 988 then Press 1",
+  "Text 838255" and chat, matching the table above; it shows no TTY instruction. VA's "Veteran Suicide Prevention" page
+  (last updated November 19, 2026) describes suicide prevention coordinators in each VA medical center, Vet Centers, and
+  Coaching Into Care for family and friends. The card's words match these pages. Not captured by the automated read: the
+  VA page's TTY number and Coaching Into Care's phone number; the cards don't list them.
+- **988's LGBTQ+ youth option: the brief and 988 disagree.** The brief says SAMHSA ended the press 3 option on July 17,
+  2025 (statement updated January 29, 2026) and asks for copy that offers it to be corrected. 988's own pages, read on
+  December 9, 2026, say it "has been restored pursuant to funding and congressional direction" and list Press 3 and
+  PRIDE to 988, with no date. SAMHSA's statement refused automated reading (403). The app and site keep the option, as
+  988's own pages describe it, until a person reads the SAMHSA statement and both founders decide.
 
 ### On the website as a draft, a person must confirm
 

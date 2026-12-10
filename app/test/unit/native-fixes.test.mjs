@@ -24,7 +24,7 @@ test('a check-in reminder still shows while the app is open', () => {
 test('a tapped reminder reaches the page, which opens the Check-in tab', () => {
   assert.match(code('src/ui/device.js'), /LocalNotifications\.addListener\('localNotificationActionPerformed'/);
   const redesign = code('src/redesign.js');
-  assert.match(redesign, /onReminderTap\(\(\) => \{ if \(!state\.onboarding\.completed\) return;/, 'first-time setup could be skipped by a reminder');
+  assert.match(redesign, /onReminderTap\(\(\) => \{ if \(!state\.onboarding\.completed \|\| heldBack\(\)\) return;/, 'first-time setup, or the under-13 stop page, could be skipped by a reminder');
   assert.match(code('src/ui/shell.js'), /event\.detail === '#ci-today'\) shell\.go\('checkin'\)/);
 });
 

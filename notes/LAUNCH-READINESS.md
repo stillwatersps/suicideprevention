@@ -595,6 +595,10 @@ Simulator number is the closest thing here to a phone, and it is a Mac.
 - **A budget test** (`app/test/budget-test.mjs`, in `npm test`) fails if the script passes 150 KB,
   the stylesheets 175 KB, the fonts 150 KB, the whole folder 2,100 KB, any single file 300 KB, the
   start-up file count 24, or if anything outside the app is requested at start.
+  **Raised on purpose on December 10, 2026:** every stylesheet's ceiling is now 232 KB, from 230, and the whole folder's
+  2,310 KB, from 2,300. The Veterans and LGBTQ+ youth cards in Get Support Now (on all 29 pages the app carries) and the
+  under-13 stop page took both just over. The Literata font, unused since the app moved to Signage, is 52 KB and can go
+  once both founders agree, which recovers this and more.
   **Raised on purpose on December 7, 2026:** the whole folder's ceiling is now 2,300 KB, from 2,100. It measured
   2,221 KB after the website pages the app carries grew, at one founder's request: Make a safety plan and After a
   suicide attempt, the two doors' pages (each in English and Spanish), signage's stylesheet, and the welcome screen.

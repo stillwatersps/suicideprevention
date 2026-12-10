@@ -279,14 +279,15 @@ async function run(browser, lang) {
   const sideways = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   check(!sideways, 'the page doesn\'t scroll sideways');
 
-  // A child's group shows the box for the grown-up with them.
+  // Under 13, the app stops (the founders, November 9, 2026), even when the age is changed in Settings:
+  // the stop page, with how to get help now (test/under13-test.mjs checks it in full).
   await openSettings(page);
   await page.click('.app-age-change');
   await page.fill('#app-birth-date', birthDateYearsAgo(9));
   await page.click('.app-age-save');
   await page.click('.app-age-yes');
-  await openPanel(page, 'ci-today');
-  check(await page.isVisible('.app-age-box [data-age-group="child"]'), 'under 13: Today starts with a box for the grown-up with them');
+  await page.waitForTimeout(300);
+  check(await page.isVisible('.tl-ob-page[data-ob="under13"]'), 'under 13, from Settings: the stop page, not the app');
   await page.evaluate(() => document.documentElement.classList.add('app-large-text'));
   const sidewaysLarge = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   check(!sidewaysLarge, 'larger text doesn\'t make the page scroll sideways');

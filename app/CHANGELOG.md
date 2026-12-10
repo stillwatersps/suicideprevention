@@ -277,3 +277,20 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
 - The Hope box's line now starts "If you're thinking about suicide, call 988 or text 988…", without "A hope box is
   not a way to get help." A founder: it made the strategies feel worthless. The same in Spanish. The old reviewed
   words are kept unused until the reviewer approves.
+
+## Under 13: a kind stop (December 9, 2026, a draft)
+- The founders decided on November 9 that the app isn't offered to under-13s until a lawyer has advised. The app now
+  follows it: after the age check, an under-13 sees "Thank you for telling me", that Tidelight is for 13 and older,
+  to tell a grown-up they trust today, that a promise not to tell is one to break, and how to call or text 988 and call
+  911. The crisis strip and Quick exit stay above it. Every later launch, Exit, and reminder tap comes back to it;
+  "My date of birth is wrong" is the only way on. Found by the walkthrough as Noah, 12.
+- The age check's list for under-13s now says the app stops; the two lines that promised parts of the app are kept unused.
+- `test/under13-test.mjs`, English and Spanish.
+
+## Get Support Now: Veterans and LGBTQ+ young people (December 10, 2026, a draft)
+- From a founder's research brief (`notes/research/2026-12-09-get-support-now-brief.pdf`): two cards under the 988
+  actions in Get Support Now, on all 29 pages the app carries, in English and Spanish. Veterans opens the Veterans Crisis
+  Line's own page, with a link to VA's ongoing support; LGBTQ+ young people opens The Trevor Project, with a link to how
+  it handles privacy. Plain links (they work without JavaScript), no referrer sent, nothing stored, no identity asked.
+- The provider pages were read on December 9 and 10, 2026 (`notes/SAFETY.md`). The brief says 988's LGBTQ+ youth option
+  ended in July 2025; 988's own pages say it is restored. It stays, as 988 describes it, until the founders decide.

@@ -2114,7 +2114,7 @@
       "href": "#support",
       "text": "Get Support Now",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-stage|#support|1",
@@ -2559,7 +2559,7 @@
       "href": "https://988lifeline.org/",
       "text": "988lifeline.org",
       "fullTarget": false,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "app-place-alert|tel:988|1",
@@ -8875,7 +8875,7 @@
       "href": "https://chat.988lifeline.org/?lang=es",
       "text": "chat.988lifeline.org",
       "fullTarget": false,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "app-place-alert|tel:988|1",

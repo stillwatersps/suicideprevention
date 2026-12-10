@@ -718,3 +718,7 @@ html.tl .tl-reflect-chip { min-height: var(--tap); text-align: start; }
 html.tl .tl-growth-row.is-quiet .tl-growth-now { font-weight: var(--wt-regular); color: var(--ink-soft); }
 /* After a very low check-in: one way to tell someone, unless "Message someone I trust" is already there. */
 html.tl #tl-flow-support:has([data-reach-open]:not([hidden])) .tl-tell-someone { display: none; }
+
+/* The under-13 stop page (December 9, 2026): three short steps, apart from each other so a child can take them one at a time. */
+html.tl .tl-under13-steps { display: grid; gap: var(--space-16); margin: var(--space-16) 0; padding: 0; list-style: none; }
+html.tl .tl-under13-steps li { padding-inline-start: var(--space-12); border-inline-start: var(--border-strong) solid var(--seafoam); }

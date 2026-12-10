@@ -31,11 +31,15 @@ const BUDGET = [
   ['every script the Daily check-in page loads', ['app.js', 'check-in.js', 'menu.js', 'app-return.js'].map((n) => join(www, 'assets', n)), 295],
   // Raised on purpose on November 16, 2026, from 175: "Darker at night" needs every dark rule a second
   // time (about 12 KB), and the forty features' screens need styles too. notes/LAUNCH-READINESS.md has the reason.
-  ['every stylesheet', assets.filter((f) => extname(f) === '.css'), 230],
+  // Raised on purpose on December 10, 2026, from 230: the Veterans and LGBTQ+ youth cards in Get Support Now and the
+  // under-13 stop page. notes/LAUNCH-READINESS.md has the reason.
+  ['every stylesheet', assets.filter((f) => extname(f) === '.css'), 232],
   ['the bundled font', assets.filter((f) => extname(f) === '.woff2'), 60],
   // Raised on purpose on December 7, 2026, from 2,100: the website the app carries grew by four pages, the
   // signage stylesheet, and the welcome screen. notes/LAUNCH-READINESS.md has the reason.
-  ['the whole app folder', files, 2300],
+  // Raised on purpose on December 10, 2026, from 2,300: the same two cards on all 29 pages the app carries. The unused
+  // Literata font (52 KB, unused since the app moved to Signage) can go once both founders agree, which recovers it.
+  ['the whole app folder', files, 2310],
 ];
 for (const [name, list, ceiling] of BUDGET) check(total(list) <= ceiling * KB, `${name}: ${kb(total(list))} KB, within its ${ceiling} KB budget`);
 const big = files.filter((f) => size(f) > 300 * KB).map((f) => `${f.slice(www.length)} (${kb(size(f))} KB)`);

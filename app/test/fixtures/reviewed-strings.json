@@ -514,6 +514,7 @@
    "Hope box",
    "How this works",
    "I've added you to my circle in Tidelight, an app I'm using. You don't need to do anything, and you don't need the app. If you'd like ideas for supporting me, it has a part for that: in Tidelight, open My circle and choose \"Someone added me to their circle\".",
+   "If you're thinking about suicide,",
    "In your hope box",
    "It isn't a way to get urgent help. People may not read it for hours. If you need help now,",
    "Let them know",
@@ -612,6 +613,7 @@
    "Quitar",
    "Quitar esta foto",
    "Recordarme cada día que comparta con mi círculo, a las",
+   "Si piensas en el suicidio,",
    "Solo ven lo que tú les envías, como un mensaje de texto tuyo. Tidelight nunca lo ve.",
    "Te agregué a mi círculo en Tidelight, una app que estoy usando. No tienes que hacer nada, y no necesitas la app. Si quieres ideas para apoyarme, tiene una parte para eso: en Tidelight, abre Mi círculo y elige \"Alguien me agregó a su círculo\".",
    "Todavía nadie.",
@@ -4680,11 +4682,53 @@
  },
  "picturesNowIcons": {},
  "addedSince": {
-  "extras.en.html": [
-   "If you're thinking about suicide,"
+  "en.html": [
+   "Tidelight is for people 13 and older, so it stops after this and shows how to get help now."
   ],
-  "extras.es.html": [
-   "Si piensas en el suicidio,"
+  "es.html": [
+   "Tidelight es para personas de 13 años o más, así que se detiene después de esto y te muestra cómo recibir ayuda ahora."
+  ],
+  "redesign.en.html": [
+   ".",
+   "If a friend made you promise not to tell, this is a promise to break.",
+   "My date of birth is wrong",
+   "Tell a grown-up you trust, today.",
+   "Telling a grown-up is how you help your friend.",
+   "Thank you for telling me",
+   "That could be a parent, a teacher, a school counselor, a coach, or another adult you feel safe with.",
+   "Tidelight is for people 13 and older, so it stops here for now. You can still get help right now.",
+   "You can",
+   "at any time. If someone is in danger right now,",
+   "call 911",
+   "call 988",
+   "or",
+   "text 988"
+  ],
+  "redesign.es.html": [
+   ", a cualquier hora. Si alguien está en peligro ahora mismo,",
+   ", o",
+   ".",
+   "Contárselo a una persona adulta es la forma de ayudar a tu amigo o amiga.",
+   "Cuéntaselo hoy a una persona adulta de confianza.",
+   "Gracias por decírmelo",
+   "Mi fecha de nacimiento está mal",
+   "Puede ser tu mamá o tu papá, un maestro, un consejero de la escuela, un entrenador u otra persona adulta con quien te sientas seguro o segura.",
+   "Puedes",
+   "Si un amigo o una amiga te hizo prometer que no dirías nada, esta es una promesa que debes romper.",
+   "Tidelight es para personas de 13 años o más, así que por ahora se detiene aquí. Igual puedes recibir ayuda ahora mismo.",
+   "enviar AYUDA al 988",
+   "llama al 911",
+   "llamar al 988 y marcar 2"
+  ],
+  "redesign.es.json": [
+   "[lines] <li>You can <a class=\"tel-link\" href=\"tel:988\">call 988</a> or <a class=\"tel-link\" href=\"sms:988\">text 988</a> at any time. If someone is in danger right now, <a class=\"tel-link\" href=\"tel:911\">call 911</a>.</li> => <li>Puedes <a class=\"tel-link\" href=\"tel:988\">llamar al 988 y marcar 2</a>, o <a class=\"tel-link\" href=\"sms:988\">enviar AYUDA al 988</a>, a cualquier hora. Si alguien está en peligro ahora mismo, <a class=\"tel-link\" href=\"tel:911\">llama al 911</a>.</li>",
+   "[words] If a friend made you promise not to tell, this is a promise to break. => Si un amigo o una amiga te hizo prometer que no dirías nada, esta es una promesa que debes romper.",
+   "[words] My date of birth is wrong => Mi fecha de nacimiento está mal",
+   "[words] Tell a grown-up you trust, today. => Cuéntaselo hoy a una persona adulta de confianza.",
+   "[words] Telling a grown-up is how you help your friend. => Contárselo a una persona adulta es la forma de ayudar a tu amigo o amiga.",
+   "[words] Thank you for telling me => Gracias por decírmelo",
+   "[words] That could be a parent, a teacher, a school counselor, a coach, or another adult you feel safe with. => Puede ser tu mamá o tu papá, un maestro, un consejero de la escuela, un entrenador u otra persona adulta con quien te sientas seguro o segura.",
+   "[words] Tidelight is for people 13 and older, so it stops here for now. You can still get help right now. => Tidelight es para personas de 13 años o más, así que por ahora se detiene aquí. Igual puedes recibir ayuda ahora mismo."
   ]
  }
 }
