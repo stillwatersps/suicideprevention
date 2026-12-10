@@ -102,11 +102,11 @@ const expectSection = (lang) => helpSection(lang, 'what-to-expect', 'tl-expect-t
 const waysSection = (lang) => helpSection(lang, 'other-ways', 'tl-ways-title', 'tl-ways-body');
 
 // "Helping someone you're worried about": the Help Someone page's own opening and its six sections
-// (signs, five steps, the conversation, a child or teen, a post online, looking after yourself),
+// (signs, five steps, the conversation, a child or teen, a post online, teachers and coaches, looking after yourself),
 // word for word, for a screen on the Friends tab. Copied, never retyped, like the two above. The
 // page's headings move down one level each, since the screen's title is the page's own.
 const HELPING_PAGE = { en: 'help-someone/index.html', es: 'es/ayudar-a-alguien/index.html' };
-const HELPING_SECTIONS = ['signs', 'five-steps', 'conversation', 'child-or-teen', 'online', 'yourself'];
+const HELPING_SECTIONS = ['signs', 'five-steps', 'conversation', 'child-or-teen', 'online', 'school', 'yourself'];
 function helpingPage(lang) {
   const html = readFileSync(join(www, HELPING_PAGE[lang]), 'utf8');
   const need = (found, what) => { if (!found) throw new Error(`redesign, helping: no ${what} in ${HELPING_PAGE[lang]}`); return found; };
@@ -120,7 +120,8 @@ function helpingPage(lang) {
     body = body.replace(/<(\/?)h3\b/g, '<$1h4').replace(/<(\/?)h2\b/g, '<$1h3').replace(/ id="[^"]*"/g, '');
     return body.trim();
   });
-  let body = [lead, urgent, ...parts].join('\n          ');
+  // The urgent step first, above the opening line, so it is on a small phone's first screen (December 10, 2026).
+  let body = [urgent, lead, ...parts].join('\n          ');
   // A link to another part of the Help Someone page has to say which page it means from here.
   body = body.replace(/href="#/g, `href="../${HELPING_PAGE[lang].split('/').slice(-2, -1)[0]}/#`);
   return `<h2 class="tl-title" id="tl-helping-title">${title}</h2>\n          <div class="tl-helping-body">${body}\n          </div>`;

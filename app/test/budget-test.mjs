@@ -39,7 +39,9 @@ const BUDGET = [
   // signage stylesheet, and the welcome screen. notes/LAUNCH-READINESS.md has the reason.
   // Raised on purpose on December 10, 2026, from 2,300: the same two cards on all 29 pages the app carries. The unused
   // Literata font (52 KB, unused since the app moved to Signage) can go once both founders agree, which recovers it.
-  ['the whole app folder', files, 2310],
+  // Raised again on December 10, 2026, from 2,310: the fixes from the 35-persona proposal (Helping, Get Support Now's
+  // emergency-services line, teens, After a loss) on the pages the app carries. notes/LAUNCH-READINESS.md has the reason.
+  ['the whole app folder', files, 2330],
 ];
 for (const [name, list, ceiling] of BUDGET) check(total(list) <= ceiling * KB, `${name}: ${kb(total(list))} KB, within its ${ceiling} KB budget`);
 const big = files.filter((f) => size(f) > 300 * KB).map((f) => `${f.slice(www.length)} (${kb(size(f))} KB)`);

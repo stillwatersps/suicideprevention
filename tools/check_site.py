@@ -2011,6 +2011,14 @@ def check_notes(failures):
                 failures.append(f"{item}: Obsidian link points to nothing: [[{target}]]")
 
 
+def check_plain_english(failures):
+    """No new sentence over 25 words and no listed idiom, on the pages or in the app's words (tools/check_plain.py)."""
+    import check_plain  # imported here: it reads this file's page list
+    known = set(check_plain.KNOWN.read_text(encoding="utf-8").splitlines()) if check_plain.KNOWN.exists() else set()
+    for line in sorted(check_plain.findings() - known):
+        failures.append(f"plain English, new: {line} (shorten it, or see tools/check_plain.py)")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check-links", action="store_true", help="also load every outside link")
@@ -2023,6 +2031,7 @@ def main():
     outside, count = check_pages(failures, notes)
     check_notes(failures)
     check_spanish_questions(failures)
+    check_plain_english(failures)
     check_packets(notes)
     print(f"Checked {count} pages. {len(outside)} different outside links.")
     if args.check_links:

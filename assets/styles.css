@@ -691,6 +691,8 @@ html:not(.js) .site-nav > ul { position: static; border: 0; }
 .crisis-panel p + p { margin-top: 8px; }
 .crisis-panel > p:not([class]) { font-size: .95rem; }
 /* Support for some groups: Veterans and LGBTQ+ young people (notes/SAFETY.md, December 9, 2026). */
+.support-jump { margin-top: 12px; }
+.support-jump a { display: inline-block; padding: 12px 0; font-weight: 700; }
 .support-cards { display: grid; gap: 12px; margin-top: 20px; }
 .support-cards-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; color: inherit; }
 .support-card { display: grid; gap: 8px; padding: 14px 16px; border: 2px solid var(--on-forest-soft); }

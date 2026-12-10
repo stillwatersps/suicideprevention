@@ -1,0 +1,185 @@
+about/index.html | idiom "reach out" | See what happens when you reach out to 988.
+about/index.html | long (28 words) | The steps and limits under "Browse privately" come from browser makers' help pages and The
+about/index.html | long (30 words) | In Chrome on Android, tapping Call or Text in an Incognito tab may first ask "Leave Incogn
+about/index.html | long (33 words) | On a secure connection, your browser may save a copy of this site's pages and files after 
+after-a-loss/index.html | idiom "reach out" | If they do, please reach out.
+after-a-loss/index.html | long (27 words) | TAPS says the intense pain will not always feel the way it does right now, and that it can
+after-an-attempt/index.html | idiom "reach out" | If thoughts of suicide come back, reach out right away.
+after-an-attempt/index.html | idiom "reach out" | The 988 Lifeline says you can contact 988 at any time if someone you know is struggling, a
+after-an-attempt/index.html | long (26 words) | The 988 Lifeline says you can contact 988 at any time if someone you know is struggling, a
+after-an-attempt/index.html | long (27 words) | The National Institute of Mental Health (NIMH) says staying in touch with people at risk, 
+app/src/text/en.html | idiom "reach out" | Reach out to one person today, even with a short message.
+app/src/text/en.html | long (26 words) | If you choose to send it, this message goes to your people through the phone's own Message
+app/src/text/en.html | long (28 words) | In the app, what you choose and write there is saved on this phone only, and is included i
+app/src/text/en.html | long (28 words) | Learning about feelings and mental health can help, and so can telling an adult you trust:
+app/src/text/en.html | long (30 words) | It can't work when the phone is off, in airplane mode, out of battery, has location turned
+app/src/text/en.html | long (33 words) | If you're helping a child with this app: ask how they're feeling, listen without judging, 
+app/src/text/en.html | long (34 words) | A safety plan is a short list for hard moments: signs that one is coming, things that help
+app/src/text/en.html | long (38 words) | If you'd like, you can tell this phone about yours, so that when you've stayed there for a
+app/src/text/extras.en.html | long (26 words) | If you'd like ideas for supporting me, it has a part for that: in Tidelight, open My circl
+app/src/text/redesign.en.html | idiom "at your own pace" | Here is what can help, at your own pace.
+app/src/text/redesign.en.html | idiom "at your own pace" | Take this at your own pace.
+app/src/text/redesign.en.html | idiom "carry it alone" | However the week went, you don't have to carry it alone.
+app/src/text/redesign.en.html | idiom "carry it alone" | I've been having a hard time lately, and I don't want to carry it alone.
+app/src/text/redesign.en.html | idiom "carry it alone" | You don't have to carry it alone.
+app/src/text/redesign.en.html | idiom "reach out" | People you can reach out to
+app/src/text/redesign.en.html | long (27 words) | If this phone's iCloud or Google backup is on, the backup can include what Tidelight saves
+app/src/text/redesign.en.html | long (27 words) | Next check-in Any time you like Start Suggested for you Start One small thing for today Th
+app/src/text/redesign.en.html | long (27 words) | Remove one thing at a time: a check-in from today, a journal entry, a Hope box item, a pla
+app/src/text/redesign.en.html | long (27 words) | Something you share through your phone's share sheet: an entry, your safety plan, a summar
+app/src/text/redesign.en.html | long (28 words) | Usual length 3 min 5 min 10 min 15 min 20 min Usual sound None Rain Ocean White noise Brow
+app/src/text/redesign.en.html | long (28 words) | When this is on, each meditation you finish is added to the Health app on this phone as mi
+app/src/text/redesign.en.html | long (29 words) | Calm: in 4, out 6Box: 4, 4, 4, 44-7-8 1 min3 min5 min If you feel dizzy or short of breath
+app/src/text/redesign.en.html | long (29 words) | Reach someone I trust A message ready for a hard moment Words for telling someone Ways to 
+app/src/text/redesign.en.html | long (30 words) | Things you want to bring up with a doctor, a therapist, or a counselor, written down as th
+app/src/text/redesign.en.html | long (31 words) | Right now I'm Stressed Focus Energize Sleepy Just breathe Sound None Rain Ocean White nois
+app/src/text/redesign.en.html | long (32 words) | On an iPhone, and only if you turn on "Add meditations to Apple Health" in Settings: each 
+app/src/text/redesign.en.html | long (33 words) | Another one My list Got it Got it 0 day streak 0 Check in Meditate 1-min reset Get help My
+app/src/text/redesign.en.html | long (33 words) | While a 1-minute reset or a "Breathe in a pattern" session runs, the Lock Screen shows "Ti
+app/src/text/redesign.en.html | long (33 words) | Your privacy What the app keeps, and where it goes About Tidelight What Tidelight is, and 
+app/src/text/redesign.en.html | long (35 words) | 5 min10 min15 min Start Options World OceanForestNight sky Sound NoneRainOceanWhite noiseB
+app/src/text/redesign.en.html | long (44 words) | It never shows a name If it's a child or teen For parents, caregivers, and school staff If
+check-in/index.html | idiom "reach out" | If things feel like too much, you don't have to wait until they get worse to reach out.
+check-in/index.html | idiom "reach out" | You can call 988 or text 988 at any time, or reach out to someone you trust.
+es/acerca-de/index.html | long (27 words) | Google dice que las organizaciones que administran tu red, como tu escuela, tu empleador o
+es/acerca-de/index.html | long (37 words) | Los pasos y los límites de "Navegar en privado" vienen de páginas de ayuda de fabricantes 
+es/acerca-de/index.html | long (39 words) | Con una conexión segura, tu navegador puede guardar una copia de las páginas y los archivo
+es/adolescentes/index.html | long (26 words) | The Trevor Project dice que no les avisará a tus padres ni a tu tutor a menos que la ley o
+es/adolescentes/index.html | long (27 words) | Si los das y el centro le cobra a tu seguro, tu padre, tu madre o tu tutor podría recibir 
+es/adolescentes/index.html | long (28 words) | Si le dices a un consejero escolar que estás pensando en el suicidio, ten en cuenta que se
+es/adolescentes/index.html | long (29 words) | También puede ayudar contarle a un adulto de confianza, como tu padre, tu madre o tu tutor
+es/adolescentes/index.html | long (31 words) | Anima a tu amigo a hablar con un adulto de confianza, como su padre o su madre, un entrena
+es/adolescentes/index.html | long (31 words) | Si te lo dijo por texto o en internet, sigue la conversación si puedes mientras buscas a u
+es/adolescentes/index.html | long (32 words) | En un teléfono o una computadora compartidos, las visitas a este sitio pueden aparecer en 
+es/ahora-mismo/index.html | long (30 words) | Lugares que son difíciles para ti: si lo activas, la app puede notar cuando te quedas cerc
+es/ahora-mismo/index.html | long (32 words) | La introducción y las tres ideas para los próximos minutos vienen de un informe de investi
+es/aprender/index.html | long (26 words) | Aprender sobre las señales de advertencia, los factores de riesgo, la prevención y el trat
+es/aprender/index.html | long (27 words) | El suicidio es un problema de salud pública complejo, en el que influyen la salud mental, 
+es/aprender/index.html | long (27 words) | El título y la introducción vienen de un informe de investigación de uno de los fundadores
+es/ayudar-a-alguien/index.html | long (27 words) | La excepción es cuando el estudiante dice que el abuso o la negligencia de su padre, su ma
+es/ayudar-a-alguien/index.html | long (27 words) | Se espera que los consejeros escolares le avisen al padre, la madre o el tutor cuando un e
+es/ayudar-a-alguien/index.html | long (30 words) | Si es seguro hacerlo, quédate con esa persona, o asegúrate de que esté en un lugar privado
+es/ayudar-a-alguien/index.html | long (31 words) | Anima a tu amigo a hablar con un adulto de confianza, como su padre o su madre, un entrena
+es/ayudar-a-alguien/index.html | long (31 words) | Si te lo dijo por texto o en internet, sigue la conversación si puedes mientras buscas a u
+es/ayudar-a-alguien/index.html | long (37 words) | Si tiene un plan de suicidio o no puede dejar de pensar en quitarse la vida, llama al 988 
+es/despues-de-un-intento/index.html | long (28 words) | El Instituto Nacional de la Salud Mental (NIMH) dice que mantenerse en contacto con las pe
+es/despues-de-un-intento/index.html | long (28 words) | La American Foundation for Suicide Prevention (AFSP), una fundación para la prevención del
+es/despues-de-un-intento/index.html | long (29 words) | El Suicide Prevention Resource Center (SPRC), un centro de recursos para la prevención del
+es/despues-de-un-intento/index.html | long (31 words) | La Línea 988 dice que puedes comunicarte con la 988 en cualquier momento si alguien que co
+es/despues-de-una-perdida/index.html | long (26 words) | Dice que no dirige, recomienda, respalda ni financia los grupos que enumera, y que los gru
+es/despues-de-una-perdida/index.html | long (27 words) | Healing Conversations, de la AFSP, es una visita única, por teléfono, en línea o en person
+es/despues-de-una-perdida/index.html | long (27 words) | TAPS apoya a quienes perdieron por suicidio a un familiar, un ser querido, un colega, un a
+es/despues-de-una-perdida/index.html | long (30 words) | SAVE, una organización de prevención del suicidio, dice que sanar después de una pérdida p
+es/despues-de-una-perdida/index.html | long (32 words) | La AFSP dice que les corresponde a los padres y tutores decidir si le dicen la verdad a un
+es/investigacion/index.html | long (26 words) | Cada cifra debe compararse con su fuente antes de que alguien dependa de ella, y si cambia
+es/investigacion/index.html | long (26 words) | La American Foundation for Suicide Prevention dice que la recuperación es posible con trat
+es/investigacion/index.html | long (26 words) | Lo que no puede mostrar: El efecto es pequeño, y solo se midió a corto plazo, desde justo 
+es/investigacion/index.html | long (26 words) | Lo que no puede mostrar: Estas revisiones estudiaron leyes, reglas de venta y cambios estr
+es/investigacion/index.html | long (26 words) | Los consejeros eligieron a quién preguntarle, no se les preguntó a quienes necesitaron ser
+es/investigacion/index.html | long (27 words) | Una revisión de tratamientos para jóvenes también calificó de incierta la evidencia en gen
+es/investigacion/index.html | long (27 words) | Una revisión encontró que, en promedio, las muertes por suicidio aumentaron en las semanas
+es/investigacion/index.html | long (28 words) | Algunos de estos programas combinaron el plan con contacto clínico y llamadas de seguimien
+es/investigacion/index.html | long (28 words) | Doce de las 20 revisiones recibieron la calificación de calidad más baja, sobre todo por l
+es/investigacion/index.html | long (28 words) | Un resumen de 20 revisiones de investigación encontró buen apoyo para dificultar el acceso
+es/investigacion/index.html | long (28 words) | Una revisión de 2026 de ensayos aleatorizados en adultos que habían intentado suicidarse e
+es/investigacion/index.html | long (29 words) | La Línea 988 dice que cualquier persona que esté pasando por un momento difícil puede comu
+es/investigacion/index.html | long (29 words) | Una revisión de programas breves basados en un plan de seguridad para niños y adolescentes
+es/investigacion/index.html | long (30 words) | Cuando los investigadores combinaron varios ensayos controlados, las historias de personas
+es/investigacion/index.html | long (30 words) | En un ensayo en el sitio web de una línea de ayuda de los Países Bajos, un mensaje breve n
+es/investigacion/index.html | long (31 words) | Otro análisis de 26 ensayos en adolescentes encontró que ninguna terapia funcionó mejor qu
+es/investigacion/index.html | long (31 words) | Un experimento de 2026 con 700 adolescentes de los Estados Unidos también encontró que los
+es/investigacion/index.html | long (33 words) | La Línea 988 informa que menos de 2 de cada 100 llamadas incluyen servicios de emergencia,
+es/investigacion/index.html | long (33 words) | Un estudio breve encontró que las muertes por suicidio entre personas de 15 a 34 años fuer
+es/investigacion/index.html | long (34 words) | Otro ensayo de 2026 con 709 adultos indígenas americanos y nativos de Alaska con alto ries
+es/investigacion/index.html | long (34 words) | Una revisión que combinó 8 ensayos aleatorizados no encontró un aumento significativo de l
+es/investigacion/index.html | long (35 words) | Quienes lo vieron sí dijeron que era más probable que se comunicaran con la línea más adel
+es/investigacion/index.html | long (35 words) | Una revisión de 6 estudios en adultos encontró que las personas que recibieron una interve
+es/investigacion/index.html | long (37 words) | Lo que no puede mostrar: Cuatro de los 6 estudios se calificaron con alto riesgo de sesgo,
+es/obtener-ayuda/index.html | long (26 words) | En emergencias poco comunes, deben darle esta información al 911, y el 911 puede pedirle t
+es/obtener-ayuda/index.html | long (26 words) | Parte de esa investigación combinó el plan con contacto y seguimiento de un profesional cl
+es/obtener-ayuda/index.html | long (26 words) | Si tienes un médico o una enfermera que te atiende, puedes hablarle de tu salud mental por
+es/obtener-ayuda/index.html | long (26 words) | The Trevor Project dice que no les avisará a tus padres ni a tu tutor a menos que la ley o
+es/obtener-ayuda/index.html | long (27 words) | La American Foundation for Suicide Prevention (AFSP) dice que la recuperación es posible c
+es/obtener-ayuda/index.html | long (27 words) | Puedes llamar todas las noches de 6 a 10 p.m., hora del Pacífico, o enviar un texto de 6 a
+es/obtener-ayuda/index.html | long (27 words) | Si los das y el centro le cobra a tu seguro, tu padre, tu madre o tu tutor podría recibir 
+es/obtener-ayuda/index.html | long (28 words) | La Administración de Recursos y Servicios de Salud (HRSA), una agencia federal, dice que e
+es/obtener-ayuda/index.html | long (28 words) | La Línea 988 es aparte del 911, y SAMHSA dice que la mayoría de las crisis las manejan los
+es/obtener-ayuda/index.html | long (28 words) | Si eres sordo, tienes dificultades auditivas o no puedes hablar, y enviar textos al 911 no
+es/obtener-ayuda/index.html | long (28 words) | Si le dices a un consejero escolar que estás pensando en el suicidio, ten en cuenta que se
+es/obtener-ayuda/index.html | long (29 words) | El NIMH dice que los estudios han mostrado que los planes de seguridad pueden ayudar a red
+es/obtener-ayuda/index.html | long (29 words) | En un aparato o una cuenta de la escuela o del trabajo, la escuela o el empleador podría v
+es/obtener-ayuda/index.html | long (29 words) | La Línea 988 dice que cualquier persona que esté pasando por un momento difícil puede comu
+es/obtener-ayuda/index.html | long (29 words) | También puede ayudar contarle a un adulto de confianza, como tu padre, tu madre o tu tutor
+es/obtener-ayuda/index.html | long (30 words) | Algunas líneas atienden a grupos específicos: personas embarazadas o que acaban de tener u
+es/obtener-ayuda/index.html | long (30 words) | Atiende de lunes a viernes, de 10 a.m. a 6 p.m., hora del Pacífico (de 1 a 9 p.m., hora de
+es/obtener-ayuda/index.html | long (30 words) | Informa que menos de 2 de cada 100 llamadas incluyen servicios de emergencia, y que más de
+es/obtener-ayuda/index.html | long (31 words) | Trans Lifeline dice que no llama a servicios de emergencia ni a la policía sin que lo pida
+es/obtener-ayuda/index.html | long (32 words) | Después de preguntarte por tu seguridad, la Línea 988 dice que el consejero te escucha, tr
+es/obtener-ayuda/index.html | long (32 words) | En un teléfono o una computadora compartidos, las visitas a este sitio pueden aparecer en 
+es/obtener-ayuda/index.html | long (32 words) | Teen Line dice que no comparte lo que dices, salvo que estés en peligro inmediato de hacer
+es/obtener-ayuda/index.html | long (33 words) | Se basan en quiénes pueden comunicarse, según la 988: cualquier persona que esté pasando p
+es/obtener-ayuda/index.html | long (35 words) | La declaración de confidencialidad de la Línea 988 explica cuándo se puede compartir infor
+es/obtener-ayuda/index.html | long (37 words) | La página en español de la 988 dice que envías la palabra «siguiente» para aceptar sus tér
+es/obtener-ayuda/index.html | long (46 words) | La Línea 988 recomienda que los consejeros llamen a servicios de emergencia, lo que puede 
+es/obtener-ayuda/index.html | long (52 words) | Los términos de la Línea 988 dicen que si un consejero cree que hay una amenaza inmediata 
+es/plan-de-seguridad/index.html | long (26 words) | Escribe personas con quienes te gusta estar y lugares donde te sientes un poco mejor, como
+es/plan-de-seguridad/index.html | long (26 words) | Parte de esa investigación combinó el plan con contacto y seguimiento de un profesional cl
+es/plan-de-seguridad/index.html | long (28 words) | La American Foundation for Suicide Prevention (AFSP), una fundación para la prevención del
+es/plan-de-seguridad/index.html | long (30 words) | El Instituto Nacional de la Salud Mental (NIMH) dice que un plan de seguridad puede ayudar
+get-help/index.html | idiom "reach out" | Family or friends you can reach out to
+get-help/index.html | idiom "reach out" | Reach out to 988: call 988, text 988, or chat online.
+get-help/index.html | idiom "reach out" | The 988 Lifeline says anyone who is struggling can reach out, whether you feel depressed, 
+get-help/index.html | idiom "reach out" | They are Tidelight's examples, not 988's, based on who 988 says can reach out: anyone who 
+get-help/index.html | idiom "reach out" | You can reach out for yourself or for someone else.
+get-help/index.html | idiom "reach out" | You don't have to be in a crisis to reach out.
+get-help/index.html | long (26 words) | On a shared phone or computer, visits to this site can show up in browser history, and cal
+get-help/index.html | long (26 words) | Teen Line says it won't share what you say unless you are in immediate danger of hurting y
+get-help/index.html | long (28 words) | It can also help to tell an adult you trust, such as a parent or guardian, a relative, a t
+get-help/index.html | long (28 words) | The Health Resources and Services Administration (HRSA), a federal agency, says it is free
+get-help/index.html | long (28 words) | The Lifeline's confidentiality statement lists when information can be shared, including w
+get-help/index.html | long (31 words) | A safety plan is a short written list of what to do when things get hard, made ahead of ti
+get-help/index.html | long (32 words) | They are Tidelight's examples, not 988's, based on who 988 says can reach out: anyone who 
+get-help/index.html | long (34 words) | On a text, automated steps come first: reply NEXT to accept 988's terms, answer a brief su
+get-help/index.html | long (39 words) | The Lifeline recommends that counselors contact emergency services, which can mean 911, po
+get-help/index.html | long (47 words) | The Lifeline's terms say that if a counselor believes there is an immediate threat to some
+help-someone/index.html | idiom "reach out" | Reach out to them privately if you feel able to, such as by direct message, text, or in pe
+help-someone/index.html | idiom "reach out" | The 988 Lifeline encourages helpers to reach out for support themselves.
+help-someone/index.html | idiom "reach out" | The 988 Lifeline says the platform's safety team will reach out to connect the person with
+help-someone/index.html | long (28 words) | If they have a suicide plan or can't stop thinking about ending their life, call or text 9
+help-someone/index.html | long (38 words) | If you're worried about suicide, it's okay to ask directly: "Are you thinking about suicid
+index.html | idiom "at your own pace" | Start here, at your own pace.
+not-sure/index.html | idiom "at your own pace" | You can explore your feelings at your own pace, without pressure or judgment.
+not-sure/index.html | idiom "reach out" | Call 988, text 988, or reach out to someone you trust.
+not-sure/index.html | idiom "reach out" | If you feel empty or hopeless, or feel you have no reason to live, please reach out now.
+not-sure/index.html | idiom "reach out" | SAMHSA says there is no reason too big or too small to reach out.
+not-sure/index.html | idiom "reach out" | SAMHSA, a U.S. government health agency, says there is no reason too big or too small to r
+not-sure/index.html | idiom "reach out" | You don't have to wait 2 weeks to reach out.
+research/index.html | idiom "reach out" | The 988 Lifeline says anyone who is struggling can reach out, whether you feel depressed, 
+research/index.html | idiom "reach out" | What happens when you reach out to 988
+research/index.html | idiom "reach out" | You don't need research to reach out.
+research/index.html | long (26 words) | A 2026 experiment with 700 U.S. teens also found that anonymous suicide questionnaires did
+research/index.html | long (26 words) | The 988 Lifeline reports that fewer than 2 in 100 calls involve emergency services, and th
+research/index.html | long (26 words) | What it can't show: The effect is small, and it was measured only in the short term, from 
+research/index.html | long (27 words) | A review that pooled 8 randomized trials found no significant increase in suicidal thought
+research/index.html | long (27 words) | A separate 2026 trial with 709 American Indian and Alaska Native adults at high suicide ri
+research/index.html | long (27 words) | Another analysis of 26 trials in teens found that no one therapy worked better than the ca
+research/index.html | long (28 words) | A review of brief programs built around a safety plan for children and teens found no clea
+research/index.html | long (28 words) | An overview of 20 research reviews found good support for making dangerous items and place
+research/index.html | long (29 words) | A review of 6 studies in adults found that people who received a safety planning-type inte
+research/index.html | long (33 words) | People who saw it did rate themselves as more likely to contact the helpline later, but th
+research/index.html | long (35 words) | What it can't show: Four of the 6 studies were rated at high risk of bias, the pattern of 
+right-now/index.html | idiom "at your own pace" | Start here, at your own pace.
+right-now/index.html | idiom "reach out" | Reach out to 988: call 988, text 988, or chat online.
+right-now/index.html | idiom "reach out" | Reach out to someone you trust.
+right-now/index.html | idiom "reach out" | You can stop at any time and reach out instead.
+right-now/index.html | long (27 words) | The opening and the three ideas for the next few minutes come from a founder's research br
+right-now/index.html | long (31 words) | A safety plan is a short written list of what to do when things get hard, made ahead of ti
+right-now/index.html | long (31 words) | Places that are hard for you: if you turn it on, the app can notice when you stay near a p
+safety-plan/index.html | long (27 words) | The Suicide Prevention Resource Center (SPRC) describes it as a written list of ways to co
+teens/index.html | idiom "reach out" | Reach out any way you can.
+teens/index.html | idiom "reach out" | Reach out to 988: call 988, text 988, or chat online.
+teens/index.html | idiom "reach out" | You can reach out for support yourself, any time, even if there is no adult you can tell.
+teens/index.html | idiom "reach out" | You can reach out yourself
+teens/index.html | long (26 words) | On a shared phone or computer, visits to this site can show up in browser history, and cal
+teens/index.html | long (28 words) | It can also help to tell an adult you trust, such as a parent or guardian, a relative, a t
+teens/index.html | long (38 words) | If you're worried about suicide, it's okay to ask directly: "Are you thinking about suicid

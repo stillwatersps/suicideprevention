@@ -924,3 +924,11 @@ From one founder's research brief (`notes/research/2026-12-09-get-support-now-br
 and the Spanish is an unreviewed AI translation. **Open, for both founders:** the brief says SAMHSA ended 988's LGBTQ+
 youth option (press 3, PRIDE) in July 2025; 988's own pages, read December 9, 2026, say it has been restored. The site
 keeps it as 988 describes it until a person reads SAMHSA's statement. See [[SAFETY]].
+
+## December 10, 2026: fixes chosen from the 35-persona proposal
+
+One founder marked choices in "Tidelight fixes proposal: 5 options per issue" (a Claude Doc). Built on the app branch
+(pull request 36), English and Spanish, not merged: issues 1, 2, 4 to 10 as recommended (7 in the founder's own words),
+11 no change, 12 option B (no tagline). **Waiting:** 3, the domestic-violence card, until its provider's page is read;
+13 and 14 "not now"; 15 for both founders. **The other founder and the reviewer haven't agreed.** See
+[[worklogs/2026-12-10-claude-proposal-fixes]].

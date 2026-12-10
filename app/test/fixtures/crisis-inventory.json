@@ -2114,7 +2114,7 @@
       "href": "#support",
       "text": "Get Support Now",
       "fullTarget": true,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "tl-stage|#support|1",
@@ -5664,9 +5664,23 @@
       "aboveFold": true
      },
      {
+      "key": "tl-helping|tel:911|2",
+      "href": "tel:911",
+      "text": "Call 911",
+      "fullTarget": false,
+      "aboveFold": true
+     },
+     {
       "key": "tl-helping|https://988lifeline.org/help-someone-else/support-on-social-media/|1",
       "href": "https://988lifeline.org/help-someone-else/support-on-social-media/",
       "text": "how to report on different platforms",
+      "fullTarget": false,
+      "aboveFold": false
+     },
+     {
+      "key": "tl-helping|tel:911|3",
+      "href": "tel:911",
+      "text": "call 911",
       "fullTarget": false,
       "aboveFold": false
      },
@@ -6204,7 +6218,7 @@
     ]
    },
    "expect": {
-    "name": "What happens when you reach out to 988",
+    "name": "What happens when you contact 988",
     "controls": [
      {
       "key": "strip|../check-in/index.html#doors|1",
@@ -8430,7 +8444,7 @@
       "href": "#support",
       "text": "Obtén apoyo ahora",
       "fullTarget": true,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "tl-stage|#support|1",
@@ -11980,9 +11994,23 @@
       "aboveFold": true
      },
      {
+      "key": "tl-helping|tel:911|2",
+      "href": "tel:911",
+      "text": "Llama al 911",
+      "fullTarget": false,
+      "aboveFold": true
+     },
+     {
       "key": "tl-helping|https://988lifeline.org/help-someone-else/support-on-social-media/|1",
       "href": "https://988lifeline.org/help-someone-else/support-on-social-media/",
       "text": "cómo reportar en distintas plataformas",
+      "fullTarget": false,
+      "aboveFold": false
+     },
+     {
+      "key": "tl-helping|tel:911|3",
+      "href": "tel:911",
+      "text": "llama al 911",
       "fullTarget": false,
       "aboveFold": false
      },
@@ -12534,7 +12562,7 @@
     ]
    },
    "expect": {
-    "name": "What happens when you reach out to 988",
+    "name": "What happens when you contact 988",
     "controls": [
      {
       "key": "strip|../../es/registro-diario/index.html#doors|1",

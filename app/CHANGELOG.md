@@ -294,3 +294,12 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
   it handles privacy. Plain links (they work without JavaScript), no referrer sent, nothing stored, no identity asked.
 - The provider pages were read on December 9 and 10, 2026 (`notes/SAFETY.md`). The brief says 988's LGBTQ+ youth option
   ended in July 2025; 988's own pages say it is restored. It stays, as 988 describes it, until the founders decide.
+
+## Fixes chosen from the proposal (December 10, 2026, a draft)
+- Helping: steps for teens (an adult first) and for someone far away; a section for teachers and coaches; caregivers.
+- Get Support Now: the Veterans and LGBTQ+ cards right under the 988 buttons, and a sourced line on how rarely
+  emergency services are involved.
+- For teens: who might be told, near the top. After a loss: grief years later. Privacy: "a suicide prevention tool,
+  not a crisis service". Welcome: no tagline.
+- Plain English: a check that fails on new long sentences or idioms, and fixes on the crisis path.
+  `notes/worklogs/2026-12-10-claude-proposal-fixes.md`.

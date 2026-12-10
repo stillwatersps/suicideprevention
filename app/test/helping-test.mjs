@@ -17,14 +17,15 @@ const www = fileURLToPath(new URL('../www/', import.meta.url));
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const name = (lang) => (lang === 'es' ? 'Spanish' : 'English');
 const SOURCE = { en: 'help-someone/index.html', es: 'es/ayudar-a-alguien/index.html' };
-const SECTIONS = ['signs', 'five-steps', 'conversation', 'child-or-teen', 'online', 'yourself'];
+const SECTIONS = ['signs', 'five-steps', 'conversation', 'child-or-teen', 'online', 'school', 'yourself'];
 const tidy = (text) => text.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
 
 // The page's own opening and six sections: every heading, paragraph, and list item, in order, and every link.
 function fromPage(lang) {
   const html = readFileSync(join(www, SOURCE[lang]), 'utf8');
   const title = tidy(html.match(/<h1 id="page-title">([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ''));
-  const pieces = [html.match(/<p class="hero-lead">[\s\S]*?<\/p>/)[0], html.match(/<p class="urgent">[\s\S]*?<\/p>/)[0]];
+  // The urgent step comes first in the app, above the opening line (December 10, 2026), so it is on a small phone's first screen.
+  const pieces = [html.match(/<p class="urgent">[\s\S]*?<\/p>/)[0], html.match(/<p class="hero-lead">[\s\S]*?<\/p>/)[0]];
   for (const id of SECTIONS) pieces.push(html.match(new RegExp('<section id="' + id + '"[^>]*>([\\s\\S]*?)<\\/section>'))[1].replace(/<summary>[\s\S]*?<\/summary>/g, ''));
   const all = pieces.join('\n');
   const lines = [...all.matchAll(/<(h2|h3|p|li)\b[^>]*>((?:(?!<(?:h2|h3|p|li|ul|ol)\b)[\s\S])*?)<\/\1>/g)].map((m) => tidy(m[2].replace(/<[^>]+>/g, ''))).filter(Boolean);

@@ -25,10 +25,13 @@ for (const [lang, scheme, size] of [['en', 'light', ''], ['en', 'dark', ''], ['e
     const lift = parseFloat((cs.backgroundPositionY.match(/-\s*([\d.]+)px/) || [0, 0])[1]);
     const probe = document.createElement('span');
     probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-    const lines = Array.from(mark.getClientRects());
+    // The probe goes in first and the lines are measured with it there: Home's line wraps "pretty", so a probe can
+    // move the line break ("all the answers", December 10, 2026), and both must come from the same layout.
+    mark.append(probe);
+    const lines = Array.from(mark.getClientRects()).filter((r) => r.width > 0);
     // The baseline: a probe after the last letter sits on the last line's baseline. Every line of the phrase
     // has the same font, so the same distance from its box's bottom to its baseline.
-    mark.append(probe); const descent = lines[lines.length - 1].bottom - probe.getBoundingClientRect().bottom; probe.remove();
+    const descent = lines[lines.length - 1].bottom - probe.getBoundingClientRect().bottom; probe.remove();
     // The paragraph's text edge: inside its padding and border, since Home's line is now a bubble (December 8, 2026).
     const pcs = getComputedStyle(mark.parentElement);
     const box = { left: mark.parentElement.getBoundingClientRect().left + parseFloat(pcs.paddingLeft) + parseFloat(pcs.borderLeftWidth) };
