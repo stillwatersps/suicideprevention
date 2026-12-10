@@ -3,6 +3,11 @@
      tools/build.mjs pone cada bloque en la copia de la app de es/registro-diario/index.html. -->
 
 <!-- BLOCK:privacy -->
+      <p class="app-privacy-open"><button type="button" class="tl-card tl-card-action" data-tl-push="share-privacy" data-tl-from>
+        <span class="tl-card-icon" data-tl-icon="info"></span>
+        <span class="tl-card-text"><span class="tl-card-title">Qué pasa con lo que compartes aquí</span></span>
+        <span class="tl-card-go" data-tl-icon="next"></span>
+      </button></p>
       <aside class="ci-privacy" aria-labelledby="ci-privacy-title">
         <h2 id="ci-privacy-title">Qué pasa con lo que compartes aquí</h2>
         <p>En esta app, lo que eliges y escribes se guarda solo en este teléfono, para que esté aquí la próxima vez. Tidelight nunca lo recibe, lo lee ni lo analiza.</p>
@@ -13,14 +18,10 @@
 
 <!-- BLOCK:age -->
       <section class="app-age" id="app-age" tabindex="-1" aria-labelledby="app-age-title">
-        <h2 id="app-age-title">Antes de empezar: tu fecha de nacimiento</h2>
-        <p>Tidelight muestra ideas distintas según la edad, porque las investigaciones encuentran que a distintas edades ayudan cosas distintas. Tu fecha de nacimiento se pide una sola vez.</p>
+        <h2 id="app-age-title">¿Cuándo naciste?</h2>
         <div class="app-age-accuracy">
-          <p><strong>Escribe tu fecha de nacimiento real. Es importante.</strong></p>
-          <p>La app la usa para elegir el tipo de ayuda que las investigaciones apoyan para tu edad. Una fecha equivocada significa ideas pensadas para otra edad, y algunas podrían no servirte o no ser seguras para ti.</p>
+          <p><strong>Me ayuda a mostrarte ideas que se ajusten a tu edad. Solo se guarda tu grupo de edad.</strong></p>
         </div>
-        <p>La app calcula tu grupo de edad, guarda solo el grupo en este teléfono y olvida la fecha. Nunca sale del teléfono.</p>
-        <p class="app-age-crisis">No necesitas responder esto para recibir ayuda. Puedes <a class="tel-link" href="tel:988">llamar al 988</a> y marcar 2, o <a class="tel-link" href="sms:988">enviar AYUDA al 988</a>, a cualquier hora. Si hay peligro inmediato, <a class="tel-link" href="tel:911">llama al 911</a>.</p>
         <div class="app-age-ask">
           <p class="ci-field"><label for="app-birth-date">Fecha de nacimiento</label></p>
           <input type="date" id="app-birth-date" autocomplete="off" required>
@@ -28,6 +29,13 @@
           <p class="ci-step-buttons"><button type="button" class="app-age-save">Continuar</button></p>
           <p class="app-age-under13">Si tienes menos de 13 años, usa Tidelight con tu mamá, tu papá, la persona que te cuida u otra persona adulta de confianza.</p>
         </div>
+        <p class="app-age-crisis">No necesitas responder esto para recibir ayuda. Puedes <a class="tel-link" href="tel:988">llamar al 988</a> y marcar 2, o <a class="tel-link" href="sms:988">enviar AYUDA al 988</a>, a cualquier hora. Si hay peligro inmediato, <a class="tel-link" href="tel:911">llama al 911</a>.</p>
+        <details class="tl-how app-age-why">
+          <summary>Por qué te lo pregunto</summary>
+        <p>Tidelight muestra ideas distintas según la edad, porque las investigaciones encuentran que a distintas edades ayudan cosas distintas. Tu fecha de nacimiento se pide una sola vez.</p>
+          <p>La app la usa para elegir el tipo de ayuda que las investigaciones apoyan para tu edad. Una fecha equivocada significa ideas pensadas para otra edad, y algunas podrían no servirte o no ser seguras para ti.</p>
+        <p>La app calcula tu grupo de edad, guarda solo el grupo en este teléfono y olvida la fecha. Nunca sale del teléfono.</p>
+        </details>
         <div class="app-age-confirm" tabindex="-1">
           <h3 class="app-age-confirm-title">Revisa tu grupo de edad</h3>
           <p>Según esa fecha, tu grupo es: <strong class="app-group-name"></strong>. ¿Es correcto?</p>
@@ -35,6 +43,11 @@
 <!-- INSERT:accommodations -->
           <p class="ci-step-buttons"><button type="button" class="app-age-yes">Sí, es correcto</button> <button type="button" class="app-age-redo">No, cambiar la fecha</button></p>
         </div>
+        <!-- Hasta el 9 de diciembre de 2026, estas dos líneas prometían partes de la app a menores de 13 años. Se guardan sin usar hasta que la persona revisora apruebe el cambio. -->
+        <template class="tl-retired"><ul><li>Un recuadro al principio de Hoy para la persona adulta que te acompaña, sobre cómo escuchar y ayudar.</li><li>Ideas que te llevan a una persona adulta de confianza.</li></ul></template>
+        <!-- Changed December 8, 2026, after a walkthrough as someone severely depressed: the old words opened with a demand. -->
+        <!-- They stay here, never shown, until the reviewer approves the new ones and the word lock is rewritten. -->
+        <template class="tl-retired"><p>Antes de empezar: tu fecha de nacimiento</p><p>Escribe tu fecha de nacimiento real. Es importante.</p></template>
       </section>
 <!-- END -->
 
@@ -111,8 +124,7 @@
 <!-- BLOCK:accommodations -->
           <ul class="app-accommodations">
             <li>El 988, el 911 y la salida rápida aparecen en cada pantalla, a cualquier edad.</li>
-            <li data-age-group="child">Un recuadro al principio de Hoy para la persona adulta que te acompaña, sobre cómo escuchar y ayudar.</li>
-            <li data-age-group="child">Ideas que te llevan a una persona adulta de confianza.</li>
+            <li data-age-group="child">Tidelight es para personas de 13 años o más, así que se detiene después de esto y te muestra cómo recibir ayuda ahora.</li>
             <li data-age-group="teen">Un recuadro al principio de Hoy con ayuda para menores de 18 años, incluido apoyo para jóvenes LGBTQ+.</li>
             <li data-age-group="teen">Ideas para entender los sentimientos y hablar con una persona adulta de confianza. No tiene que ser tu mamá o tu papá.</li>
             <li data-age-group="young">Un recuadro al principio de Hoy sobre buscar a alguien y la consejería para estudiantes.</li>
@@ -203,6 +215,7 @@
             <p class="ci-empty app-people-empty">Todavía no has elegido a nadie. Sin alguien elegido, el teléfono igual puede preguntarte cómo estás, pero no hay nadie a quien enviarle un mensaje.</p>
             <ul class="ci-list app-people-list" aria-label="Personas de tu confianza"></ul>
             <p class="ci-step-buttons"><button type="button" class="app-person-add">Elegir a alguien de mis contactos</button></p>
+            <p class="ci-step-buttons"><button type="button" class="app-people-import">Agregar a las personas de Mi círculo</button></p>
             <p class="app-people-full" role="status">Puedes elegir hasta 5 personas. Quita una para agregar otra.</p>
 
             <h4>Cuánto tiempo antes de que el teléfono te pregunte</h4>
@@ -285,3 +298,9 @@
       <p class="ci-step-buttons app-alert-close-row"><button type="button" class="app-alert-close">Cerrar</button></p>
     </section>
 <!-- END -->
+
+<!-- BLOCK:exit-label --><span>Salida rápida: volver al inicio</span><!-- END -->
+
+<!-- BLOCK:exit-short --><span>En la app, Salir te lleva directo al inicio, donde están las dos puertas. No oculta Tidelight y no puede borrar nada de tu teléfono.</span><!-- END -->
+
+<!-- BLOCK:exit-about --><span>En la app, el botón Salir te lleva directo al inicio, donde están las dos puertas, y cierra lo que estaba abierto. No oculta Tidelight: alguien que mire tu pantalla todavía puede verlo.</span><!-- END -->

@@ -19,6 +19,7 @@ import './extras.js'; // Hope box and My circle, in their own file
 import { initRedesign } from './redesign.js'; // tabs, onboarding, streaks, meditation
 import { store } from './core/device-storage.js';
 import { devLog } from './core/dev.js';
+import { yesterdayNoon } from './logic/missed.js';
 import { stayPut } from './ui/components.js';
 import { fill, MAX_PLACES, MAX_PEOPLE, DWELL_CHOICES, defaultPlacesConfig, newId, joinNames } from './logic.js';
 
@@ -27,6 +28,7 @@ const GROUP_KEY = 'tidelight.agegroup.v1';
 const TEXT_KEY = 'tidelight.textsize.v1';
 const LOG_KEY = 'tidelight.log.v1';
 const PLACES_KEY = 'tidelight.places.v1';
+const CIRCLE_KEY = 'tidelight.circle.v1';
 const GROUPS = ['child', 'teen', 'young', 'adult', 'older'];
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
@@ -311,12 +313,16 @@ function start() {
     try { await saveLog(); } finally { window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'daily', feeling: current.feeling || '' } })); }
   });
   // The redesign's quick check-in: a mood, optional tags, and a note, kept the same way.
+  // With `yesterday`, from the welcome back on Home, it is kept at midday yesterday and marked late.
   async function addQuickCheckIn(entry) {
-    const now = new Date();
-    log.push({ t: now.toISOString(), slot: slotFor(now), feeling: entry.moodLabel, needs: [], kind: 'quick', mood: entry.mood, tags: entry.tags || [], note: entry.note || '' });
+    const now = entry.yesterday ? yesterdayNoon(new Date()) : new Date();
+    const item = { t: now.toISOString(), slot: slotFor(now), feeling: entry.moodLabel, needs: [], kind: 'quick', mood: entry.mood, tags: entry.tags || [], note: entry.note || '' };
+    if (entry.yesterday) item.late = true;
+    log.push(item);
+    log.sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
     if (api.addCheckIn) api.addCheckIn(now);
     renderLog();
-    try { await saveLog(); await persist(); } finally { window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'quick', mood: entry.mood } })); }
+    try { await saveLog(); await persist(); } finally { window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'quick', mood: entry.mood, late: Boolean(entry.yesterday) } })); }
   }
   const todaysLog = () => { const today = new Date(); return log.filter((item) => sameDay(new Date(item.t), today)); };
   document.addEventListener('click', async (event) => {
@@ -344,6 +350,17 @@ function start() {
   }
   $$('.app-share-days').forEach((button) => {
     button.addEventListener('click', () => openShare(summary(Number(button.getAttribute('data-days')) || 1), button));
+  });
+  // "Send my check-ins to my circle": the same words as Share, ready in the share panel, where the
+  // person reads and can change them, then "Send to my circle" opens one message to everyone in it.
+  const circleEmpty = $('.app-circle-days-empty');
+  if (circleEmpty) circleEmpty.classList.add('ci-off');
+  $$('.app-circle-days').forEach((button) => {
+    button.addEventListener('click', () => {
+      const anyone = document.querySelectorAll('.app-circle-person').length > 0;
+      if (circleEmpty) circleEmpty.classList.toggle('ci-off', anyone);
+      if (anyone) openShare(summary(Number(button.getAttribute('data-days')) || 1), button);
+    });
   });
 
   // ---- Places that are hard for me (idea E1). Off until turned on; the app suggests no places.
@@ -417,6 +434,7 @@ function start() {
     $('.app-people-empty').classList.toggle('ci-off', places.contacts.length > 0);
     $('.app-people-full').classList.toggle('ci-off', places.contacts.length < MAX_PEOPLE);
     $('.app-person-add').disabled = places.contacts.length >= MAX_PEOPLE;
+    renderPeopleImport();
 
     dwellSelect.value = String(places.dwellMinutes);
     $('.app-places-lock').checked = places.showPlaceOnLockScreen;
@@ -433,6 +451,7 @@ function start() {
     $('.app-places-unavailable').classList.toggle('ci-off', !(native && placesStatus && placesStatus.monitoringAvailable === false));
     if (!places.enabled) placesStatusLine.textContent = placeWords.off;
     else if (!places.places.length) placesStatusLine.textContent = placeWords.watchingNone;
+    else if (native && placesStatus && placesStatus.monitoringAvailable === false) placesStatusLine.textContent = '';
     else placesStatusLine.textContent = fill(placeWords.watching, { count: placesStatus && native ? placesStatus.monitoredCount : places.places.length });
   }
   async function applyPlaces() {
@@ -448,7 +467,9 @@ function start() {
     renderPlaces();
   }
   async function refreshPlacesStatus() {
-    try { placesStatus = await Tidelight.getStatus(); } catch (e) { placesStatus = null; }
+    // On a phone that can't answer (the Android app has no places support yet), say plainly that places
+    // can't be watched here, rather than show nothing and let the person think they are watched.
+    try { placesStatus = await Tidelight.getStatus(); } catch (e) { placesStatus = native ? { monitoringAvailable: false, monitoredCount: 0 } : null; }
     renderPlacesStatus();
   }
   placesOn.addEventListener('change', async () => {
@@ -491,6 +512,26 @@ function start() {
     places.contacts.push({ name: picked.name || picked.phone, phone: picked.phone });
     await applyPlaces();
   });
+  // The people in My circle can be added here in one tap, and My circle can add these (src/extras.js).
+  // Each list stays the person's own: adding copies names and numbers on this phone, and tells nobody.
+  const samePhone = (a, b) => String(a).replace(/\D/g, '') === String(b).replace(/\D/g, '');
+  async function circlePeople() {
+    let circle = null;
+    try { circle = JSON.parse((await load(CIRCLE_KEY)) || 'null'); } catch (e) { circle = null; }
+    const list = circle && Array.isArray(circle.people) ? circle.people : [];
+    return list.filter((p) => p && p.phone && !places.contacts.some((mine) => samePhone(mine.phone, p.phone)));
+  }
+  async function renderPeopleImport() {
+    $('.app-people-import').classList.toggle('ci-off', places.contacts.length >= MAX_PEOPLE || (await circlePeople()).length === 0);
+  }
+  $('.app-people-import').addEventListener('click', async () => {
+    (await circlePeople()).forEach((p) => {
+      if (places.contacts.length < MAX_PEOPLE) places.contacts.push({ name: p.name || p.phone, phone: p.phone });
+    });
+    await applyPlaces();
+    $('.app-person-add').focus();
+  });
+  document.addEventListener('tidelight-circle-changed', renderPeopleImport);
   dwellSelect.addEventListener('change', () => {
     const minutes = Number(dwellSelect.value);
     places.dwellMinutes = DWELL_CHOICES.indexOf(minutes) >= 0 || minutes === 1 ? minutes : 20;
@@ -589,6 +630,7 @@ function start() {
   (async () => {
     panel.classList.add('ci-off');
     try { await store.migrate(); } catch (e) { /* storage blocked: start with defaults */ }
+    try { await store.compact(); } catch (e) { /* left as it is; read the same either way */ }
     try { log = JSON.parse((await load(LOG_KEY)) || '[]'); } catch (e) { log = []; }
     // Whatever was stored, the log is a list of check-ins, each with a time that can be read. A
     // damaged entry is left out here, once, so nothing later has to guard against it: one bad

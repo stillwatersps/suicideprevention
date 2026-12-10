@@ -578,6 +578,23 @@ each covers and what only a real phone can show.
 - `BreathingAttributes.swift` is built into both the app and the widget (`tools/add-live-activity.rb`). The widget
   is now a `WidgetBundle`.
 
+## Sending my check-ins to my circle (December 7, 2026, a draft)
+
+- **In My circle (extras.*.html, the `circle` block): "Send today's check-ins to my circle" and "Send the last 7
+  days to my circle"** open the share panel with the same words Share uses (`summary()` in `src/app.js`). The
+  person reads and can change them, then "Send to my circle" opens one message in Messages to everyone in the
+  circle. **Nothing is sent without that tap and the tap on Send in Messages.** With nobody in the circle, the
+  buttons say so and open nothing.
+- **The daily reminder to share is only for the person** (`src/ui/circle-remind.js`, rules in
+  `src/logic/circle-remind.js`, `settings.circleRemindAt`, ids `CONFIG.reminders.circleIds`). The phone is given
+  only `onceWords()`: "Tidelight" and "A reminder you set.", never a name, a feeling, or the circle. Three days are
+  set ahead and set again each time the app opens. It turns off when the circle is emptied, by removing everyone
+  or by Delete everything. **Never send anything to the circle automatically**: an alert without a tap needs
+  accounts and a server, which both founders have not chosen.
+- To keep within the iPhone's 64 pending reminders, check-in reminders now take at most 57
+  (`CONFIG.reminders.maxPending`); `test/unit/circle-remind.test.mjs` checks the total. `test/circle-log-test.mjs`
+  checks the screens.
+
 ## The two doors (December 7, 2026, a draft)
 
 - **Asked once, on the welcome page, and optional** (`#tl-ob-door`, kept by `src/ui/onboarding.js`): "I'm

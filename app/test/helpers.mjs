@@ -1,4 +1,10 @@
 // Shared steps for the browser tests: getting around the redesigned app the way a person would.
+import { unpacked } from '../src/core/compact.js';
+// A saved value, as the app reads it: the compact form (src/core/compact.js) unpacked, then parsed. null when absent.
+export async function readStored(page, key) {
+  const raw = await page.evaluate((k) => localStorage.getItem(k), key);
+  try { return JSON.parse(unpacked(key, raw) || 'null'); } catch (e) { return null; }
+}
 export const tab = (page, id) => page.click(`#tl-tabbar [data-tl-tab-btn="${id}"]`);
 
 // One of the older sections (Today, Journal, Rediscover, Hope box, Your journey), inside Check-in.

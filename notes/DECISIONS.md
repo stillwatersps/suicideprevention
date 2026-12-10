@@ -555,6 +555,25 @@ design to signage. **The other founder's agreement isn't recorded.** Merged into
 
 Pull requests 5, 8 and 12 stay open. Merging any of them publishes and needs the other founder's approval.
 
+## December 7, 2026: sending check-ins to My circle, proposed
+
+One founder asked for "the system to add trust circles, to notify logs". Asked first, the founder chose the
+version with no server: from My circle, one tap opens today's check-ins, or the last 7 days, in the share panel to
+read and change, and "Send to my circle" opens one message to everyone in the circle, which the person sends from
+Messages. An optional daily reminder to share is only for the person and says only "A reminder you set."
+**The other founder hasn't agreed, and no reviewer has seen it.** On branch `app/circle-log`.
+
+Automatic alerts to the circle, without a tap, were not built: they need accounts and a server, which the
+November 9 decisions leave for both founders to choose.
+
+## December 7, 2026: the app's privacy card on its own screen, proposed
+
+One founder, seeing the phone app on their phone, asked for "What happens to what you share here" to have its own
+page. It had stood as a card under every tab. **The other founder hasn't agreed, and no reviewer has seen it.** Built
+on `app/circle-log`, pull request 36: the card's words are unchanged and open from a row with its heading, in the
+same place. This moves privacy words one tap away, which the earlier rule for the Location and Friends tabs ("every
+word about privacy or consent stays in view") doesn't allow there. A question for both founders and the reviewer:
+whether this card is an exception.
 ## December 7, 2026: one menu for every page, and Quick exit on the smallest screens, proposed
 
 One founder asked for a dropdown menu instead of the list of pages at the bottom of every page, and suggested
@@ -790,3 +809,126 @@ the Lock Screen shows "Tidelight", "Breathing", and the time left while a breath
 widget has a button that runs a breathing minute on the widget itself. The founders' rule is that anything
 outside the app is discreet. Whether these are within it is for the founders to decide. Until then this stays
 a draft on its branch.
+
+## December 8, 2026: in the app, Exit goes straight to the two doors (one founder's choice, not agreed)
+
+Asked by one founder, on `app/circle-log` (pull request 36), not merged. In the app, Exit no longer swaps Tidelight
+for weather.gov: it goes straight back to the two doors at the top of Home. Claude explained first that Exit
+exists so someone watching sees nothing about suicide, and that this change means a watcher would still see
+Tidelight. The founder chose it over two alternatives: keeping the weather.gov swap and opening on the doors when
+the person comes back, or keeping Exit and adding a separate "Start over" button. **The other founder and the
+reviewer haven't agreed.** The public website's Quick exit still goes to weather.gov. Inside the app, the About and
+For Teens pages and the check-in's privacy note now say what Exit does there, and that it doesn't hide Tidelight. A question for the reviewer: should the app
+keep any one-tap way to hide itself, and if so, where?
+
+Also proposed the same day, at the same founder's request: the doors are the first thing on the welcome page and on
+Home, with gentler, voluntary wording; a welcome back on Home after a day with no check-in, with "Add yesterday" or
+"Leave it blank"; and reminders that thin out while the app goes unopened. See `app/CHANGELOG.md`.
+
+## December 8, 2026: the app talks like an assistant, proposed
+
+One founder asked for the app to flow more and feel like a personal assistant, not a website. Built on
+`app/circle-log` (pull request 36), not merged, in the app only; the public website is unchanged. **The other founder
+and the reviewer haven't agreed.** Choices Claude made, all easy to reverse:
+
+- **Tidelight speaks in the first person, in short bubbles beside a small leaf,** on the welcome page, Home, every
+  setup question, the date of birth and the check-in's question. The doors stay the first replies.
+- **It says what it is, first:** "I'm an app, not a person or a crisis service. Everything here is optional." An
+  assistant voice could be mistaken for a person or a counselor ([[SAFETY]] rule 3). A question for the reviewer:
+  is that line enough, and should the app say "I" at all?
+- **A slim app bar** in place of the website's header: the leaf, the other language, the menu and Get Support Now.
+  The crisis strip, Exit and the 988 panel are unchanged. The website's footer and its general Support list are
+  hidden in the app; About, Privacy and the 988 panel cover them.
+- **Draft labels stay on every screen,** as a small "Draft for review" tag and quieter review cards. Every word
+  of them is still there.
+- **"Skip the rest for now"** after the date of birth goes straight to Home, and what was skipped waits on Home's
+  "Finish setting up" list. The date of birth itself still can't be skipped (open decision 6).
+
+## December 8, 2026: the Friends tab is now "My circle", proposed
+
+One founder renamed the app's Friends tab to "My circle" (Spanish "Mi círculo"), because "Friends" made it feel as
+if the app wants people to have followers. "My circle" is the feature's own name: a few people the person trusts.
+**The other founder and the reviewer haven't agreed.** "Friends" and its Spanish were reviewed wording, so they stay
+in the word file, unused and marked as retired, until the reviewer approves the rename and the word lock is
+rewritten. The public website has no such tab.
+
+## December 8, 2026: trust circles on the phones only (Option A), proposed
+
+One founder asked for a way to save trust circles and to tell apart the person being supported from someone in
+their circle. Claude set out three options: **A**, on the phones only, with no accounts and nothing reaching Tidelight;
+**B**, phone to phone, end-to-end encrypted, through a small Tidelight relay that can't read messages; **C**, Tidelight
+accounts on a server. **The founder chose A.** B and C both need a server, which the November 9 decision says waits
+for both founders. **The other founder and the reviewer haven't agreed to A.** Choices Claude made, all easy to reverse:
+
+- **Roles, never diagnoses.** No one is labelled as struggling. A phone can hold the person's own circle (My circle,
+  as before) and, if they turn it on, "People I support": the people who added them to their circle.
+- **Saved on each phone only:** the person's circle on theirs; the supporter's list, with what helps each person in
+  the supporter's words, on theirs. Backups include it; Delete everything clears it; nobody is told.
+- **"Let them know":** beside each person in My circle, it opens Messages with a short note saying they were added and
+  where supporters find ideas. It says nothing about suicide or crisis, and nothing is sent until the person taps Send.
+- **Supporters are told they're not on call around the clock,** with 911 and 988 as links, and are pointed to "How
+  to support someone" and a reminder to check in.
+- Questions for the reviewer: the wording of the note and the supporter's line, and whether a teen's circle should
+  ask for an adult. For both founders: whether B is wanted later, for messages inside the app.
+
+## December 8, 2026: My growth, counts only, proposed
+
+One founder asked for a dashboard for the circle on tracking growth, counting only what isn't sensitive. Built on the
+app, not merged. **The other founder and the reviewer haven't agreed.** With no server (Option A), it lives on the
+person's phone and they choose to send it to their circle as a text: how often, never what; no moods, words, places or
+the safety plan. A per-day tally now counts Hope box additions and kept reflections. **Not done:** sharing a Hope box
+item's exact words, because the reviewed Hope box wording promises Share never includes it; it needs the reviewer's
+approval of new wording first. The Check-in tab's "Rediscover" card is now "Reflections", with starter ideas; the
+reviewed old words stay unused until the reviewer approves. See [[worklogs/2026-12-08-claude-growth-reflections]].
+
+## December 8, 2026: fixes from the test with every bot, proposed
+
+A founder scheduled this: weigh the cons worth fixing against the pros, try five approaches for each, test each with
+every test person, and build the best. Built on the app, not merged. **The other founder and the reviewer haven't
+agreed.** Four were built: helpers are asked once about check-ins for themselves; People I support says what a
+supporter won't see; "Menu" under the three lines; the appointment summary has one line per day and an optional "In my
+own words". **Not changed, on purpose:** Quick exit still leaves at once with no way back to the screen, though a father
+tapped it by mistake, because a way back would show where someone was; the summary still counts nothing, though a
+counted overview was tried, because its rule is that nothing is counted or interpreted; and nothing lets a parent see a
+teen's check-ins. See [[worklogs/2026-12-08-claude-bot-fixes]].
+
+## December 8, 2026: the app in Signage, a founder's choice
+
+A founder saw the app switch colors and type while clicking through: its own screens used the app's earlier look
+("Dawn at the Shoreline") and the website pages it opens used Signage. Asked which one the whole app should use, the
+founder chose **Signage everywhere**. Done on the app branch (pull request 36), not merged: only the design tokens and
+two stylesheets changed; no wording, layout or behavior. **The other founder hasn't agreed**, and it hasn't been seen on
+a real phone. The bundled Literata font is no longer used but stays, with its license, until both founders agree.
+See [[worklogs/2026-12-08-claude-app-signage]].
+
+## December 9, 2026: coping tools aren't put down next to crisis help, a founder's request
+
+A founder saw "A hope box is not a way to get help. If you're thinking about suicide, call 988…" and said it makes
+the strategies feel worthless. The line now keeps only the crisis help: "If you're thinking about suicide, call 988 or
+text 988 at any time. In immediate danger, call 911." Done on the app branch (pull request 36), English and Spanish,
+not merged. **The other founder and the reviewer haven't agreed.** Similar lines elsewhere are listed for the founders
+in [[worklogs/2026-12-08-claude-app-signage]], not changed yet.
+
+## December 9, 2026: the under-13 stop page, built
+
+A founder asked Claude to build it after the 35-persona walkthrough found the app let a 12-year-old through. It carries
+out decision 7 of November 9 (the app isn't released to under-13s until a lawyer has advised). Built on the app branch
+(pull request 36), English and Spanish, not merged. **The wording is a draft for the licensed reviewer**, the Spanish an
+unreviewed AI translation. Open: whether "Tidelight is for people 13 and older" is the right way to say it, and what a
+lawyer says about asking a child's age at all. See [[worklogs/2026-12-09-claude-35-persona-walkthroughs]].
+
+## December 10, 2026: Veterans and LGBTQ+ youth cards in Get Support Now, built
+
+From one founder's research brief (`notes/research/2026-12-09-get-support-now-brief.pdf`). Built on the app branch
+(pull request 36), on every page, English and Spanish, not merged. **The other founder and the reviewer haven't agreed**,
+and the Spanish is an unreviewed AI translation. **Open, for both founders:** the brief says SAMHSA ended 988's LGBTQ+
+youth option (press 3, PRIDE) in July 2025; 988's own pages, read December 9, 2026, say it has been restored. The site
+keeps it as 988 describes it until a person reads SAMHSA's statement. See [[SAFETY]].
+
+## December 10, 2026: fixes chosen from the 35-persona proposal
+
+One founder marked choices in "Tidelight fixes proposal: 5 options per issue" (a Claude Doc). Built on the app branch
+(pull request 36), English and Spanish, not merged: issues 1, 2, 4 to 10 as recommended (7 in the founder's own words),
+11 no change, 12 option B (no tagline). **Waiting:** 3, the domestic-violence card, until its provider's page is read;
+13 and 14 "not now"; 15 for both founders. **The other founder and the reviewer haven't agreed.** See
+[[worklogs/2026-12-10-claude-proposal-fixes]].

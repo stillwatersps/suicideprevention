@@ -29,13 +29,33 @@
               <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
               <button type="button" class="tl-icon-btn" data-tl-push="settings" aria-label="Open settings"><span data-tl-icon="gear"></span></button>
             </div>
-            <h2 class="tl-display tl-greeting" id="tl-home-title">Hello</h2>
-            <p class="tl-hero-line" id="tl-home-line"></p>
+          </div>
+          <div class="tl-say">
+            <div class="tl-say-lines">
+              <h2 class="tl-say-line tl-greeting" id="tl-home-title">Hello</h2>
+              <p class="tl-say-line" id="tl-home-line"></p>
+            </div>
+          </div>
+          <div class="tl-home-doors" id="tl-home-doors-box">
+            <h3 class="tl-say-line tl-say-ask" id="tl-home-doors-title" tabindex="-1">Where would you like to start?</h3>
+            <div class="tl-doors" id="tl-home-doors" role="group" aria-labelledby="tl-home-doors-title">
+              <button type="button" class="tl-choice tl-door" data-value="now" aria-pressed="false"><span class="tl-choice-title">I'm struggling right now</span><span class="tl-choice-sub">We can make a plan with people you trust, when you're ready.</span></button>
+              <button type="button" class="tl-choice tl-door" data-value="learn" aria-pressed="false"><span class="tl-choice-title">I want to learn or help someone</span><span class="tl-choice-sub">Learn the signs and ways to help, whenever you're ready.</span></button>
+            </div>
           </div>
           <div class="tl-card tl-step-card tl-door-card" id="tl-home-door" hidden>
             <span class="tl-card-icon" data-tl-icon="path"></span>
             <span class="tl-card-text"><span class="tl-eyebrow" id="tl-home-door-title"></span></span>
             <span class="tl-row tl-toolkit-row" id="tl-home-door-list" role="group" aria-labelledby="tl-home-door-title"></span>
+          </div>
+          <!-- After a day with no check-in: a welcome back, never a reminder of what was missed. -->
+          <section class="tl-card tl-welcome-back" id="tl-home-back" aria-labelledby="tl-home-back-title" hidden>
+            <h3 class="tl-card-title" id="tl-home-back-title">Good to see you.</h3>
+            <p class="tl-sub">Yesterday has no check-in. You can add one now, or leave the day blank. Either is okay.</p>
+            <p class="tl-row tl-welcome-back-buttons"><button type="button" class="tl-btn tl-btn-secondary" id="tl-home-back-add">Add yesterday</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-back-blank">Leave it blank</button></p>
+          </section>
+          <div class="tl-say tl-say-next">
+            <p class="tl-say-line">When you're ready, here are a few things we could do. Each one is optional.</p>
           </div>
           <button type="button" class="tl-card tl-card-action" id="tl-home-next" data-tl-push="flow" aria-label="Start a check-in">
             <span class="tl-card-icon" data-tl-icon="heart"></span>
@@ -44,7 +64,7 @@
           </button>
           <button type="button" class="tl-card tl-card-action" id="tl-home-suggest">
             <span class="tl-cover" data-cover="silent" aria-hidden="true"></span>
-            <span class="tl-card-text"><span class="tl-eyebrow">Suggested for you</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span></span>
+            <span class="tl-card-text"><span class="tl-eyebrow">Suggested for you</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span> <span class="tl-card-sub tl-card-why" data-suggest-why></span></span>
             <span class="tl-card-go">Start</span>
           </button>
           <div class="tl-card tl-step-card" id="tl-home-step" hidden>
@@ -134,7 +154,7 @@
             </button></li>
             <li><button type="button" class="tl-card tl-card-action" data-tl-legacy="ci-rediscover">
               <span class="tl-card-icon" data-tl-icon="spark"></span>
-              <span class="tl-card-text"><span class="tl-card-title">Rediscover</span> <span class="tl-card-sub">Find your way back</span></span>
+              <span class="tl-card-text"><span class="tl-card-title">Reflections</span> <span class="tl-card-sub">Gentle questions, with ideas to start</span></span>
               <span class="tl-card-go" data-tl-icon="next"></span>
             </button></li>
             <li><button type="button" class="tl-card tl-card-action" data-tl-legacy="app-hope">
@@ -238,6 +258,7 @@
         <section class="tl-screen tl-center" id="tl-flow" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-flow-prompt" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <p class="tl-eyebrow" id="tl-flow-for" hidden>For yesterday</p>
           <div class="tl-horizon tl-horizon-progress" id="tl-flow-horizon" aria-hidden="true"></div>
           <div class="tl-flow-step" data-flow="breath" hidden>
             <div class="tl-breath" aria-hidden="true"><span class="tl-breath-dot"></span></div>
@@ -275,14 +296,15 @@
           </div>
           <div class="tl-flow-step tl-support-now" data-flow="support" id="tl-flow-support" tabindex="-1" hidden>
             <h2 class="tl-title">That sounds really hard.</h2>
-            <p>You don't have to carry it alone. You can talk to someone right now.</p>
+            <p>You don't have to do this alone. You can talk to someone right now.</p>
             <ul class="tl-support-actions">
               <li><a class="tl-btn tl-btn-primary tl-btn-wide tel-link" href="tel:988">Call 988</a></li>
               <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="sms:988">Text 988</a></li>
               <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="tel:911">In immediate danger, call 911</a></li>
             </ul>
             <p class="tl-sub">The 988 Suicide &amp; Crisis Lifeline is free, confidential, and available any time. It is a separate service from Tidelight.</p>
-            <p class="tl-sub">Your check-in is saved on this phone. Nobody at Tidelight sees it, so it isn't a way to ask for help.</p>
+            <p class="tl-sub">This stays private on this phone. If you'd like someone to know how you're doing, you could tell a person you trust.</p>
+            <p class="tl-row tl-row-center tl-tell-someone"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="reach" data-tl-over>Tell someone I trust</button></p>
             <div class="tl-row tl-row-center">
               <a class="tl-btn tl-btn-secondary" href="#support">More ways to get support</a>
               <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="plan" data-tl-over data-plan-open hidden>Open my safety plan</button>
@@ -293,7 +315,7 @@
             <ul class="tl-list tl-support-more">
               <li><button type="button" class="tl-card tl-card-action" data-tl-push="expect" data-tl-over>
                 <span class="tl-card-icon" data-tl-icon="info"></span>
-                <span class="tl-card-text"><span class="tl-card-title">What happens when you reach out to 988</span></span>
+                <span class="tl-card-text"><span class="tl-card-title">What happens when you contact 988</span></span>
                 <span class="tl-card-go" data-tl-icon="next"></span>
               </button></li>
               <li><button type="button" class="tl-card tl-card-action" data-tl-push="ways" data-tl-over>
@@ -330,19 +352,23 @@
           <p class="visually-hidden" id="tl-ob-step" role="status"></p>
 
           <div class="tl-ob-page" data-ob="welcome">
-            <div class="tl-horizon tl-horizon-hero tl-horizon-tall" aria-hidden="true"></div>
-            <p class="tl-eyebrow">Tidelight</p>
-            <h2 class="tl-display">Find your calm, anywhere.</h2>
+            <!-- The two doors come first, before anything else on the page. Both are optional. -->
             <div class="tl-ob-door">
-              <p class="tl-sub" id="tl-ob-door-title">What brings you here? Choose one if you like. Home will show those tools first.</p>
-              <div class="tl-stack" id="tl-ob-door" role="group" aria-labelledby="tl-ob-door-title">
-                <button type="button" class="tl-choice" data-value="now" aria-pressed="false"><span class="tl-choice-title">I'm struggling right now</span><span class="tl-choice-sub">Your plan and your people first</span></button>
-                <button type="button" class="tl-choice" data-value="learn" aria-pressed="false"><span class="tl-choice-title">I want to learn or help someone</span><span class="tl-choice-sub">Ways to understand and help first</span></button>
+              <div class="tl-say">
+                <div class="tl-say-lines">
+                  <p class="tl-say-line">Hi, I'm Tidelight. We can take this one small step at a time.</p>
+                  <h2 class="tl-say-line tl-say-ask tl-doors-ask" id="tl-ob-door-title">Where would you like to start?</h2>
+                </div>
               </div>
-              <p class="tl-sub">Your answer stays on this phone. You can change it in Settings.</p>
+              <div class="tl-doors" id="tl-ob-door" role="group" aria-labelledby="tl-ob-door-title">
+                <button type="button" class="tl-choice tl-door" data-value="now" aria-pressed="false"><span class="tl-choice-title">I'm struggling right now</span><span class="tl-choice-sub">We can make a plan with people you trust, when you're ready.</span></button>
+                <button type="button" class="tl-choice tl-door" data-value="learn" aria-pressed="false"><span class="tl-choice-title">I want to learn or help someone</span><span class="tl-choice-sub">Learn the signs and ways to help, whenever you're ready.</span></button>
+              </div>
+              <p class="tl-say-aside tl-ob-what">I'm an app, not a person or a crisis service. Nothing here is required: choose one, or neither. Your answer stays on this phone, and you can change it any time.</p>
               <p class="tl-status" id="tl-ob-door-now" role="status" hidden>Help is at the top of every screen, any time. <a href="#support">Get help now</a></p>
             </div>
-            <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Let's go</button>
+            <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Continue</button>
+            <p class="tl-eyebrow">Tidelight</p>
           </div>
 
           <div class="tl-ob-page" data-ob="age" hidden>
@@ -355,6 +381,16 @@
             <p class="tl-sub">Optional. It stays on this phone.</p>
             <input class="tl-input" id="tl-ob-name" type="text" maxlength="30" autocomplete="off" aria-labelledby="tl-ob-name-title">
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Next</button>
+          </div>
+
+          <!-- Only for someone who chose "I want to learn or help someone": the check-in pages are for the
+               person themselves, so they're offered once, not walked through. Helpers can be struggling too. -->
+          <div class="tl-ob-page" data-ob="helper" hidden>
+            <div class="tl-art" aria-hidden="true"><span data-tl-icon="horizon" data-tl-large></span></div>
+            <h2 class="tl-title" id="tl-ob-helper-title">Would you like check-ins for yourself too?</h2>
+            <p class="tl-sub">They're for anyone, people who help others included. You can set them up later from Home.</p>
+            <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" id="tl-ob-helper-no">Not now</button>
+            <button type="button" class="tl-btn tl-btn-secondary tl-btn-wide" data-ob-next>Yes, set them up</button>
           </div>
 
           <div class="tl-ob-page" data-ob="count" hidden>
@@ -410,6 +446,22 @@
             <button type="button" class="tl-btn tl-btn-secondary tl-btn-wide" data-ob-next>Next</button>
           </div>
 
+          <p class="tl-ob-later-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-ob-later" hidden>Skip the rest for now</button></p>
+          <p class="tl-sub tl-ob-later-note" id="tl-ob-later-note" hidden>What you skip waits on Home, under Finish setting up.</p>
+
+          <!-- Under 13: the founders decided (November 9, 2026) that the app isn't offered to children under 13 until a lawyer has advised. -->
+          <!-- So it stops here, kindly, and still says how to get help now. The crisis strip and Quick exit stay above this page. A draft for the reviewer. -->
+          <div class="tl-ob-page" data-ob="under13" hidden>
+            <h2 class="tl-title" id="tl-ob-under13-title" tabindex="-1">Thank you for telling me</h2>
+            <p>Tidelight is for people 13 and older, so it stops here for now. You can still get help right now.</p>
+            <ul class="tl-list tl-under13-steps">
+              <li><strong>Tell a grown-up you trust, today.</strong> That could be a parent, a teacher, a school counselor, a coach, or another adult you feel safe with.</li>
+              <li><strong>If a friend made you promise not to tell, this is a promise to break.</strong> Telling a grown-up is how you help your friend.</li>
+              <li>You can <a class="tel-link" href="tel:988">call 988</a> or <a class="tel-link" href="sms:988">text 988</a> at any time. If someone is in danger right now, <a class="tel-link" href="tel:911">call 911</a>.</li>
+            </ul>
+            <button type="button" class="tl-btn tl-btn-secondary tl-btn-wide" id="tl-ob-under13-redo">My date of birth is wrong</button>
+          </div>
+
           <div class="tl-ob-page" data-ob="done" hidden>
             <div class="tl-horizon tl-horizon-complete" aria-hidden="true"></div>
             <h2 class="tl-display">You're all set.</h2>
@@ -454,7 +506,7 @@
           <div id="tl-meditate-body" class="tl-stack">
             <button type="button" class="tl-card tl-card-action tl-feature" id="tl-suggest-card">
               <span class="tl-cover" data-cover="silent" aria-hidden="true"></span>
-              <span class="tl-card-text"><span class="tl-eyebrow">Suggested for you</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span></span>
+              <span class="tl-card-text"><span class="tl-eyebrow">Suggested for you</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span> <span class="tl-card-sub tl-card-why" data-suggest-why></span></span>
               <span class="tl-card-go">Start</span>
             </button>
             <div class="tl-types" id="tl-types">
@@ -722,7 +774,7 @@
             </div>
             <div class="tl-flow-step tl-support-now" id="tl-complete-support" tabindex="-1" hidden>
               <h2 class="tl-title">That sounds really hard.</h2>
-              <p>You don't have to carry it alone. You can talk to someone right now.</p>
+              <p>You don't have to do this alone. You can talk to someone right now.</p>
               <ul class="tl-support-actions">
                 <li><a class="tl-btn tl-btn-primary tl-btn-wide tel-link" href="tel:988">Call 988</a></li>
                 <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="sms:988">Text 988</a></li>
@@ -750,6 +802,9 @@
         <section class="tl-screen" id="tl-location" data-tl-tab="location" tabindex="-1" aria-labelledby="tl-location-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <h2 class="tl-title" id="tl-location-title">Places</h2>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">Some places can be hard. If you'd like, I can help you plan for them.</p>
+          </div>
           <button type="button" class="tl-card tl-card-action" id="tl-location-home" data-tl-push="settings" data-tl-anchor="tl-set-places">
             <span class="tl-card-icon" data-tl-icon="home"></span>
             <span class="tl-card-text"><span class="tl-card-title">Home spot</span> <span class="tl-card-sub" id="tl-location-home-state"></span></span>
@@ -760,8 +815,45 @@
 
         <section class="tl-screen" id="tl-friends" data-tl-tab="friends" tabindex="-1" aria-labelledby="tl-friends-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
-          <h2 class="tl-title" id="tl-friends-title">Friends</h2>
+          <h2 class="tl-title" id="tl-friends-title">My circle</h2>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">Who would you like to keep close? You choose who is here, and what they see.</p>
+          </div>
           <div id="tl-friends-slot"></div>
+          <button type="button" class="tl-card tl-card-action" data-tl-push="growth" id="tl-friends-growth">
+            <span class="tl-card-icon" data-tl-icon="horizon"></span>
+            <span class="tl-card-text"><span class="tl-card-title">My own growth</span> <span class="tl-card-sub">How often you use Tidelight. Yours to share, if you like</span></span>
+            <span class="tl-card-go" data-tl-icon="next"></span>
+          </button>
+          <!-- People I support: the other side of a trust circle, on the supporter's own phone. No account, nothing sent. -->
+          <section class="tl-panel tl-supporting" id="tl-supporting" aria-labelledby="tl-supporting-title">
+            <h3 class="tl-headline" id="tl-supporting-title" tabindex="-1">People I support</h3>
+            <div class="tl-stack" id="tl-supporting-off">
+              <p class="tl-sub">If someone added you to their circle, you can keep a short list here of the people you support, and what helps each of them. It stays on this phone, and nobody is told.</p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-start">Someone added me to their circle</button></p>
+            </div>
+            <div class="tl-stack" id="tl-supporting-on" hidden>
+              <p class="tl-sub" id="tl-supporting-see">You won't see their check-ins, journal or moods. Those stay on their phone. If they want to, they can send you a message from Tidelight.</p>
+              <p class="tl-sub">You're not on call around the clock, and nobody expects you to be. If someone might be in danger, <a class="tel-link" href="tel:911">call 911</a>. For support, you or they can <a class="tel-link" href="tel:988">call 988</a> or <a class="tel-link" href="sms:988">text 988</a> at any time.</p>
+              <ul class="tl-list tl-supporting-list" id="tl-supporting-list" aria-labelledby="tl-supporting-title"></ul>
+              <p class="tl-sub" id="tl-supporting-empty">No one on your list yet.</p>
+              <p class="tl-field"><label for="tl-supporting-name">Their first name, or a name only you would know</label><span class="tl-row"><input class="tl-input" id="tl-supporting-name" type="text" maxlength="40" autocomplete="off"> <button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-add">Add</button></span></p>
+              <p class="tl-status" id="tl-supporting-status" role="status" tabindex="-1" hidden></p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="helping">How to support someone</button> <button type="button" class="tl-btn tl-btn-quiet" data-tl-push="follow">A reminder to check in</button></p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-supporting-stop">Remove this list</button></p>
+              <div class="tl-stack" id="tl-supporting-stop-ask" hidden>
+                <p class="tl-sub">This removes everyone on this list, and what you wrote about them, from this phone. Nobody is told.</p>
+                <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-supporting-stop-yes">Remove the list</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-supporting-stop-no">Keep the list</button></p>
+              </div>
+            </div>
+            <template id="tl-supporting-person">
+              <li class="tl-supporting-person">
+                <p class="tl-card-title tl-supporting-who"></p>
+                <p class="tl-field"><label class="tl-supporting-helps-label">What helps them, in their words</label><textarea class="tl-input tl-supporting-helps" rows="3" maxlength="300"></textarea></p>
+                <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary tl-supporting-save">Save</button> <button type="button" class="tl-btn tl-btn-quiet tl-supporting-remove">Remove</button></p>
+              </li>
+            </template>
+          </section>
           <button type="button" class="tl-card tl-card-action" data-tl-push="reach" id="tl-friends-reach">
             <span class="tl-card-icon" data-tl-icon="heart"></span>
             <span class="tl-card-text"><span class="tl-card-title">Reach someone I trust</span> <span class="tl-card-sub">A message ready for a hard moment</span></span>
@@ -958,6 +1050,11 @@
             <span class="tl-card-text"><span class="tl-card-title">Your privacy</span> <span class="tl-card-sub">What the app keeps, and where it goes</span></span>
             <span class="tl-card-go" data-tl-icon="next"></span>
           </button>
+          <a class="tl-card tl-card-action" href="../about/" id="tl-settings-about">
+            <span class="tl-card-icon" data-tl-icon="info"></span>
+            <span class="tl-card-text"><span class="tl-card-title">About Tidelight</span> <span class="tl-card-sub">What Tidelight is, and what it isn't</span></span>
+            <span class="tl-card-go" data-tl-icon="next"></span>
+          </a>
           <button type="button" class="tl-card tl-card-action" data-tl-push="licenses" id="tl-settings-licenses">
             <span class="tl-card-icon" data-tl-icon="info"></span>
             <span class="tl-card-text"><span class="tl-card-title">Open-source licenses</span> <span class="tl-card-sub">Code and fonts inside the app</span></span>
@@ -991,10 +1088,16 @@
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
           <h2 class="tl-title" id="tl-plan-title">My safety plan</h2>
-          <p>A short list, in your own words, of what to do when things get hard. You write it ahead of time, so you don't have to work it out in the moment.</p>
-          <p class="tl-sub">A plan helps most when you make it, or go over it, with someone: a doctor, a counselor, or an adult you trust. It does not replace professional care.</p>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">Let's write down what helps, a little at a time. You can stop whenever you like, and come back later.</p>
+          </div>
           <p><strong>You don't have to work through this list before asking for help.</strong> The buttons to call or text 988 and to call 911 are at the top of every screen, and in part 5 below.</p>
           <p class="tl-sub" id="tl-plan-privacy">Your plan is saved on this phone only. Tidelight never receives it. Anyone who can unlock this phone can read it, unless you turn on the app lock in Settings. Delete everything, in Your journey, removes it.</p>
+          <details class="tl-how">
+            <summary>How this works</summary>
+          <p>A short list, in your own words, of what to do when things get hard. You write it ahead of time, so you don't have to work it out in the moment.</p>
+          <p class="tl-sub">A plan helps most when you make it, or go over it, with someone: a doctor, a counselor, or an adult you trust. It does not replace professional care.</p>
+          </details>
           <p class="tl-status" id="tl-plan-status" role="status" hidden></p>
           <div class="tl-panel tl-plan-part" data-plan-part="signs">
             <h3 class="tl-headline" id="tl-plan-signs-title">1. My warning signs</h3>
@@ -1034,7 +1137,7 @@
               <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="sms:988">Text 988</a></li>
               <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="tel:911">In immediate danger, call 911</a></li>
             </ul>
-            <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="expect" data-tl-over>What happens when you reach out to 988</button><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="ways" data-tl-over>Other ways to reach someone</button></p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="expect" data-tl-over>What happens when you contact 988</button><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="ways" data-tl-over>Other ways to reach someone</button></p>
             <ul class="tl-list tl-plan-list" aria-labelledby="tl-plan-pros-title"></ul>
             <p class="tl-field"><label for="tl-plan-pros-name">Name</label><input class="tl-input" id="tl-plan-pros-name" type="text" maxlength="120" autocomplete="off" data-plan-name></p>
             <p class="tl-field"><label for="tl-plan-pros-phone">Phone number (optional)</label><input class="tl-input" id="tl-plan-pros-phone" type="tel" maxlength="24" autocomplete="off" data-plan-phone></p>
@@ -1091,7 +1194,7 @@
           </div>
         </section>
 
-        <!-- No tab of its own: it opens in whichever tab it was asked for (Friends, or the support step), so Back returns there. -->
+        <!-- No tab of its own: it opens in whichever tab it was asked for (My circle, or the support step), so Back returns there. -->
         <section class="tl-screen" id="tl-reach" tabindex="-1" aria-labelledby="tl-reach-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
@@ -1109,8 +1212,8 @@
             <h3 class="tl-headline" id="tl-reach-who-title">Who to reach</h3>
             <ul class="tl-list tl-plan-list" id="tl-reach-people" aria-labelledby="tl-reach-who-title"></ul>
             <div id="tl-reach-nobody" hidden>
-              <p>There is nobody in your circle yet. You can add people you trust on the Friends tab.</p>
-              <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-go="friends">Go to Friends</button></p>
+              <p>There is nobody in your circle yet. You can add people you trust on the My circle tab.</p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-go="friends">Go to My circle</button></p>
             </div>
           </div>
         </section>
@@ -1119,8 +1222,14 @@
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
           <h2 class="tl-title" id="tl-ride-title">Ten minutes at a time</h2>
-          <p>Strong feelings rise and ease, even when it doesn't feel like they will. This is a way to get through the next ten minutes: five small steps, two minutes each. It is silent, and nothing about it is kept.</p>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">Let's get through the next ten minutes, one small step at a time.</p>
+          </div>
           <p><strong>You don't have to finish this before asking for help.</strong> The buttons to call or text 988 and to call 911 are at the top of every screen, and at the end of this one.</p>
+          <details class="tl-how">
+            <summary>How this works</summary>
+          <p>Strong feelings rise and ease, even when it doesn't feel like they will. This is a way to get through the next ten minutes: five small steps, two minutes each. It is silent, and nothing about it is kept.</p>
+          </details>
           <div class="tl-panel" id="tl-ride-start-box">
             <p class="tl-row"><button type="button" class="tl-btn tl-btn-primary" id="tl-ride-start">Start the ten minutes</button></p>
           </div>
@@ -1443,12 +1552,18 @@
         <section class="tl-screen" id="tl-teens" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-teens-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">This part is for you. Read what helps, and skip what doesn't.</p>
+          </div>
           <!-- SITE:teens -->
         </section>
 
         <section class="tl-screen" id="tl-parents" data-tl-tab="friends" tabindex="-1" aria-labelledby="tl-parents-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">Worried about your child or a teen? Here is what can help, at your own pace.</p>
+          </div>
           <!-- SITE:parents -->
         </section>
 
@@ -1502,6 +1617,9 @@
         <section class="tl-screen" id="tl-loss" data-tl-tab="friends" tabindex="-1" aria-labelledby="tl-loss-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">I'm so sorry. Take this at your own pace.</p>
+          </div>
           <!-- SITE:loss -->
         </section>
 
@@ -1598,6 +1716,7 @@
               <label class="tl-switch"><span>My journal entries</span><input type="checkbox" id="tl-summary-journal"></label>
               <label class="tl-switch"><span>My safety plan</span><input type="checkbox" id="tl-summary-plan"></label>
             </div>
+            <p class="tl-field"><label for="tl-summary-own">In my own words, how these weeks have been (optional)</label><textarea class="tl-input" id="tl-summary-own" rows="2" maxlength="300" autocomplete="off"></textarea></p>
             <p class="tl-field"><label for="tl-summary-ask">Something I want to ask or say (optional)</label><textarea class="tl-input" id="tl-summary-ask" rows="3" maxlength="300" autocomplete="off"></textarea></p>
           </div>
           <p class="tl-sub" id="tl-summary-empty" hidden>Nothing is chosen yet. Choose something above, or write something you want to ask or say.</p>
@@ -1611,24 +1730,88 @@
           </div>
         </section>
 
+        <!-- My growth: counts only, by week (src/logic/growth.js), and a message for the circle the person sees first. -->
+        <section class="tl-screen" id="tl-growth" data-tl-tab="friends" tabindex="-1" aria-labelledby="tl-growth-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <h2 class="tl-title" id="tl-growth-title">My growth</h2>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">Here is how often you've used Tidelight lately. It counts how often, never what you wrote or how you felt.</p>
+          </div>
+          <p class="tl-sub">There's no goal here and nothing to keep up. A quiet week is fine.</p>
+          <ul class="tl-list tl-growth-list" id="tl-growth-list" aria-label="The last four weeks"></ul>
+          <template id="tl-growth-row">
+            <li class="tl-growth-row">
+              <span class="tl-growth-name"></span>
+              <span class="tl-growth-now"></span>
+              <span class="tl-growth-bars" role="img"></span>
+            </li>
+          </template>
+          <div class="tl-panel" id="tl-growth-share">
+            <h3 class="tl-headline" id="tl-growth-share-title">Share this week with my circle</h3>
+            <p class="tl-sub">Choose what to include. You'll see the exact message first, and nothing is sent until you tap Send in Messages. Your words, moods and Hope box stay private. To share the exact words of a journal entry or a check-in, use Share on it.</p>
+            <fieldset class="tl-growth-pick" id="tl-growth-pick">
+              <legend class="visually-hidden">What to include</legend>
+              <label><input type="checkbox" value="checkins" checked> <span>Check-ins</span></label>
+              <label><input type="checkbox" value="meditations" checked> <span>Meditations</span></label>
+              <label><input type="checkbox" value="hope" checked> <span>Added to my Hope box</span></label>
+              <label><input type="checkbox" value="reflections" checked> <span>Reflections kept</span></label>
+              <label><input type="checkbox" value="journal" checked> <span>Journal entries</span></label>
+              <label><input type="checkbox" value="goodDays" checked> <span>Days with good things noted</span></label>
+            </fieldset>
+            <p class="tl-label">The message</p>
+            <p class="tl-growth-preview" id="tl-growth-preview"></p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-primary" id="tl-growth-send">Open Messages to my circle</button></p>
+            <p class="tl-status" id="tl-growth-status" role="status" tabindex="-1" hidden></p>
+            <p class="tl-row" id="tl-growth-nocircle" hidden><button type="button" class="tl-btn tl-btn-secondary" data-tl-go="friends">Add someone to My circle first</button></p>
+          </div>
+        </section>
+
         <section class="tl-screen" id="tl-helping" data-tl-tab="friends" tabindex="-1" aria-labelledby="tl-helping-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <div class="tl-say tl-say-lead" data-age-group="child">
+            <p class="tl-say-line">If a friend might be in danger, tell a grown-up you trust right away, such as a parent, a teacher, or a school counselor. You don't have to handle this alone.</p>
+          </div>
+          <div class="tl-say tl-say-lead" data-age-group="teen">
+            <p class="tl-say-line">If a friend might be in danger, tell an adult you trust right away. It doesn't have to be a parent. You don't have to handle this alone.</p>
+          </div>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">Worried about someone? Let's look at what you can do, one step at a time.</p>
+          </div>
           <!-- HELPING -->
+        </section>
+
+        <section class="tl-screen" id="tl-share-privacy" data-tl-tab="home" tabindex="-1" aria-labelledby="ci-privacy-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <div id="tl-share-privacy-slot"></div>
         </section>
 
         <section class="tl-screen" id="tl-privacy" data-tl-tab="home" tabindex="-1" aria-labelledby="tl-privacy-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
           <h2 class="tl-title" id="tl-privacy-title">Your privacy in Tidelight</h2>
+          <div class="tl-say tl-say-lead">
+            <p class="tl-say-line">In short: Tidelight has no accounts and never receives what you write. It stays on this phone unless you share it, or your phone backs it up to your own Apple or Google account. Tidelight is a suicide prevention tool, not a crisis service. For help now, call or text 988, or call 911.</p>
+          </div>
           <div class="tl-panel" id="tl-privacy-status">
             <p class="tl-label">This is not a privacy policy.</p>
             <p>It is a plain description of what the app does today, written by an AI assistant from the app's own code. No lawyer has written or read it. Tidelight does not have a privacy policy yet.</p>
           </div>
           <div class="tl-privacy-body">
             <h3>What stays on this phone</h3>
-            <p>What you choose and write in Tidelight is saved on this phone only: your check-ins, your journal, your safety plan, your letter to yourself, your message for a hard moment, your three good things, the steps you ticked in A first week, the tools you pinned to Home, the reminder you set to check in on someone, your notes for an appointment, your Hope box, the people and places you add, your meditation history, your streak, your name, your age group, and your home spot if you gave them, and your settings.</p>
+            <p>What you choose and write in Tidelight is saved on this phone only. That includes:</p>
+            <ul class="tl-list tl-privacy-kept">
+              <li>your check-ins, your journal, your safety plan, your letter to yourself, and your message for a hard moment</li>
+              <li>your three good things, the steps you ticked in A first week, and the tools you pinned to Home</li>
+              <li>the reminder you set to check in on someone, and your notes for an appointment</li>
+              <li>your Hope box, the people and places you add, and your meditation history</li>
+              <li>your streak, your settings, and, if you gave them, your name, your age group, and your home spot</li>
+            </ul>
             <p>If you answered "What brings you here?", that answer is saved on this phone too, so Home can show those tools first. Delete everything clears it.</p>
+            <p>If you keep a list of people you support, their names and what you wrote about them are saved on this phone too. Nobody is told. Delete everything clears it.</p>
+            <p>For My growth, the app also keeps a count per day of things added to your Hope box and reflections kept, never the words. Delete everything clears it.</p>
             <p>Tidelight has no accounts and no server. Tidelight never receives what you enter, reads it, or analyzes it.</p>
             <h3>What Tidelight doesn't do</h3>
             <ul>
@@ -1698,11 +1881,18 @@
         <span data-word="tab.checkin">Check-in</span>
         <span data-word="tab.meditate">Meditate</span>
         <span data-word="tab.location">Location</span>
-        <span data-word="tab.friends">Friends</span>
+        <span data-word="tab.friends">My circle</span>
+        <!-- The tab was called Friends until December 8, 2026. A founder renamed it, because "Friends" sounded like followers. -->
+        <!-- The two reviewed words stay here, unused, until the reviewer approves the rename and the word lock is rewritten. -->
+        <span data-word="retired.friendsTab">Friends</span>
+        <span data-word="retired.friendsTitle">Friends</span>
         <span data-word="greet.morning">Good morning</span>
         <span data-word="greet.afternoon">Good afternoon</span>
         <span data-word="greet.evening">Good evening</span>
         <span data-word="greet.night">Good night</span>
+        <span data-word="greet.late">Hi there</span>
+        <span data-word="greet.gentle">Hi. I'm glad you're here.</span>
+        <span data-word="greet.gentleName">Hi, {name}. I'm glad you're here.</span>
         <span data-word="greet.withName">{greeting}, {name}</span>
         <span data-word="more.summary">How this works</span>
         <span data-word="home.nextAt">At {time}</span>
@@ -1733,6 +1923,8 @@
         <span data-word="rem.title">Tidelight</span>
         <span data-word="rem.body" data-style="calm">A moment to check in, if you'd like.</span>
         <span data-word="rem.body" data-style="straightforward">Time for your check-in.</span>
+        <span data-word="checkin.promptYesterday">How was yesterday, looking back?</span>
+        <span data-word="rem.away">No catching up needed. Tidelight is here whenever you'd like.</span>
         <span data-word="ob.step">Step {step} of {total}</span>
         <span data-word="ob.locationGranted">Location is on.</span>
         <span data-word="ob.locationDenied">Location is off. You can turn it on later in the phone's Settings.</span>
@@ -1753,7 +1945,7 @@
         <span data-word="streak.milestone">{days} days. One wave at a time 🌊</span>
         <span data-word="streak.freezeNext">❄️ {count} held. The next one arrives on {day}.</span>
         <span data-word="streak.freezeFull">❄️ {count} held. That's the most you can hold.</span>
-        <span data-word="home.highlight">everything figured out</span>
+        <span data-word="home.highlight">all the answers</span>
         <span data-word="more.learn">Learn more</span>
         <span data-word="player.left">{time} left</span>
         <span data-word="player.pause">Pause</span>
@@ -1826,6 +2018,15 @@
         <span data-word="suggest.onTheGo">Quick reset on the go</span>
         <span data-word="suggest.anywhere">Silent and ready anywhere</span>
         <span data-word="suggest.another">Something different today</span>
+        <span data-word="suggest.what.silent">A meditation with no sound and no voice. You breathe with a circle on the screen.</span>
+        <span data-word="suggest.what.quick">A short breathing break, with a voice to guide you.</span>
+        <span data-word="suggest.what.deep">A longer meditation with a voice to guide you: slow breathing, a body scan, and quiet, with ocean sounds.</span>
+        <span data-word="suggest.what.sleep">A meditation for falling asleep, with a soft voice and rain. At the end the screen goes dark.</span>
+        <span data-word="suggest.why.anywhere">Picked because it works anywhere, even with people around.</span>
+        <span data-word="suggest.why.sleep">Picked because it's late.</span>
+        <span data-word="suggest.why.home">Picked because you're at your home spot, where sound is fine.</span>
+        <span data-word="suggest.why.onTheGo">Picked because your headphones are in.</span>
+        <span data-word="suggest.why.another">Picked because you've already done the usual one today.</span>
         <span data-word="history.total">{minutes} minutes in all</span>
         <span data-word="history.totalOne">{minutes} minute in all</span>
         <span data-word="history.item">{name} · {minutes} min</span>
@@ -1858,6 +2059,7 @@
         <span data-word="summary.title">A summary for my appointment</span>
         <span data-word="summary.made">Made on {date}, from what I recorded in the Tidelight app over the last {days} days.</span>
         <span data-word="summary.note">These are my own notes. They are not a medical record or a diagnosis.</span>
+        <span data-word="summary.own">In my own words</span>
         <span data-word="summary.ask">What I want to ask or say</span>
         <span data-word="summary.none">Nothing recorded.</span>
         <span data-word="summary.fileName">tidelight-summary.txt</span>
@@ -1927,7 +2129,86 @@
         <span data-word="tool.summary.about">You choose what goes on it</span>
         <span data-word="tool.reach">Reach someone I trust</span>
         <span data-word="tool.reach.about">A message ready for a hard moment</span>
-        <span data-word="tool.circle">Friends</span>
+        <span data-word="tool.circle">My circle</span>
+        <!-- The Check-in tab's card was called Rediscover, Find your way back, until December 8, 2026; a founder couldn't find the reflections. -->
+        <!-- The two reviewed words stay here, unused, until the reviewer approves the new name and the word lock is rewritten. -->
+        <span data-word="retired.rediscover">Rediscover</span>
+        <span data-word="retired.findWayBack">Find your way back</span>
+        <!-- Changed December 8, 2026, after a walkthrough as someone severely depressed; kept unused until the reviewer approves. -->
+        <span data-word="retired.nobodySees">Your check-in is saved on this phone. Nobody at Tidelight sees it, so it isn't a way to ask for help.</span>
+        <span data-word="retired.letsGo">Let's go</span>
+        <!-- Changed December 10, 2026, from the founders' fixes proposal (plain English; the tagline; Privacy). Kept unused until the reviewer approves. -->
+        <span data-word="retired.figured">everything figured out</span>
+        <span data-word="retired.pace">We can make a plan with people you trust, at your own pace.</span>
+        <span data-word="retired.carry">You don't have to carry it alone. You can talk to someone right now.</span>
+        <span data-word="retired.carry2">That sounds heavy. You don't have to carry it alone.</span>
+        <span data-word="retired.tagline">Find your calm, anywhere.</span>
+        <span data-word="retired.pace2">We can make a plan with people you trust, at your own pace.</span>
+        <span data-word="retired.carry3">You don't have to carry it alone. You can talk to someone right now.</span>
+        <span data-word="retired.reachout1">What happens when you reach out to 988</span>
+        <span data-word="retired.reachout2">What happens when you reach out to 988</span>
+        <span data-word="retired.inshort">In short: Tidelight has no accounts and never receives what you write. It stays on this phone unless you share it, or your phone backs it up to your own Apple or Google account.</span>
+        <span data-word="retired.kept">What you choose and write in Tidelight is saved on this phone only: your check-ins, your journal, your safety plan, your letter to yourself, your message for a hard moment, your three good things, the steps you ticked in A first week, the tools you pinned to Home, the reminder you set to check in on someone, your notes for an appointment, your Hope box, the people and places you add, your meditation history, your streak, your name, your age group, and your home spot if you gave them, and your settings.</span>
+        <!-- The My circle card for My growth, renamed December 8, 2026, after a parent took it for their teen's numbers. -->
+        <span data-word="retired.growthTitle">My growth</span>
+        <span data-word="retired.growthSub">How often, never what. Yours to share, if you like</span>
+        <span data-word="reflect.title">Reflections</span>
+        <span data-word="reflect.another">A different question</span>
+        <!-- Reflections: starter ideas under each question, only suggestions. src/ui/reflect.js puts them in. -->
+        <span data-word="reflect.ideas">Ideas to start, if you like:</span>
+        <span data-word="reflect.light">Only if you'd like. A few words is plenty, and you can skip any question.</span>
+        <span data-word="reflect.excited.1">Weekends, because…</span>
+        <span data-word="reflect.excited.2">When I was younger, I loved…</span>
+        <span data-word="reflect.excited.3">Something small, like…</span>
+        <span data-word="reflect.peace.1">It was a while ago, but…</span>
+        <span data-word="reflect.peace.2">A quiet moment when…</span>
+        <span data-word="reflect.peace.3">I'm not sure. Maybe…</span>
+        <span data-word="reflect.try.1">Something small, like…</span>
+        <span data-word="reflect.try.2">I've always been curious about…</span>
+        <span data-word="reflect.try.3">One day, maybe…</span>
+        <span data-word="reflect.understood.1">A friend who…</span>
+        <span data-word="reflect.understood.2">Music or shows like…</span>
+        <span data-word="reflect.understood.3">Being somewhere like…</span>
+        <span data-word="reflect.appreciate.1">I keep going, even when…</span>
+        <span data-word="reflect.appreciate.2">I'm good at…</span>
+        <span data-word="reflect.appreciate.3">People have told me I'm…</span>
+        <span data-word="reflect.again.1">A place like…</span>
+        <span data-word="reflect.again.2">Time with…</span>
+        <span data-word="reflect.again.3">A feeling like…</span>
+        <span data-word="growth.checkins">Check-ins</span>
+        <span data-word="growth.meditations">Meditations</span>
+        <span data-word="growth.hope">Added to my Hope box</span>
+        <span data-word="growth.reflections">Reflections kept</span>
+        <span data-word="growth.journal">Journal entries</span>
+        <span data-word="growth.goodDays">Days with good things noted</span>
+        <span data-word="growth.bars">The last four weeks, oldest first: {list}</span>
+        <span data-word="growth.days">on {n} days</span>
+        <span data-word="growth.minutes">{n} minutes</span>
+        <span data-word="growth.lead">My week in Tidelight (how often, not what):</span>
+        <span data-word="growth.none">A quiet week, and that's okay.</span>
+        <span data-word="growth.notYet">Not this week</span>
+        <span data-word="growth.day1">on 1 day</span>
+        <span data-word="growth.minute1">1 minute</span>
+        <span data-word="growth.say.checkins1">1 check-in on 1 day</span>
+        <span data-word="growth.say.checkinsDay1">{n} check-ins on 1 day</span>
+        <span data-word="growth.say.meditations1">1 meditation ({minutes} minutes)</span>
+        <span data-word="growth.say.hope1">1 thing added to my Hope box</span>
+        <span data-word="growth.say.reflections1">1 reflection kept</span>
+        <span data-word="growth.say.journal1">1 journal entry</span>
+        <span data-word="growth.say.goodDays1">good things noted on 1 day</span>
+        <span data-word="growth.say.checkins">{n} check-ins on {days} days</span>
+        <span data-word="growth.say.meditations">{n} meditations ({minutes} minutes)</span>
+        <span data-word="growth.say.hope">{n} things added to my Hope box</span>
+        <span data-word="growth.say.reflections">{n} reflections kept</span>
+        <span data-word="growth.say.journal">{n} journal entries</span>
+        <span data-word="growth.say.goodDays">good things noted on {n} days</span>
+        <span data-word="growth.opened">Messages opened with this message for your circle. Nothing is sent until you tap Send there.</span>
+        <span data-word="supporting.added">{name} is on your list.</span>
+        <span data-word="supporting.saved">Saved on this phone.</span>
+        <span data-word="supporting.removed">{name} is no longer on your list.</span>
+        <span data-word="supporting.empty">Type a name first.</span>
+        <span data-word="supporting.full">You can keep up to 10 people here. Remove one to add another.</span>
+        <span data-word="supporting.helpsFor">What helps {name}, in their words</span>
         <span data-word="tool.circle.about">People you can reach out to</span>
         <span data-word="tool.rediscover">Rediscover</span>
         <span data-word="tool.rediscover.about">Find your way back</span>
@@ -2024,7 +2305,7 @@
 
 <!-- BLOCK:result-support -->
           <div class="tl-result-support tl-support-now ci-off" id="tl-result-support" tabindex="-1">
-            <p><strong>That sounds heavy. You don't have to carry it alone.</strong> You can <a class="tel-link" href="tel:988">call 988</a> or <a class="tel-link" href="sms:988">text 988</a> right now, any time. In immediate danger, <a class="tel-link" href="tel:911">call 911</a>.</p>
+            <p><strong>That sounds heavy. You don't have to do this alone.</strong> You can <a class="tel-link" href="tel:988">call 988</a> or <a class="tel-link" href="sms:988">text 988</a> right now, any time. In immediate danger, <a class="tel-link" href="tel:911">call 911</a>.</p>
             <p><a href="#support">More ways to get support</a></p>
           </div>
 <!-- END -->

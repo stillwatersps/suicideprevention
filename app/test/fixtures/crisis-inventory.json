@@ -1,14 +1,17 @@
 {
  "note": "Every crisis control on every screen, as the app has it today. Re-record only when one is added on purpose: node test/crisis-test.mjs --record",
- "exitTo": "https://www.weather.gov/",
+ "exitTo": {
+  "en": "../check-in/index.html#doors",
+  "es": "../../es/registro-diario/index.html#doors"
+ },
  "languages": {
   "en": {
    "onboarding-welcome": {
     "name": "First launch, onboarding: welcome",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -75,8 +78,8 @@
     "name": "First launch, onboarding: age",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -114,21 +117,21 @@
       "href": "tel:988",
       "text": "call 988",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "app-age|sms:988|1",
       "href": "sms:988",
       "text": "text 988",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "app-age|tel:911|1",
       "href": "tel:911",
       "text": "call 911",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "support|tel:988|1",
@@ -164,8 +167,8 @@
     "name": "First launch, onboarding: name",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -232,8 +235,8 @@
     "name": "First launch, onboarding: count",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -300,8 +303,8 @@
     "name": "First launch, onboarding: times",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -368,8 +371,8 @@
     "name": "First launch, onboarding: style",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -436,8 +439,8 @@
     "name": "First launch, onboarding: location",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -504,8 +507,8 @@
     "name": "First launch, onboarding: notifications",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -572,8 +575,8 @@
     "name": "First launch, onboarding: done",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -640,8 +643,8 @@
     "name": "Home",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -715,8 +718,8 @@
     "name": "Home, with the site menu open",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -790,8 +793,8 @@
     "name": "Your streak",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -858,8 +861,8 @@
     "name": "Settings",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -933,8 +936,8 @@
     "name": "Check-in tab",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1001,8 +1004,8 @@
     "name": "Quick check-in, choosing a mood",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1069,8 +1072,8 @@
     "name": "Quick check-in, finished",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1137,8 +1140,8 @@
     "name": "Daily check-in, first question",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1212,8 +1215,8 @@
     "name": "Daily check-in, \"what do you need\" (with its 988 line)",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1308,8 +1311,8 @@
     "name": "Daily check-in, result",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1383,8 +1386,8 @@
     "name": "Share with someone you choose",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1479,8 +1482,8 @@
     "name": "Journal",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1554,8 +1557,8 @@
     "name": "Rediscover",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1629,8 +1632,8 @@
     "name": "Hope box",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1689,7 +1692,7 @@
       "href": "tel:911",
       "text": "call 911",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "support|tel:988|1",
@@ -1725,8 +1728,8 @@
     "name": "Your journey",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1800,8 +1803,8 @@
     "name": "Meditate",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1868,8 +1871,8 @@
     "name": "Build your own",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -1936,8 +1939,8 @@
     "name": "Meditation history",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2004,8 +2007,8 @@
     "name": "Meditation player, session running",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2079,8 +2082,8 @@
     "name": "Meditation player, \"End session?\" open",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2118,7 +2121,7 @@
       "href": "#support",
       "text": "Get Support Now",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "support|tel:988|1",
@@ -2154,8 +2157,8 @@
     "name": "Meditation finished",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2222,8 +2225,8 @@
     "name": "Meditation finished, very low mood after",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2318,8 +2321,8 @@
     "name": "Location, Places off",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2386,8 +2389,8 @@
     "name": "Location, Places turned on",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2475,8 +2478,8 @@
     "name": "Place alert (\"You've been at…\")",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2582,11 +2585,11 @@
     ]
    },
    "friends": {
-    "name": "Friends",
+    "name": "My circle",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2695,8 +2698,8 @@
     "name": "Quick check-in, support after a very low mood",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2812,8 +2815,8 @@
     "name": "Daily check-in, result after a heavy feeling",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -2936,8 +2939,8 @@
     "name": "Your privacy in Tidelight",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3025,8 +3028,8 @@
     "name": "Open-source licenses",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3114,8 +3117,8 @@
     "name": "App lock, locked",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3203,8 +3206,8 @@
     "name": "Being kind to yourself",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3313,8 +3316,8 @@
     "name": "A first week",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3402,8 +3405,8 @@
     "name": "My toolkit",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3491,8 +3494,8 @@
     "name": "My week, in words",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3601,8 +3604,8 @@
     "name": "All tools",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3690,8 +3693,8 @@
     "name": "Words for telling someone",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3800,8 +3803,8 @@
     "name": "A reminder to check in on someone",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3889,8 +3892,8 @@
     "name": "For my next appointment",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -3978,8 +3981,8 @@
     "name": "Support over time",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -4081,8 +4084,8 @@
     "name": "If you're a teen and things feel hard",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -4205,8 +4208,8 @@
     "name": "If it's a child or teen",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -4294,8 +4297,8 @@
     "name": "For veterans and service members",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -4340,7 +4343,7 @@
       "href": "sms:838255",
       "text": "Text 838255",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "support|tel:988|1",
@@ -4397,8 +4400,8 @@
     "name": "For LGBTQ+ young people",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -4514,8 +4517,8 @@
     "name": "After a crisis",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -4624,8 +4627,8 @@
     "name": "If you've lost someone to suicide",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -4720,8 +4723,8 @@
     "name": "My safety plan",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -4830,8 +4833,8 @@
     "name": "A letter to myself",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -4919,8 +4922,8 @@
     "name": "Ten minutes at a time",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -4958,14 +4961,14 @@
       "href": "tel:988",
       "text": "Call 988",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-ride|sms:988|1",
       "href": "sms:988",
       "text": "Text 988",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-ride|tel:911|1",
@@ -5029,8 +5032,8 @@
     "name": "Ten minutes at a time, a step",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -5139,8 +5142,8 @@
     "name": "Wind down for sleep",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -5228,8 +5231,8 @@
     "name": "Another way to see it",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -5317,8 +5320,8 @@
     "name": "Three good things",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -5406,8 +5409,8 @@
     "name": "Care near me",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -5516,8 +5519,8 @@
     "name": "Reach someone I trust",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -5605,8 +5608,8 @@
     "name": "Helping someone you're worried about",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -5661,9 +5664,23 @@
       "aboveFold": true
      },
      {
+      "key": "tl-helping|tel:911|2",
+      "href": "tel:911",
+      "text": "Call 911",
+      "fullTarget": false,
+      "aboveFold": true
+     },
+     {
       "key": "tl-helping|https://988lifeline.org/help-someone-else/support-on-social-media/|1",
       "href": "https://988lifeline.org/help-someone-else/support-on-social-media/",
-      "text": "how this works on different platforms",
+      "text": "how to report on different platforms",
+      "fullTarget": false,
+      "aboveFold": false
+     },
+     {
+      "key": "tl-helping|tel:911|3",
+      "href": "tel:911",
+      "text": "call 911",
       "fullTarget": false,
       "aboveFold": false
      },
@@ -5722,8 +5739,8 @@
     "name": "A summary for an appointment",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -5811,8 +5828,8 @@
     "name": "What tends to help",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -5900,8 +5917,8 @@
     "name": "Other ways to reach someone",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -5939,21 +5956,21 @@
       "href": "tel:988",
       "text": "Llamar al 988 y marcar 2",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "en-espanol|sms:988?&body=AYUDA|1",
       "href": "sms:988?&body=AYUDA",
       "text": "Enviar AYUDA al 988",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "en-espanol|https://chat.988lifeline.org/?lang=es|1",
       "href": "https://chat.988lifeline.org/?lang=es",
       "text": "Chatear en español",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-ways|sms:988|1",
@@ -6094,8 +6111,8 @@
     "name": "Grounding",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -6201,11 +6218,11 @@
     ]
    },
    "expect": {
-    "name": "What happens when you reach out to 988",
+    "name": "What happens when you contact 988",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../check-in/index.html#doors|1",
+      "href": "../check-in/index.html#doors",
       "text": "Quick exit",
       "fullTarget": true,
       "aboveFold": true
@@ -6323,8 +6340,8 @@
     "name": "First launch, onboarding: welcome",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -6391,8 +6408,8 @@
     "name": "First launch, onboarding: age",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -6430,21 +6447,21 @@
       "href": "tel:988",
       "text": "llamar al 988",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "app-age|sms:988?&body=AYUDA|1",
       "href": "sms:988?&body=AYUDA",
       "text": "enviar AYUDA al 988",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "app-age|tel:911|1",
       "href": "tel:911",
       "text": "llama al 911",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "support|tel:988|1",
@@ -6480,8 +6497,8 @@
     "name": "First launch, onboarding: name",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -6548,8 +6565,8 @@
     "name": "First launch, onboarding: count",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -6616,8 +6633,8 @@
     "name": "First launch, onboarding: times",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -6684,8 +6701,8 @@
     "name": "First launch, onboarding: style",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -6752,8 +6769,8 @@
     "name": "First launch, onboarding: location",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -6820,8 +6837,8 @@
     "name": "First launch, onboarding: notifications",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -6888,8 +6905,8 @@
     "name": "First launch, onboarding: done",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -6956,8 +6973,8 @@
     "name": "Home",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7031,8 +7048,8 @@
     "name": "Home, with the site menu open",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7106,8 +7123,8 @@
     "name": "Your streak",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7174,8 +7191,8 @@
     "name": "Settings",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7249,8 +7266,8 @@
     "name": "Check-in tab",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7317,8 +7334,8 @@
     "name": "Quick check-in, choosing a mood",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7385,8 +7402,8 @@
     "name": "Quick check-in, finished",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7453,8 +7470,8 @@
     "name": "Daily check-in, first question",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7528,8 +7545,8 @@
     "name": "Daily check-in, \"what do you need\" (with its 988 line)",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7624,8 +7641,8 @@
     "name": "Daily check-in, result",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7699,8 +7716,8 @@
     "name": "Share with someone you choose",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7795,8 +7812,8 @@
     "name": "Journal",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7870,8 +7887,8 @@
     "name": "Rediscover",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7945,8 +7962,8 @@
     "name": "Hope box",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -7991,7 +8008,7 @@
       "href": "tel:988",
       "text": "llama al 988",
       "fullTarget": false,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "app-hope|sms:988?&body=AYUDA|1",
@@ -8041,8 +8058,8 @@
     "name": "Your journey",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8116,8 +8133,8 @@
     "name": "Meditate",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8184,8 +8201,8 @@
     "name": "Build your own",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8252,8 +8269,8 @@
     "name": "Meditation history",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8320,8 +8337,8 @@
     "name": "Meditation player, session running",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8395,8 +8412,8 @@
     "name": "Meditation player, \"End session?\" open",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8434,7 +8451,7 @@
       "href": "#support",
       "text": "Obtén apoyo ahora",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "support|tel:988|1",
@@ -8470,8 +8487,8 @@
     "name": "Meditation finished",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8538,8 +8555,8 @@
     "name": "Meditation finished, very low mood after",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8634,8 +8651,8 @@
     "name": "Location, Places off",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8702,8 +8719,8 @@
     "name": "Location, Places turned on",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8791,8 +8808,8 @@
     "name": "Place alert (\"You've been at…\")",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -8898,11 +8915,11 @@
     ]
    },
    "friends": {
-    "name": "Friends",
+    "name": "My circle",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -9011,8 +9028,8 @@
     "name": "Quick check-in, support after a very low mood",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -9128,8 +9145,8 @@
     "name": "Daily check-in, result after a heavy feeling",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -9252,8 +9269,8 @@
     "name": "Your privacy in Tidelight",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -9341,8 +9358,8 @@
     "name": "Open-source licenses",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -9430,8 +9447,8 @@
     "name": "App lock, locked",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -9519,8 +9536,8 @@
     "name": "Being kind to yourself",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -9629,8 +9646,8 @@
     "name": "A first week",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -9718,8 +9735,8 @@
     "name": "My toolkit",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -9807,8 +9824,8 @@
     "name": "My week, in words",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -9917,8 +9934,8 @@
     "name": "All tools",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -10006,8 +10023,8 @@
     "name": "Words for telling someone",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -10116,8 +10133,8 @@
     "name": "A reminder to check in on someone",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -10205,8 +10222,8 @@
     "name": "For my next appointment",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -10294,8 +10311,8 @@
     "name": "Support over time",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -10397,8 +10414,8 @@
     "name": "If you're a teen and things feel hard",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -10521,8 +10538,8 @@
     "name": "If it's a child or teen",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -10610,8 +10627,8 @@
     "name": "For veterans and service members",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -10649,14 +10666,14 @@
       "href": "tel:988",
       "text": "Llamar al 988 y marcar 1",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-vets|sms:838255|1",
       "href": "sms:838255",
       "text": "Texto al 838255",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "support|tel:988|1",
@@ -10713,8 +10730,8 @@
     "name": "For LGBTQ+ young people",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -10752,14 +10769,14 @@
       "href": "tel:988",
       "text": "Llamar al 988 y marcar 3",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-lgbtq|sms:988|1",
       "href": "sms:988",
       "text": "Enviar PRIDE al 988",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-lgbtq|tel:+18664887386|1",
@@ -10830,8 +10847,8 @@
     "name": "After a crisis",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -10940,8 +10957,8 @@
     "name": "If you've lost someone to suicide",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11036,8 +11053,8 @@
     "name": "My safety plan",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11146,8 +11163,8 @@
     "name": "A letter to myself",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11235,8 +11252,8 @@
     "name": "Ten minutes at a time",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11274,14 +11291,14 @@
       "href": "tel:988",
       "text": "Llamar al 988 y marcar 2",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-ride|sms:988?&body=AYUDA|1",
       "href": "sms:988?&body=AYUDA",
       "text": "Enviar AYUDA al 988",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-ride|tel:911|1",
@@ -11345,8 +11362,8 @@
     "name": "Ten minutes at a time, a step",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11455,8 +11472,8 @@
     "name": "Wind down for sleep",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11544,8 +11561,8 @@
     "name": "Another way to see it",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11633,8 +11650,8 @@
     "name": "Three good things",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11722,8 +11739,8 @@
     "name": "Care near me",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11832,8 +11849,8 @@
     "name": "Reach someone I trust",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11921,8 +11938,8 @@
     "name": "Helping someone you're worried about",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -11977,9 +11994,23 @@
       "aboveFold": true
      },
      {
+      "key": "tl-helping|tel:911|2",
+      "href": "tel:911",
+      "text": "Llama al 911",
+      "fullTarget": false,
+      "aboveFold": true
+     },
+     {
       "key": "tl-helping|https://988lifeline.org/help-someone-else/support-on-social-media/|1",
       "href": "https://988lifeline.org/help-someone-else/support-on-social-media/",
-      "text": "cómo funciona en distintas plataformas",
+      "text": "cómo reportar en distintas plataformas",
+      "fullTarget": false,
+      "aboveFold": false
+     },
+     {
+      "key": "tl-helping|tel:911|3",
+      "href": "tel:911",
+      "text": "llama al 911",
       "fullTarget": false,
       "aboveFold": false
      },
@@ -12038,8 +12069,8 @@
     "name": "A summary for an appointment",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -12127,8 +12158,8 @@
     "name": "What tends to help",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -12216,8 +12247,8 @@
     "name": "Other ways to reach someone",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -12255,21 +12286,21 @@
       "href": "tel:988",
       "text": "Llamar al 988 y marcar 2",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "en-espanol|sms:988?&body=AYUDA|1",
       "href": "sms:988?&body=AYUDA",
       "text": "Enviar AYUDA al 988",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "en-espanol|https://chat.988lifeline.org/?lang=es|1",
       "href": "https://chat.988lifeline.org/?lang=es",
       "text": "Chatear en español",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-ways|tel:+18004874889|1",
@@ -12424,8 +12455,8 @@
     "name": "Grounding",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true
@@ -12531,11 +12562,11 @@
     ]
    },
    "expect": {
-    "name": "What happens when you reach out to 988",
+    "name": "What happens when you contact 988",
     "controls": [
      {
-      "key": "strip|https://www.weather.gov/|1",
-      "href": "https://www.weather.gov/",
+      "key": "strip|../../es/registro-diario/index.html#doors|1",
+      "href": "../../es/registro-diario/index.html#doors",
       "text": "Salida rápida",
       "fullTarget": true,
       "aboveFold": true

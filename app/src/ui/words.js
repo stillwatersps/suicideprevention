@@ -2,6 +2,22 @@
 // in a hidden table of `data-word` entries. Some words come in two voices, keyed by check-in style.
 const cache = new Map();
 
+// The page carries an empty table; its words come from assets/words-<lang>.js (tools/build-redesign.mjs keeps the page
+// small). They go back into the table here, element by element, before anything reads them.
+(function restore() {
+  if (typeof document === 'undefined') return;
+  const table = document.querySelector('.tl-words');
+  const list = typeof window !== 'undefined' && window.__tlWords;
+  if (!table || table.firstElementChild || !Array.isArray(list)) return;
+  list.forEach(([key, text, style]) => {
+    const span = document.createElement('span');
+    span.setAttribute('data-word', key);
+    if (style) span.setAttribute('data-style', style);
+    span.textContent = text;
+    table.appendChild(span);
+  });
+}());
+
 function find(key, style) {
   const id = key + '|' + (style || '');
   if (cache.has(id)) return cache.get(id);

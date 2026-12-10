@@ -36,3 +36,8 @@ body { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
 /* The website's welcome screen (assets/loader.js) is for the website only. In the app, the app's own welcome and
    setup come first, and that screen covered the tab bar on the homepage for its second and a half. */
 .tl-loader { display: none !important; }
+
+/* The word "Menu" under the three lines, as on the app's own screens, so the bar looks the same on every
+   page in the app (December 8, 2026). The smallest type the app uses (--text-caption); the bar keeps its height. */
+.site-header .menu-button { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0 10px; }
+.site-header .menu-button span { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: .8125rem; line-height: 1; }

@@ -1,4 +1,4 @@
-// "What happens when you reach out to 988": a screen inside the app that shows the Get Help
+// "What happens when you contact 988": a screen inside the app that shows the Get Help
 // page's own section of that name, word for word, copied when the app is built. Nothing in it is
 // written for the app, so it can't drift from the page a reviewer reads.
 //   node test/expect-test.mjs      (after a build; part of `npm test`)
@@ -56,7 +56,7 @@ async function lowCheckIn(page) {
 const browser = await openBrowser();
 
 for (const lang of ['en', 'es']) {
-  console.log(`\nWhat happens when you reach out to 988, ${name(lang)}`);
+  console.log(`\nWhat happens when you contact 988, ${name(lang)}`);
   const source = fromPage(lang);
   check(source.lines.length >= 12 && source.title.includes('988'), `the Get Help page has the section (${source.lines.length} paragraphs and headings): "${source.title}"`);
   const { context, page, errors, outside } = await newPage(browser, lang);

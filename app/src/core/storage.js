@@ -4,6 +4,8 @@
 // browser's localStorage when the app is tried in a desktop browser).
 // This file has no browser or phone code in it, so Node can test it with an in-memory backend.
 
+import { packed, unpacked, CODECS } from './compact.js';
+
 export const SCHEMA_KEY = 'tidelight.schema';
 // 1: before the redesign (no schema key stored). 2: the redesign (settings, days, streak, ...).
 export const SCHEMA_VERSION = 2;
@@ -35,6 +37,8 @@ export const KEYS = Object.freeze({
   letter: 'tidelight.letter.v1', // a letter to myself: one letter in the person's own words
   good: 'tidelight.good.v1', // three good things: up to three short lines a day, in the person's own words
   reach: 'tidelight.reach.v1', // a message for a hard moment, if the person changed the words
+  activity: 'tidelight.activity.v1', // how often things were added to the Hope box or reflections kept, per day; never what
+  supporting: 'tidelight.supporting.v1', // people I support: names and what helps them, on the supporter's own phone
 });
 
 export function memoryBackend(initial) {
@@ -50,20 +54,31 @@ export function memoryBackend(initial) {
 // migrations: { 2: async (store) => {...}, 3: ... }, run in order from the stored version + 1.
 export function createStore(backend, migrations = {}, version = SCHEMA_VERSION) {
   const store = {
-    getRaw: (key) => backend.get(key),
-    setRaw: (key, value) => backend.set(key, String(value)),
+    // What grows on the phone (check-ins, the calendar, the Daily check-in's times) is kept in a compact form
+    // (src/core/compact.js). Everything above this layer, backups included, sees the ordinary form.
+    getRaw: async (key) => unpacked(key, await backend.get(key)),
+    setRaw: (key, value) => backend.set(key, packed(key, String(value))),
     remove: (key) => backend.remove(key),
     // JSON get: the fallback comes back when nothing is stored or it can't be read. When the
     // fallback is a plain object, stored fields are laid over it, so new fields get their defaults.
     async get(key, fallback) {
       let value;
-      try { value = JSON.parse((await backend.get(key)) ?? 'null'); } catch (e) { value = null; }
+      try { value = JSON.parse(unpacked(key, await backend.get(key)) ?? 'null'); } catch (e) { value = null; }
       if (value === null || value === undefined) return clone(fallback);
       if (isPlain(fallback)) return isPlain(value) ? merge(clone(fallback), value) : clone(fallback);
       if (Array.isArray(fallback)) return Array.isArray(value) ? value : clone(fallback);
       return typeof value === typeof fallback || fallback === null || fallback === undefined ? value : clone(fallback);
     },
-    async set(key, value) { await backend.set(key, JSON.stringify(value)); },
+    async set(key, value) { await backend.set(key, packed(key, JSON.stringify(value))); },
+    // Rewrites what is already saved in the compact form, once, at start. A value that is already compact, or
+    // that wouldn't come back exactly, is left as it is.
+    async compact() {
+      for (const key of Object.keys(CODECS)) {
+        const raw = await backend.get(key);
+        const out = packed(key, raw);
+        if (typeof raw === 'string' && out !== raw) await backend.set(key, out);
+      }
+    },
     async schemaVersion() {
       const stored = Number(await backend.get(SCHEMA_KEY));
       return Number.isInteger(stored) && stored > 0 ? stored : 1;

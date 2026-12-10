@@ -10,15 +10,23 @@
 <!-- BLOCK:hope -->
       <section class="ci-panel" id="app-hope" tabindex="-1" aria-labelledby="app-hope-title">
         <h2 id="app-hope-title">Caja de esperanza</h2>
+        <div class="tl-say tl-say-lead">
+          <p class="tl-say-line">¿Qué es algo que te da un poco de consuelo? Puedes guardarlo aquí.</p>
+        </div>
+        <details class="tl-how">
+          <summary>Cómo funciona</summary>
         <p class="ci-lead">Un lugar para guardar lo que te recuerda por qué sigues adelante: una foto, unas palabras de alguien, una canción, una razón. Agrégale cosas en los días mejores y ábrela en los difíciles.</p>
         <p class="ci-note">Todo lo que hay aquí se queda en esta app, en este teléfono. Nunca se envía a ningún lugar, y Compartir nunca lo incluye. Borrar todo, en Tu camino, la vacía. Puede que las fotos no vuelvan si cambias de teléfono, así que conserva las originales.</p>
-        <p class="app-hope-crisis">Una caja de esperanza no es una forma de pedir ayuda. Si piensas en el suicidio, <a class="tel-link" href="tel:988">llama al 988</a> y marca 2, o <a class="tel-link" href="sms:988">envía AYUDA al 988</a>, a cualquier hora. Si hay peligro inmediato, <a class="tel-link" href="tel:911">llama al 911</a>.</p>
+        </details>
+        <!-- Until December 9, 2026 the line began "Una caja de esperanza no es una forma de pedir ayuda." A founder: it made the Hope box feel worthless. Kept unused until the reviewer approves. -->
+        <template class="tl-retired"><p>Una caja de esperanza no es una forma de pedir ayuda. Si piensas en el suicidio,</p></template>
+        <p class="app-hope-crisis">Si piensas en el suicidio, <a class="tel-link" href="tel:988">llama al 988</a> y marca 2, o <a class="tel-link" href="sms:988">envía AYUDA al 988</a>, a cualquier hora. Si hay peligro inmediato, <a class="tel-link" href="tel:911">llama al 911</a>.</p>
 
         <section aria-labelledby="app-hope-words-title">
           <h3 id="app-hope-words-title">Agregar unas palabras</h3>
           <fieldset class="app-hope-kinds">
             <legend>¿Qué es?</legend>
-            <label><input type="radio" name="app-hope-kind" value="reason" checked> Una razón por la que sigo adelante</label>
+            <label><input type="radio" name="app-hope-kind" value="reason"> Una razón por la que sigo adelante</label>
             <label><input type="radio" name="app-hope-kind" value="message"> Algo amable que alguien me dijo</label>
             <label><input type="radio" name="app-hope-kind" value="song"> Una canción, un libro o un lugar que me calma</label>
             <label><input type="radio" name="app-hope-kind" value="other"> Otra cosa</label>
@@ -68,12 +76,24 @@
           <p class="ci-empty app-circle-empty">Todavía nadie.</p>
           <ul class="ci-list app-circle-list" aria-labelledby="app-circle-people-title"></ul>
           <template class="app-circle-person-template">
-            <li class="app-circle-person"><span class="app-circle-name"></span> <span class="app-circle-phone"></span> <button type="button" class="app-circle-remove">Quitar</button></li>
+            <li class="app-circle-person"><span class="app-circle-name"></span> <span class="app-circle-phone"></span> <button type="button" class="app-circle-invite">Avisarle</button> <button type="button" class="app-circle-remove">Quitar</button></li>
           </template>
+          <!-- "Let them know": a short note the person can send to someone they added. Sent only when they tap Send. -->
+          <p class="app-circle-invite-text" hidden>Te agregué a mi círculo en Tidelight, una app que estoy usando. No tienes que hacer nada, y no necesitas la app. Si quieres ideas para apoyarme, tiene una parte para eso: en Tidelight, abre Mi círculo y elige "Alguien me agregó a su círculo".</p>
+          <p class="app-circle-invited" role="status" hidden data-words="Se abrió Mensajes con una nota breve para {name}. No se envía nada hasta que toques Enviar ahí."></p>
           <p class="ci-step-buttons"><button type="button" class="app-circle-add">Elegir a alguien de mis contactos</button> <button type="button" class="app-circle-import">Agregar a las personas de "Lugares que son difíciles para mí"</button></p>
           <p class="app-circle-full" role="status">Un círculo puede tener hasta 5 personas. Quita a una para agregar a otra.</p>
           <p class="app-circle-no-phone" role="status">Ese contacto no tiene número de teléfono, así que no se puede agregar.</p>
           <p>Para compartir algo, toca Compartir en un registro, una entrada del diario o algo que guardaste, y luego elige "Enviar a mi círculo".</p>
+          <h4 id="app-circle-days-title">Enviar mis registros a mi círculo</h4>
+          <p>Un solo mensaje de texto a todas las personas de tu círculo con tus registros. Primero verás las palabras y podrás cambiarlas. Nada se envía hasta que toques Enviar en Mensajes.</p>
+          <p class="ci-step-buttons"><button type="button" class="app-circle-days" data-days="1">Enviar los registros de hoy a mi círculo</button> <button type="button" class="app-circle-days" data-days="7">Enviar los últimos 7 días a mi círculo</button></p>
+          <p class="app-circle-days-empty" role="status">Primero agrega a alguien a tu círculo.</p>
+          <p class="ci-field"><label for="app-circle-remind">Recordarme cada día que comparta con mi círculo, a las</label></p>
+          <p class="ci-step-buttons"><input type="time" id="app-circle-remind" value="19:00"> <button type="button" class="app-circle-remind-set">Activar el recordatorio</button> <button type="button" class="app-circle-remind-off">Desactivarlo</button></p>
+          <p class="app-circle-remind-note" role="status"></p>
+          <p class="ci-note">El recordatorio es solo para ti. Dice "Un recordatorio que pusiste." y nunca nombra a nadie ni dice cómo te sientes. Tu círculo no recibe nada hasta que envíes algo.</p>
+          <p class="app-circle-remind-words"><span class="app-circle-remind-on">El recordatorio está activado, cada día a las {time}.</span><span class="app-circle-remind-offline">El recordatorio está desactivado.</span><span class="app-circle-remind-denied">El teléfono no permitió los recordatorios. Puedes cambiarlo en los Ajustes del teléfono.</span><span class="app-circle-remind-nobody">Primero agrega a alguien a tu círculo.</span></p>
           <h4 id="app-circle-log-title">Lo que he compartido con mi círculo</h4>
           <p class="ci-note">Una lista para ti, guardada en este teléfono, de lo que abriste en Mensajes para tu círculo. La app no puede saber si tocaste Enviar.</p>
           <p class="ci-empty app-circle-log-empty">Todavía no has compartido nada.</p>

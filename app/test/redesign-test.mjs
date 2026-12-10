@@ -1,7 +1,7 @@
 // Tests the redesigned app (tabs, onboarding, check-in, streaks, meditation) in desktop Chromium,
 // after `node tools/build.mjs`. Everything a phone does is a stand-in here: this is not a phone
 // test. No test may contact a crisis service; links are only checked for being on screen.
-import { tab, openPanel, openSettings, startDaily, safetyFrame, serve, counter, birthDateYearsAgo, pagePath, noSideways, skipOnboarding, SEEDED } from './helpers.mjs';
+import { tab, openPanel, openSettings, startDaily, safetyFrame, serve, counter, birthDateYearsAgo, pagePath, noSideways, skipOnboarding, SEEDED, readStored } from './helpers.mjs';
 
 import { isoWeek } from '../src/logic/streaks.js';
 import { openBrowser } from './quiet.mjs';
@@ -37,7 +37,7 @@ async function newPage(browser, lang, { seed = true, hooks = {}, storage = {}, .
   await page.waitForSelector('html.app-ready');
   return { context, page, errors, outside };
 }
-const stored = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), key);
+const stored = (page, key) => readStored(page, key);
 const DISCREET = /suicid|crisis|mood|feeling|sad|988|ánimo|sentir/i;
 
 async function shellTests(browser, lang) {
@@ -561,9 +561,9 @@ async function identityTests(browser, lang) {
     check((await safetyFrame(page)).length === 0, `${colorScheme}: the whole safety frame is on screen on Home`);
     if (colorScheme === 'light') {
       await page.evaluate(() => document.fonts.ready);
-      const faces = await page.evaluate(() => ({ title: getComputedStyle(document.querySelector('#tl-home-title')).fontFamily, body: getComputedStyle(document.body).fontFamily, loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')) }));
-      check(/Literata/.test(faces.title) && /-apple-system/.test(faces.body) && !/Literata|Fraunces|Figtree/.test(faces.body), 'headings are set in Literata and everything else in the phone\'s own font');
-      check(faces.loaded.includes('Literata') && outside.length === 0, 'the heading font loads from the app\'s own files: no request leaves the phone');
+      const faces = await page.evaluate(() => { const h = getComputedStyle(document.querySelector('#tl-home-title')); return { title: h.fontFamily, weight: Number(h.fontWeight), body: getComputedStyle(document.body).fontFamily }; });
+      check(/-apple-system/.test(faces.title) && faces.weight >= 700 && /-apple-system/.test(faces.body) && !/Literata|Fraunces|Figtree/.test(faces.title + faces.body), 'Signage, as on the website: heavy headings and everything else in the phone\'s own font');
+      check(outside.length === 0, 'no font or anything else is fetched: no request leaves the phone');
       check(await page.$eval('#tl-home .tl-horizon', (el) => el.getAttribute('aria-hidden') === 'true'), 'the horizon is decoration: hidden from screen readers');
       check((await page.locator('#tl-home .tl-highlight').count()) === 1 && (await page.locator('.crisis-bar .tl-highlight, #support .tl-highlight, .tl-support-now .tl-highlight').count()) === 0, 'one highlighted phrase on Home, and never on crisis words');
       check(await page.evaluate(() => window.__tidelightQuiet === true && window.speechSynthesis.getVoices().length === 0), 'this test page is muted: speech is a silent stand-in');

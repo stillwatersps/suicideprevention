@@ -42,19 +42,32 @@ function sameDay(a, b) {
 // own date so that today's can be left out once check-ins are done: after k check-ins today, the
 // first k of today's times are dropped. Past times are never set.
 // Returns [{ id, at: Date, slot, day }], at most `maxPending`.
-export function planReminders({ now, times, checkInsToday = 0, days = 14, maxPending = 60, firstId = 201 }) {
+// Reminders are set again every time the app opens, so `day` here also counts the days the app has
+// gone unopened. With `easeOff`, they get quieter the longer that is, rather than piling up: every
+// check-in time today and tomorrow, then one a day (at the first time) up to day 6, then one every
+// third day, and none after the last of those. Each from day 2 on is marked `away`, so it can use
+// softer words. The priority is that the person feels welcome back, never chased.
+export function easedSlots(day, perDay) {
+  if (day <= 1) return perDay;
+  if (day <= 6) return 1;
+  return day % 3 === 1 ? 1 : 0;
+}
+
+export function planReminders({ now, times, checkInsToday = 0, days = 14, maxPending = 60, firstId = 201, easeOff = false }) {
   const sorted = times.slice().sort();
   const perDay = sorted.length;
   if (!perDay) return [];
   const dayCount = Math.max(1, Math.min(days, Math.floor(maxPending / perDay)));
   const out = [];
   for (let day = 0; day < dayCount; day += 1) {
+    const slots = easeOff ? easedSlots(day, perDay) : perDay;
     sorted.forEach((time, slot) => {
+      if (slot >= slots) return;
       const minutes = toMinutes(time);
       const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + day, Math.floor(minutes / 60), minutes % 60, 0, 0);
       if (at <= now) return;
       if (day === 0 && sameDay(at, now) && slot < checkInsToday) return;
-      out.push({ id: firstId + day * 5 + slot, at, slot, day });
+      out.push({ id: firstId + day * 5 + slot, at, slot, day, away: easeOff && day >= 2 });
     });
   }
   return out;

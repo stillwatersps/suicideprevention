@@ -33,6 +33,23 @@
     } catch (e) { /* the same */ }
   }
   function back() { show(); liftCover(); }
+  // Exit, in the app: straight back to the two doors on Home, with no weather.gov (a founder's
+  // choice, December 8, 2026, made knowing it no longer hides Tidelight from someone watching; see
+  // notes/DECISIONS.md). The app build points every page's Exit link at the doors and marks it
+  // data-exit-doors. On the app's own page Home is already loaded, so the screen just changes; from a
+  // website page inside the app, the doors' page opens in its place. This listens on the way down, so
+  // the website's own Exit script, which hides the page, never runs in the app. Pressing Escape twice
+  // clicks the same link, so it does the same.
+  window.addEventListener('click', function (event) {
+    var exit = event.target && event.target.closest && event.target.closest('a.quick-exit[data-exit-doors]');
+    if (!exit) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (typeof window.tidelightShowDoors === 'function') {
+      try { window.tidelightShowDoors(); return; } catch (e) { /* fall through to the link */ }
+    }
+    try { window.location.replace(exit.href); } catch (e) { window.location.href = exit.href; }
+  }, true);
   window.addEventListener('pageshow', back);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') back(); });
 }());

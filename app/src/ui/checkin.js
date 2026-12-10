@@ -16,6 +16,10 @@ let tags = null;
 let shellRef = null;
 let onSupport = false; // the support step is showing, after a very low mood
 let ctx = null;
+// True while the check-in is for yesterday, opened from the welcome back on Home. It is kept on
+// yesterday's date and counts toward nothing; support after a very low mood is the same.
+let forYesterday = false;
+export function checkInForYesterday() { forYesterday = true; }
 
 // The horizon above the check-in: light arrives as the person goes. It only ever grows; skipping
 // a step never dims it. It is not a score.
@@ -49,7 +53,8 @@ function start() {
   tags.set([]);
   $('#tl-flow-note').value = '';
   $('#tl-flow-more').hidden = true;
-  $('#tl-flow-prompt').textContent = t('checkin.prompt', null, style());
+  $('#tl-flow-prompt').textContent = forYesterday ? t('checkin.promptYesterday') : t('checkin.prompt', null, style());
+  $('#tl-flow-for').hidden = !forYesterday;
   if (profile().breathBeforeCheckIn) {
     $('#tl-flow-breath-word').textContent = t('checkin.breath', null, style());
     step('breath');
@@ -68,7 +73,9 @@ async function finish() {
   if (!mood) return;
   const labels = tags.get().map((id) => t('tag.' + id));
   // If the phone can't save it, the app says so elsewhere (save-note.js). Support must still come.
-  try { await ctx.addQuickCheckIn({ mood, moodLabel: t('mood.' + mood), tagIds: tags.get(), tags: labels, note: $('#tl-flow-note').value.trim().slice(0, CONFIG.checkIn.noteMaxLength) }); } catch (e) { devLog('check-in not saved', e); }
+  const yesterday = forYesterday;
+  forYesterday = false;
+  try { await ctx.addQuickCheckIn({ mood, moodLabel: t('mood.' + mood), tagIds: tags.get(), tags: labels, note: $('#tl-flow-note').value.trim().slice(0, CONFIG.checkIn.noteMaxLength), yesterday }); } catch (e) { devLog('check-in not saved', e); }
   if (isLowMood(mood)) {
     // Support comes first: no celebration, no streak, and the screen stays until the person leaves it.
     onSupport = true;
@@ -105,6 +112,8 @@ export function initCheckin(shell, context) {
   $('#tl-flow-done').addEventListener('click', finish);
   shell.onShow('flow', start);
   shell.onHide('flow', clearTimers);
+  // Leaving without finishing: the next check-in is for today again.
+  shell.onHide('flow', () => { if (!onSupport) { forYesterday = false; $('#tl-flow-for').hidden = true; } });
 
   // The five-question Daily check-in: a heavy feeling shows support at the top of its results.
   const support = $('#tl-result-support');
