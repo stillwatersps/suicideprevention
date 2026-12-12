@@ -53,6 +53,18 @@
             <p class="tl-sub">Ayer no tiene registro. Puedes agregarlo ahora o dejar el día en blanco. Las dos opciones están bien.</p>
             <p class="tl-row tl-welcome-back-buttons"><button type="button" class="tl-btn tl-btn-secondary" id="tl-home-back-add">Agregar el de ayer</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-back-blank">Dejarlo en blanco</button></p>
           </section>
+          <!-- Make Tidelight yours: offered once, from the second day; never on a day with a very low check-in. -->
+          <section class="tl-card tl-yours-offer" id="tl-home-yours-offer" aria-labelledby="tl-home-yours-offer-title" hidden>
+            <h3 class="tl-card-title" id="tl-home-yours-offer-title">Haz tuyo Tidelight</h3>
+            <p class="tl-sub">Tres preguntas cortas, todas opcionales. Tus respuestas deciden qué muestra Inicio primero.</p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="yours" id="tl-home-yours-start">Ver las preguntas</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-yours-later">Ahora no</button></p>
+          </section>
+          <p class="tl-sub tl-yours-note" id="tl-home-yours-note" role="status" tabindex="-1" hidden>De acuerdo. Las preguntas están en Ajustes si las quieres más adelante.</p>
+          <div class="tl-card tl-step-card" id="tl-home-yours" hidden>
+            <span class="tl-card-icon" data-tl-icon="spark"></span>
+            <span class="tl-card-text"><span class="tl-eyebrow" id="tl-home-yours-title">Elegido para ti</span></span>
+            <span class="tl-row tl-toolkit-row" id="tl-home-yours-list" role="group" aria-labelledby="tl-home-yours-title"></span>
+          </div>
           <div class="tl-say tl-say-next">
             <p class="tl-say-line">Cuando quieras, aquí tienes algunas cosas que podemos hacer. Todas son opcionales.</p>
           </div>
@@ -898,6 +910,11 @@
             <a class="tl-btn tl-crisis-btn tl-btn-wide" href="#support">Obtén apoyo ahora</a>
             <h3 class="tl-section-title">Tú</h3>
             <p class="tl-field"><label for="tl-set-name">Tu nombre (opcional, se queda en este teléfono)</label><input class="tl-input" id="tl-set-name" type="text" maxlength="30" autocomplete="off"></p>
+            <div class="tl-panel" id="tl-set-yours-box">
+              <span class="tl-label" id="tl-set-yours-title">Haz tuyo Tidelight</span>
+              <p class="tl-sub">Tres preguntas opcionales que deciden qué muestra Inicio primero. Tus respuestas se quedan en este teléfono.</p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="yours" id="tl-set-yours" aria-describedby="tl-set-yours-title">Abrir las preguntas</button></p>
+            </div>
             <div class="tl-panel">
               <span class="tl-label" id="tl-set-door-title">Lo que Inicio muestra primero</span>
               <div class="tl-stack" id="tl-set-door" role="group" aria-labelledby="tl-set-door-title">
@@ -1305,6 +1322,77 @@
           <div class="tl-panel" id="tl-good-earlier-box" hidden>
             <h3 class="tl-headline" id="tl-good-earlier-title">Días anteriores</h3>
             <ul class="tl-list tl-good-days" id="tl-good-earlier" aria-labelledby="tl-good-earlier-title"></ul>
+          </div>
+        </section>
+
+        <section class="tl-screen" id="tl-yours" data-tl-tab="home" tabindex="-1" aria-labelledby="tl-yours-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
+          <h2 class="tl-title" id="tl-yours-title">Haz tuyo Tidelight</h2>
+          <div id="tl-yours-intro">
+            <p>Tres preguntas cortas. Responde las que quieras y omite las demás. No hay respuestas incorrectas.</p>
+            <p class="tl-sub">Tus respuestas solo cambian lo que Inicio muestra primero. Todas las herramientas, y la ayuda del 988 y el 911, siguen en su lugar.</p>
+          </div>
+          <p class="tl-status" id="tl-yours-status" role="status" tabindex="-1" hidden></p>
+          <div class="tl-panel tl-yours-step" id="tl-yours-step-calm">
+            <p class="tl-label">Pregunta 1 de 3</p>
+            <h3 class="tl-headline" id="tl-yours-calm-title" tabindex="-1">¿Qué te ayuda a sentirte un poco más en calma?</h3>
+            <p class="tl-sub">Elige las que quieras. Inicio muestra primero herramientas para estas, y puedes agregarlas a tu plan de seguridad.</p>
+            <div class="tl-stack" id="tl-yours-calm" role="group" aria-labelledby="tl-yours-calm-title">
+                <button type="button" class="tl-choice" data-value="breathe" aria-pressed="false"><span class="tl-choice-title">Respirar despacio</span></button>
+                <button type="button" class="tl-choice" data-value="notice" aria-pressed="false"><span class="tl-choice-title">Fijarme en lo que hay a mi alrededor</span></button>
+                <button type="button" class="tl-choice" data-value="write" aria-pressed="false"><span class="tl-choice-title">Escribir lo que pienso</span></button>
+                <button type="button" class="tl-choice" data-value="person" aria-pressed="false"><span class="tl-choice-title">Estar con alguien de confianza</span></button>
+                <button type="button" class="tl-choice" data-value="quiet" aria-pressed="false"><span class="tl-choice-title">Un rato tranquilo a solas</span></button>
+                <button type="button" class="tl-choice" data-value="outside" aria-pressed="false"><span class="tl-choice-title">Salir al aire libre</span></button>
+                <button type="button" class="tl-choice" data-value="kind" aria-pressed="false"><span class="tl-choice-title">Tratarme con amabilidad</span></button>
+            </div>
+            <p class="tl-row tl-yours-nav"><button type="button" class="tl-btn tl-btn-primary" data-yours-next>Siguiente</button> <button type="button" class="tl-btn tl-btn-quiet" data-yours-skip>Omitir</button></p>
+          </div>
+          <div class="tl-panel tl-yours-step" id="tl-yours-step-hard" hidden>
+            <p class="tl-label">Pregunta 2 de 3</p>
+            <h3 class="tl-headline" id="tl-yours-hard-title" tabindex="-1">¿Hay un momento del día que suele ser más difícil para ti?</h3>
+            <p class="tl-sub">Elige uno. A esa hora, la tarjeta de Inicio te ofrece algo para ese momento. Nunca dice por qué.</p>
+            <div class="tl-stack" id="tl-yours-hard" role="group" aria-labelledby="tl-yours-hard-title">
+                <button type="button" class="tl-choice" data-value="morning" aria-pressed="false"><span class="tl-choice-title">Las mañanas</span></button>
+                <button type="button" class="tl-choice" data-value="afternoon" aria-pressed="false"><span class="tl-choice-title">Las tardes</span></button>
+                <button type="button" class="tl-choice" data-value="evening" aria-pressed="false"><span class="tl-choice-title">Las noches, al anochecer</span></button>
+                <button type="button" class="tl-choice" data-value="night" aria-pressed="false"><span class="tl-choice-title">De madrugada</span></button>
+                <button type="button" class="tl-choice" data-value="changes" aria-pressed="false"><span class="tl-choice-title">Depende del día</span></button>
+                <button type="button" class="tl-choice" data-value="none" aria-pressed="false"><span class="tl-choice-title">No mucho</span></button>
+            </div>
+            <p class="tl-row tl-yours-nav"><button type="button" class="tl-btn tl-btn-primary" data-yours-next>Siguiente</button> <button type="button" class="tl-btn tl-btn-quiet" data-yours-skip>Omitir</button> <button type="button" class="tl-btn tl-btn-quiet" data-yours-prev>Atrás</button></p>
+          </div>
+          <div class="tl-panel tl-yours-step" id="tl-yours-step-more" hidden>
+            <p class="tl-label">Pregunta 3 de 3</p>
+            <h3 class="tl-headline" id="tl-yours-more-title" tabindex="-1">¿Con qué te gustaría tener más ayuda?</h3>
+            <p class="tl-sub">Elige hasta tres.</p>
+            <div class="tl-stack" id="tl-yours-more" role="group" aria-labelledby="tl-yours-more-title">
+                <button type="button" class="tl-choice" data-value="moments" aria-pressed="false"><span class="tl-choice-title">Los momentos difíciles</span></button>
+                <button type="button" class="tl-choice" data-value="sleep" aria-pressed="false"><span class="tl-choice-title">Dormir</span></button>
+                <button type="button" class="tl-choice" data-value="stress" aria-pressed="false"><span class="tl-choice-title">El estrés</span></button>
+                <button type="button" class="tl-choice" data-value="alone" aria-pressed="false"><span class="tl-choice-title">Sentirme con menos soledad</span></button>
+                <button type="button" class="tl-choice" data-value="feelings" aria-pressed="false"><span class="tl-choice-title">Entender lo que siento</span></button>
+                <button type="button" class="tl-choice" data-value="helping" aria-pressed="false"><span class="tl-choice-title">Ayudar a otra persona</span></button>
+                <button type="button" class="tl-choice" data-value="grief" aria-pressed="false"><span class="tl-choice-title">El duelo después de una pérdida</span></button>
+            </div>
+            <p class="tl-row tl-yours-nav"><button type="button" class="tl-btn tl-btn-primary" data-yours-next>Siguiente</button> <button type="button" class="tl-btn tl-btn-quiet" data-yours-skip>Omitir</button> <button type="button" class="tl-btn tl-btn-quiet" data-yours-prev>Atrás</button></p>
+          </div>
+          <div class="tl-panel" id="tl-yours-done" hidden>
+            <h3 class="tl-headline" id="tl-yours-done-title" tabindex="-1">Esto es lo que cambia</h3>
+            <div id="tl-yours-picks-box">
+              <p>Ahora Inicio muestra estas primero. Toca una para probarla.</p>
+              <ul class="tl-list tl-yours-picks" id="tl-yours-picks" aria-labelledby="tl-yours-done-title"></ul>
+            </div>
+            <p id="tl-yours-none" hidden>Nada cambia en Inicio. Todo sigue ahí.</p>
+            <p class="tl-sub" id="tl-yours-hard-note" hidden></p>
+            <div id="tl-yours-plan-box" hidden>
+              <p>¿Agregar estas a tu plan de seguridad, en lo que te ayuda a calmarte? <span id="tl-yours-plan-words"></span></p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-yours-plan">Agregar a mi plan de seguridad</button></p>
+            </div>
+            <p class="tl-sub" id="tl-yours-privacy">Tus respuestas se guardan solo en este teléfono, como las opciones que tocaste. Tidelight nunca las recibe. Cualquier persona que pueda desbloquear este teléfono puede verlas, a menos que actives el bloqueo de la app en Ajustes.</p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-yours-again">Cambiar mis respuestas</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-yours-forget">Olvidar mis respuestas</button></p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-primary" data-tl-back>Listo</button></p>
           </div>
         </section>
 
@@ -1809,6 +1897,7 @@
               <li>tu racha, tus ajustes y, si los diste, tu nombre, tu grupo de edad y tu lugar de casa</li>
             </ul>
             <p>Si respondiste "¿Qué te trae por aquí?", esa respuesta también se guarda en este teléfono, para que Inicio muestre primero esas herramientas. Borrar todo, en Tu camino, la borra.</p>
+            <p>Si respondiste las preguntas de Haz tuyo Tidelight, las opciones que tocaste también se guardan en este teléfono, nunca nada escrito. Borrar todo las elimina.</p>
             <p>Si guardas una lista de personas a las que apoyas, sus nombres y lo que escribiste sobre ellas también se guardan en este teléfono. No se le avisa a nadie. Borrar todo lo elimina.</p>
             <p>Para Mi crecimiento, la app también guarda una cuenta por día de las cosas agregadas a tu Caja de esperanza y de las reflexiones guardadas, nunca las palabras. Borrar todo lo elimina.</p>
             <p>Tidelight no tiene cuentas ni servidor. Tidelight nunca recibe lo que escribes, ni lo lee, ni lo analiza.</p>
@@ -2263,6 +2352,19 @@
         <span data-word="ride.step.4">Cambia de lugar: otra habitación, una puerta, o afuera si puedes.</span>
         <span data-word="ride.step.5">Piensa en una persona con la que podrías estar, o a la que podrías escribirle. No tienes que decir por qué.</span>
         <span data-word="good.title">Tres cosas buenas</span>
+        <span data-word="yours.home.picked">Elegido para ti</span>
+        <span data-word="yours.home.now.morning">Para esta mañana</span>
+        <span data-word="yours.home.now.afternoon">Para esta tarde</span>
+        <span data-word="yours.home.now.evening">Para esta noche</span>
+        <span data-word="yours.home.now.night">Para la madrugada</span>
+        <span data-word="yours.done.hard.morning">Por la mañana, la tarjeta de Inicio dice "Para esta mañana". No dice por qué.</span>
+        <span data-word="yours.done.hard.afternoon">Por la tarde, la tarjeta de Inicio dice "Para esta tarde". No dice por qué.</span>
+        <span data-word="yours.done.hard.evening">Al anochecer, la tarjeta de Inicio dice "Para esta noche". No dice por qué.</span>
+        <span data-word="yours.done.hard.night">De madrugada, la tarjeta de Inicio dice "Para la madrugada". No dice por qué.</span>
+        <span data-word="yours.more.max">Puedes elegir hasta tres. Toca una otra vez para quitarla.</span>
+        <span data-word="yours.plan.added">Agregado a tu plan de seguridad.</span>
+        <span data-word="yours.plan.full">Se agregaron algunas. La lista de tu plan de seguridad estaba llena, así que las demás no cupieron.</span>
+        <span data-word="yours.forgotten">Tus respuestas se olvidaron. Inicio volvió a como estaba.</span>
         <span data-word="good.saved">Guardado en este teléfono.</span>
         <span data-word="good.removed">Ese día se quitó.</span>
         <span data-word="good.remove">Quitar este día</span>

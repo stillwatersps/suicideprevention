@@ -47,6 +47,7 @@ import { initHelps } from './ui/helps.js';
 import { initSummary } from './ui/summary.js';
 import { initHealth, addMindfulMinutes } from './ui/health.js';
 import { initSaveNote } from './ui/save-note.js';
+import { initYours, renderYoursHome } from './ui/yours.js';
 import { keepNamesHonest } from './ui/components.js';
 import { replace, isQuiet, goQuiet } from './ui/state.js';
 import { loadState, state, clear } from './ui/state.js';
@@ -100,6 +101,7 @@ export async function initRedesign(context) {
   const refresh = () => {
     renderHome(ctx);
     renderWelcomeBack(ctx);
+    renderYoursHome();
     renderToday(context.todayLines(), context.removeCheckIn);
     renderSettings();
     renderSetup().catch((e) => devLog('setup list', e));
@@ -129,6 +131,7 @@ export async function initRedesign(context) {
   initWeek(shell, ctx);
   initReminderWords(shell, ctx);
   initToolkit(shell);
+  initYours(shell);
   initDoor(shell);
   initWelcomeBack(shell, ctx);
   initCircleRemind();
@@ -188,7 +191,7 @@ export async function initRedesign(context) {
   // Delete everything also removes the name, the home spot, the streak, meditation history, and
   // the safety plan.
   window.addEventListener('tidelight-erased', async () => {
-    for (const name of ['profile', 'home', 'days', 'streak', 'sessions', 'plan', 'letter', 'reach', 'good', 'course', 'toolkit', 'follow', 'visit', 'supporting', 'activity']) await clear(name);
+    for (const name of ['profile', 'home', 'days', 'streak', 'sessions', 'plan', 'letter', 'reach', 'good', 'course', 'toolkit', 'follow', 'visit', 'supporting', 'activity', 'yours']) await clear(name);
     renderPlan();
     renderVisit();
     renderFollow();

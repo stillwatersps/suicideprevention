@@ -41,7 +41,9 @@ const BUDGET = [
   // Literata font (52 KB, unused since the app moved to Signage) can go once both founders agree, which recovers it.
   // Raised again on December 10, 2026, from 2,310: the fixes from the 35-persona proposal (Helping, Get Support Now's
   // emergency-services line, teens, After a loss) on the pages the app carries. notes/LAUNCH-READINESS.md has the reason.
-  ['the whole app folder', files, 2330],
+  // Raised on December 12, 2026, from 2,330, on the app/know-you prototype only: Make Tidelight yours (its screen and
+  // words in both languages). notes/LAUNCH-READINESS.md has the reason.
+  ['the whole app folder', files, 2350],
 ];
 for (const [name, list, ceiling] of BUDGET) check(total(list) <= ceiling * KB, `${name}: ${kb(total(list))} KB, within its ${ceiling} KB budget`);
 const big = files.filter((f) => size(f) > 300 * KB).map((f) => `${f.slice(www.length)} (${kb(size(f))} KB)`);

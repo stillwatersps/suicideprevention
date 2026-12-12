@@ -12,6 +12,8 @@ import { courseLines } from '../logic/course.js';
 import { letterLines } from '../logic/letter.js';
 import { goodLines } from '../logic/good.js';
 import { sayDay } from './good.js';
+import { yoursLines } from '../logic/yours.js';
+import { sayYours } from './yours.js';
 import { t, lang } from './words.js';
 import { state } from './state.js';
 import { sayWhen } from './once.js';
@@ -63,6 +65,7 @@ export async function exportText(ctx) {
   sections.push({ heading: t('plan.title'), lines: plan });
   sections.push({ heading: t('visit.title'), lines: state.visit.notes.map((note) => '- ' + oneLine(note)).concat(state.visit.at ? [t('visit.when', { when: sayWhen(state.visit.at) })] : []) });
   sections.push({ heading: t('follow.title'), lines: state.follow.at || state.follow.who ? [t('follow.export', { who: oneLine(state.follow.who) || '-', when: state.follow.at ? sayWhen(state.follow.at) : '-' })] : [] });
+  sections.push({ heading: (document.getElementById('tl-yours-title') || { textContent: '' }).textContent.trim(), lines: yoursLines(state.yours, sayYours) });
   sections.push({ heading: t('toolkit.title'), lines: state.toolkit.pinned.map((id) => '- ' + t('tool.' + id)) });
   sections.push({ heading: t('course.title'), lines: courseLines(state.course, Array.from(document.querySelectorAll('#tl-course [data-course-step] h3')).map((h) => h.textContent.trim())) });
   sections.push({ heading: t('letter.title'), lines: letterLines(state.letter) });

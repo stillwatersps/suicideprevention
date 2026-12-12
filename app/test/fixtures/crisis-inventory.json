@@ -2114,7 +2114,7 @@
       "href": "#support",
       "text": "Get Support Now",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-stage|#support|1",
@@ -8444,7 +8444,7 @@
       "href": "#support",
       "text": "Obtén apoyo ahora",
       "fullTarget": true,
-      "aboveFold": false
+      "aboveFold": true
      },
      {
       "key": "tl-stage|#support|1",
