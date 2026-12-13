@@ -51,7 +51,10 @@ for (const lang of ['en', 'es']) {
   await page.waitForFunction(() => window.__tidelight.scheduled.length > 0);
   const usual = await bodies(page);
   const seen = await page.evaluate(() => { const f = document.getElementById('tl-set-rem-words'); const note = document.getElementById('tl-set-rem-words-note'); return { label: (f.labels[0] || {}).textContent || '', max: f.maxLength, empty: f.value === '', described: f.getAttribute('aria-describedby') === note.id, note: note.getClientRects().length > 0, noteTop: note.getBoundingClientRect().top, saveTop: document.getElementById('tl-set-rem-words-save').getBoundingClientRect().top, h: Math.round(f.getBoundingClientRect().height) }; });
-  check(usual.length === 1 && seen.empty, `with reminders on and no words of the person's, every reminder says the usual words ("${usual[0]}")`);
+  // After two quiet days, the reminders that are left say the one other fixed line, that no catching up is
+  // needed (December 8, 2026). Nothing else ever appears.
+  const away = await page.evaluate(() => (document.querySelector('[data-word="rem.away"]') || {}).textContent);
+  check(usual.length === 2 && usual[1] === away && seen.empty, `with reminders on and no words of the person's, every reminder says the usual words ("${usual[0]}"), or after quiet days "${away}"`);
   check(seen.label.length > 10 && seen.max === 60 && seen.h >= 44, 'Settings has a labelled field for the person\'s own words, 60 characters at most');
   check(seen.note && seen.described && seen.noteTop < seen.saveTop, 'it says, before the Save button, that a reminder shows on the lock screen where others can read it');
   check((await safetyFrame(page)).length === 0, 'the whole safety frame is on screen');

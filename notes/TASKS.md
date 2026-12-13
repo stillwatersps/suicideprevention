@@ -105,6 +105,11 @@ Nothing else has been claimed. Add an owner above when you start.
 
 ## Ready for review
 
+- [ ] Send check-ins to My circle, a daily reminder to share, and My circle joined to Places that are hard
+  for me, in the phone app, at one founder's request. Owner: Claude. Branch: `app/circle-log`, draft pull
+  request 36 into `claude/jolly-mayer-2m6eno`; not on `main`. Handoff and the walkthroughs' 18 problems:
+  [[worklogs/2026-12-07-claude-persona-walkthroughs]]. Both founders choose which problems to change.
+
 - [ ] Two doors, one for someone struggling now and one for learning or helping, on the website and in
   the phone app, at one founder's request. Owner: Claude. Branches: `site/two-doors` and `app/two-doors`,
   both merged into `claude/jolly-mayer-2m6eno` on December 7, 2026, at a founder's request; not on `main`. Handoff: [[worklogs/2026-12-07-claude-two-doors]]. The reviewer's
@@ -204,6 +209,26 @@ Nothing else has been claimed. Add an owner above when you start.
   November 9, 2026, at a founder's request. Not on `main`.
 
 Move a task here when its branch is ready for the other person to review.
+
+- [ ] App: the doors first and bigger, Exit straight to the doors, a gentle welcome back after a day with no
+  check-in, and reminders that ease off. Owner: Claude, at one founder's request. Branch: `app/circle-log` (pull
+  request 36). Handoff: [[worklogs/2026-12-08-claude-doors-exit-return]]. Exit no longer hides the app: a proposal
+  for the other founder and the reviewer, in [[DECISIONS]].
+
+- [ ] App: My growth (counts only, shared by the person as a text), reflections with starter ideas, and a walkthrough
+  as someone severely depressed. Owner: Claude, at one founder's request. Branch: `app/circle-log` (pull request 36).
+  Handoff: [[worklogs/2026-12-08-claude-growth-reflections]]. Seven things that might hurt are listed there for both
+  founders and the reviewer, starting with "Good morning" after a very low check-in and the "0 day streak".
+
+- [ ] App: trust circles on the phones only (Option A, one founder's choice): "People I support" for someone in a
+  circle, and "Let them know" beside each person in My circle. Owner: Claude, at one founder's request. Branch:
+  `app/circle-log` (pull request 36). Handoff: [[worklogs/2026-12-08-claude-trust-circles]]. A proposal for the other
+  founder and the reviewer, in [[DECISIONS]].
+
+- [ ] App: talks like an assistant (Tidelight's lines in bubbles, a slim app bar, "Skip the rest for now"), with six
+  persona walkthroughs on how it feels. Owner: Claude, at one founder's request. Branch: `app/circle-log` (pull
+  request 36). Handoff: [[worklogs/2026-12-08-claude-assistant-feel]]. The biggest flaw found: the tools still read
+  as website pages. Whether the app says "I" is a question for both founders and the reviewer.
 
 - [ ] Welcoming language check: wording that could feel unwelcoming, labeling, or male-only in Spanish,
   logged with each replacement and the reason. Owner: Claude, at one founder's request. Branch:

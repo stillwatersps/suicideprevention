@@ -18,8 +18,11 @@ const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/
 const TABS = ['home', 'checkin', 'meditate', 'location', 'friends'];
 const APP_PAGES = ['check-in/index.html', 'es/registro-diario/index.html'];
 // The names the app's own tab bar uses, read from the app's pages, so the two can't drift apart.
-const namesIn = (file) => { const html = readFileSync(join(www, file), 'utf8'); return TABS.map((id) => (html.match(new RegExp('data-word="tab\\.' + id + '">([^<]+)<')) || [])[1]); };
-const NAMES = { en: namesIn(APP_PAGES[0]), es: namesIn(APP_PAGES[1]) };
+// The app's words live in assets/words-<lang>.js (window.__tlWords = [[key, text, style?], ...]);
+// older builds kept them in the page itself, so look in both.
+const wordsIn = (lang) => { try { const src = readFileSync(join(www, 'assets', `words-${lang}.js`), 'utf8'); return new Map(JSON.parse(src.slice(src.indexOf('['), src.lastIndexOf(']') + 1)).map(([k, t]) => [k, t])); } catch { return new Map(); } };
+const namesIn = (file, lang) => { const html = readFileSync(join(www, file), 'utf8'); const words = wordsIn(lang); return TABS.map((id) => (html.match(new RegExp('data-word="tab\\.' + id + '">([^<]+)<')) || [])[1] || words.get('tab.' + id)); };
+const NAMES = { en: namesIn(APP_PAGES[0], 'en'), es: namesIn(APP_PAGES[1], 'es') };
 
 function pages(dir, prefix = '') {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

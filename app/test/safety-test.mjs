@@ -3,7 +3,7 @@
 // is in notes/LAUNCH-READINESS.md ("Safety rules and their tests").
 //   node test/safety-test.mjs      (part of `npm test` and `npm run test:safety`)
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
-import { tab, openPanel, openSettings, startDaily, safetyFrame, serve, counter, pagePath, noSideways, skipOnboarding, SEEDED } from './helpers.mjs';
+import { tab, openPanel, openSettings, startDaily, safetyFrame, serve, counter, pagePath, noSideways, skipOnboarding, SEEDED, readStored } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { check, tally } = counter();
@@ -39,7 +39,7 @@ async function newPage(lang, { seed = true, hooks = {}, storage = {}, at = null,
 }
 const home = async (page) => { await tab(page, 'home'); if (!(await page.isVisible('#tl-home'))) await tab(page, 'home'); };
 const startFlow = async (page) => { await home(page); await page.click('#tl-home [data-tl-quick="checkin"]'); if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip'); };
-const stored = (page, key) => page.evaluate((k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, key);
+const stored = (page, key) => readStored(page, key);
 const supportLinks = async (page, box) => (await page.isVisible(`${box} a[href="tel:988"]`)) && (await page.isVisible(`${box} a[href^="sms:988"]`)) && (await page.isVisible(`${box} a[href="tel:911"]`));
 const localKey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
@@ -212,7 +212,10 @@ for (const lang of ['en', 'es']) {
     const sent = await page.evaluate(() => (window.__tidelight.scheduled || []).map((n) => n.title + ' | ' + n.body));
     const loud = sent.filter((line) => NEVER_ON_A_NOTIFICATION.test(line));
     check(sent.length > 0 && loud.length === 0, `${style}: every reminder the app schedules (${sent.length}) is free of suicide, crisis, mood, 988, and 911` + (loud.length ? ': ' + loud[0] : ''));
-    check(new Set(sent).size === 1, `${style}: and they all say the same neutral line ("${(sent[0] || '').split(' | ')[1] || ''}")`);
+    // One neutral line, and after two quiet days the one other fixed line, that no catching up is needed.
+    const away = await page.evaluate(() => (document.querySelector('[data-word="rem.away"]') || {}).textContent);
+    const lines = new Set(sent.map((line) => line.split(' | ')[1]));
+    check(lines.size === 2 && lines.has(away), `${style}: and they all say the same neutral line ("${(sent[0] || '').split(' | ')[1] || ''}"), or after quiet days "${away}"`);
     await context.close();
   }
 

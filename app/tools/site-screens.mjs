@@ -35,6 +35,9 @@ export function siteSource(www, lang, name) {
     title = need(html.match(/<h1 id="page-title">([\s\S]*?)<\/h1>/), 'title')[1].trim();
     const lead = html.match(/<p class="hero-lead">[\s\S]*?<\/p>/);
     if (lead) pieces.push(lead[0]);
+    // For teens: the short "who finds out?" note right under the opening (December 10, 2026).
+    const told = html.match(/<p class="teen-told">[\s\S]*?<\/p>/);
+    if (told) pieces.push(told[0]);
   }
   spec.sections.forEach((id, i) => {
     let body = need(html.match(new RegExp('<section id="' + id + '"[^>]*>([\\s\\S]*?)<\\/section>')), 'section ' + id)[1];

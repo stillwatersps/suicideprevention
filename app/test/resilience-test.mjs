@@ -3,7 +3,7 @@
 // see a blank screen or a technical message.
 //   node test/resilience-test.mjs      (part of `npm test`)
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
-import { tab, openPanel, openSettings, safetyFrame, serve, counter, pagePath, noSideways, SEEDED } from './helpers.mjs';
+import { tab, openPanel, openSettings, safetyFrame, serve, counter, pagePath, noSideways, SEEDED, readStored } from './helpers.mjs';
 import { home, root, startFlow } from './app-screens.mjs';
 import { openBrowser } from './quiet.mjs';
 
@@ -167,7 +167,7 @@ console.log('\nYears of data');
   await page.fill('#tl-flow-note', wild);
   await page.click('#tl-flow-done');
   await page.waitForSelector('#tl-flow [data-flow="done"]:not([hidden])');
-  const note = await page.evaluate(() => JSON.parse(localStorage.getItem('tidelight.log.v1')).slice(-1)[0].note);
+  const note = (await readStored(page, 'tidelight.log.v1')).slice(-1)[0].note;
   check(typeof note === 'string' && note.length <= 500 && !/onerror=alert\(1\)>.*<img/.test(note), `a check-in note of any length is cut to the limit (${note.length} characters) and kept as text`);
   check(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ').slice(0, 200) : ''));
   // Sent to the background and brought back fifty times, then a long meditation: memory stays level.

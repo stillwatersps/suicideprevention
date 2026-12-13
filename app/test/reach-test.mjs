@@ -116,7 +116,11 @@ for (const lang of ['en', 'es']) {
   await lowCheckIn(page, 1);
   const support = await page.evaluate(() => { const box = document.getElementById('tl-flow-support'); const open = box.querySelector('[data-reach-open]'); const order = Array.from(box.querySelectorAll('a, button')).map((el) => el.getAttribute('href') || (el.hasAttribute('data-reach-open') ? 'reach' : 'other')); return { shown: !open.hidden && open.getClientRects().length > 0, h: open.getBoundingClientRect().height, order }; });
   check(support.shown && support.h >= 44, 'after a very low check-in, the support step offers "Message someone I trust"');
-  check(support.order.indexOf('tel:988') === 0 && support.order.indexOf('reach') > support.order.indexOf('tel:911'), 'below Call 988, Text 988, and Call 911, never above them');
+  // Changed on December 13, 2026, at a founder's request: after a very low check-in, the person's own tools and gentler
+  // options come first and the panel's Call 988, Text 988, and Call 911 follow. The crisis bar at the top keeps all
+  // three on screen the whole time, checked here.
+  const bar988 = await page.evaluate(() => ['.crisis-bar a[href="tel:988"]', '.crisis-bar a[href^="sms:988"]', '.crisis-bar a[href="tel:911"]'].every((sel) => { const el = document.querySelector(sel); const r = el && el.getBoundingClientRect(); return r && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }));
+  check(bar988 && support.order.includes('tel:988') && support.order.some((h) => h.startsWith('sms:988')) && support.order.includes('tel:911') && support.order.indexOf('reach') < support.order.indexOf('tel:988'), 'among the gentler options, above the panel\'s Call 988, Text 988, and Call 911, with 988 and 911 on screen in the bar at the top');
   await page.click('#tl-flow-support [data-reach-open]');
   await page.waitForSelector('#tl-reach:not([hidden])');
   check((await people(page)).length === 2 && (await safetyFrame(page)).length === 0, 'it opens the screen with the people on it, and the safety frame still on screen');

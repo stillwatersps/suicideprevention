@@ -26,7 +26,8 @@ const { check, tally } = counter();
 const CRISIS = 'a[href^="tel:"], a[href^="sms:"], a[href="#support"], .quick-exit, a[href*="988lifeline"]';
 const TARGET = 44; // points each way, for anything that is a button, a tile, or in the strip
 const CONTRAST = 7; // to 1, for the words of every crisis control
-const EXIT_TO = 'https://www.weather.gov/';
+// In the app, Exit opens the app's own page at the two doors (December 8, 2026), never another site.
+const EXIT_TO = { en: '../check-in/index.html#doors', es: '../../es/registro-diario/index.html#doors' };
 // In Spanish, a text to 988 opens with the word 988 asks for already typed (tools/build-redesign.mjs).
 const TEXT_AYUDA = 'sms:988?&body=AYUDA';
 
@@ -108,7 +109,7 @@ async function newPage(browser, lang, { seed = true, hooks = {}, ...options } = 
   context.on('request', (r) => { if (!r.url().startsWith(base) && !/^(data|blob):/.test(r.url())) outside.push(r.url()); });
   // Nothing outside the app is ever loaded. Quick exit's destination is answered with an empty
   // "no content", so the page stays where it is, as it does in the app (the phone's browser opens instead).
-  await context.route((url) => !url.href.startsWith(base), (route) => (route.request().url().startsWith(EXIT_TO) ? route.fulfill({ status: 204, body: '' }) : route.abort()));
+  await context.route((url) => !url.href.startsWith(base), (route) => route.abort());
   await context.addInitScript((given) => {
     window.__tidelight = Object.assign({ clockRate: 1, locationAuthorization: 'whenInUse', notificationAuthorization: 'authorized', position: { latitude: 1, longitude: 1 },
       pickContact: async () => ({ name: 'A made-up friend', phone: '555-0100' }) }, given);
@@ -240,7 +241,7 @@ await sweep('en', { name: 'offline', offline: true });
 // ---------- the inventory itself ----------
 console.log('\nThe inventory');
 {
-  const allowed = { 'tel:988': 1, 'sms:988': 1, [TEXT_AYUDA]: 1, 'tel:911': 1, '#support': 1, [EXIT_TO]: 1, 'https://988lifeline.org/': 1, 'https://chat.988lifeline.org/': 1, 'https://chat.988lifeline.org/?lang=es': 1,
+  const allowed = { 'tel:988': 1, 'sms:988': 1, [TEXT_AYUDA]: 1, 'tel:911': 1, '#support': 1, [EXIT_TO.en]: 1, [EXIT_TO.es]: 1, 'https://988lifeline.org/': 1, 'https://chat.988lifeline.org/': 1, 'https://chat.988lifeline.org/?lang=es': 1,
     // 988's own page on what it keeps private, linked from the Get Help page's section that the app also shows.
     'https://988lifeline.org/confidentiality/': 1, 'https://988lifeline.org/es/confidencialidad/': 1 };
   // "Other ways to reach someone" is the Get Help page's own section, shown in the app link for
@@ -274,7 +275,7 @@ console.log('\nThe inventory');
     const odd = [...new Set(controls.map((c) => c.href))].filter((href) => !allowed[href]);
     check(odd.length === 0, `${lang}: every crisis link leads to a known place: 988, 911, Support, Quick exit, 988's own pages, or a service the Get Help page names` + (odd.length ? ': not ' + odd.join(', ') : ''));
     const everyScreen = Object.entries(inventory.languages[lang]);
-    const lacking = everyScreen.filter(([, s]) => !['strip|tel:988|1', `strip|${lang === 'es' ? TEXT_AYUDA : 'sms:988'}|1`, 'strip|tel:911|1', `strip|${EXIT_TO}|1`].every((key) => s.controls.some((c) => c.key === key && c.aboveFold && c.fullTarget))).map(([id]) => id);
+    const lacking = everyScreen.filter(([, s]) => !['strip|tel:988|1', `strip|${lang === 'es' ? TEXT_AYUDA : 'sms:988'}|1`, 'strip|tel:911|1', `strip|${EXIT_TO[lang]}|1`].every((key) => s.controls.some((c) => c.key === key && c.aboveFold && c.fullTarget))).map(([id]) => id);
     check(lacking.length === 0, `${lang}: Call 988, Text 988, Call 911, and Quick exit are in view, full size, on all ${everyScreen.length} screens` + (lacking.length ? ': not ' + lacking.join(', ') : ''));
     const noSupport = everyScreen.filter(([, s]) => !s.controls.some((c) => c.href === '#support') || !s.controls.some((c) => c.key.startsWith('support|tel:988'))).map(([id]) => id);
     check(noSupport.length === 0, `${lang}: a way to Support and the 988 panel are on every screen` + (noSupport.length ? ': not ' + noSupport.join(', ') : ''));
@@ -286,7 +287,7 @@ console.log('\nThe inventory');
   // "Other ways" screen is that page's list of services, which differs by language on the page itself
   // (English has a Spanish block; Spanish has SAMHSA's Spanish line), so it is compared with its
   // page, in test/ways-test.mjs, and not with the other language.
-  const same = (lang) => Object.fromEntries(Object.entries(inventory.languages[lang]).map(([id, s]) => [id, s.controls.filter((c) => !c.key.startsWith('tl-expect|https://') && !c.key.startsWith('tl-ways|') && !c.key.startsWith('tl-helping|https://') && !Object.keys(SITE_SCREENS).some((name) => c.key.startsWith('tl-' + name + '|'))).map((c) => c.key.replace(TEXT_AYUDA, 'sms:988').replace('?lang=es', '').replace('support|https://988lifeline.org/|1', 'support|https://chat.988lifeline.org/|2')).sort().join(' ')]));
+  const same = (lang) => Object.fromEntries(Object.entries(inventory.languages[lang]).map(([id, s]) => [id, s.controls.filter((c) => !c.key.startsWith('tl-expect|https://') && !c.key.startsWith('tl-ways|') && !c.key.startsWith('tl-helping|https://') && !Object.keys(SITE_SCREENS).some((name) => c.key.startsWith('tl-' + name + '|'))).map((c) => c.key.replace(EXIT_TO[lang], 'exit-to-the-doors').replace(TEXT_AYUDA, 'sms:988').replace('?lang=es', '').replace('support|https://988lifeline.org/|1', 'support|https://chat.988lifeline.org/|2')).sort().join(' ')]));
   const en = same('en');
   const es = same('es');
   const differs = Object.keys(en).filter((id) => en[id] !== es[id]);
@@ -389,8 +390,12 @@ for (const lang of ['en', 'es']) {
   }
 }
 
-// ---------- Quick exit ----------
-console.log('\nQuick exit');
+// ---------- Exit ----------
+// In the app, Exit goes straight back to the two doors at the top of Home, with no weather.gov: a
+// founder's choice on December 8, 2026, made knowing it no longer hides Tidelight from someone
+// watching (notes/DECISIONS.md). Nothing opens outside the app, the page is never hidden, and the
+// strip keeps working.
+console.log('\nExit');
 for (const lang of ['en', 'es']) {
   const { context, page } = await newPage(browser, lang);
   const exitState = async (name, prepare) => {
@@ -400,27 +405,45 @@ for (const lang of ['en', 'es']) {
     page.on('request', listen);
     const href = await page.getAttribute('.crisis-bar .quick-exit', 'href');
     await page.click('.crisis-bar .quick-exit');
-    await page.waitForTimeout(250);
-    const hidden = await page.evaluate(() => document.documentElement.hidden === true && document.title === '');
-    check(href === EXIT_TO && hidden, `${lang}, ${name}: one tap on Exit hides the page at once and clears its title`);
-    check(wanted.length >= 1 && wanted.every((url) => url.startsWith(EXIT_TO)), `${lang}, ${name}: and leaves for weather.gov and nowhere else` + (wanted.length ? '' : ' (no request seen)'));
+    await page.waitForTimeout(400);
     page.off('request', listen);
-    // In the app the phone's browser opens on top and the app stays where it was. Coming back:
-    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-    await page.waitForTimeout(100);
-    const shownAgain = await page.evaluate(() => document.documentElement.hidden === false);
-    const strip = shownAgain ? (await scan(page)).filter((c) => c.region === 'strip') : [];
-    check(shownAgain && strip.length === 4 && strip.every((c) => !c.covered), `${lang}, ${name}: coming back to the app shows the page again, with the strip working (never a blank app)`);
-    // And it opens on Home, so a journal entry, a check-in, or a meditation isn't the first thing on screen.
-    await page.waitForTimeout(300);
-    const onHome = await page.evaluate(() => { const open = Array.from(document.querySelectorAll('.tl-screen')).filter((s) => !s.hidden).map((s) => s.id); return open.join() === 'tl-home' && !document.documentElement.classList.contains('tl-full') && document.querySelector('#tl-tabbar [aria-current="page"]').getAttribute('data-tl-tab-btn') === 'home'; });
-    check(onHome, `${lang}, ${name}: and the app opens on Home, with the tab bar back, not on what had been open`);
+    const after = await page.evaluate(() => {
+      const open = Array.from(document.querySelectorAll('.tl-screen')).filter((s) => !s.hidden).map((s) => s.id);
+      const doors = Array.from(document.querySelectorAll('#tl-home-doors .tl-door'));
+      const stage = document.getElementById('tl-stage');
+      const tab = document.querySelector('#tl-tabbar [aria-current="page"]');
+      return {
+        shown: document.documentElement.hidden !== true && document.title !== '',
+        open: open.join(), full: document.documentElement.classList.contains('tl-full'), tab: tab && tab.getAttribute('data-tl-tab-btn'),
+        doors: doors.length, inView: doors.every((d) => { const r = d.getBoundingClientRect(); return r.height >= 88 && r.top >= 0 && r.bottom <= window.innerHeight; }),
+        focus: document.activeElement && document.activeElement.id, still: !stage || !!stage.closest('[hidden]'),
+      };
+    });
+    check(/#doors$/.test(href) && wanted.length === 0 && after.shown, `${lang}, ${name}: one tap on Exit stays in the app: nothing opens outside it, and the page is never hidden`);
+    check(after.open === 'tl-home' && !after.full && after.tab === 'home', `${lang}, ${name}: and opens Home, with the tab bar back, not on what had been open`);
+    check(after.doors === 2 && after.inView && after.focus === 'tl-home-doors-title', `${lang}, ${name}: with both doors on screen, full size, and focus on them`);
+    check(after.still, `${lang}, ${name}: and nothing is left playing behind Home`);
+    const strip = (await scan(page)).filter((c) => c.region === 'strip');
+    check(strip.length === 4 && strip.every((c) => !c.covered), `${lang}, ${name}: the strip still works there`);
   };
   await exitState('from Home', () => home(page));
   await exitState('in the middle of a check-in', () => startFlow(page));
   await exitState('with the journal open', () => openPanel(page, 'ci-journal'));
   await exitState('with the site menu open', async () => { await home(page); await page.click('.menu-button'); });
   await exitState('during a meditation', async () => { if ((await page.getAttribute('.menu-button', 'aria-expanded')) === 'true') await page.click('.menu-button'); await root(page, 'meditate'); await page.click('.tl-type[data-type="quick"] [data-type-start]'); await page.waitForSelector('#tl-stage:not([hidden])'); });
+  await context.close();
+}
+for (const [path, lang] of [['get-help/index.html', 'en'], ['es/obtener-ayuda/index.html', 'es']]) {
+  // From one of the website's pages inside the app, Exit opens the app's own page at the doors.
+  const { context, page } = await newPage(browser, lang);
+  await page.goto(base + path);
+  const outside = [];
+  page.on('request', (request) => { if (!request.url().startsWith(base)) outside.push(request.url()); });
+  await page.click('.crisis-bar .quick-exit');
+  await page.waitForSelector('html.app-ready');
+  await page.waitForTimeout(400);
+  const after = await page.evaluate(() => ({ url: location.href, home: !document.getElementById('tl-home').hidden, doors: document.querySelectorAll('#tl-home-doors .tl-door').length, focus: document.activeElement && document.activeElement.id }));
+  check(outside.length === 0 && /(check-in|registro-diario)\/index\.html$/.test(after.url) && after.home && after.doors === 2 && after.focus === 'tl-home-doors-title', `${lang}, Exit from ${path}: opens Home's doors in the app, with nothing outside it and no #doors left in the address`);
   await context.close();
 }
 {

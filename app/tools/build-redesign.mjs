@@ -102,11 +102,11 @@ const expectSection = (lang) => helpSection(lang, 'what-to-expect', 'tl-expect-t
 const waysSection = (lang) => helpSection(lang, 'other-ways', 'tl-ways-title', 'tl-ways-body');
 
 // "Helping someone you're worried about": the Help Someone page's own opening and its six sections
-// (signs, five steps, the conversation, a child or teen, a post online, looking after yourself),
+// (signs, five steps, the conversation, a child or teen, a post online, teachers and coaches, looking after yourself),
 // word for word, for a screen on the Friends tab. Copied, never retyped, like the two above. The
 // page's headings move down one level each, since the screen's title is the page's own.
 const HELPING_PAGE = { en: 'help-someone/index.html', es: 'es/ayudar-a-alguien/index.html' };
-const HELPING_SECTIONS = ['signs', 'five-steps', 'conversation', 'child-or-teen', 'online', 'yourself'];
+const HELPING_SECTIONS = ['signs', 'five-steps', 'conversation', 'child-or-teen', 'online', 'school', 'yourself'];
 function helpingPage(lang) {
   const html = readFileSync(join(www, HELPING_PAGE[lang]), 'utf8');
   const need = (found, what) => { if (!found) throw new Error(`redesign, helping: no ${what} in ${HELPING_PAGE[lang]}`); return found; };
@@ -120,7 +120,8 @@ function helpingPage(lang) {
     body = body.replace(/<(\/?)h3\b/g, '<$1h4').replace(/<(\/?)h2\b/g, '<$1h3').replace(/ id="[^"]*"/g, '');
     return body.trim();
   });
-  let body = [lead, urgent, ...parts].join('\n          ');
+  // The urgent step first, above the opening line, so it is on a small phone's first screen (December 10, 2026).
+  let body = [urgent, lead, ...parts].join('\n          ');
   // A link to another part of the Help Someone page has to say which page it means from here.
   body = body.replace(/href="#/g, `href="../${HELPING_PAGE[lang].split('/').slice(-2, -1)[0]}/#`);
   return `<h2 class="tl-title" id="tl-helping-title">${title}</h2>\n          <div class="tl-helping-body">${body}\n          </div>`;
@@ -190,10 +191,74 @@ export function fillInAyuda(html) {
 export function unindent(html) {
   return html.split(/(<(script|style|textarea|pre)\b[\s\S]*?<\/\2>)/).map((part, i) => (i % 3 === 0 ? part.replace(/^[ \t]+/gm, '') : i % 3 === 1 ? part : '')).join('');
 }
+// Exit, in the app, goes straight to the two doors on Home instead of weather.gov (src/app-return.js
+// says why). Its words for screen readers come from src/text/en.html and es.html.
+const exitLabel = (lang) => {
+  const found = readFileSync(join(appDir, 'src', 'text', lang + '.html'), 'utf8').match(/<!-- BLOCK:exit-label -->([\s\S]*?)<!-- END -->/);
+  if (!found) throw new Error('exit-label: missing from src/text/' + lang + '.html');
+  return found[1].replace(/<[^>]+>/g, '').trim();
+};
+const appBlock = (lang, name) => {
+  const found = readFileSync(join(appDir, 'src', 'text', lang + '.html'), 'utf8').match(new RegExp('<!-- BLOCK:' + name + ' -->([\\s\\S]*?)<!-- END -->'));
+  if (!found) throw new Error(name + ': missing from src/text/' + lang + '.html');
+  return found[1].replace(/<[^>]+>/g, '').trim();
+};
+// The website's pages say Quick exit opens weather.gov. Inside the app that is no longer true, so those
+// sentences say what Exit does there instead; the public website keeps its own.
+const EXIT_WORDS = {
+  en: { short: 'The Quick exit button hides this page at once and opens weather.gov, but it can\'t clear your history.',
+    about: /<p>The Quick exit button hides this page at once, then opens the weather\.gov home page in the same tab\.[^<]*<\/p>/,
+    noScript: /\n *<p>If JavaScript is turned off, Quick exit is an ordinary link[^\n]*<\/p>/ },
+  es: { short: 'El botón de Salida rápida oculta esta página al instante y abre weather.gov, pero no puede borrar tu historial.',
+    about: /<p>El botón de Salida rápida oculta esta página al instante y luego abre la página principal de weather\.gov en la misma pestaña\.[^<]*<\/p>/,
+    noScript: /\n *<p>Si JavaScript está desactivado, la Salida rápida es un enlace común[^\n]*<\/p>/ },
+};
+export function exitWordsForApp(html, lang) {
+  const words = EXIT_WORDS[lang];
+  let out = html.split(words.short).join(appBlock(lang, 'exit-short'));
+  out = out.replace(words.about, `<p>${appBlock(lang, 'exit-about')}</p>`).replace(words.noScript, '');
+  return out;
+}
+export function exitToDoors(html, lang, up) {
+  const doors = up + (lang === 'es' ? 'es/registro-diario/index.html' : 'check-in/index.html') + '#doors';
+  return once(html, /<a class="quick-exit" href="https:\/\/www\.weather\.gov\/" target="_top" rel="noreferrer" aria-label="[^"]*">/,
+    `<a class="quick-exit" href="${doors}" data-exit-doors aria-label="${exitLabel(lang)}">`, 'exit to the doors');
+}
 const appPages = PAGES.map((page) => join(www, page.file));
+// The app's own words (the hidden .tl-words table, about 32 KB) move to a file of their own, assets/words-<lang>.js, as
+// plain data, so the page stays under its 300 KB limit (test/budget-test.mjs). src/ui/words.js puts them back in the
+// page as it starts, element by element, so everything that reads them finds them where it always did.
+export function wordsToFile(html, lang, up) {
+  const start = html.indexOf('<div class="tl-words" hidden');
+  if (start === -1) throw new Error('build-redesign: no word table to move');
+  const open = html.indexOf('>', start) + 1;
+  const end = html.indexOf('</div>', open);
+  const inner = html.slice(open, end);
+  const list = [];
+  const span = /<span data-word="([^"]+)"(?: data-style="([^"]+)")?>([^<]*)<\/span>/g;
+  let m;
+  while ((m = span.exec(inner))) list.push(m[2] ? [m[1], m[3], m[2]] : [m[1], m[3]]);
+  const rest = inner.replace(span, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+  if (rest) throw new Error('build-redesign: the word table holds something other than words: ' + rest.slice(0, 80));
+  writeFileSync(join(www, 'assets', 'words-' + lang + '.js'), '// The app\'s words in ' + lang + ', from src/text/redesign.' + lang + '.html. Made by tools/build-redesign.mjs; do not edit.\nwindow.__tlWords = ' + JSON.stringify(list) + ';\n');
+  let out = html.slice(0, open) + html.slice(end);
+  out = once(out, '<script src="' + up + 'assets/check-in.js" defer></script>', '<script src="' + up + 'assets/words-' + lang + '.js" defer></script>\n<script src="' + up + 'assets/check-in.js" defer></script>', 'words script in ' + lang);
+  return out;
+}
+// On the app's own page, the link to the other language moves from above the page into the app bar,
+// beside the menu, so the page starts with what Tidelight says. Its words and address stay the same.
+export function languageInBar(html) {
+  const found = html.match(/\n *<p class="lang-switch">(<a [^>]*>)(Leer en español|Read in English)<\/a><\/p>/);
+  if (!found) throw new Error('build-redesign: no language link to move into the app bar');
+  const words = found[2] === 'Leer en español' ? '<span class="tl-bar-long">Leer en </span>español' : '<span class="tl-bar-long">Read in </span>English';
+  const out = html.replace(found[0], '');
+  return once(out, '\n<nav class="site-nav"', `\n<p class="lang-switch tl-bar-lang">${found[1]}${words}</a></p>\n<nav class="site-nav"`, 'language in the app bar');
+}
 for (const page of everyPage(www, 0)) {
   let html = readFileSync(page.path, 'utf8');
   html = fillInAyuda(html);
+  html = exitToDoors(html, page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en', page.up);
+  html = exitWordsForApp(html, page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en');
   if (!appPages.includes(page.path)) {
     const lang = page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en';
     const bar = siteTabBar(lang, page.up);
@@ -206,13 +271,17 @@ for (const page of everyPage(www, 0)) {
   html = once(html, '</head>', `  <link rel="stylesheet" href="${page.up}assets/app-safe-area.css">\n</head>`, 'safe-area stylesheet in ' + page.path);
   // After Quick exit, coming back to the app must show the page again (src/app-return.js says why).
   html = once(html, '</head>', `  <script src="${page.up}assets/app-return.js"></script>\n</head>`, 'return-from-exit script in ' + page.path);
-  if (appPages.includes(page.path)) html = unindent(html);
+  // About Tidelight is its own page in the app (About, from the menu and Settings), not a footer under every
+  // page (a founder, December 8, 2026). The About page already says all of it: that Tidelight is not a crisis
+  // service, what the web host logs, and the review status. The public website keeps its footer.
+  html = html.replace(/\n *<footer class="site-footer"[\s\S]*?<\/footer>\n/, '\n');
+  if (appPages.includes(page.path)) html = wordsToFile(languageInBar(unindent(html)), page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en', page.up);
   writeFileSync(page.path, html);
 }
 mkdirSync(join(www, 'assets'), { recursive: true });
 cpSync(join(appDir, 'src', 'tokens.css'), join(www, 'assets', 'tokens.css'));
 cpSync(join(appDir, 'src', 'redesign.css'), join(www, 'assets', 'redesign.css'));
-for (const name of ['redesign-identity.css', 'grain.svg', 'grain-dark.svg', 'icon-info.svg']) cpSync(join(appDir, 'src', name), join(www, 'assets', name));
+for (const name of ['redesign-identity.css', 'grain.svg', 'grain-dark.svg', 'icon-info.svg', 'icon-leaf.svg']) cpSync(join(appDir, 'src', name), join(www, 'assets', name));
 cpSync(join(appDir, 'src', 'app-safe-area.css'), join(www, 'assets', 'app-safe-area.css'));
 cpSync(join(appDir, 'src', 'app-return.js'), join(www, 'assets', 'app-return.js'));
 cpSync(join(appDir, 'src', 'app-tabbar.css'), join(www, 'assets', 'app-tabbar.css'));

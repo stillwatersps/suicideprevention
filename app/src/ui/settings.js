@@ -124,7 +124,7 @@ export function initSettings(shell, context) {
     '#tl-set-countdown': (on) => ({ meditation: { countdown: on } }),
     '#tl-set-haptics': (on) => ({ haptics: on }),
     '#tl-set-reduce': (on) => ({ reduceMotion: on }),
-    '#tl-set-streaks': (on) => ({ streaksOn: on }),
+    '#tl-set-streaks': (on) => ({ streaksOn: on, streaksChosen: true }), // the person's own choice is kept from now on
   };
   Object.keys(toggles).forEach((sel) => $(sel).addEventListener('change', (e) => { haptic('toggle'); change(toggles[sel](e.target.checked)); }));
 

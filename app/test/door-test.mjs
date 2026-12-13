@@ -63,8 +63,9 @@ for (const lang of ['en', 'es']) {
     check(await page.isVisible('.tl-ob-page[data-ob="welcome"] [data-ob-next]'), 'the person can go on without choosing');
     check(!(await page.isVisible('#tl-ob-door-now')), 'nothing about getting help is shown before a choice');
     await page.click('#tl-ob-door [data-value="now"]');
-    const now = await page.evaluate(() => { const s = document.getElementById('tl-ob-door-now'); const a = s.querySelector('a[href="#support"]'); return { shown: !s.hidden, link: Boolean(a) && a.getBoundingClientRect().height >= 16, words: s.textContent.trim() }; });
-    check(now.shown && now.link, `choosing "struggling right now" says at once where help is, with a link to it: "${now.words}"`);
+    const now = await page.evaluate(() => { const s = document.getElementById('tl-ob-door-now'); const a = s.querySelector('a[href="#support"]'); const r = s.getBoundingClientRect(); return { shown: !s.hidden && r.height >= 16 && s.scrollHeight <= s.clientHeight + 1, link: Boolean(a) && a.getBoundingClientRect().height >= 16, words: s.textContent.trim() }; });
+    // Readable, not only present: a stylesheet once squashed this line into a 3 px bar with its words cut off.
+    check(now.shown && now.link, `choosing "struggling right now" says at once where help is, readable in full, with a link to it: "${now.words}"`);
     check(await page.isVisible('.crisis-bar a[href="tel:988"]') && await page.isVisible('.crisis-bar a[href="tel:911"]'), 'and Call 988 and Call 911 are still at the top');
     check((await storedDoor(page)) === undefined, 'nothing is kept until the person goes on');
     const findings = await audit(page, '#tl-onboarding');

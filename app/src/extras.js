@@ -15,7 +15,7 @@ const CIRCLE_KEY = 'tidelight.circle.v1';
 const PLACES_KEY = 'tidelight.places.v1'; // read only, to offer the same people
 const MAX_CIRCLE = 5;
 const MAX_LOG = 30;
-const PHOTO_EDGE = 1280;
+const PHOTO_EDGE = 1080; // the longest edge of the copy kept; a phone screen shows it full width
 const DB_NAME = 'tidelight-hope';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
@@ -74,7 +74,7 @@ async function smallCopy(file) {
   canvas.width = size.width;
   canvas.height = size.height;
   canvas.getContext('2d').drawImage(bitmap, 0, 0, size.width, size.height);
-  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('no image'))), 'image/jpeg', 0.82));
+  return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('no image'))), 'image/jpeg', 0.8));
 }
 
 function start() {
@@ -131,6 +131,7 @@ function start() {
     if (!text) { box.focus(); return; }
     const kind = ($('input[name="app-hope-kind"]:checked', hopeBox) || {}).value || 'other';
     words.push({ id: newId(), kind, text, when: Date.now() });
+    window.dispatchEvent(new CustomEvent('tidelight-activity', { detail: { kind: 'hope' } })); // a count only (My growth)
     await save(HOPE_KEY, JSON.stringify(words));
     box.value = '';
     await renderHope();
@@ -143,6 +144,7 @@ function start() {
     try {
       const blob = await smallCopy(file);
       await photoStore('readwrite', (store) => store.put({ id: newId(), blob, when: Date.now() }));
+      window.dispatchEvent(new CustomEvent('tidelight-activity', { detail: { kind: 'hope' } })); // a count only (My growth)
       await renderHope();
     } catch (e) {
       show(photoProblem, true);
@@ -183,6 +185,16 @@ function start() {
       const item = $('.app-circle-person-template', circleBox).content.firstElementChild.cloneNode(true);
       $('.app-circle-name', item).textContent = person.name;
       $('.app-circle-phone', item).textContent = person.phone;
+      // "Let them know": Messages opens with a short note to this one person; nothing is sent until they tap Send.
+      $('.app-circle-invite', item).addEventListener('click', () => {
+        const words = $('.app-circle-invite-text', circleBox).textContent.trim();
+        const link = smsLink([person.phone], words, Capacitor.getPlatform());
+        const note = $('.app-circle-invited', circleBox);
+        note.textContent = (note.getAttribute('data-words') || '').replace('{name}', person.name);
+        note.hidden = false;
+        const hook = window.__tidelight && window.__tidelight.onSms;
+        if (hook) hook(link); else window.location.href = link;
+      });
       $('.app-circle-remove', item).addEventListener('click', async () => {
         circle.people = circle.people.filter((other) => other !== person);
         await saveCircle();

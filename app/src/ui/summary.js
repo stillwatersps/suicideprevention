@@ -3,7 +3,7 @@
 // from what is on the phone (src/logic/summary.js). Nothing ticked or typed here is kept, and
 // nothing leaves unless they send it. A draft.
 import { CONFIG } from '../core/config.js';
-import { buildSummary, sincePeriod, periodDays } from '../logic/summary.js';
+import { buildSummary, sincePeriod, periodDays, dayLines } from '../logic/summary.js';
 import { oneLine, listOf } from '../logic/export.js';
 import { PARTS, planLines } from '../logic/plan.js';
 import { dateKey } from '../logic/streaks.js';
@@ -27,12 +27,7 @@ export function summaryText(ctx) {
   since.setDate(since.getDate() - (days - 1));
   const sinceKey = dateKey(since);
 
-  const checkins = [];
-  let lastDay = null;
-  sincePeriod(ctx.logLines(), (entry) => entry.t, sinceKey, dateKey).forEach((entry) => {
-    if (entry.day !== lastDay) { checkins.push(entry.day); lastDay = entry.day; }
-    checkins.push('- ' + oneLine(entry.line));
-  });
+  const checkins = dayLines(sincePeriod(ctx.logLines(), (entry) => entry.t, sinceKey, dateKey).map((entry) => ({ day: entry.day, line: oneLine(entry.line) })));
 
   const page = ctx.api.getState() || {};
   const journal = sincePeriod(listOf(page.entries, (entry) => typeof entry.text === 'string'), (entry) => entry.date, sinceKey, dateKey).map((entry) => [
@@ -47,6 +42,7 @@ export function summaryText(ctx) {
       made: t('summary.made', { date: when(new Date(), { year: 'numeric', month: 'long', day: 'numeric' }), days }),
       note: t('summary.note'),
       none: t('summary.none'),
+      own: t('summary.own'),
       ask: t('summary.ask'),
       checkins: t('export.checkins'),
       journal: heading('#ci-journal-title'),
@@ -56,6 +52,7 @@ export function summaryText(ctx) {
     checkins,
     journal,
     plan,
+    own: $('#tl-summary-own').value,
     ask: $('#tl-summary-ask').value,
     maxAsk: CONFIG.summary.maxAsk,
   });
@@ -77,6 +74,7 @@ function startOver() {
   $('#tl-summary-journal').checked = false;
   $('#tl-summary-plan').checked = false;
   $('#tl-summary-ask').value = '';
+  $('#tl-summary-own').value = '';
   const first = $('input[name="tl-summary-days"]');
   if (first) first.checked = true;
 }
@@ -87,6 +85,7 @@ export function initSummary(shell, ctx) {
   shell.onShow('summary', () => { if (!shell.isBack || !shell.isBack()) startOver(); render(ctx); });
   screen.addEventListener('change', () => render(ctx));
   $('#tl-summary-ask').addEventListener('input', () => render(ctx));
+  $('#tl-summary-own').addEventListener('input', () => render(ctx));
   $('#tl-summary-share').addEventListener('click', async () => {
     const note = $('#tl-summary-note');
     note.hidden = true;
