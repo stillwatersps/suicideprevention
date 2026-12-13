@@ -54,6 +54,18 @@
             <p class="tl-sub">Yesterday has no check-in. You can add one now, or leave the day blank. Either is okay.</p>
             <p class="tl-row tl-welcome-back-buttons"><button type="button" class="tl-btn tl-btn-secondary" id="tl-home-back-add">Add yesterday</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-back-blank">Leave it blank</button></p>
           </section>
+          <!-- Make Tidelight yours: offered once, from the second day; never on a day with a very low check-in. -->
+          <section class="tl-card tl-yours-offer" id="tl-home-yours-offer" aria-labelledby="tl-home-yours-offer-title" hidden>
+            <h3 class="tl-card-title" id="tl-home-yours-offer-title">Make Tidelight yours</h3>
+            <p class="tl-sub">Three short questions, each one optional. Your answers decide what Home shows first.</p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="yours" id="tl-home-yours-start">See the questions</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-yours-later">Not now</button></p>
+          </section>
+          <p class="tl-sub tl-yours-note" id="tl-home-yours-note" role="status" tabindex="-1" hidden>Okay. The questions are in Settings if you want them later.</p>
+          <div class="tl-card tl-step-card" id="tl-home-yours" hidden>
+            <span class="tl-card-icon" data-tl-icon="spark"></span>
+            <span class="tl-card-text"><span class="tl-eyebrow" id="tl-home-yours-title">Picked for you</span></span>
+            <span class="tl-row tl-toolkit-row" id="tl-home-yours-list" role="group" aria-labelledby="tl-home-yours-title"></span>
+          </div>
           <div class="tl-say tl-say-next">
             <p class="tl-say-line">When you're ready, here are a few things we could do. Each one is optional.</p>
           </div>
@@ -907,6 +919,11 @@
             <a class="tl-btn tl-crisis-btn tl-btn-wide" href="#support">Get Support Now</a>
             <h3 class="tl-section-title">You</h3>
             <p class="tl-field"><label for="tl-set-name">Your name (optional, stays on this phone)</label><input class="tl-input" id="tl-set-name" type="text" maxlength="30" autocomplete="off"></p>
+            <div class="tl-panel" id="tl-set-yours-box">
+              <span class="tl-label" id="tl-set-yours-title">Make Tidelight yours</span>
+              <p class="tl-sub">Three optional questions that decide what Home shows first. Your answers stay on this phone.</p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="yours" id="tl-set-yours" aria-describedby="tl-set-yours-title">Open the questions</button></p>
+            </div>
             <div class="tl-panel">
               <span class="tl-label" id="tl-set-door-title">What Home shows first</span>
               <div class="tl-stack" id="tl-set-door" role="group" aria-labelledby="tl-set-door-title">
@@ -1314,6 +1331,77 @@
           <div class="tl-panel" id="tl-good-earlier-box" hidden>
             <h3 class="tl-headline" id="tl-good-earlier-title">Earlier days</h3>
             <ul class="tl-list tl-good-days" id="tl-good-earlier" aria-labelledby="tl-good-earlier-title"></ul>
+          </div>
+        </section>
+
+        <section class="tl-screen" id="tl-yours" data-tl-tab="home" tabindex="-1" aria-labelledby="tl-yours-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <h2 class="tl-title" id="tl-yours-title">Make Tidelight yours</h2>
+          <div id="tl-yours-intro">
+            <p>Three short questions. Answer the ones you want and skip the rest. There are no wrong answers.</p>
+            <p class="tl-sub">Your answers only change what Home shows first. Every tool, and help from 988 and 911, stays where it is.</p>
+          </div>
+          <p class="tl-status" id="tl-yours-status" role="status" tabindex="-1" hidden></p>
+          <div class="tl-panel tl-yours-step" id="tl-yours-step-calm">
+            <p class="tl-label">Question 1 of 3</p>
+            <h3 class="tl-headline" id="tl-yours-calm-title" tabindex="-1">What helps you feel a little calmer?</h3>
+            <p class="tl-sub">Choose any. Home shows tools for these first, and you can add them to your safety plan.</p>
+            <div class="tl-stack" id="tl-yours-calm" role="group" aria-labelledby="tl-yours-calm-title">
+                <button type="button" class="tl-choice" data-value="breathe" aria-pressed="false"><span class="tl-choice-title">Slow breathing</span></button>
+                <button type="button" class="tl-choice" data-value="notice" aria-pressed="false"><span class="tl-choice-title">Noticing what's around me</span></button>
+                <button type="button" class="tl-choice" data-value="write" aria-pressed="false"><span class="tl-choice-title">Writing things down</span></button>
+                <button type="button" class="tl-choice" data-value="person" aria-pressed="false"><span class="tl-choice-title">Being with someone I trust</span></button>
+                <button type="button" class="tl-choice" data-value="quiet" aria-pressed="false"><span class="tl-choice-title">Quiet time on my own</span></button>
+                <button type="button" class="tl-choice" data-value="outside" aria-pressed="false"><span class="tl-choice-title">Getting outside</span></button>
+                <button type="button" class="tl-choice" data-value="kind" aria-pressed="false"><span class="tl-choice-title">Being kind to myself</span></button>
+            </div>
+            <p class="tl-row tl-yours-nav"><button type="button" class="tl-btn tl-btn-primary" data-yours-next>Next</button> <button type="button" class="tl-btn tl-btn-quiet" data-yours-skip>Skip</button></p>
+          </div>
+          <div class="tl-panel tl-yours-step" id="tl-yours-step-hard" hidden>
+            <p class="tl-label">Question 2 of 3</p>
+            <h3 class="tl-headline" id="tl-yours-hard-title" tabindex="-1">Is one time of day often harder for you?</h3>
+            <p class="tl-sub">Choose one. At that time, the card on Home offers something for then. It never says why.</p>
+            <div class="tl-stack" id="tl-yours-hard" role="group" aria-labelledby="tl-yours-hard-title">
+                <button type="button" class="tl-choice" data-value="morning" aria-pressed="false"><span class="tl-choice-title">Mornings</span></button>
+                <button type="button" class="tl-choice" data-value="afternoon" aria-pressed="false"><span class="tl-choice-title">Afternoons</span></button>
+                <button type="button" class="tl-choice" data-value="evening" aria-pressed="false"><span class="tl-choice-title">Evenings</span></button>
+                <button type="button" class="tl-choice" data-value="night" aria-pressed="false"><span class="tl-choice-title">Late at night</span></button>
+                <button type="button" class="tl-choice" data-value="changes" aria-pressed="false"><span class="tl-choice-title">It changes</span></button>
+                <button type="button" class="tl-choice" data-value="none" aria-pressed="false"><span class="tl-choice-title">Not really</span></button>
+            </div>
+            <p class="tl-row tl-yours-nav"><button type="button" class="tl-btn tl-btn-primary" data-yours-next>Next</button> <button type="button" class="tl-btn tl-btn-quiet" data-yours-skip>Skip</button> <button type="button" class="tl-btn tl-btn-quiet" data-yours-prev>Back</button></p>
+          </div>
+          <div class="tl-panel tl-yours-step" id="tl-yours-step-more" hidden>
+            <p class="tl-label">Question 3 of 3</p>
+            <h3 class="tl-headline" id="tl-yours-more-title" tabindex="-1">What would you like more help with?</h3>
+            <p class="tl-sub">Choose up to three.</p>
+            <div class="tl-stack" id="tl-yours-more" role="group" aria-labelledby="tl-yours-more-title">
+                <button type="button" class="tl-choice" data-value="moments" aria-pressed="false"><span class="tl-choice-title">Hard moments</span></button>
+                <button type="button" class="tl-choice" data-value="sleep" aria-pressed="false"><span class="tl-choice-title">Sleep</span></button>
+                <button type="button" class="tl-choice" data-value="stress" aria-pressed="false"><span class="tl-choice-title">Stress</span></button>
+                <button type="button" class="tl-choice" data-value="alone" aria-pressed="false"><span class="tl-choice-title">Feeling less alone</span></button>
+                <button type="button" class="tl-choice" data-value="feelings" aria-pressed="false"><span class="tl-choice-title">Understanding my feelings</span></button>
+                <button type="button" class="tl-choice" data-value="helping" aria-pressed="false"><span class="tl-choice-title">Helping someone else</span></button>
+                <button type="button" class="tl-choice" data-value="grief" aria-pressed="false"><span class="tl-choice-title">Grief after a loss</span></button>
+            </div>
+            <p class="tl-row tl-yours-nav"><button type="button" class="tl-btn tl-btn-primary" data-yours-next>Next</button> <button type="button" class="tl-btn tl-btn-quiet" data-yours-skip>Skip</button> <button type="button" class="tl-btn tl-btn-quiet" data-yours-prev>Back</button></p>
+          </div>
+          <div class="tl-panel" id="tl-yours-done" hidden>
+            <h3 class="tl-headline" id="tl-yours-done-title" tabindex="-1">Here's what changes</h3>
+            <div id="tl-yours-picks-box">
+              <p>Home now shows these first. Tap one to try it.</p>
+              <ul class="tl-list tl-yours-picks" id="tl-yours-picks" aria-labelledby="tl-yours-done-title"></ul>
+            </div>
+            <p id="tl-yours-none" hidden>Nothing changes on Home. Everything is still there.</p>
+            <p class="tl-sub" id="tl-yours-hard-note" hidden></p>
+            <div id="tl-yours-plan-box" hidden>
+              <p>Add these to your safety plan, under what helps you calm down? <span id="tl-yours-plan-words"></span></p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-yours-plan">Add to my safety plan</button></p>
+            </div>
+            <p class="tl-sub" id="tl-yours-privacy">Your answers are saved on this phone only, as the choices you tapped. Tidelight never receives them. Anyone who can unlock this phone can see them, unless you turn on the app lock in Settings.</p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-yours-again">Change my answers</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-yours-forget">Forget my answers</button></p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-primary" data-tl-back>Done</button></p>
           </div>
         </section>
 
@@ -1818,6 +1906,7 @@
               <li>your streak, your settings, and, if you gave them, your name, your age group, and your home spot</li>
             </ul>
             <p>If you answered "What brings you here?", that answer is saved on this phone too, so Home can show those tools first. Delete everything clears it.</p>
+            <p>If you answered the questions in Make Tidelight yours, the choices you tapped are saved on this phone too, never anything typed. Delete everything clears them.</p>
             <p>If you keep a list of people you support, their names and what you wrote about them are saved on this phone too. Nobody is told. Delete everything clears it.</p>
             <p>For My growth, the app also keeps a count per day of things added to your Hope box and reflections kept, never the words. Delete everything clears it.</p>
             <p>Tidelight has no accounts and no server. Tidelight never receives what you enter, reads it, or analyzes it.</p>
@@ -2273,6 +2362,19 @@
         <span data-word="ride.step.4">Move to a different spot: another room, a doorway, or outside if you can.</span>
         <span data-word="ride.step.5">Think of one person you could be near, or could send a message to. You don't have to say why.</span>
         <span data-word="good.title">Three good things</span>
+        <span data-word="yours.home.picked">Picked for you</span>
+        <span data-word="yours.home.now.morning">For this morning</span>
+        <span data-word="yours.home.now.afternoon">For this afternoon</span>
+        <span data-word="yours.home.now.evening">For this evening</span>
+        <span data-word="yours.home.now.night">For tonight</span>
+        <span data-word="yours.done.hard.morning">In the morning, the card on Home says "For this morning". It doesn't say why.</span>
+        <span data-word="yours.done.hard.afternoon">In the afternoon, the card on Home says "For this afternoon". It doesn't say why.</span>
+        <span data-word="yours.done.hard.evening">In the evening, the card on Home says "For this evening". It doesn't say why.</span>
+        <span data-word="yours.done.hard.night">Late at night, the card on Home says "For tonight". It doesn't say why.</span>
+        <span data-word="yours.more.max">You can choose up to three. Tap one again to remove it.</span>
+        <span data-word="yours.plan.added">Added to your safety plan.</span>
+        <span data-word="yours.plan.full">Some were added. Your safety plan's list was full, so the rest didn't fit.</span>
+        <span data-word="yours.forgotten">Your answers are forgotten. Home is back to how it was.</span>
         <span data-word="good.saved">Saved on this phone.</span>
         <span data-word="good.removed">That day was removed.</span>
         <span data-word="good.remove">Remove this day</span>

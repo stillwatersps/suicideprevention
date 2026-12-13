@@ -933,6 +933,18 @@ One founder marked choices in "Tidelight fixes proposal: 5 options per issue" (a
 13 and 14 "not now"; 15 for both founders. **The other founder and the reviewer haven't agreed.** See
 [[worklogs/2026-12-10-claude-proposal-fixes]].
 
+## December 12, 2026: "Make Tidelight yours", a prototype
+
+One founder asked whether a "getting to know you" part would help, then asked for a prototype tested with all 35
+personas. Built on branch `app/know-you`, from the app branch (pull request 36), English and Spanish, not merged and
+publishing nothing. **Neither founder has agreed to it, and no reviewer has seen the questions.** Choices made:
+
+- **Optional and late:** offered once on Home from the second day, never in setup and never before help.
+- **Three questions, choices only:** nothing typed, nothing about identity, diagnosis or risk.
+- **The answers only reorder:** every tool and all crisis help stay where they are for everyone.
+- **Discreet:** Home never repeats an answer, for people whose phone is checked.
+
+See [[worklogs/2026-12-12-claude-make-tidelight-yours]].
 ## December 13, 2026: after a very low check-in, gentler options before 988
 
 One founder found that a prompt to call 988 right after a very low check-in could come as a shock and feel overbearing,

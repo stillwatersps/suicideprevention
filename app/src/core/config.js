@@ -104,6 +104,8 @@ export const CONFIG = deepFreeze({
   week: { days: 7, maxLines: 30 },
   // My toolkit: at most four tools pinned to Home.
   toolkit: { max: 4 },
+  // Make Tidelight yours: at most three "more help with" choices, and three things shown first on Home.
+  yours: { maxMore: 3, maxPicks: 3 },
   // A first week: seven steps, each ticked or not.
   course: { steps: 7 },
   // A letter to myself: long enough for a real letter, short enough to read in a hard moment.

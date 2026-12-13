@@ -105,6 +105,10 @@ Nothing else has been claimed. Add an owner above when you start.
 
 ## Ready for review
 
+- [ ] "Make Tidelight yours": three optional questions that decide what Home shows first, a prototype at one
+  founder's request, tested with all 35 personas. Owner: Claude. Branch: `app/know-you`, from pull request 36's
+  branch. Not merged. Both founders decide whether to keep it; the reviewer reads every question. Handoff:
+  [[worklogs/2026-12-12-claude-make-tidelight-yours]].
 - [ ] Send check-ins to My circle, a daily reminder to share, and My circle joined to Places that are hard
   for me, in the phone app, at one founder's request. Owner: Claude. Branch: `app/circle-log`, draft pull
   request 36 into `claude/jolly-mayer-2m6eno`; not on `main`. Handoff and the walkthroughs' 18 problems:

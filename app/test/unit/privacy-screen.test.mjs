@@ -31,6 +31,7 @@ const COVERED = {
   good: 'your three good things',
   supporting: 'a list of people you support',
   activity: 'a count per day of things added to your Hope box and reflections kept',
+  yours: 'the questions in Make Tidelight yours, the choices you tapped are saved on this phone too',
   hope: 'your Hope box',
   circle: 'the people and places you add',
   places: 'the people and places you add',

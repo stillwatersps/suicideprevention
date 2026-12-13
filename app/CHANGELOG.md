@@ -304,6 +304,14 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
 - Plain English: a check that fails on new long sentences or idioms, and fixes on the crisis path.
   `notes/worklogs/2026-12-10-claude-proposal-fixes.md`.
 
+## Make Tidelight yours (December 12, 2026, a prototype)
+- Three optional questions: what helps you feel calmer, whether one time of day is often harder, and what you'd like
+  more help with. Offered once on Home from the second day of use, never on a day with a very low check-in, and always
+  in Settings. Not now hides it for good.
+- The answers only change what Home shows first ("Picked for you", or "For this evening" in the harder part of the day,
+  never why). Calm choices can go into the safety plan with one tap, only if asked.
+- Only choice ids are kept, on the phone. Forget my answers and Delete everything clear them. Held back under 13 with
+  the rest of the app. `notes/worklogs/2026-12-12-claude-make-tidelight-yours.md`.
 ## After a very low check-in: gentler options first (December 13, 2026, a draft)
 - At a founder's request: a prompt to call 988 first could come as a shock. The screen now opens with "Here are some
   things that might help right now", the person's own safety plan, letter or message (if they have them), Grounding,
