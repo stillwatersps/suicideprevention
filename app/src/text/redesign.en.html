@@ -296,33 +296,14 @@
           </div>
           <div class="tl-flow-step tl-support-now" data-flow="support" id="tl-flow-support" tabindex="-1" hidden>
             <h2 class="tl-title">That sounds really hard.</h2>
-            <p>You don't have to do this alone. You can talk to someone right now.</p>
-            <ul class="tl-support-actions">
-              <li><a class="tl-btn tl-btn-primary tl-btn-wide tel-link" href="tel:988">Call 988</a></li>
-              <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="sms:988">Text 988</a></li>
-              <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="tel:911">In immediate danger, call 911</a></li>
-            </ul>
-            <p class="tl-sub">The 988 Suicide &amp; Crisis Lifeline is free, confidential, and available any time. It is a separate service from Tidelight.</p>
-            <p class="tl-sub">This stays private on this phone. If you'd like someone to know how you're doing, you could tell a person you trust.</p>
-            <p class="tl-row tl-row-center tl-tell-someone"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="reach" data-tl-over>Tell someone I trust</button></p>
-            <div class="tl-row tl-row-center">
-              <a class="tl-btn tl-btn-secondary" href="#support">More ways to get support</a>
+            <p>Here are some things that might help right now. Choose any that feel right.</p>
+            <p class="tl-sub" id="tl-flow-support-strip">988 and 911 are at the top of the screen whenever you need them.</p>
+            <div class="tl-row tl-row-center tl-support-own">
               <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="plan" data-tl-over data-plan-open hidden>Open my safety plan</button>
               <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="letter" data-tl-over data-letter-open hidden>Read my letter</button>
               <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="reach" data-tl-over data-reach-open hidden>Message someone I trust</button>
-              <button type="button" class="tl-btn tl-btn-quiet" data-tl-go="home">Back to Home</button>
             </div>
             <ul class="tl-list tl-support-more">
-              <li><button type="button" class="tl-card tl-card-action" data-tl-push="expect" data-tl-over>
-                <span class="tl-card-icon" data-tl-icon="info"></span>
-                <span class="tl-card-text"><span class="tl-card-title">What happens when you contact 988</span></span>
-                <span class="tl-card-go" data-tl-icon="next"></span>
-              </button></li>
-              <li><button type="button" class="tl-card tl-card-action" data-tl-push="ways" data-tl-over>
-                <span class="tl-card-icon" data-tl-icon="people"></span>
-                <span class="tl-card-text"><span class="tl-card-title">Other ways to reach someone</span></span>
-                <span class="tl-card-go" data-tl-icon="next"></span>
-              </button></li>
               <li><button type="button" class="tl-card tl-card-action" data-tl-push="ground" data-tl-over>
                 <span class="tl-card-icon" data-tl-icon="stone"></span>
                 <span class="tl-card-text"><span class="tl-card-title">Grounding</span> <span class="tl-card-sub">Short ways to steady yourself</span></span>
@@ -333,12 +314,39 @@
                 <span class="tl-card-text"><span class="tl-card-title">Ten minutes at a time</span> <span class="tl-card-sub">Five small steps, one after another</span></span>
                 <span class="tl-card-go" data-tl-icon="next"></span>
               </button></li>
+              <li><button type="button" class="tl-card tl-card-action" data-tl-push="ways" data-tl-over>
+                <span class="tl-card-icon" data-tl-icon="people"></span>
+                <span class="tl-card-text"><span class="tl-card-title">Other ways to reach someone</span></span>
+                <span class="tl-card-go" data-tl-icon="next"></span>
+              </button></li>
+            </ul>
+            <p class="tl-sub">This stays private on this phone. If you'd like someone to know how you're doing, you could tell a person you trust.</p>
+            <p class="tl-row tl-row-center tl-tell-someone"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="reach" data-tl-over>Tell someone I trust</button></p>
+            <section class="tl-support-talk" aria-labelledby="tl-flow-talk-title">
+              <h3 class="tl-headline" id="tl-flow-talk-title">If you'd like to talk to someone</h3>
+              <p class="tl-sub">The 988 Suicide &amp; Crisis Lifeline is free, confidential, and available any time. It is a separate service from Tidelight.</p>
+              <ul class="tl-support-actions">
+                <li><a class="tl-btn tl-btn-primary tl-btn-wide tel-link" href="tel:988">Call 988</a></li>
+                <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="sms:988">Text 988</a></li>
+                <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="tel:911">In immediate danger, call 911</a></li>
+              </ul>
+              <ul class="tl-list tl-support-more">
+              <li><button type="button" class="tl-card tl-card-action" data-tl-push="expect" data-tl-over>
+                <span class="tl-card-icon" data-tl-icon="info"></span>
+                <span class="tl-card-text"><span class="tl-card-title">What happens when you contact 988</span></span>
+                <span class="tl-card-go" data-tl-icon="next"></span>
+              </button></li>
               <li><button type="button" class="tl-card tl-card-action" data-tl-push="nearby" data-tl-over>
                 <span class="tl-card-icon" data-tl-icon="pin"></span>
                 <span class="tl-card-text"><span class="tl-card-title">Care near me</span> <span class="tl-card-sub">Emergency rooms, in your phone's maps</span></span>
                 <span class="tl-card-go" data-tl-icon="next"></span>
               </button></li>
-            </ul>
+              </ul>
+            </section>
+            <div class="tl-row tl-row-center">
+              <a class="tl-btn tl-btn-secondary" href="#support">More ways to get support</a>
+              <button type="button" class="tl-btn tl-btn-quiet" data-tl-go="home">Back to Home</button>
+            </div>
           </div>
         </section>
 
@@ -2135,6 +2143,7 @@
         <span data-word="retired.rediscover">Rediscover</span>
         <span data-word="retired.findWayBack">Find your way back</span>
         <!-- Changed December 8, 2026, after a walkthrough as someone severely depressed; kept unused until the reviewer approves. -->
+        <span data-word="retired.supportAlone">You don't have to do this alone. You can talk to someone right now.</span>
         <span data-word="retired.nobodySees">Your check-in is saved on this phone. Nobody at Tidelight sees it, so it isn't a way to ask for help.</span>
         <span data-word="retired.letsGo">Let's go</span>
         <!-- Changed December 10, 2026, from the founders' fixes proposal (plain English; the tagline; Privacy). Kept unused until the reviewer approves. -->

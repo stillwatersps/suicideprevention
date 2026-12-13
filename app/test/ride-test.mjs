@@ -152,7 +152,11 @@ console.log('\nTen minutes and the rest of the app');
   await page.click('#tl-flow-done');
   await page.waitForSelector('#tl-flow-support:not([hidden])');
   const order = await page.evaluate(() => Array.from(document.querySelectorAll('#tl-flow-support a, #tl-flow-support button')).map((el) => el.getAttribute('href') || el.getAttribute('data-tl-push') || 'other'));
-  check(order.indexOf('ride') > order.indexOf('tel:911') && order.indexOf('tel:988') === 0, 'the support step offers it below Call 988, Text 988, and Call 911');
+  // Changed on December 13, 2026, at a founder's request: after a very low check-in, the person's own tools and gentler
+  // options come first and the panel's Call 988, Text 988, and Call 911 follow. The crisis bar at the top keeps all
+  // three on screen the whole time, checked here.
+  const bar988 = await page.evaluate(() => ['.crisis-bar a[href="tel:988"]', '.crisis-bar a[href^="sms:988"]', '.crisis-bar a[href="tel:911"]'].every((sel) => { const el = document.querySelector(sel); const r = el && el.getBoundingClientRect(); return r && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }));
+  check(bar988 && order.includes('tel:988') && order.some((h) => h.startsWith('sms:988')) && order.includes('tel:911') && order.indexOf('ride') < order.indexOf('tel:988'), 'among the gentler options, above the panel\'s Call 988, Text 988, and Call 911, with 988 and 911 on screen in the bar at the top');
   await page.click('#tl-flow-support [data-tl-push="ride"]');
   await page.waitForSelector('#tl-ride:not([hidden])');
   await page.click('#tl-ride [data-tl-back]');

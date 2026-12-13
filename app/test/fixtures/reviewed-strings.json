@@ -1950,6 +1950,8 @@
    "What Tidelight is, and what it isn't",
    "What goes on it",
    "What happened?",
+   "What happens when you contact 988",
+   "What happens when you contact 988",
    "What happens when you reach out to 988",
    "What happens when you reach out to 988",
    "What helps them, in their words",
@@ -3256,6 +3258,8 @@
    "Qué hacer cuando las cosas se ponen difíciles",
    "Qué incluir",
    "Qué incluye",
+   "Qué pasa cuando te comunicas con la 988",
+   "Qué pasa cuando te comunicas con la 988",
    "Qué pasa cuando te comunicas con la 988",
    "Qué pasa cuando te comunicas con la 988",
    "Rachas",
@@ -4610,6 +4614,7 @@
    "[words] What brings you here? Choose one if you like. Home will show those tools first. => ¿Qué te trae por aquí? Elige una si quieres. Inicio mostrará primero esas herramientas.",
    "[words] What goes on it => Qué incluye",
    "[words] What happened? => ¿Qué pasó?",
+   "[words] What happens when you contact 988 => Qué pasa cuando te comunicas con la 988",
    "[words] What happens when you reach out to 988 => Qué pasa cuando te comunicas con la 988",
    "[words] What helps them, in their words => Lo que le ayuda, en sus palabras",
    "[words] What helps {name}, in their words => Lo que le ayuda a {name}, en sus palabras",
@@ -4760,15 +4765,19 @@
  "picturesNowIcons": {},
  "addedSince": {
   "redesign.en.html": [
-   "What happens when you contact 988",
-   "What happens when you contact 988"
+   "988 and 911 are at the top of the screen whenever you need them.",
+   "Here are some things that might help right now. Choose any that feel right.",
+   "If you'd like to talk to someone"
   ],
   "redesign.es.html": [
-   "Qué pasa cuando te comunicas con la 988",
-   "Qué pasa cuando te comunicas con la 988"
+   "Aquí tienes algunas cosas que podrían ayudarte ahora mismo. Elige las que te parezcan bien.",
+   "El 988 y el 911 están en la parte de arriba de la pantalla siempre que los necesites.",
+   "Si quieres hablar con alguien"
   ],
   "redesign.es.json": [
-   "[words] What happens when you contact 988 => Qué pasa cuando te comunicas con la 988"
+   "[words] 988 and 911 are at the top of the screen whenever you need them. => El 988 y el 911 están en la parte de arriba de la pantalla siempre que los necesites.",
+   "[words] Here are some things that might help right now. Choose any that feel right. => Aquí tienes algunas cosas que podrían ayudarte ahora mismo. Elige las que te parezcan bien.",
+   "[words] If you'd like to talk to someone => Si quieres hablar con alguien"
   ]
  }
 }

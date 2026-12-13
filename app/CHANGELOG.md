@@ -303,3 +303,10 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
   not a crisis service". Welcome: no tagline.
 - Plain English: a check that fails on new long sentences or idioms, and fixes on the crisis path.
   `notes/worklogs/2026-12-10-claude-proposal-fixes.md`.
+
+## After a very low check-in: gentler options first (December 13, 2026, a draft)
+- At a founder's request: a prompt to call 988 first could come as a shock. The screen now opens with "Here are some
+  things that might help right now", the person's own safety plan, letter or message (if they have them), Grounding,
+  Ten minutes at a time, and Other ways to reach someone. Then "If you'd like to talk to someone" with Call 988, Text 988
+  and Call 911. One line near the top says 988 and 911 are at the top of the screen, where the crisis bar keeps them.
+  `notes/worklogs/2026-12-13-claude-gentler-low-checkin.md`.

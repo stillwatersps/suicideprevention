@@ -932,3 +932,12 @@ One founder marked choices in "Tidelight fixes proposal: 5 options per issue" (a
 11 no change, 12 option B (no tagline). **Waiting:** 3, the domestic-violence card, until its provider's page is read;
 13 and 14 "not now"; 15 for both founders. **The other founder and the reviewer haven't agreed.** See
 [[worklogs/2026-12-10-claude-proposal-fixes]].
+
+## December 13, 2026: after a very low check-in, gentler options before 988
+
+One founder found that a prompt to call 988 right after a very low check-in could come as a shock and feel overbearing,
+and asked to move it below the other options. Built on the app branch (pull request 36), English and Spanish, not merged.
+**The other founder and the licensed reviewer haven't agreed.** What stays: the crisis bar at the top of every screen
+still shows Call 988, Text 988 and Call 911, so they remain one tap away, and a line near the top of the screen says so.
+**A question for the reviewer:** does this order fit safe-messaging guidance, or should 988 come first after a very low
+check-in? See [[worklogs/2026-12-13-claude-gentler-low-checkin]].
