@@ -65,7 +65,11 @@ for (const lang of ['en', 'es']) {
   await lowCheckIn(page);
   const way = await page.evaluate(() => { const box = document.getElementById('tl-flow-support'); const open = box.querySelector('[data-tl-push="expect"]'); const order = Array.from(box.querySelectorAll('a, button')).map((el) => el.getAttribute('href') || el.getAttribute('data-tl-push') || 'other'); const r = open ? open.getBoundingClientRect() : { height: 0 }; return { label: open ? open.textContent.replace(/\s+/g, ' ').trim() : '', h: r.height, order }; });
   check(way.label === source.title && way.h >= 44, `the support screen offers it, under the page's own heading: "${way.label}"`);
-  check(way.order.indexOf('tel:988') === 0 && way.order.indexOf('expect') > way.order.indexOf('tel:911'), 'below Call 988, Text 988, and Call 911, never above them');
+  // Changed on December 13, 2026, at a founder's request: after a very low check-in, a prompt to call 988 first could
+  // come as a shock, so the person's own tools and gentler options come first and the panel's 988 buttons follow.
+  // The crisis bar at the top keeps Call 988, Text 988, and Call 911 on screen the whole time, checked here.
+  const bar = await page.evaluate(() => ['.crisis-bar a[href="tel:988"]', '.crisis-bar a[href^="sms:988"]', '.crisis-bar a[href="tel:911"]'].every((sel) => { const el = document.querySelector(sel); const r = el && el.getBoundingClientRect(); return r && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }));
+  check(bar && way.order.includes('tel:988') && way.order.some((h) => h.startsWith('sms:988')) && way.order.includes('tel:911') && way.order.indexOf('expect') > way.order.indexOf('tel:911'), 'below the panel\'s Call 988, Text 988, and Call 911, with 988 and 911 on screen in the bar at the top');
   await page.click('#tl-flow-support [data-tl-push="expect"]');
   await page.waitForSelector('#tl-expect:not([hidden])');
   await page.waitForTimeout(700);

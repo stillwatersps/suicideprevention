@@ -2737,21 +2737,21 @@
       "href": "tel:988",
       "text": "Call 988",
       "fullTarget": true,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "tl-flow-support|sms:988|1",
       "href": "sms:988",
       "text": "Text 988",
       "fullTarget": true,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "tl-flow-support|tel:911|1",
       "href": "tel:911",
       "text": "In immediate danger, call 911",
       "fullTarget": true,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "tl-flow-support|#support|1",
@@ -9067,21 +9067,21 @@
       "href": "tel:988",
       "text": "Llamar al 988 y marcar 2",
       "fullTarget": true,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "tl-flow-support|sms:988?&body=AYUDA|1",
       "href": "sms:988?&body=AYUDA",
       "text": "Enviar AYUDA al 988",
       "fullTarget": true,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "tl-flow-support|tel:911|1",
       "href": "tel:911",
       "text": "Si hay peligro inmediato, llama al 911",
       "fullTarget": true,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "tl-flow-support|#support|1",

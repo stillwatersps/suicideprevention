@@ -945,3 +945,11 @@ publishing nothing. **Neither founder has agreed to it, and no reviewer has seen
 - **Discreet:** Home never repeats an answer, for people whose phone is checked.
 
 See [[worklogs/2026-12-12-claude-make-tidelight-yours]].
+## December 13, 2026: after a very low check-in, gentler options before 988
+
+One founder found that a prompt to call 988 right after a very low check-in could come as a shock and feel overbearing,
+and asked to move it below the other options. Built on the app branch (pull request 36), English and Spanish, not merged.
+**The other founder and the licensed reviewer haven't agreed.** What stays: the crisis bar at the top of every screen
+still shows Call 988, Text 988 and Call 911, so they remain one tap away, and a line near the top of the screen says so.
+**A question for the reviewer:** does this order fit safe-messaging guidance, or should 988 come first after a very low
+check-in? See [[worklogs/2026-12-13-claude-gentler-low-checkin]].
