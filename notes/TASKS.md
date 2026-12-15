@@ -105,6 +105,10 @@ Nothing else has been claimed. Add an owner above when you start.
 
 ## Ready for review
 
+- [ ] My plan step by step, "Is this helping?", and a simpler Home: a prototype at one founder's request, tested with
+  all 35 personas. Owner: Claude. Branch: `app/hard-moment-simplify`, from pull request 39's branch. Not pushed or merged
+  until a founder says so. Both founders decide; the reviewer reads every new line. Handoff:
+  [[worklogs/2026-12-15-claude-plan-steps-helping-simple-home]].
 - [ ] "Make Tidelight yours": three optional questions that decide what Home shows first, a prototype at one
   founder's request, tested with all 35 personas. Owner: Claude. Branch: `app/know-you`, from pull request 36's
   branch. Not merged. Both founders decide whether to keep it; the reviewer reads every question. Handoff:

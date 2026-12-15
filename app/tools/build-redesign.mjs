@@ -56,9 +56,14 @@ function licensesHtml() {
   }
   const parts = [...groups].map(([text, names]) => ({ names: names.join(', '), text }));
   parts.push({ names: 'Literata (font)', text: unwrap(readFileSync(join(appDir, 'src', 'fonts', 'Literata-OFL.txt'), 'utf8')) });
-  return parts.map((part) => `          <h3 class="tl-headline tl-license-name" lang="en">${escapeHtml(part.names)}</h3>\n          <p class="tl-license" lang="en">${escapeHtml(part.text)}</p>\n`).join('');
+  return parts;
 }
-const licenses = licensesHtml();
+// The notices (about 75 KB, in English for both languages) go in a file of their own, assets/licenses.js, loaded with
+// the page and shared by both languages, so each page stays under its 300 KB limit (test/budget-test.mjs). They still
+// travel with the app, as their makers ask. src/ui/licenses.js puts them on the screen as the app starts.
+const licenseParts = licensesHtml();
+const licenses = '          <div id="tl-licenses-text"></div>\n';
+
 
 // Voice and sound files a founder may add later. The app reads this list instead of guessing,
 // so a missing file is never requested.
@@ -240,9 +245,10 @@ export function wordsToFile(html, lang, up) {
   while ((m = span.exec(inner))) list.push(m[2] ? [m[1], m[3], m[2]] : [m[1], m[3]]);
   const rest = inner.replace(span, '').replace(/<!--[\s\S]*?-->/g, '').trim();
   if (rest) throw new Error('build-redesign: the word table holds something other than words: ' + rest.slice(0, 80));
+  writeFileSync(join(www, 'assets', 'licenses.js'), '// The open-source notices the app carries, in English. Made by tools/build-redesign.mjs; do not edit.\nwindow.__tlLicenses = ' + JSON.stringify(licenseParts) + ';\n');
   writeFileSync(join(www, 'assets', 'words-' + lang + '.js'), '// The app\'s words in ' + lang + ', from src/text/redesign.' + lang + '.html. Made by tools/build-redesign.mjs; do not edit.\nwindow.__tlWords = ' + JSON.stringify(list) + ';\n');
   let out = html.slice(0, open) + html.slice(end);
-  out = once(out, '<script src="' + up + 'assets/check-in.js" defer></script>', '<script src="' + up + 'assets/words-' + lang + '.js" defer></script>\n<script src="' + up + 'assets/check-in.js" defer></script>', 'words script in ' + lang);
+  out = once(out, '<script src="' + up + 'assets/check-in.js" defer></script>', '<script src="' + up + 'assets/words-' + lang + '.js" defer></script>\n<script src="' + up + 'assets/licenses.js" defer></script>\n<script src="' + up + 'assets/check-in.js" defer></script>', 'words script in ' + lang);
   return out;
 }
 // On the app's own page, the link to the other language moves from above the page into the app bar,

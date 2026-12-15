@@ -3,7 +3,7 @@
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, safetyFrame, serve, counter, pagePath, SEEDED } from './helpers.mjs';
+import { tab, safetyFrame, serve, counter, pagePath, SEEDED, moreOnHome } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -26,7 +26,7 @@ async function newPage(browser, lang, { colorScheme = 'light', viewport = { widt
   return { context, page, errors, outside };
 }
 const home = async (page) => { await tab(page, 'home'); if (!(await page.isVisible('#tl-home'))) await tab(page, 'home'); };
-const choose = async (page) => { await home(page); await page.click('#tl-home-toolkit-edit'); await page.waitForSelector('#tl-toolkit:not([hidden])'); };
+const choose = async (page) => { await home(page); await moreOnHome(page); await page.click('#tl-home-toolkit-edit'); await page.waitForSelector('#tl-toolkit:not([hidden])'); };
 const pin = async (page, id) => { await page.click(`#tl-toolkit-list input[data-tool="${id}"]`); await page.waitForTimeout(120); };
 const stored = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
 const onHome = (page) => page.evaluate(() => ({ ids: Array.from(document.querySelectorAll('#tl-home-toolkit-list [data-toolkit-open]')).map((b) => b.getAttribute('data-toolkit-open')).join(), names: Array.from(document.querySelectorAll('#tl-home-toolkit-list [data-toolkit-open]')).map((b) => b.textContent.trim()), small: Array.from(document.querySelectorAll('#tl-home-toolkit-list [data-toolkit-open]')).filter((b) => b.getBoundingClientRect().height < 44).length, empty: document.getElementById('tl-home-toolkit-empty').getClientRects().length > 0 }));
@@ -37,6 +37,7 @@ for (const lang of ['en', 'es']) {
   console.log(`\nMy toolkit, ${name(lang)}`);
   const { context, page, errors, outside } = await newPage(browser, lang);
   await home(page);
+  await moreOnHome(page);
   let h = await onHome(page);
   check((await page.isVisible('#tl-home-toolkit')) && h.ids === '' && h.empty && (await stored(page)) === null, 'Home has the card, empty, with a line saying what it is for; nothing is stored');
   check((await safetyFrame(page)).length === 0, 'the whole safety frame is on screen on Home with the card there');
@@ -44,7 +45,7 @@ for (const lang of ['en', 'es']) {
   check((await safetyFrame(page)).length === 0, 'and with the chooser open');
   check(await page.isVisible('#tl-toolkit .tl-draft-tag'), 'the chooser is marked "Draft for review"');
   const rows = await page.$$eval('#tl-toolkit-list .tl-switch', (els) => els.map((el) => ({ words: el.textContent.trim(), h: Math.round(el.getBoundingClientRect().height), on: el.querySelector('input').checked })));
-  check(rows.length === 14 && rows.every((r) => r.words.length > 3 && !/^tool\./.test(r.words) && r.h >= 44 && !r.on), `fourteen tools, each named in this language, none pinned (${rows.slice(0, 3).map((r) => r.words).join('; ')}…)`);
+  check(rows.length === 15 && rows.every((r) => r.words.length > 3 && !/^tool\./.test(r.words) && r.h >= 44 && !r.on), `fifteen tools (My plan, step by step is the newest), each named in this language, none pinned (${rows.slice(0, 3).map((r) => r.words).join('; ')}…)`);
   check(!rows.some((r) => /988|911/.test(r.words)), 'no crisis line is in the list: they can\'t be unpinned');
 
   await pin(page, 'ground');

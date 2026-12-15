@@ -28,6 +28,7 @@ export function defaultSettings() {
     alwaysDark: false, // dark colors all the time, whatever the phone is set to
     easyRead: false, // more space between lines, letters, and words; links underlined
     readAloud: false, // a "Read aloud" button on screens with a Back button
+    homeSimple: true, // Home shows one next small step and the quick actions; the rest is under "More on Home"
     meditation: {
       defaultMinutes: CONFIG.meditation.defaultMinutes,
       defaultSound: CONFIG.meditation.defaultSound,

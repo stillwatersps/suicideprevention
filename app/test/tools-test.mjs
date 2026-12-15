@@ -3,7 +3,7 @@
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, safetyFrame, serve, counter, pagePath, SEEDED } from './helpers.mjs';
+import { tab, safetyFrame, serve, counter, pagePath, SEEDED, moreOnHome } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -27,10 +27,11 @@ async function newPage(browser, lang, { colorScheme = 'light', viewport = { widt
 async function openIt(page) {
   await tab(page, 'home');
   if (!(await page.isVisible('#tl-home'))) await tab(page, 'home');
+  await moreOnHome(page);
   await page.click('#tl-home-tools');
   await page.waitForSelector('#tl-tools:not([hidden])');
 }
-const shown = (page) => page.$$eval('#tl-tools-list li', (items) => items.filter((li) => li.getClientRects().length).map((li) => li.querySelector('[data-tool-open]').getAttribute('data-tool-open')));
+const shown = (page) => page.$$eval('#tl-tools-list li', (items) => items.filter((li) => li.getClientRects().length && li.querySelector('[data-tool-open]')).map((li) => li.querySelector('[data-tool-open]').getAttribute('data-tool-open')));
 const type = async (page, words) => { await page.fill('#tl-tools-search', words); await page.waitForTimeout(120); };
 const everywhere = (page) => page.evaluate(() => JSON.stringify([Object.keys(localStorage).map((k) => localStorage.getItem(k)), Object.keys(sessionStorage).map((k) => sessionStorage.getItem(k))]));
 const state = (page) => page.evaluate(() => ({ crisis: !document.getElementById('tl-tools-crisis').hidden, status: document.getElementById('tl-tools-status').hidden ? '' : document.getElementById('tl-tools-status').textContent.trim() }));
@@ -40,12 +41,13 @@ for (const lang of ['en', 'es']) {
   console.log(`\nAll tools, ${name(lang)}`);
   const { context, page, errors, outside } = await newPage(browser, lang);
   await tab(page, 'home');
-  check(await page.isVisible('#tl-home-tools'), 'Home has a button for it, on the toolkit card');
+  await moreOnHome(page);
+  check(await page.isVisible('#tl-home-tools'), 'Home has a button for it, on the toolkit card, under More on Home');
   await openIt(page);
   check((await safetyFrame(page)).length === 0, 'the whole safety frame is on screen with it open');
   check(await page.isVisible('#tl-tools .tl-draft-tag'), 'the screen is marked "Draft for review"');
   const rows = await page.$$eval('#tl-tools-list [data-tool-open]', (els) => els.map((el) => ({ title: el.querySelector('.tl-card-title').textContent.trim(), sub: el.querySelector('.tl-card-sub').textContent.trim(), h: Math.round(el.getBoundingClientRect().height) })));
-  check(rows.length === 22 && rows.every((r) => r.title.length > 3 && r.sub.length > 8 && !/^tool\./.test(r.title + r.sub) && r.h >= 44), `twenty-two tools, each with a name and a line in this language (${rows.slice(0, 2).map((r) => r.title).join('; ')}…)`);
+  check(rows.length === 23 && rows.every((r) => r.title.length > 3 && r.sub.length > 8 && !/^tool\./.test(r.title + r.sub) && r.h >= 44), `twenty-three tools (My plan, step by step is the newest), each with a name and a line in this language (${rows.slice(0, 2).map((r) => r.title).join('; ')}…)`);
   let s = await state(page);
   check(!s.crisis && s.status === '', 'with nothing typed, every tool shows and nothing else');
   const field = await page.evaluate(() => { const f = document.getElementById('tl-tools-search'); return { label: (f.labels[0] || {}).textContent || '', h: Math.round(f.getBoundingClientRect().height), kept: document.getElementById('tl-tools-kept').getClientRects().length > 0 }; });
@@ -71,7 +73,7 @@ for (const lang of ['en', 'es']) {
 
   await tab(page, 'meditate');
   await openIt(page);
-  check((await page.inputValue('#tl-tools-search')) === '' && (await shown(page)).length === 22 && !(await state(page)).crisis, 'leaving the screen clears the search');
+  check((await page.inputValue('#tl-tools-search')) === '' && (await shown(page)).length === 23 && !(await state(page)).crisis, 'leaving the screen clears the search');
   await page.click('#tl-tools-list [data-tool-open="ground"]');
   check(await page.isVisible('#tl-ground'), 'a row opens its tool (Grounding)');
   await page.click('#tl-ground [data-tl-back]');

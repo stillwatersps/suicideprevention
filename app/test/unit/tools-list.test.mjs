@@ -30,7 +30,7 @@ test('search matches a name or a line, whatever the capitals or accents, and eve
   assert.equal(find(en, '   ').length, EVERY.length);
   assert.deepEqual(find(en, 'SLEEP'), ['wind']);
   assert.ok(find(en, 'breath').includes('reset'));
-  assert.deepEqual(find(en, 'safety plan'), ['plan']);
+  assert.deepEqual(find(en, 'safety plan'), ['plan', 'planwalk']); // Go through my plan: "Your safety plan, one part at a time"
   assert.deepEqual(find(en, 'plan zzz'), []);
   assert.deepEqual(find(es, 'respiracion'), find(es, 'RESPIRACIÓN'));
   assert.ok(find(es, 'respiracion').includes('reset'));

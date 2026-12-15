@@ -646,3 +646,11 @@ html.tl .ci-support, html.tl .ci-support ul, html.tl .tl-app ul:not(.tl-list) { 
 /* At the largest text sizes the reminder time box in My circle grew wider than the phone (331%, December 7, 2026).
    No box is ever wider than the space it sits in. */
 html.tl .tl-app input { max-width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* Simple Home (src/ui/home.js): one next small step, the quick actions, and "More on Home" for the rest. */
+#tl-home.tl-home-simple:not(.tl-home-open) .tl-home-extra,
+#tl-home.tl-home-simple:not(.tl-home-open) [data-home-candidate]:not([data-home-step]) { display: none !important; }
+#tl-home.tl-home-simple:not(.tl-home-open) #tl-home-yours [data-yours-open] ~ [data-yours-open] { display: none; }
+/* All tools, in four groups (src/ui/tools-list.js). */
+.tl-tools-group { list-style: none; }
+.tl-tools-group .tl-section-title { margin: var(--tl-space-md) 0 0; }

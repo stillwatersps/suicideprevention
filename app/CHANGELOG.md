@@ -318,3 +318,17 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
   Ten minutes at a time, and Other ways to reach someone. Then "If you'd like to talk to someone" with Call 988, Text 988
   and Call 911. One line near the top says 988 and 911 are at the top of the screen, where the crisis bar keeps them.
   `notes/worklogs/2026-12-13-claude-gentler-low-checkin.md`.
+
+## My plan step by step, "Is this helping?", and a simpler Home (December 15, 2026, a prototype)
+- My plan, step by step: the person's own safety plan, one part at a time, in the order they wrote it. Empty parts are
+  left out; part 5 always shows Call 988, Text 988 and Call 911. Reached from the plan, from the screen after a very low
+  check-in, and from All tools. "I feel a bit steadier" stops at any point. Nothing new is kept.
+- Is this helping?: an optional "Did this help, even a little?" at the end of the plan path, Grounding, Wind down,
+  Being kind to yourself and Another way to see it; and every two weeks on Home, "Is Tidelight helping?". Two "Not
+  really" in a row bring a gentle note that a doctor or counselor may help more. Never asked on a day with a very low
+  check-in. Answers stay on the phone and show in What tends to help. Ten minutes at a time doesn't ask: it promises
+  nothing about it is kept.
+- A simpler Home: one next small step (the check-in while any are left, then a Make Tidelight yours pick, then the
+  suggested meditation; in the harder part of the day, their pick first), the quick actions, and "More on Home" for the
+  rest. Settings can show everything. All tools reads as four groups. The open-source notices moved to
+  `assets/licenses.js` to keep each page under 300 KB. `notes/worklogs/2026-12-15-claude-plan-steps-helping-simple-home.md`.

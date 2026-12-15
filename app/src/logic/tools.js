@@ -6,6 +6,7 @@ export const TOOLS = Object.freeze([
   { id: 'ground', icon: 'stone', push: 'ground' },
   { id: 'ride', icon: 'clock', push: 'ride' },
   { id: 'plan', icon: 'lifebuoy', push: 'plan' },
+  { id: 'planwalk', icon: 'path', push: 'planwalk' },
   { id: 'letter', icon: 'edit', push: 'letter' },
   { id: 'hope', icon: 'box', legacy: 'app-hope' },
   { id: 'good', icon: 'star', push: 'good' },
@@ -33,6 +34,15 @@ export const MORE = Object.freeze([
 ].map(Object.freeze));
 export const EVERY = Object.freeze(TOOLS.concat(MORE));
 export const anyTool = (id) => EVERY.find((tool) => tool.id === id) || null;
+
+// The list of every tool, in four groups so it reads as a few clear choices, not one long list. Every tool is in
+// exactly one group (a unit test checks). Nothing is removed: search still finds every tool.
+export const GROUPS = Object.freeze([
+  { id: 'hard', tools: ['planwalk', 'plan', 'reset', 'ground', 'ride', 'reach', 'nearby'] },
+  { id: 'calm', tools: ['meditate', 'wind', 'kind', 'good'] },
+  { id: 'feel', tools: ['checkin', 'journal', 'helps', 'reframe', 'rediscover', 'week', 'journey'] },
+  { id: 'over', tools: ['course', 'letter', 'hope', 'circle', 'summary'] },
+].map(Object.freeze));
 
 const plain = (text) => String(text === null || text === undefined ? '' : text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
 // The tools that match what was typed: every word typed must be somewhere in the tool's name or

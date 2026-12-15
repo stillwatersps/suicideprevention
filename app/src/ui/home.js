@@ -3,6 +3,8 @@
 import { effectiveTimes, nextCheckInTime } from '../logic/spread.js';
 import { t, clockText } from './words.js';
 import { state, isQuiet } from './state.js';
+import { picksFor, inHardTime } from '../logic/yours.js';
+import { CONFIG } from '../core/config.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
 
@@ -52,9 +54,41 @@ export function renderHome(ctx) {
   const left = done < state.settings.checkInsPerDay;
   $('#tl-home-next').classList.toggle('tl-feature', left);
   $('#tl-home-suggest').classList.toggle('tl-feature', !left);
+  renderSimpleHome(left);
+}
+
+// Simple Home (the default; Settings can show everything): one next small step, the quick actions, and "More on
+// Home" for the rest. The step is the check-in while any are left today, then what Make Tidelight yours picked, then
+// the suggested meditation. In the part of the day the person said is often harder, their own pick comes first.
+export function chooseStep({ checkInLeft, picks, hardTimeNow }) {
+  if (picks && hardTimeNow) return 'tl-home-yours';
+  if (checkInLeft) return 'tl-home-next';
+  return picks ? 'tl-home-yours' : 'tl-home-suggest';
+}
+
+function renderSimpleHome(checkInLeft) {
+  const home = $('#tl-home');
+  const more = $('#tl-home-more');
+  if (!home || !more) return;
+  const simple = state.settings.homeSimple !== false;
+  home.classList.toggle('tl-home-simple', simple);
+  more.hidden = !simple;
+  const picks = picksFor(state.yours, CONFIG.yours.maxPicks).length > 0;
+  const step = chooseStep({ checkInLeft, picks, hardTimeNow: inHardTime(state.yours, new Date().getHours()) });
+  Array.from(home.querySelectorAll('[data-home-candidate]')).forEach((card) => card.toggleAttribute('data-home-step', card.id === step));
+}
+
+function setMore(open) {
+  const home = $('#tl-home');
+  const more = $('#tl-home-more');
+  home.classList.toggle('tl-home-open', open);
+  more.setAttribute('aria-expanded', String(open));
+  more.textContent = t(open ? 'home.less' : 'home.more');
 }
 
 export function initHome(shell, ctx) {
+  const more = $('#tl-home-more');
+  if (more) more.addEventListener('click', () => setMore(!$('#tl-home').classList.contains('tl-home-open')));
   renderHome(ctx);
   shell.onShow('home', () => renderHome(ctx));
 }

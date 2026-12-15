@@ -43,7 +43,10 @@ const BUDGET = [
   // emergency-services line, teens, After a loss) on the pages the app carries. notes/LAUNCH-READINESS.md has the reason.
   // Raised on December 12, 2026, from 2,330, on the app/know-you prototype only: Make Tidelight yours (its screen and
   // words in both languages). notes/LAUNCH-READINESS.md has the reason.
-  ['the whole app folder', files, 2350],
+  // Raised on December 15, 2026, from 2,350, on the app/hard-moment-simplify prototype only: Go through my plan, Is this
+  // helping?, and a simpler Home, in both languages. The licenses moved to assets/licenses.js to keep each page under
+  // 300 KB. notes/LAUNCH-READINESS.md has the reason.
+  ['the whole app folder', files, 2380],
 ];
 for (const [name, list, ceiling] of BUDGET) check(total(list) <= ceiling * KB, `${name}: ${kb(total(list))} KB, within its ${ceiling} KB budget`);
 const big = files.filter((f) => size(f) > 300 * KB).map((f) => `${f.slice(www.length)} (${kb(size(f))} KB)`);

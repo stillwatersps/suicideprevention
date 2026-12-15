@@ -16,6 +16,7 @@ const $ = (sel, scope) => (scope || document).querySelector(sel);
 let ctx = null;
 let count = null;
 let styleGroup = null;
+let homeShowGroup = null;
 let lengthGroup = null;
 let soundGroup = null;
 let versionTaps = 0;
@@ -73,6 +74,7 @@ export function renderSettings(reminderResult) {
   $('#tl-set-sleep').value = s.sleepTime;
   renderTimesEditor();
   styleGroup.set(s.checkInStyle);
+  homeShowGroup.set(s.homeSimple === false ? 'all' : 'simple');
   $('#tl-set-reminders').checked = Boolean(s.remindersOn);
   document.querySelectorAll('.tl-rem-sample').forEach((node) => { node.textContent = reminderWords().body; });
   $('#tl-set-rem-web').hidden = isNative() || !s.remindersOn || Boolean(reminderResult && reminderResult.set);
@@ -112,6 +114,7 @@ export function initSettings(shell, context) {
     onChange: (value) => change({ checkInsPerDay: value, countChosen: true, customTimes: null }),
   });
   styleGroup = choiceGroup($('#tl-set-style'), { onChange: (value) => change({ checkInStyle: value, styleChosen: true }) });
+  homeShowGroup = choiceGroup($('#tl-set-homeshow'), { onChange: (value) => change({ homeSimple: value === 'simple' }) });
   lengthGroup = choiceGroup($('#tl-set-length'), { onChange: (value) => change({ meditation: { defaultMinutes: Number(value) } }) });
   soundGroup = choiceGroup($('#tl-set-sound'), { onChange: (value) => change({ meditation: { defaultSound: value } }) });
   $('#tl-set-wake').addEventListener('change', (e) => { if (e.target.value) change({ wakeTime: e.target.value, customTimes: null }); });

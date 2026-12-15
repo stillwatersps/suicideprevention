@@ -53,6 +53,19 @@
             <p class="tl-sub">Ayer no tiene registro. Puedes agregarlo ahora o dejar el día en blanco. Las dos opciones están bien.</p>
             <p class="tl-row tl-welcome-back-buttons"><button type="button" class="tl-btn tl-btn-secondary" id="tl-home-back-add">Agregar el de ayer</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-back-blank">Dejarlo en blanco</button></p>
           </section>
+          <!-- Is Tidelight helping?: every two weeks, never on a quiet day, never with another question the same day. -->
+          <section class="tl-card tl-helping" id="tl-home-helping" aria-labelledby="tl-home-helping-title" hidden>
+            <div id="tl-home-helping-ask">
+              <h3 class="tl-card-title" id="tl-home-helping-title">¿Te está ayudando Tidelight?</h3>
+              <p class="tl-sub">En las últimas dos semanas. No tienes que responder, y solo tú ves tu respuesta.</p>
+              <p class="tl-row" role="group" aria-labelledby="tl-home-helping-title"><button type="button" class="tl-btn tl-btn-secondary" data-helping-answer="yes">Sí</button> <button type="button" class="tl-btn tl-btn-secondary" data-helping-answer="little">Un poco</button> <button type="button" class="tl-btn tl-btn-secondary" data-helping-answer="no">No mucho</button> <button type="button" class="tl-btn tl-btn-quiet" data-helping-answer="unsure">No lo sé</button></p>
+            </div>
+            <p class="tl-sub" id="tl-home-helping-thanks" tabindex="-1" role="status" hidden>Gracias. Tidelight volverá a preguntar en dos semanas.</p>
+            <div id="tl-home-helping-care" tabindex="-1" role="status" hidden>
+              <p>Gracias por decirlo. Si Tidelight no te está ayudando, un médico o un consejero podría ayudarte más. El 988 también está disponible a cualquier hora.</p>
+              <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="nearby">Atención cerca de mí</button> <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="summary">Un resumen para una cita</button></p>
+            </div>
+          </section>
           <!-- Make Tidelight yours: offered once, from the second day; never on a day with a very low check-in. -->
           <section class="tl-card tl-yours-offer" id="tl-home-yours-offer" aria-labelledby="tl-home-yours-offer-title" hidden>
             <h3 class="tl-card-title" id="tl-home-yours-offer-title">Haz tuyo Tidelight</h3>
@@ -60,25 +73,25 @@
             <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="yours" id="tl-home-yours-start">Ver las preguntas</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-yours-later">Ahora no</button></p>
           </section>
           <p class="tl-sub tl-yours-note" id="tl-home-yours-note" role="status" tabindex="-1" hidden>De acuerdo. Las preguntas están en Ajustes si las quieres más adelante.</p>
-          <div class="tl-card tl-step-card" id="tl-home-yours" hidden>
+          <div class="tl-card tl-step-card" id="tl-home-yours" data-home-candidate hidden>
             <span class="tl-card-icon" data-tl-icon="spark"></span>
             <span class="tl-card-text"><span class="tl-eyebrow" id="tl-home-yours-title">Elegido para ti</span></span>
             <span class="tl-row tl-toolkit-row" id="tl-home-yours-list" role="group" aria-labelledby="tl-home-yours-title"></span>
           </div>
-          <div class="tl-say tl-say-next">
+          <div class="tl-say tl-say-next tl-home-extra">
             <p class="tl-say-line">Cuando quieras, aquí tienes algunas cosas que podemos hacer. Todas son opcionales.</p>
           </div>
-          <button type="button" class="tl-card tl-card-action" id="tl-home-next" data-tl-push="flow" aria-label="Empezar un registro">
+          <button type="button" class="tl-card tl-card-action" id="tl-home-next" data-home-candidate data-tl-push="flow" aria-label="Empezar un registro">
             <span class="tl-card-icon" data-tl-icon="heart"></span>
             <span class="tl-card-text"><span class="tl-card-title">Próximo registro</span> <span class="tl-card-sub" id="tl-home-next-when">Cuando quieras</span></span>
             <span class="tl-card-go">Empezar</span>
           </button>
-          <button type="button" class="tl-card tl-card-action" id="tl-home-suggest">
+          <button type="button" class="tl-card tl-card-action" id="tl-home-suggest" data-home-candidate>
             <span class="tl-cover" data-cover="silent" aria-hidden="true"></span>
             <span class="tl-card-text"><span class="tl-eyebrow">Sugerida para ti</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span> <span class="tl-card-sub tl-card-why" data-suggest-why></span></span>
             <span class="tl-card-go">Empezar</span>
           </button>
-          <div class="tl-card tl-step-card" id="tl-home-step" hidden>
+          <div class="tl-card tl-step-card tl-home-extra" id="tl-home-step" hidden>
             <span class="tl-card-icon" data-tl-icon="path"></span>
             <span class="tl-card-text"><span class="tl-eyebrow">Una cosa pequeña para hoy</span> <span class="tl-card-title" id="tl-home-step-line" hidden></span> <span class="tl-card-sub" id="tl-home-step-empty">Aquí pueden aparecer cosas que te gustaría probar, una por día. La lista la escribes tú.</span></span>
             <span class="tl-row tl-step-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-home-step-other" hidden>Otra</button> <button type="button" class="tl-btn tl-btn-quiet" data-tl-legacy="ci-rediscover" id="tl-home-step-list">Mi lista</button></span>
@@ -93,7 +106,7 @@
             <span class="tl-card-text"><span class="tl-card-sub" id="tl-streak-fresh-line"></span></span>
             <button type="button" class="tl-btn tl-btn-quiet" id="tl-streak-fresh-ok">Entendido</button>
           </div>
-          <div id="tl-home-streak" hidden>
+          <div id="tl-home-streak" class="tl-home-extra" hidden>
             <button type="button" class="tl-card tl-card-action tl-card-warm tl-streak-card" id="tl-streak-card" data-tl-push="streak">
               <span class="tl-card-icon tl-streak-wave" data-tl-icon="horizon"></span>
               <span class="tl-card-text">
@@ -110,7 +123,8 @@
             <button type="button" class="tl-tile tl-tile-seafoam" id="tl-home-reset" data-tl-quick="reset"><span class="tl-tile-icon" data-tl-icon="wind"></span><span class="tl-tile-label">Pausa de 1 min</span></button>
             <a class="tl-tile tl-tile-shell" href="#support"><span class="tl-tile-icon" data-tl-icon="lifebuoy"></span><span class="tl-tile-label">Obtener ayuda</span></a>
           </div>
-          <div class="tl-card tl-step-card tl-toolkit-card" id="tl-home-toolkit">
+          <p class="tl-row tl-row-center"><button type="button" class="tl-btn tl-btn-quiet" id="tl-home-more" aria-expanded="false" hidden>Más en Inicio</button></p>
+          <div class="tl-card tl-step-card tl-toolkit-card tl-home-extra" id="tl-home-toolkit">
             <span class="tl-card-icon" data-tl-icon="box"></span>
             <span class="tl-card-text"><span class="tl-eyebrow">Mis herramientas</span> <span class="tl-card-sub" id="tl-home-toolkit-empty">Fija las herramientas que más usas, y estarán aquí.</span></span>
             <span class="tl-row tl-toolkit-row" id="tl-home-toolkit-list" role="group" aria-label="Mis herramientas" hidden></span>
@@ -310,6 +324,7 @@
             <p>Aquí tienes algunas cosas que podrían ayudarte ahora mismo. Elige las que te parezcan bien.</p>
             <p class="tl-sub" id="tl-flow-support-strip">El 988 y el 911 están en la parte de arriba de la pantalla siempre que los necesites.</p>
             <div class="tl-row tl-row-center tl-support-own">
+              <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="planwalk" data-tl-over data-planwalk-open hidden>Usar mi plan de seguridad, paso a paso</button>
               <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="plan" data-tl-over data-plan-open hidden>Abrir mi plan de seguridad</button>
               <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="letter" data-tl-over data-letter-open hidden>Leer mi carta</button>
               <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="reach" data-tl-over data-reach-open hidden>Escribirle a alguien de confianza</button>
@@ -932,6 +947,13 @@
               </div>
               <p class="tl-sub">Esta elección se queda en este teléfono. Borrar todo, en Tu camino, la borra.</p>
             </div>
+            <div class="tl-panel" id="tl-set-homeshow-box">
+              <span class="tl-label" id="tl-set-homeshow-title">Cuánto muestra Inicio</span>
+              <div class="tl-stack" id="tl-set-homeshow" role="group" aria-labelledby="tl-set-homeshow-title">
+                <button type="button" class="tl-choice" data-value="simple" aria-pressed="false"><span class="tl-choice-title">Un siguiente paso</span><span class="tl-choice-sub">Lo demás está en Más en Inicio</span></button>
+                <button type="button" class="tl-choice" data-value="all" aria-pressed="false"><span class="tl-choice-title">Todo</span></button>
+              </div>
+            </div>
 
             <h3 class="tl-section-title" id="tl-set-checkins">Registros</h3>
             <div class="tl-panel">
@@ -1108,6 +1130,56 @@
           </div>
         </section>
 
+        <template id="tl-helped-template">
+          <div class="tl-panel tl-helped">
+            <div data-helped-ask>
+              <p class="tl-label" data-helped-q>¿Te ayudó esto, aunque sea un poco?</p>
+              <p class="tl-row" role="group"><button type="button" class="tl-btn tl-btn-secondary" data-helped-answer="yes">Sí</button> <button type="button" class="tl-btn tl-btn-secondary" data-helped-answer="little">Un poco</button> <button type="button" class="tl-btn tl-btn-secondary" data-helped-answer="no">Esta vez no</button></p>
+              <p class="tl-sub">No tienes que responder. Tu respuesta se queda en este teléfono. Solo tú la ves, en Lo que suele ayudar.</p>
+            </div>
+            <p class="tl-sub" data-helped-said tabindex="-1" role="status" hidden>Gracias. Lo que suele ayudar muestra tus respuestas.</p>
+          </div>
+        </template>
+
+        <section class="tl-screen" id="tl-planwalk" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-planwalk-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
+          <h2 class="tl-title" id="tl-planwalk-title">Mi plan, paso a paso</h2>
+          <p>Tu plan de seguridad, una parte a la vez, con tus propias palabras. Tómate el tiempo que necesites y detente cuando quieras.</p>
+          <p class="tl-sub">El 988 y el 911 están en la parte de arriba de la pantalla todo el tiempo. No tienes que terminar el plan antes de contactarlos.</p>
+          <div class="tl-panel" id="tl-planwalk-empty" hidden>
+            <p>Tu plan de seguridad está vacío por ahora. Escribirlo toma unos diez minutos. Ayuda hacerlo con alguien de confianza.</p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="plan">Abrir mi plan de seguridad</button></p>
+            <p class="tl-sub">Por ahora, esto puede ayudar:</p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="ground">Volver al presente</button> <button type="button" class="tl-btn tl-btn-secondary" data-tl-push="ride">Diez minutos a la vez</button></p>
+          </div>
+          <div class="tl-panel" id="tl-planwalk-step" hidden>
+            <p class="tl-label" id="tl-planwalk-count"></p>
+            <h3 class="tl-headline" id="tl-planwalk-step-title" tabindex="-1"></h3>
+            <p data-planwalk-prompt="signs" hidden>Estas son las señales que escribiste. Notar una es una buena razón para seguir usando tu plan.</p>
+            <p data-planwalk-prompt="coping" hidden>Prueba una de estas ahora, por unos minutos. Si no ayuda, prueba la siguiente parte.</p>
+            <p data-planwalk-prompt="distract" hidden>Estar en otro lugar, o cerca de alguien, puede hacerlo más fácil. No tienes que hablar de cómo te sientes.</p>
+            <p data-planwalk-prompt="people" hidden>Puedes decirle a una de estas personas que estás pasando por un momento difícil. No tienes que explicarlo todo.</p>
+            <p data-planwalk-prompt="pros" hidden>Puedes contactar a un profesional de tu plan, o al 988 en cualquier momento. El 988 es gratuito y confidencial.</p>
+            <p data-planwalk-prompt="safer" hidden>Estos son los pasos que escribiste para que tu espacio sea más seguro por ahora. Hacer uno puede ayudar a que pase un momento difícil.</p>
+            <ul class="tl-list tl-plan-list" id="tl-planwalk-items" aria-labelledby="tl-planwalk-step-title"></ul>
+            <ul class="tl-support-actions" id="tl-planwalk-crisis" hidden>
+                <li><a class="tl-btn tl-btn-primary tl-btn-wide tel-link" href="tel:988">Llamar al 988 y marcar 2</a></li>
+                <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="sms:988">Enviar AYUDA al 988</a></li>
+                <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="tel:911">Si hay peligro inmediato, llama al 911</a></li>
+            </ul>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-primary" id="tl-planwalk-next">Siguiente</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-planwalk-back">Atrás</button></p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-planwalk-stop">Me siento un poco más estable</button></p>
+          </div>
+          <div class="tl-panel" id="tl-planwalk-end" hidden>
+            <h3 class="tl-headline" id="tl-planwalk-end-title" tabindex="-1"><span id="tl-planwalk-end-done">Ese es todo tu plan.</span><span id="tl-planwalk-end-stopped" hidden>De acuerdo. Tu plan está aquí siempre que lo necesites.</span></h3>
+            <p>Si todo sigue sintiéndose difícil, puedes empezar de nuevo, o llamar o enviar un mensaje de texto al 988.</p>
+            <div data-helped-slot="planwalk" hidden></div>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-planwalk-again">Empezar de nuevo</button> <a class="tl-btn tl-btn-secondary" href="#support">Obtén apoyo ahora</a></p>
+            <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="plan">Abrir mi plan de seguridad</button> <button type="button" class="tl-btn tl-btn-quiet" data-tl-go="home">Volver a Inicio</button></p>
+          </div>
+        </section>
+
         <section class="tl-screen" id="tl-plan" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-plan-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
@@ -1115,6 +1187,7 @@
           <div class="tl-say tl-say-lead">
             <p class="tl-say-line">Vamos a escribir lo que te ayuda, poco a poco. Puedes parar cuando quieras y volver más tarde.</p>
           </div>
+          <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="planwalk" data-planwalk-open hidden>Usar mi plan, una parte a la vez</button></p>
           <p><strong>No tienes que repasar esta lista antes de pedir ayuda.</strong> Los botones para llamar o escribir al 988 y para llamar al 911 están en la parte de arriba de cada pantalla, y en la parte 5 más abajo.</p>
           <p class="tl-sub" id="tl-plan-privacy">Tu plan se guarda solo en este teléfono. Tidelight nunca lo recibe. Cualquier persona que pueda desbloquear este teléfono puede leerlo, a menos que actives el bloqueo de la app en Ajustes. Borrar todo, en Tu camino, lo elimina.</p>
           <details class="tl-how">
@@ -1310,6 +1383,7 @@
           </div>
           <p class="tl-row"><button type="button" class="tl-btn tl-btn-primary" id="tl-wind-start">Empezar la sesión para dormir</button></p>
           <p class="tl-sub">Si la noche se siente demasiado pesada, no tienes que esperar a la mañana. Los botones para llamar o escribir al 988 y para llamar al 911 están en la parte de arriba de cada pantalla.</p>
+          <div data-helped-slot="wind" hidden></div>
         </section>
 
         <section class="tl-screen" id="tl-good" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-good-title" hidden>
@@ -1419,6 +1493,7 @@
             <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-reframe-clear">Borrar lo que escribí</button></p>
           </div>
           <p class="tl-sub">Si el pensamiento sigue pesando después, no significa que lo hiciste mal. Algunos pensamientos necesitan a otra persona.</p>
+          <div data-helped-slot="reframe" hidden></div>
         </section>
 
         <section class="tl-screen" id="tl-kind" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-kind-title" hidden>
@@ -1444,6 +1519,7 @@
             <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="sms:988">Enviar AYUDA al 988</a></li>
             <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="tel:911">Si hay peligro inmediato, llama al 911</a></li>
           </ul>
+          <div data-helped-slot="kind" hidden></div>
         </section>
 
         <section class="tl-screen" id="tl-course" data-tl-tab="meditate" tabindex="-1" aria-labelledby="tl-course-title" hidden>
@@ -1768,6 +1844,7 @@
             <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="sms:988">Enviar AYUDA al 988</a></li>
             <li><a class="tl-btn tl-btn-secondary tl-btn-wide tel-link" href="tel:911">Si hay peligro inmediato, llama al 911</a></li>
           </ul>
+          <div data-helped-slot="ground" hidden></div>
         </section>
 
         <section class="tl-screen" id="tl-ways" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-ways-title" hidden>
@@ -1781,7 +1858,7 @@
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
           <h2 class="tl-title" id="tl-helps-title">Lo que suele ayudar</h2>
           <p>Una mirada a tus propios registros de los últimos 30 días: en los días en que elegiste Bien o Muy bien, ¿qué más registraste?</p>
-          <p class="tl-sub">Se calcula en este teléfono cada vez que abres esta página. Nada aquí es una puntuación, no se guarda nada nuevo y no se envía nada a ningún lugar.</p>
+          <p class="tl-sub">Se calcula en este teléfono cada vez que abres esta página. Nada aquí es una puntuación, y no se envía nada a ningún lugar.</p>
           <div class="tl-panel" id="tl-helps-none">
             <p>Todavía no hay suficiente aquí. Después de tres días con un registro rápido de Bien o Muy bien, esta página muestra qué más registraste en esos días.</p>
           </div>
@@ -1790,6 +1867,15 @@
             <ul class="tl-list tl-helps-list" id="tl-helps-list"></ul>
             <p class="tl-sub" id="tl-helps-nothing" hidden>No se registró nada más en dos o más de esos días.</p>
             <p class="tl-sub">Esto solo cuenta lo que registraste. No puede decir qué causó qué.</p>
+          </div>
+          <div class="tl-panel" id="tl-helps-said" hidden>
+            <h3 class="tl-headline" id="tl-helps-said-title">Lo que dijiste que ayudó</h3>
+            <p class="tl-sub">Tus respuestas a "¿Te ayudó esto?" de los últimos 30 días. Se guardan solo en este teléfono. Borrar todo las elimina.</p>
+            <ul class="tl-list" id="tl-helps-said-list" aria-labelledby="tl-helps-said-title"></ul>
+            <div id="tl-helps-overall" hidden>
+              <h3 class="tl-headline" id="tl-helps-overall-title">¿Te está ayudando Tidelight?</h3>
+              <ul class="tl-list" id="tl-helps-overall-list" aria-labelledby="tl-helps-overall-title"></ul>
+            </div>
           </div>
         </section>
 
@@ -1906,6 +1992,7 @@
             </ul>
             <p>Si respondiste "¿Qué te trae por aquí?", esa respuesta también se guarda en este teléfono, para que Inicio muestre primero esas herramientas. Borrar todo, en Tu camino, la borra.</p>
             <p>Si respondiste las preguntas de Haz tuyo Tidelight, las opciones que tocaste también se guardan en este teléfono, nunca nada escrito. Borrar todo las elimina.</p>
+            <p>Si respondes "¿Te ayudó esto?" o "¿Te está ayudando Tidelight?", tus respuestas también se guardan en este teléfono. Solo se guardan el día, el nombre de la herramienta y la respuesta, nunca nada escrito. Borrar todo las elimina.</p>
             <p>Si guardas una lista de personas a las que apoyas, sus nombres y lo que escribiste sobre ellas también se guardan en este teléfono. No se le avisa a nadie. Borrar todo lo elimina.</p>
             <p>Para Mi crecimiento, la app también guarda una cuenta por día de las cosas agregadas a tu Caja de esperanza y de las reflexiones guardadas, nunca las palabras. Borrar todo lo elimina.</p>
             <p>Tidelight no tiene cuentas ni servidor. Tidelight nunca recibe lo que escribes, ni lo lee, ni lo analiza.</p>
@@ -2361,6 +2448,25 @@
         <span data-word="ride.step.4">Cambia de lugar: otra habitación, una puerta, o afuera si puedes.</span>
         <span data-word="ride.step.5">Piensa en una persona con la que podrías estar, o a la que podrías escribirle. No tienes que decir por qué.</span>
         <span data-word="good.title">Tres cosas buenas</span>
+        <span data-word="planwalk.count">Parte {n} de {total}</span>
+        <span data-word="planwalk.next">Siguiente</span>
+        <span data-word="planwalk.finish">Terminar</span>
+        <span data-word="planwalk.text">Enviar un mensaje a {name}</span>
+        <span data-word="tool.planwalk">Mi plan, paso a paso</span>
+        <span data-word="tool.planwalk.about">Tu plan de seguridad, una parte a la vez</span>
+        <span data-word="helped.line">{name}: ayudó {yes}, un poco {little}, esta vez no {no}</span>
+        <span data-word="helped.overallLine">{date}: {answer}</span>
+        <span data-word="helped.overall.yes">Sí</span>
+        <span data-word="helped.overall.little">Un poco</span>
+        <span data-word="helped.overall.no">No mucho</span>
+        <span data-word="helped.overall.unsure">No lo sé</span>
+        <span data-word="tools.group.hard">Para un momento difícil</span>
+        <span data-word="tools.group.calm">Calma y descanso</span>
+        <span data-word="tools.group.feel">Entender cómo me siento</span>
+        <span data-word="tools.group.over">Con el tiempo</span>
+        <span data-word="home.more">Más en Inicio</span>
+        <span data-word="home.less">Mostrar menos</span>
+        <span data-word="retired.helpsKept">Se calcula en este teléfono cada vez que abres esta página. Nada aquí es una puntuación, no se guarda nada nuevo y no se envía nada a ningún lugar.</span>
         <span data-word="yours.home.picked">Elegido para ti</span>
         <span data-word="yours.home.now.morning">Para esta mañana</span>
         <span data-word="yours.home.now.afternoon">Para esta tarde</span>
