@@ -58,7 +58,7 @@
           <section class="tl-card tl-helping" id="tl-home-helping" aria-labelledby="tl-home-helping-title" hidden>
             <div id="tl-home-helping-ask">
               <h3 class="tl-card-title" id="tl-home-helping-title">Is Tidelight helping?</h3>
-              <p class="tl-sub">Over the last two weeks. You don't have to answer, and only you see your answer.</p>
+              <p class="tl-sub">Over the last two weeks. You don't have to answer. Your answer stays on this phone.</p>
               <p class="tl-row" role="group" aria-labelledby="tl-home-helping-title"><button type="button" class="tl-btn tl-btn-secondary" data-helping-answer="yes">Yes</button> <button type="button" class="tl-btn tl-btn-secondary" data-helping-answer="little">A little</button> <button type="button" class="tl-btn tl-btn-secondary" data-helping-answer="no">Not really</button> <button type="button" class="tl-btn tl-btn-quiet" data-helping-answer="unsure">Not sure</button></p>
             </div>
             <p class="tl-sub" id="tl-home-helping-thanks" tabindex="-1" role="status" hidden>Thanks. Tidelight will ask again in two weeks.</p>
@@ -70,7 +70,7 @@
           <!-- Make Tidelight yours: offered once, from the second day; never on a day with a very low check-in. -->
           <section class="tl-card tl-yours-offer" id="tl-home-yours-offer" aria-labelledby="tl-home-yours-offer-title" hidden>
             <h3 class="tl-card-title" id="tl-home-yours-offer-title">Make Tidelight yours</h3>
-            <p class="tl-sub">Three short questions, each one optional. Your answers decide what Home shows first.</p>
+            <p class="tl-sub">Three short questions, each one optional. Your answers decide what Home suggests.</p>
             <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="yours" id="tl-home-yours-start">See the questions</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-yours-later">Not now</button></p>
           </section>
           <p class="tl-sub tl-yours-note" id="tl-home-yours-note" role="status" tabindex="-1" hidden>Okay. The questions are in Settings if you want them later.</p>
@@ -936,7 +936,7 @@
             <p class="tl-field"><label for="tl-set-name">Your name (optional, stays on this phone)</label><input class="tl-input" id="tl-set-name" type="text" maxlength="30" autocomplete="off"></p>
             <div class="tl-panel" id="tl-set-yours-box">
               <span class="tl-label" id="tl-set-yours-title">Make Tidelight yours</span>
-              <p class="tl-sub">Three optional questions that decide what Home shows first. Your answers stay on this phone.</p>
+              <p class="tl-sub">Three optional questions that decide what Home suggests. Your answers stay on this phone.</p>
               <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="yours" id="tl-set-yours" aria-describedby="tl-set-yours-title">Open the questions</button></p>
             </div>
             <div class="tl-panel">
@@ -951,7 +951,7 @@
             <div class="tl-panel" id="tl-set-homeshow-box">
               <span class="tl-label" id="tl-set-homeshow-title">How much Home shows</span>
               <div class="tl-stack" id="tl-set-homeshow" role="group" aria-labelledby="tl-set-homeshow-title">
-                <button type="button" class="tl-choice" data-value="simple" aria-pressed="false"><span class="tl-choice-title">One next step</span><span class="tl-choice-sub">The rest is under More on Home</span></button>
+                <button type="button" class="tl-choice" data-value="simple" aria-pressed="false"><span class="tl-choice-title">One next step</span><span class="tl-choice-sub">The two big choices at the top stay. The rest is under More on Home</span></button>
                 <button type="button" class="tl-choice" data-value="all" aria-pressed="false"><span class="tl-choice-title">Everything</span></button>
               </div>
             </div>
@@ -1136,7 +1136,7 @@
             <div data-helped-ask>
               <p class="tl-label" data-helped-q>Did this help, even a little?</p>
               <p class="tl-row" role="group"><button type="button" class="tl-btn tl-btn-secondary" data-helped-answer="yes">Yes</button> <button type="button" class="tl-btn tl-btn-secondary" data-helped-answer="little">A little</button> <button type="button" class="tl-btn tl-btn-secondary" data-helped-answer="no">Not this time</button></p>
-              <p class="tl-sub">You don't have to answer. Your answer stays on this phone. Only you see it, in What tends to help.</p>
+              <p class="tl-sub">You don't have to answer. Your answer stays on this phone, in What tends to help.</p>
             </div>
             <p class="tl-sub" data-helped-said tabindex="-1" role="status" hidden>Thanks. What tends to help shows your answers.</p>
           </div>
@@ -1384,7 +1384,6 @@
           </div>
           <p class="tl-row"><button type="button" class="tl-btn tl-btn-primary" id="tl-wind-start">Start the Sleep session</button></p>
           <p class="tl-sub">If the night feels like too much, you don't have to wait for morning. The buttons to call or text 988 and to call 911 are at the top of every screen.</p>
-          <div data-helped-slot="wind" hidden></div>
         </section>
 
         <section class="tl-screen" id="tl-good" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-good-title" hidden>
@@ -1414,13 +1413,13 @@
           <h2 class="tl-title" id="tl-yours-title">Make Tidelight yours</h2>
           <div id="tl-yours-intro">
             <p>Three short questions. Answer the ones you want and skip the rest. There are no wrong answers.</p>
-            <p class="tl-sub">Your answers only change what Home shows first. Every tool, and help from 988 and 911, stays where it is.</p>
+            <p class="tl-sub">Your answers only change what Home suggests. Every tool, and help from 988 and 911, stays where it is.</p>
           </div>
           <p class="tl-status" id="tl-yours-status" role="status" tabindex="-1" hidden></p>
           <div class="tl-panel tl-yours-step" id="tl-yours-step-calm">
             <p class="tl-label">Question 1 of 3</p>
             <h3 class="tl-headline" id="tl-yours-calm-title" tabindex="-1">What helps you feel a little calmer?</h3>
-            <p class="tl-sub">Choose any. Home shows tools for these first, and you can add them to your safety plan.</p>
+            <p class="tl-sub">Choose any. Home suggests tools for these, and you can add them to your safety plan.</p>
             <div class="tl-stack" id="tl-yours-calm" role="group" aria-labelledby="tl-yours-calm-title">
                 <button type="button" class="tl-choice" data-value="breathe" aria-pressed="false"><span class="tl-choice-title">Slow breathing</span></button>
                 <button type="button" class="tl-choice" data-value="notice" aria-pressed="false"><span class="tl-choice-title">Noticing what's around me</span></button>
@@ -1464,7 +1463,7 @@
           <div class="tl-panel" id="tl-yours-done" hidden>
             <h3 class="tl-headline" id="tl-yours-done-title" tabindex="-1">Here's what changes</h3>
             <div id="tl-yours-picks-box">
-              <p>Home now shows these first. Tap one to try it.</p>
+              <p>Home now suggests these. Tap one to try it.</p>
               <ul class="tl-list tl-yours-picks" id="tl-yours-picks" aria-labelledby="tl-yours-done-title"></ul>
             </div>
             <p id="tl-yours-none" hidden>Nothing changes on Home. Everything is still there.</p>
@@ -1494,7 +1493,6 @@
             <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-reframe-clear">Clear what I wrote</button></p>
           </div>
           <p class="tl-sub">If the thought is still heavy afterwards, that doesn't mean you did this wrong. Some thoughts need another person.</p>
-          <div data-helped-slot="reframe" hidden></div>
         </section>
 
         <section class="tl-screen" id="tl-kind" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-kind-title" hidden>
@@ -2449,6 +2447,15 @@
         <span data-word="ride.step.4">Move to a different spot: another room, a doorway, or outside if you can.</span>
         <span data-word="ride.step.5">Think of one person you could be near, or could send a message to. You don't have to say why.</span>
         <span data-word="good.title">Three good things</span>
+        <!-- Replaced December 15, 2026, in a reread: "shows first" stopped being true with Simple Home, and "only you see" overclaimed. Kept unused, as the word lock asks. -->
+        <span data-word="retired.yoursOffer">Three short questions, each one optional. Your answers decide what Home shows first.</span>
+        <span data-word="retired.yoursSettings">Three optional questions that decide what Home shows first. Your answers stay on this phone.</span>
+        <span data-word="retired.yoursIntro">Your answers only change what Home shows first. Every tool, and help from 988 and 911, stays where it is.</span>
+        <span data-word="retired.yoursCalmSub">Choose any. Home shows tools for these first, and you can add them to your safety plan.</span>
+        <span data-word="retired.yoursDone">Home now shows these first. Tap one to try it.</span>
+        <span data-word="retired.helpedOnly">You don't have to answer. Your answer stays on this phone. Only you see it, in What tends to help.</span>
+        <span data-word="retired.helpingOnly">Over the last two weeks. You don't have to answer, and only you see your answer.</span>
+        <span data-word="retired.homeShowSub">The rest is under More on Home</span>
         <span data-word="planwalk.count">Part {n} of {total}</span>
         <span data-word="planwalk.next">Next</span>
         <span data-word="planwalk.finish">Finish</span>

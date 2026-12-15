@@ -6,7 +6,9 @@ import { CONFIG } from '../core/config.js';
 import { ASKING, addAnswer, addOverall, answeredToday, overallDue, notHelpingTwice, summary } from '../logic/helped.js';
 import { offerShows } from '../logic/yours.js';
 import { state, replace, todayKey, isQuiet } from './state.js';
-import { t, lang } from './words.js';
+import { t } from './words.js';
+import { sayDay } from './good.js';
+import { dateKey } from '../logic/streaks.js';
 import { el } from './components.js';
 import { devLog } from '../core/dev.js';
 
@@ -19,12 +21,6 @@ async function keep(next) {
   try { await replace('helped', next); } catch (e) { devLog('helped', e); state.helped = next; }
 }
 
-// Kept from a tool's own question (Ten minutes at a time asks "How are things now?").
-export async function recordHelped(tool, answer) {
-  if (isQuiet()) return;
-  await keep(addAnswer(state.helped, tool, todayKey(), answer, limits));
-}
-
 // The question at the end of a tool: shown unless today is a quiet day or it was answered today.
 export function showHelped(tool) {
   const slot = $('[data-helped-slot="' + tool + '"]');
@@ -34,18 +30,13 @@ export function showHelped(tool) {
   $('[data-helped-said]', slot).hidden = true;
 }
 
-function sayDate(day) {
-  const [y, m, d] = day.split('-').map(Number);
-  try { return new Date(y, m - 1, d, 12).toLocaleDateString(lang(), { month: 'long', day: 'numeric' }); } catch (e) { return day; }
-}
-
 // What tends to help: the person's own answers, in words. No score, no chart.
 export function renderHelpedAnswers() {
   const box = $('#tl-helps-said');
   if (!box) return;
   const since = new Date();
   since.setDate(since.getDate() - (limits.showDays - 1));
-  const sinceKey = since.getFullYear() + '-' + String(since.getMonth() + 1).padStart(2, '0') + '-' + String(since.getDate()).padStart(2, '0');
+  const sinceKey = dateKey(since);
   const tools = summary(state.helped, sinceKey);
   const overall = state.helped.overall.filter((x) => x.day >= sinceKey);
   box.hidden = tools.length === 0 && overall.length === 0;
@@ -55,7 +46,7 @@ export function renderHelpedAnswers() {
   list.hidden = tools.length === 0;
   const said = $('#tl-helps-overall-list');
   said.textContent = '';
-  overall.forEach((x) => said.appendChild(el('li', '', t('helped.overallLine', { date: sayDate(x.day), answer: t('helped.overall.' + x.a) }))));
+  overall.forEach((x) => said.appendChild(el('li', '', t('helped.overallLine', { date: sayDay(x.day), answer: t('helped.overall.' + x.a) }))));
   $('#tl-helps-overall').hidden = overall.length === 0;
 }
 
@@ -95,8 +86,8 @@ export function initHelped(shell) {
       said.focus();
     });
   });
-  // Tools whose question sits at the foot of the screen.
-  ['ground', 'wind', 'kind', 'reframe'].forEach((tool) => shell.onShow(tool, () => showHelped(tool)));
+  // Tools whose question sits at the foot of the screen (the plan path asks at its end).
+  ASKING.filter((tool) => tool !== 'planwalk').forEach((tool) => shell.onShow(tool, () => showHelped(tool)));
   const card = $('#tl-home-helping');
   if (card) {
     card.addEventListener('click', async (event) => {
@@ -119,4 +110,3 @@ export function initHelped(shell) {
   renderHelpedHome();
 }
 
-export const HELPED_TOOLS = ASKING;

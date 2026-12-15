@@ -104,7 +104,7 @@ export const CONFIG = deepFreeze({
   week: { days: 7, maxLines: 30 },
   // My toolkit: at most four tools pinned to Home.
   toolkit: { max: 4 },
-  // Make Tidelight yours: at most three "more help with" choices, and three things shown first on Home.
+  // Make Tidelight yours: at most three "more help with" choices, and three things suggested on Home.
   yours: { maxMore: 3, maxPicks: 3 },
   // Is this helping?: answers kept at most 180 days, 200 of each kind; asked on Home every 14 days; shown for 30.
   helped: { keep: 200, keepDays: 180, everyDays: 14, showDays: 30 },

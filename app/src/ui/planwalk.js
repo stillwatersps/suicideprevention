@@ -1,6 +1,7 @@
-// "Go through my plan" (#tl-planwalk): the person's own safety plan, one part at a time, in the order they wrote it,
-// for a hard moment. Parts with nothing in them are left out, except part 5, which always holds 988 and 911. Nothing
-// new is written or kept. The crisis bar stays at the top the whole time. A draft: no licensed reviewer has seen it.
+// "My plan, step by step" (#tl-planwalk): the person's own safety plan, one part at a time, in the order they wrote it,
+// for a hard moment. Parts with nothing in them are left out, except part 5, which always holds 988 and 911. The plan
+// itself is never changed here; only the optional "Did this help?" at the end is kept (src/ui/helped.js). The crisis
+// bar stays at the top the whole time. A draft: no licensed reviewer has seen it.
 import { PEOPLE_PARTS, dialable } from '../logic/plan.js';
 import { walkParts, hasWritten, stepTo } from '../logic/planwalk.js';
 import { state, onChange } from './state.js';

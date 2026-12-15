@@ -4,6 +4,7 @@ import { effectiveTimes, nextCheckInTime } from '../logic/spread.js';
 import { t, clockText } from './words.js';
 import { state, isQuiet } from './state.js';
 import { picksFor, inHardTime } from '../logic/yours.js';
+import { chooseStep } from '../logic/homestep.js';
 import { CONFIG } from '../core/config.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
@@ -57,14 +58,8 @@ export function renderHome(ctx) {
   renderSimpleHome(left);
 }
 
-// Simple Home (the default; Settings can show everything): one next small step, the quick actions, and "More on
-// Home" for the rest. The step is the check-in while any are left today, then what Make Tidelight yours picked, then
-// the suggested meditation. In the part of the day the person said is often harder, their own pick comes first.
-export function chooseStep({ checkInLeft, picks, hardTimeNow }) {
-  if (picks && hardTimeNow) return 'tl-home-yours';
-  if (checkInLeft) return 'tl-home-next';
-  return picks ? 'tl-home-yours' : 'tl-home-suggest';
-}
+// Simple Home (the default; Settings can show everything): the two big choices (the doors) stay at the top, then one next small step
+// (src/logic/homestep.js), the quick actions, and "More on Home" for the rest.
 
 function renderSimpleHome(checkInLeft) {
   const home = $('#tl-home');

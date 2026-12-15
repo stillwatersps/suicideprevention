@@ -654,3 +654,6 @@ html.tl .tl-app input { max-width: 100%; min-width: 0; box-sizing: border-box; }
 /* All tools, in four groups (src/ui/tools-list.js). */
 .tl-tools-group { list-style: none; }
 .tl-tools-group .tl-section-title { margin: var(--tl-space-md) 0 0; }
+/* At the largest text sizes a long word in a choice (Spanish "opciones" at 331% on a small phone, found in a reread,
+   December 15, 2026) could push the button off the screen. It breaks inside the word instead. */
+html.tl .tl-choice-title, html.tl .tl-choice-sub { overflow-wrap: anywhere; min-width: 0; }

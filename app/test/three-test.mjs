@@ -159,6 +159,10 @@ for (const lang of ['en', 'es']) {
   await openTool(ride.page, 'ground');
   await ride.page.click('[data-helped-slot="ground"] [data-helped-answer="yes"]');
   check((await helped(ride.page)).answers.length === 1, 'an answer from Grounding is kept');
+  for (const id of ['wind', 'reframe']) {
+    await openTool(ride.page, id);
+    check(!(await ride.page.isVisible('#tl-' + id + ' [data-helped-answer]')) && (await ride.page.$$eval('#tl-' + id + ' [data-helped-slot]', (l) => l.length)) === 0, `${id === 'wind' ? 'Wind down for sleep' : 'Another way to see it'} promises to keep nothing, and doesn't ask`);
+  }
   await tab(ride.page, 'checkin');
   await ride.page.click('#tl-checkin [data-tl-legacy="ci-journey"]');
   await ride.page.click('.ci-erase-start');

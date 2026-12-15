@@ -57,7 +57,7 @@
           <section class="tl-card tl-helping" id="tl-home-helping" aria-labelledby="tl-home-helping-title" hidden>
             <div id="tl-home-helping-ask">
               <h3 class="tl-card-title" id="tl-home-helping-title">¿Te está ayudando Tidelight?</h3>
-              <p class="tl-sub">En las últimas dos semanas. No tienes que responder, y solo tú ves tu respuesta.</p>
+              <p class="tl-sub">En las últimas dos semanas. No tienes que responder. Tu respuesta se queda en este teléfono.</p>
               <p class="tl-row" role="group" aria-labelledby="tl-home-helping-title"><button type="button" class="tl-btn tl-btn-secondary" data-helping-answer="yes">Sí</button> <button type="button" class="tl-btn tl-btn-secondary" data-helping-answer="little">Un poco</button> <button type="button" class="tl-btn tl-btn-secondary" data-helping-answer="no">No mucho</button> <button type="button" class="tl-btn tl-btn-quiet" data-helping-answer="unsure">No lo sé</button></p>
             </div>
             <p class="tl-sub" id="tl-home-helping-thanks" tabindex="-1" role="status" hidden>Gracias. Tidelight volverá a preguntar en dos semanas.</p>
@@ -69,7 +69,7 @@
           <!-- Make Tidelight yours: offered once, from the second day; never on a day with a very low check-in. -->
           <section class="tl-card tl-yours-offer" id="tl-home-yours-offer" aria-labelledby="tl-home-yours-offer-title" hidden>
             <h3 class="tl-card-title" id="tl-home-yours-offer-title">Haz tuyo Tidelight</h3>
-            <p class="tl-sub">Tres preguntas cortas, todas opcionales. Tus respuestas deciden qué muestra Inicio primero.</p>
+            <p class="tl-sub">Tres preguntas cortas, todas opcionales. Tus respuestas deciden qué te sugiere Inicio.</p>
             <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="yours" id="tl-home-yours-start">Ver las preguntas</button> <button type="button" class="tl-btn tl-btn-quiet" id="tl-home-yours-later">Ahora no</button></p>
           </section>
           <p class="tl-sub tl-yours-note" id="tl-home-yours-note" role="status" tabindex="-1" hidden>De acuerdo. Las preguntas están en Ajustes si las quieres más adelante.</p>
@@ -935,7 +935,7 @@
             <p class="tl-field"><label for="tl-set-name">Tu nombre (opcional, se queda en este teléfono)</label><input class="tl-input" id="tl-set-name" type="text" maxlength="30" autocomplete="off"></p>
             <div class="tl-panel" id="tl-set-yours-box">
               <span class="tl-label" id="tl-set-yours-title">Haz tuyo Tidelight</span>
-              <p class="tl-sub">Tres preguntas opcionales que deciden qué muestra Inicio primero. Tus respuestas se quedan en este teléfono.</p>
+              <p class="tl-sub">Tres preguntas opcionales que deciden qué te sugiere Inicio. Tus respuestas se quedan en este teléfono.</p>
               <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="yours" id="tl-set-yours" aria-describedby="tl-set-yours-title">Abrir las preguntas</button></p>
             </div>
             <div class="tl-panel">
@@ -950,7 +950,7 @@
             <div class="tl-panel" id="tl-set-homeshow-box">
               <span class="tl-label" id="tl-set-homeshow-title">Cuánto muestra Inicio</span>
               <div class="tl-stack" id="tl-set-homeshow" role="group" aria-labelledby="tl-set-homeshow-title">
-                <button type="button" class="tl-choice" data-value="simple" aria-pressed="false"><span class="tl-choice-title">Un siguiente paso</span><span class="tl-choice-sub">Lo demás está en Más en Inicio</span></button>
+                <button type="button" class="tl-choice" data-value="simple" aria-pressed="false"><span class="tl-choice-title">Un siguiente paso</span><span class="tl-choice-sub">Las dos opciones grandes de arriba se quedan. Lo demás está en Más en Inicio</span></button>
                 <button type="button" class="tl-choice" data-value="all" aria-pressed="false"><span class="tl-choice-title">Todo</span></button>
               </div>
             </div>
@@ -1135,7 +1135,7 @@
             <div data-helped-ask>
               <p class="tl-label" data-helped-q>¿Te ayudó esto, aunque sea un poco?</p>
               <p class="tl-row" role="group"><button type="button" class="tl-btn tl-btn-secondary" data-helped-answer="yes">Sí</button> <button type="button" class="tl-btn tl-btn-secondary" data-helped-answer="little">Un poco</button> <button type="button" class="tl-btn tl-btn-secondary" data-helped-answer="no">Esta vez no</button></p>
-              <p class="tl-sub">No tienes que responder. Tu respuesta se queda en este teléfono. Solo tú la ves, en Lo que suele ayudar.</p>
+              <p class="tl-sub">No tienes que responder. Tu respuesta se queda en este teléfono, en Lo que suele ayudar.</p>
             </div>
             <p class="tl-sub" data-helped-said tabindex="-1" role="status" hidden>Gracias. Lo que suele ayudar muestra tus respuestas.</p>
           </div>
@@ -1383,7 +1383,6 @@
           </div>
           <p class="tl-row"><button type="button" class="tl-btn tl-btn-primary" id="tl-wind-start">Empezar la sesión para dormir</button></p>
           <p class="tl-sub">Si la noche se siente demasiado pesada, no tienes que esperar a la mañana. Los botones para llamar o escribir al 988 y para llamar al 911 están en la parte de arriba de cada pantalla.</p>
-          <div data-helped-slot="wind" hidden></div>
         </section>
 
         <section class="tl-screen" id="tl-good" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-good-title" hidden>
@@ -1413,13 +1412,13 @@
           <h2 class="tl-title" id="tl-yours-title">Haz tuyo Tidelight</h2>
           <div id="tl-yours-intro">
             <p>Tres preguntas cortas. Responde las que quieras y omite las demás. No hay respuestas incorrectas.</p>
-            <p class="tl-sub">Tus respuestas solo cambian lo que Inicio muestra primero. Todas las herramientas, y la ayuda del 988 y el 911, siguen en su lugar.</p>
+            <p class="tl-sub">Tus respuestas solo cambian lo que te sugiere Inicio. Todas las herramientas, y la ayuda del 988 y el 911, siguen en su lugar.</p>
           </div>
           <p class="tl-status" id="tl-yours-status" role="status" tabindex="-1" hidden></p>
           <div class="tl-panel tl-yours-step" id="tl-yours-step-calm">
             <p class="tl-label">Pregunta 1 de 3</p>
             <h3 class="tl-headline" id="tl-yours-calm-title" tabindex="-1">¿Qué te ayuda a sentirte un poco más en calma?</h3>
-            <p class="tl-sub">Elige las que quieras. Inicio muestra primero herramientas para estas, y puedes agregarlas a tu plan de seguridad.</p>
+            <p class="tl-sub">Elige las que quieras. Inicio te sugiere herramientas para estas, y puedes agregarlas a tu plan de seguridad.</p>
             <div class="tl-stack" id="tl-yours-calm" role="group" aria-labelledby="tl-yours-calm-title">
                 <button type="button" class="tl-choice" data-value="breathe" aria-pressed="false"><span class="tl-choice-title">Respirar despacio</span></button>
                 <button type="button" class="tl-choice" data-value="notice" aria-pressed="false"><span class="tl-choice-title">Fijarme en lo que hay a mi alrededor</span></button>
@@ -1463,7 +1462,7 @@
           <div class="tl-panel" id="tl-yours-done" hidden>
             <h3 class="tl-headline" id="tl-yours-done-title" tabindex="-1">Esto es lo que cambia</h3>
             <div id="tl-yours-picks-box">
-              <p>Ahora Inicio muestra estas primero. Toca una para probarla.</p>
+              <p>Ahora Inicio te sugiere estas. Toca una para probarla.</p>
               <ul class="tl-list tl-yours-picks" id="tl-yours-picks" aria-labelledby="tl-yours-done-title"></ul>
             </div>
             <p id="tl-yours-none" hidden>Nada cambia en Inicio. Todo sigue ahí.</p>
@@ -1493,7 +1492,6 @@
             <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" id="tl-reframe-clear">Borrar lo que escribí</button></p>
           </div>
           <p class="tl-sub">Si el pensamiento sigue pesando después, no significa que lo hiciste mal. Algunos pensamientos necesitan a otra persona.</p>
-          <div data-helped-slot="reframe" hidden></div>
         </section>
 
         <section class="tl-screen" id="tl-kind" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-kind-title" hidden>
@@ -2448,6 +2446,15 @@
         <span data-word="ride.step.4">Cambia de lugar: otra habitación, una puerta, o afuera si puedes.</span>
         <span data-word="ride.step.5">Piensa en una persona con la que podrías estar, o a la que podrías escribirle. No tienes que decir por qué.</span>
         <span data-word="good.title">Tres cosas buenas</span>
+        <!-- Replaced December 15, 2026, in a reread: "shows first" stopped being true with Simple Home, and "only you see" overclaimed. Kept unused, as the word lock asks. -->
+        <span data-word="retired.yoursOffer">Tres preguntas cortas, todas opcionales. Tus respuestas deciden qué muestra Inicio primero.</span>
+        <span data-word="retired.yoursSettings">Tres preguntas opcionales que deciden qué muestra Inicio primero. Tus respuestas se quedan en este teléfono.</span>
+        <span data-word="retired.yoursIntro">Tus respuestas solo cambian lo que Inicio muestra primero. Todas las herramientas, y la ayuda del 988 y el 911, siguen en su lugar.</span>
+        <span data-word="retired.yoursCalmSub">Elige las que quieras. Inicio muestra primero herramientas para estas, y puedes agregarlas a tu plan de seguridad.</span>
+        <span data-word="retired.yoursDone">Ahora Inicio muestra estas primero. Toca una para probarla.</span>
+        <span data-word="retired.helpedOnly">No tienes que responder. Tu respuesta se queda en este teléfono. Solo tú la ves, en Lo que suele ayudar.</span>
+        <span data-word="retired.helpingOnly">En las últimas dos semanas. No tienes que responder, y solo tú ves tu respuesta.</span>
+        <span data-word="retired.homeShowSub">Lo demás está en Más en Inicio</span>
         <span data-word="planwalk.count">Parte {n} de {total}</span>
         <span data-word="planwalk.next">Siguiente</span>
         <span data-word="planwalk.finish">Terminar</span>

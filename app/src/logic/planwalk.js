@@ -1,4 +1,4 @@
-// "Go through my plan": the safety plan, one part at a time, in the order it was written, in the person's own words.
+// "My plan, step by step": the safety plan, one part at a time, in the order it was written, in the person's own words.
 // Pure rules, no browser and no phone. A draft: no licensed reviewer has seen it.
 import { PARTS } from './plan.js';
 

@@ -5,8 +5,9 @@
 
 export const ANSWERS = Object.freeze(['yes', 'little', 'no']);
 export const OVERALL = Object.freeze(['yes', 'little', 'no', 'unsure']);
-// The tools that ask. Ten minutes at a time is not one: it promises that nothing about it is kept.
-export const ASKING = Object.freeze(['planwalk', 'ground', 'wind', 'kind', 'reframe']);
+// The tools that ask. Ten minutes at a time, Wind down for sleep, and Another way to see it don't: each promises on
+// its own screen that nothing about it is kept (found in a reread, December 15, 2026).
+export const ASKING = Object.freeze(['planwalk', 'ground', 'kind']);
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 export const emptyHelped = () => ({ answers: [], overall: [] });

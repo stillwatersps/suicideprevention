@@ -1,9 +1,9 @@
 // "Make Tidelight yours" (src/logic/yours.js): three optional questions on their own screen
 // (#tl-yours), offered once on Home from the second day of use (#tl-home-yours-offer), and always in
-// Settings. The answers decide what Home shows first (#tl-home-yours). Every word is on the page;
+// Settings. The answers decide what Home suggests (#tl-home-yours). Every word is on the page;
 // only choice ids are saved, on this phone. A prototype: no licensed reviewer has seen it.
 import { CONFIG } from '../core/config.js';
-import { CALM, MORE, QUESTIONS, PICKS, emptyYours, hasAnswers, offerShows, picksFor, partOfDay, inHardTime, planChoices, missingFromPlan } from '../logic/yours.js';
+import { QUESTIONS, PICKS, emptyYours, hasAnswers, offerShows, picksFor, partOfDay, inHardTime, planChoices, missingFromPlan } from '../logic/yours.js';
 import { cleanPlan } from '../logic/plan.js';
 import { state, save, replace, todayKey, isQuiet } from './state.js';
 import { t } from './words.js';
@@ -127,7 +127,7 @@ export function initYours(shell) {
   shellRef = shell;
   const screen = $('#tl-yours');
   if (!screen) return;
-  groups.calm = choiceGroup($('#tl-yours-calm'), { multiple: true, onChange: (v) => { say(''); return v; } });
+  groups.calm = choiceGroup($('#tl-yours-calm'), { multiple: true, onChange: () => say('') });
   groups.hard = choiceGroup($('#tl-yours-hard'), { onChange: () => say('') });
   groups.more = choiceGroup($('#tl-yours-more'), {
     multiple: true,
@@ -176,5 +176,3 @@ export function initYours(shell) {
   renderYoursHome();
 }
 
-// Kept for the tests: the lists of choices, so a test can check every one is on the page.
-export const YOURS_CHOICES = { calm: CALM.map((c) => c.id), more: MORE.map((c) => c.id) };

@@ -67,7 +67,9 @@ export async function exportText(ctx) {
   sections.push({ heading: t('visit.title'), lines: state.visit.notes.map((note) => '- ' + oneLine(note)).concat(state.visit.at ? [t('visit.when', { when: sayWhen(state.visit.at) })] : []) });
   sections.push({ heading: t('follow.title'), lines: state.follow.at || state.follow.who ? [t('follow.export', { who: oneLine(state.follow.who) || '-', when: state.follow.at ? sayWhen(state.follow.at) : '-' })] : [] });
   sections.push({ heading: (document.getElementById('tl-yours-title') || { textContent: '' }).textContent.trim(), lines: yoursLines(state.yours, sayYours) });
-  sections.push({ heading: (document.getElementById('tl-helps-said-title') || { textContent: '' }).textContent.trim(), lines: helpedSummary(state.helped, '0000-00-00').map((x) => '- ' + t('helped.line', { name: t('tool.' + x.tool), yes: x.yes, little: x.little, no: x.no })).concat(state.helped.overall.map((x) => '- ' + t('helped.overallLine', { date: x.day, answer: t('helped.overall.' + x.a) }))) });
+  const titleOf = (id) => (document.getElementById(id) || { textContent: '' }).textContent.trim();
+  sections.push({ heading: titleOf('tl-helps-said-title'), lines: helpedSummary(state.helped, '0000-00-00').map((x) => '- ' + t('helped.line', { name: t('tool.' + x.tool), yes: x.yes, little: x.little, no: x.no })) });
+  sections.push({ heading: titleOf('tl-helps-overall-title'), lines: state.helped.overall.map((x) => '- ' + t('helped.overallLine', { date: sayDay(x.day), answer: t('helped.overall.' + x.a) })) });
   sections.push({ heading: t('toolkit.title'), lines: state.toolkit.pinned.map((id) => '- ' + t('tool.' + id)) });
   sections.push({ heading: t('course.title'), lines: courseLines(state.course, Array.from(document.querySelectorAll('#tl-course [data-course-step] h3')).map((h) => h.textContent.trim())) });
   sections.push({ heading: t('letter.title'), lines: letterLines(state.letter) });
