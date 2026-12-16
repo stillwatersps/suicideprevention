@@ -67,7 +67,13 @@ for (const lang of ['en', 'es']) {
 console.log('\nWhat the app\'s own files point at');
 {
   const www = fileURLToPath(new URL('../www/', import.meta.url));
-  const assets = readdirSync(join(www, 'assets')).filter((f) => /\.(js|css)$/.test(f));
+  // assets/licenses.js holds the open-source notices as text (December 15, 2026, moved out of the page to keep it under
+  // 300 KB). Their own addresses are part of the notices; the file is checked to be data only, never code that runs.
+  const lic = readFileSync(join(www, 'assets', 'licenses.js'), 'utf8').replace(/^\/\/.*\n/, '');
+  let licData = null;
+  try { licData = JSON.parse(lic.replace(/^window\.__tlLicenses = /, '').replace(/;\s*$/, '')); } catch (e) { licData = null; }
+  check(/^window\.__tlLicenses = \[/.test(lic) && Array.isArray(licData) && licData.every((x) => typeof x.names === 'string' && typeof x.text === 'string'), 'assets/licenses.js is the notices as plain data, nothing that runs');
+  const assets = readdirSync(join(www, 'assets')).filter((f) => /\.(js|css)$/.test(f) && f !== 'licenses.js');
   const found = new Set();
   for (const file of assets) for (const m of readFileSync(join(www, 'assets', file), 'utf8').matchAll(/https?:\/\/[a-z0-9.-]+[^\s"'`)<>\\]*/gi)) found.add(m[0].replace(/[.,;]+$/, ''));
   // Addresses that may appear in the app's scripts and styles: none are ever requested by the

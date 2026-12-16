@@ -600,6 +600,10 @@ Simulator number is the closest thing here to a phone, and it is a Mac.
   later) measured 2,316 KB. Removing the unused Literata font (52 KB) would still recover more than this.
   **Raised on December 12, 2026, on the `app/know-you` prototype only:** 2,350 KB, from 2,330. Make Tidelight yours (its
   screen and words in both languages) measured 2,347 KB. If the founders drop the prototype, the ceiling goes back.
+  **Raised on December 15, 2026, on the `app/hard-moment-simplify` prototype only:** 2,380 KB, from 2,350. Go through my
+  plan, Is this helping?, and a simpler Home, in both languages. The Spanish check-in page reached 305 KB, over the
+  300 KB hard stop, so the open-source notices moved to `assets/licenses.js`, shared by both languages. It is now 297 KB:
+  the next screen added to the app should move another part of the page to a file of its own first.
   **Raised on purpose on December 10, 2026:** every stylesheet's ceiling is now 232 KB, from 230, and the whole folder's
   2,310 KB, from 2,300. The Veterans and LGBTQ+ youth cards in Get Support Now (on all 29 pages the app carries) and the
   under-13 stop page took both just over. The Literata font, unused since the app moved to Signage, is 52 KB and can go

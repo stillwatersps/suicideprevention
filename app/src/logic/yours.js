@@ -4,8 +4,8 @@
 // tool and all crisis help stay where they are for everyone. Pure rules, no browser and no phone.
 // A prototype: no licensed reviewer has seen the questions, the choices, or what they change.
 
-// The choices, in the order shown. Each points at what it shows first: a tool from src/logic/tools.js
-// ({ tool }) or a screen ({ push }). `plan` means the choice's own words can go into the safety plan's
+// The choices, in the order shown. Each lists the picks it suggests (PICKS, below, says what each opens: a tool
+// from src/logic/tools.js or a screen). `plan` means the choice's own words can go into the safety plan's
 // "things that help me calm down" part, if the person taps the button that says so.
 export const CALM = Object.freeze([
   { id: 'breathe', picks: ['reset'], plan: true },

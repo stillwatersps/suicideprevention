@@ -4,7 +4,7 @@
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, safetyFrame, serve, counter, pagePath, SEEDED } from './helpers.mjs';
+import { tab, safetyFrame, serve, counter, pagePath, SEEDED, moreOnHome } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -93,6 +93,7 @@ for (const lang of ['en', 'es']) {
     const card = await page.evaluate(() => ({ title: document.getElementById('tl-home-yours-title').textContent.trim(), buttons: Array.from(document.querySelectorAll('#tl-home-yours [data-yours-open]')).map((b) => b.getAttribute('data-yours-open')) }));
     check(card.buttons.join() === 'wind,reset,circle', 'Home shows the same three first');
     check(/^(Picked for you|For this (morning|afternoon|evening)|For tonight|Elegido para ti|Para (esta mañana|esta tarde|esta noche|la madrugada))$/.test(card.title), 'the card\'s title never repeats an answer: ' + card.title);
+    await moreOnHome(page);
     await page.click('#tl-home-yours [data-yours-open="wind"]');
     await page.waitForTimeout(300);
     check(await page.isVisible('#tl-wind'), 'a pick opens its tool');

@@ -1,7 +1,7 @@
 // Tests the redesigned app (tabs, onboarding, check-in, streaks, meditation) in desktop Chromium,
 // after `node tools/build.mjs`. Everything a phone does is a stand-in here: this is not a phone
 // test. No test may contact a crisis service; links are only checked for being on screen.
-import { tab, openPanel, openSettings, startDaily, safetyFrame, serve, counter, birthDateYearsAgo, pagePath, noSideways, skipOnboarding, SEEDED, readStored } from './helpers.mjs';
+import { tab, openPanel, openSettings, startDaily, safetyFrame, serve, counter, birthDateYearsAgo, pagePath, noSideways, skipOnboarding, SEEDED, readStored, moreOnHome } from './helpers.mjs';
 
 import { isoWeek } from '../src/logic/streaks.js';
 import { openBrowser } from './quiet.mjs';
@@ -463,6 +463,7 @@ async function streakTests(browser, lang) {
   console.log(`\nStreaks, ${lang === 'es' ? 'Spanish' : 'English'}`);
   // Two complete days behind, one check-in a day: today's check-in makes three, a milestone.
   let { context, page, errors } = await newPage(browser, lang, { storage: { 'tidelight.settings': oneADay, 'tidelight.days': daysOf(-2, -1) } });
+  await moreOnHome(page);
   check(await page.isVisible('#tl-streak-card') && await streakIs(page, 2), 'Home shows the streak so far: 2');
   check((await page.locator('#tl-streak-week .tl-day').count()) === 7, 'with a row of seven days');
   check(await page.isVisible('#tl-streak-week .tl-day.is-today'), 'today is marked as in progress');
@@ -497,6 +498,7 @@ async function streakTests(browser, lang) {
   for (let i = 0; i < 7; i += 1) await page.click('#tl-version');
   await page.click('#tl-dev-seed');
   await page.click('#tl-settings [data-tl-back]');
+  await moreOnHome(page);
   await page.click('#tl-streak-card');
   check((await page.locator('#tl-streak-month .tl-day.is-frozen, #tl-streak-month .tl-day.is-missed, #tl-streak-month .tl-day.is-complete').count()) >= 5, 'seeded history fills the calendar');
   // Streaks off: nothing of them shows.
@@ -504,6 +506,7 @@ async function streakTests(browser, lang) {
   await page.uncheck('#tl-set-streaks');
   await page.click('#tl-settings [data-tl-back]');
   await tab(page, 'home');
+  await moreOnHome(page);
   check(!(await page.isVisible('#tl-streak-card')) && !(await page.isVisible('#tl-milestone')) && !(await page.isVisible('#tl-streak-fresh')), 'with streaks turned off, Home shows no streak at all');
   check(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
   await context.close();
@@ -996,6 +999,7 @@ async function typesTests(browser, lang) {
   check(new Set(seen).size === 4, 'night, home, headphones away from home, and none of those each suggest a different type');
   check(/10/.test(seen[0]) && /1[^0-9]/.test(seen[2]) && /3/.test(seen[3]), 'Sleep at night, a 1-minute reset on the go, Silent otherwise');
   await page.click('#tl-settings [data-tl-back]');
+  await moreOnHome(page); // Simple Home shows one next step; the suggestion is under More on Home while a check-in is left
   check(await page.isVisible('#tl-home-suggest'), 'Home shows the suggestion too');
   await page.click('#tl-home-suggest');
   await page.waitForSelector('#tl-stage:not([hidden])');
@@ -1232,6 +1236,7 @@ async function accessibilityTests(browser) {
     await audit(page, `${label}, Home`, '#tl-home');
     await page.click('#tl-setup-open');
     await audit(page, `${label}, the setup list`, '#tl-home');
+    await moreOnHome(page);
     await page.click('#tl-streak-card');
     await audit(page, `${label}, the streak screen`, '#tl-streak');
     await openSettings(page);

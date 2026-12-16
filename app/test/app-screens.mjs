@@ -1,7 +1,7 @@
 // Every screen and state of the app a person can be on, and how to get to each, in one place.
 // The crisis test, the accessibility test, and the network test all walk this same list, so a
 // screen added here is checked by all of them.
-import { tab, openPanel, openSettings, startDaily, birthDateYearsAgo } from './helpers.mjs';
+import { tab, openPanel, openSettings, startDaily, birthDateYearsAgo, moreOnHome } from './helpers.mjs';
 
 export const home = async (page) => { await tab(page, 'home'); if (!(await page.isVisible('#tl-home'))) await tab(page, 'home'); };
 export const root = async (page, id) => { await tab(page, id); if (!(await page.isVisible('#tl-' + id))) await tab(page, id); };
@@ -21,7 +21,7 @@ const dailyToNeeds = async (page) => {
 export const SCREENS = [
   { id: 'home', name: 'Home', go: home },
   { id: 'home-menu-open', name: 'Home, with the site menu open', go: async (page) => { await home(page); await page.click('.menu-button'); }, leave: async (page) => { if ((await page.getAttribute('.menu-button', 'aria-expanded')) === 'true') await page.click('.menu-button'); } },
-  { id: 'streak', name: 'Your streak', go: async (page) => { await home(page); await page.click('#tl-streak-card'); } },
+  { id: 'streak', name: 'Your streak', go: async (page) => { await home(page); await moreOnHome(page); await page.click('#tl-streak-card'); } },
   { id: 'settings', name: 'Settings', go: openSettings },
   { id: 'checkin', name: 'Check-in tab', go: (page) => root(page, 'checkin') },
   { id: 'flow-mood', name: 'Quick check-in, choosing a mood', go: startFlow },
@@ -81,9 +81,9 @@ export const SCREENS = [
   // Added November 15, 2026, at the end, so the screens above keep their numbers.
   { id: 'kind', name: 'Being kind to yourself', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-kind'); } },
   { id: 'course', name: 'A first week', go: async (page) => { await root(page, 'meditate'); await page.click('#tl-meditate-course'); } },
-  { id: 'toolkit', name: 'My toolkit', go: async (page) => { await root(page, 'home'); await page.click('#tl-home-toolkit-edit'); } },
+  { id: 'toolkit', name: 'My toolkit', go: async (page) => { await root(page, 'home'); await moreOnHome(page); await page.click('#tl-home-toolkit-edit'); } },
   { id: 'week', name: 'My week, in words', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-week'); } },
-  { id: 'tools', name: 'All tools', go: async (page) => { await root(page, 'home'); await page.click('#tl-home-tools'); } },
+  { id: 'tools', name: 'All tools', go: async (page) => { await root(page, 'home'); await moreOnHome(page); await page.click('#tl-home-tools'); } },
   { id: 'tell', name: 'Words for telling someone', go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-tell'); } },
   { id: 'follow', name: 'A reminder to check in on someone', go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-follow'); } },
   { id: 'visit', name: 'For my next appointment', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-visit'); } },

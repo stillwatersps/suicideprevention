@@ -34,7 +34,6 @@ function once(html, find, replace, what) {
 // app, read from the installed packages and the font's license file, never retyped. Packages that
 // share one notice are listed together above it. The texts stay in English in both languages.
 const SHIPPED = ['@capacitor/core', '@capacitor/ios', '@capacitor/android', '@capacitor/preferences', '@capacitor/share', '@capacitor/local-notifications', 'tslib'];
-const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // License files are wrapped by hand at about 80 letters, which reads as ragged lines on a phone.
 // A long line is joined to the line after it; every word and every paragraph break is kept.
 const unwrap = (text) => text.replace(/\r/g, '').trim().split('\n').reduce((out, line) => {
@@ -43,7 +42,7 @@ const unwrap = (text) => text.replace(/\r/g, '').trim().split('\n').reduce((out,
   else out.push(line);
   return out;
 }, []).join('\n');
-function licensesHtml() {
+function licenseNotices() {
   const groups = new Map();
   for (const name of SHIPPED) {
     const dir = join(appDir, 'node_modules', name);
@@ -56,9 +55,13 @@ function licensesHtml() {
   }
   const parts = [...groups].map(([text, names]) => ({ names: names.join(', '), text }));
   parts.push({ names: 'Literata (font)', text: unwrap(readFileSync(join(appDir, 'src', 'fonts', 'Literata-OFL.txt'), 'utf8')) });
-  return parts.map((part) => `          <h3 class="tl-headline tl-license-name" lang="en">${escapeHtml(part.names)}</h3>\n          <p class="tl-license" lang="en">${escapeHtml(part.text)}</p>\n`).join('');
+  return parts;
 }
-const licenses = licensesHtml();
+// The notices (about 8 KB, in English for both languages) go in a file of their own, assets/licenses.js, loaded with
+// the page and shared by both languages, so each page stays under its 300 KB limit (test/budget-test.mjs). They still
+// travel with the app, as their makers ask. src/ui/licenses.js puts them on the screen as the app starts.
+const licenseParts = licenseNotices();
+const licenses = '          <div id="tl-licenses-text"></div>\n';
 
 // Voice and sound files a founder may add later. The app reads this list instead of guessing,
 // so a missing file is never requested.
@@ -240,9 +243,10 @@ export function wordsToFile(html, lang, up) {
   while ((m = span.exec(inner))) list.push(m[2] ? [m[1], m[3], m[2]] : [m[1], m[3]]);
   const rest = inner.replace(span, '').replace(/<!--[\s\S]*?-->/g, '').trim();
   if (rest) throw new Error('build-redesign: the word table holds something other than words: ' + rest.slice(0, 80));
+  writeFileSync(join(www, 'assets', 'licenses.js'), '// The open-source notices the app carries, in English. Made by tools/build-redesign.mjs; do not edit.\nwindow.__tlLicenses = ' + JSON.stringify(licenseParts) + ';\n');
   writeFileSync(join(www, 'assets', 'words-' + lang + '.js'), '// The app\'s words in ' + lang + ', from src/text/redesign.' + lang + '.html. Made by tools/build-redesign.mjs; do not edit.\nwindow.__tlWords = ' + JSON.stringify(list) + ';\n');
   let out = html.slice(0, open) + html.slice(end);
-  out = once(out, '<script src="' + up + 'assets/check-in.js" defer></script>', '<script src="' + up + 'assets/words-' + lang + '.js" defer></script>\n<script src="' + up + 'assets/check-in.js" defer></script>', 'words script in ' + lang);
+  out = once(out, '<script src="' + up + 'assets/check-in.js" defer></script>', '<script src="' + up + 'assets/words-' + lang + '.js" defer></script>\n<script src="' + up + 'assets/licenses.js" defer></script>\n<script src="' + up + 'assets/check-in.js" defer></script>', 'words script in ' + lang);
   return out;
 }
 // On the app's own page, the link to the other language moves from above the page into the app bar,

@@ -194,6 +194,17 @@ D1 to D3 on November 6, 2026. The other founder hasn't agreed to them yet.
 | D3 | A page for teens, once supported ages are decided | Young people need their own wording about trusted adults, school, and privacy | Approved by one founder, Nov 6, 2026. Built on draft pull request 5; ages still undecided |
 | D4 | Recovery stories from people with lived experience, with consent and safe messaging | Safe messaging guidance recommends hope and recovery stories. Needs a careful consent process | Not chosen yet (Nov 6, 2026) |
 
+## Future ideas, saved December 15, 2026
+
+One founder chose to save these for later, from Claude's list of general improvements. **Nothing is built.** Each needs
+the licensed reviewer before any design work, and neither founder's agreement to build them is recorded.
+
+| # | Idea | Why | What it needs first |
+| --- | --- | --- | --- |
+| F1 | Making things safer at home, for the person and their family: plain steps for keeping dangerous things out of reach for a while, and for asking someone to hold them | Limiting access to dangerous means is one of the strongest ideas in suicide prevention research. `AGE-STRATEGIES.md` (not reviewed) notes that parents who were taught about it took more action. The safety plan's part 6 already holds the person's own steps | The reviewer writes or approves every word. No method details, ever ([[SAFETY]] rule 4). A version for parents and caregivers could also serve the Boys & Girls Club plan |
+| F2 | Kind messages from people the person chose ("caring contacts"): after a hard stretch, people in My circle send short, kind messages on a schedule the person sets | Research on caring contacts is worth putting to the reviewer. It builds on My circle and the message for a hard moment | The reviewer. Tidelight never sends anything itself: messages go from the circle's own phones, and the person can stop them at any time |
+| F3 | A small study of whether Tidelight helps, run with an ethics review (an IRB) | The on-phone "Is this helping?" answers, built December 15, 2026, stay on each phone and can't show whether Tidelight helps people in general. Funders and partners will ask | An ethics review, informed consent, a researcher, and a lawyer. Nothing leaves anyone's phone without their consent |
+
 ## Not proposed
 
 Accounts, saved journals, AI chat, and risk scores. They conflict with [[SAFETY]]
@@ -202,3 +213,7 @@ any feedback form, because it would collect data from visitors who may be in dis
 
 Also not proposed (Nov 9, 2026): an app list of places known for suicide, or alerts sent to
 everyone near such a place. See the Important section at the top.
+
+December 15, 2026: the app's "Did this help?" and "Is Tidelight helping?", built at one founder's request, are not the
+feedback button ruled out above. Their answers stay on the person's phone, for them alone, and nothing is sent anywhere.
+A question for both founders and the reviewer all the same.

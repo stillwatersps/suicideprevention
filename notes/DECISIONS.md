@@ -953,3 +953,26 @@ and asked to move it below the other options. Built on the app branch (pull requ
 still shows Call 988, Text 988 and Call 911, so they remain one tap away, and a line near the top of the screen says so.
 **A question for the reviewer:** does this order fit safe-messaging guidance, or should 988 come first after a very low
 check-in? See [[worklogs/2026-12-13-claude-gentler-low-checkin]].
+
+## December 15, 2026: three app additions, a prototype; three more saved for later
+
+One founder chose three of Claude's general suggestions to build and three to save. Built on branch
+`app/hard-moment-simplify`, from the Make Tidelight yours prototype (pull request 39), English and Spanish, not merged
+and publishing nothing. **The other founder and the licensed reviewer haven't agreed.**
+
+- **Built:** My plan, step by step; "Is this helping?", kept on the phone only; and a simpler Home, on by default in this
+  prototype, with Settings able to show everything.
+- **Saved for later** in [[IDEAS]]: making things safer at home (F1), caring contacts (F2), and a study of whether
+  Tidelight helps, with an ethics review (F3).
+- **Open, for both founders:** whether Simple Home becomes the default for everyone; whether "Is this helping?" fits
+  the earlier choice not to have a feedback button (that was about data leaving the website; these answers never leave
+  the phone). See [[worklogs/2026-12-15-claude-plan-steps-helping-simple-home]].
+
+## December 16, 2026: Simple Home keeps the two big choices at the top
+
+One founder chose, on the prototype in pull request 40, to keep the two big choices ("Where would you like to start?")
+and the chosen door's tools at the top of Simple Home, above the one next step, rather than folding them under "More on
+Home". This keeps the earlier decision that the doors come first. **The other founder hasn't agreed.** Nothing in the
+app changed; a test now guards it (`app/test/three-test.mjs`). Still open for both founders: whether Simple Home becomes
+everyone's default.
+

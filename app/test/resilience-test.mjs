@@ -3,7 +3,7 @@
 // see a blank screen or a technical message.
 //   node test/resilience-test.mjs      (part of `npm test`)
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
-import { tab, openPanel, openSettings, safetyFrame, serve, counter, pagePath, noSideways, SEEDED, readStored } from './helpers.mjs';
+import { tab, openPanel, openSettings, safetyFrame, serve, counter, pagePath, noSideways, SEEDED, readStored, moreOnHome } from './helpers.mjs';
 import { home, root, startFlow } from './app-screens.mjs';
 import { openBrowser } from './quiet.mjs';
 
@@ -152,6 +152,7 @@ console.log('\nYears of data');
   await root(page, 'friends');
   check(await noSideways(page) && (await page.locator('.app-circle-list li').count()) === 5, 'Friends shows all five people, right-to-left and emoji names included, without running off the side');
   await home(page);
+  await moreOnHome(page);
   await page.click('#tl-streak-card');
   check(await page.isVisible('#tl-streak-month') && await noSideways(page), 'Your streak opens and fits');
   // Typing: very long text, emoji, right-to-left, and markup are kept as plain text.

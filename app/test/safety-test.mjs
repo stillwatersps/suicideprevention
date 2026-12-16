@@ -3,7 +3,7 @@
 // is in notes/LAUNCH-READINESS.md ("Safety rules and their tests").
 //   node test/safety-test.mjs      (part of `npm test` and `npm run test:safety`)
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
-import { tab, openPanel, openSettings, startDaily, safetyFrame, serve, counter, pagePath, noSideways, skipOnboarding, SEEDED, readStored } from './helpers.mjs';
+import { tab, openPanel, openSettings, startDaily, safetyFrame, serve, counter, pagePath, noSideways, skipOnboarding, SEEDED, readStored, moreOnHome } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { check, tally } = counter();
@@ -144,6 +144,7 @@ for (const lang of ['en', 'es']) {
     await page.waitForSelector('#tl-flow [data-flow="done"]:not([hidden])');
     check(await page.isVisible('#tl-flow-horizon.tl-horizon-complete'), 'the new day is not quiet: an ordinary check-in ends on the dawn again');
     await page.click('#tl-flow [data-flow="done"] [data-tl-go="home"]');
+    await moreOnHome(page);
     await page.click('#tl-streak-card');
     const month = await page.$$eval('#tl-streak-month .tl-day:not(.is-blank)', (els) => ({ days: els.length, done: els.filter((e) => e.classList.contains('is-complete')).length, first: els[0].textContent.trim() }));
     check(month.days === 31 && month.first === '1', 'the calendar shows December, starting on the 1st');
@@ -252,6 +253,7 @@ for (const lang of ['en', 'es']) {
     await page.click('#tl-flow-faces [data-value="2"]');
     await page.click('#tl-flow-done');
     await page.waitForSelector('#tl-flow-support:not([hidden])');
+    await moreOnHome(page);
     const near = await page.evaluate(() => ['#tl-streak-card', '#tl-milestone', '#tl-streak-fresh', '#tl-streak'].filter((sel) => { const el = document.querySelector(sel); return el && el.offsetParent !== null; }));
     check(near.length === 0, 'no streak card, milestone, or "new start" card is on screen with the support options' + (near.length ? ': ' + near.join(', ') : ''));
     await page.click('#tl-flow-support [data-tl-go="home"]');
@@ -259,6 +261,7 @@ for (const lang of ['en', 'es']) {
     await page.uncheck('#tl-set-streaks');
     await page.click('#tl-settings [data-tl-back]');
     await home(page);
+    await moreOnHome(page);
     check(!(await page.isVisible('#tl-streak-card')) && !(await page.isVisible('#tl-milestone')) && !(await page.isVisible('#tl-streak-fresh')), 'with Streaks turned off in Settings, Home shows nothing of them');
     check(Object.keys(await stored(page, 'tidelight.days')).length === 1, 'and turning them off erased nothing');
     await context.close();
@@ -287,7 +290,7 @@ for (const lang of ['en', 'es']) {
     };
     for (const id of ['home', 'checkin', 'meditate', 'location', 'friends']) { await tab(page, id); if (!(await page.isVisible('#tl-' + id))) await tab(page, id); await look(id); }
     await openSettings(page); await look('settings');
-    await home(page); await page.click('#tl-streak-card'); await look('streak');
+    await home(page); await moreOnHome(page); await page.click('#tl-streak-card'); await look('streak');
     await startFlow(page); await look('quick check-in');
     await page.click('#tl-flow-faces [data-value="1"]'); await page.click('#tl-flow-done'); await page.waitForSelector('#tl-flow-support:not([hidden])'); await look('support after a very low mood');
     for (const panel of ['ci-journal', 'ci-rediscover', 'app-hope', 'ci-journey']) { await openPanel(page, panel); await look(panel); }

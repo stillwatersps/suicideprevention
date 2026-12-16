@@ -3,6 +3,9 @@
 import { effectiveTimes, nextCheckInTime } from '../logic/spread.js';
 import { t, clockText } from './words.js';
 import { state, isQuiet } from './state.js';
+import { picksFor, inHardTime } from '../logic/yours.js';
+import { chooseStep } from '../logic/homestep.js';
+import { CONFIG } from '../core/config.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
 
@@ -52,9 +55,35 @@ export function renderHome(ctx) {
   const left = done < state.settings.checkInsPerDay;
   $('#tl-home-next').classList.toggle('tl-feature', left);
   $('#tl-home-suggest').classList.toggle('tl-feature', !left);
+  renderSimpleHome(left);
+}
+
+// Simple Home (the default; Settings can show everything): the two big choices (the doors) stay at the top, then one next small step
+// (src/logic/homestep.js), the quick actions, and "More on Home" for the rest.
+
+function renderSimpleHome(checkInLeft) {
+  const home = $('#tl-home');
+  const more = $('#tl-home-more');
+  if (!home || !more) return;
+  const simple = state.settings.homeSimple !== false;
+  home.classList.toggle('tl-home-simple', simple);
+  more.hidden = !simple;
+  const picks = picksFor(state.yours, CONFIG.yours.maxPicks).length > 0;
+  const step = chooseStep({ checkInLeft, picks, hardTimeNow: inHardTime(state.yours, new Date().getHours()) });
+  Array.from(home.querySelectorAll('[data-home-candidate]')).forEach((card) => card.toggleAttribute('data-home-step', card.id === step));
+}
+
+function setMore(open) {
+  const home = $('#tl-home');
+  const more = $('#tl-home-more');
+  home.classList.toggle('tl-home-open', open);
+  more.setAttribute('aria-expanded', String(open));
+  more.textContent = t(open ? 'home.less' : 'home.more');
 }
 
 export function initHome(shell, ctx) {
+  const more = $('#tl-home-more');
+  if (more) more.addEventListener('click', () => setMore(!$('#tl-home').classList.contains('tl-home-open')));
   renderHome(ctx);
   shell.onShow('home', () => renderHome(ctx));
 }

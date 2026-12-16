@@ -38,6 +38,7 @@ export const KEYS = Object.freeze({
   good: 'tidelight.good.v1', // three good things: up to three short lines a day, in the person's own words
   reach: 'tidelight.reach.v1', // a message for a hard moment, if the person changed the words
   activity: 'tidelight.activity.v1', // how often things were added to the Hope box or reflections kept, per day; never what
+  helped: 'tidelight.helped.v1', // is this helping: a tool's id, a day and an answer (yes, a little, no), never anything typed
   yours: 'tidelight.yours.v1', // make Tidelight yours: the ids of up to three sets of choices, never anything typed
   supporting: 'tidelight.supporting.v1', // people I support: names and what helps them, on the supporter's own phone
 });

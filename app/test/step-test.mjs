@@ -4,7 +4,7 @@
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, safetyFrame, serve, counter, pagePath, SEEDED } from './helpers.mjs';
+import { tab, safetyFrame, serve, counter, pagePath, SEEDED, moreOnHome } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -30,11 +30,11 @@ async function newPage(browser, lang, { storage = {}, colorScheme = 'light', vie
   await page.waitForSelector('html.app-ready');
   return { context, page, errors, outside };
 }
-const card = (page) => page.evaluate(() => {
+const card = async (page) => { await moreOnHome(page); return page.evaluate(() => {
   const box = document.getElementById('tl-home-step');
   const on = (id) => { const el = document.getElementById(id); return !el.hidden && el.getClientRects().length > 0; };
   return { shown: !box.hidden && box.getClientRects().length > 0, line: on('tl-home-step-line') ? document.getElementById('tl-home-step-line').textContent : '', empty: on('tl-home-step-empty'), other: on('tl-home-step-other'), list: on('tl-home-step-list') };
-});
+}); };
 
 const browser = await openBrowser();
 for (const lang of ['en', 'es']) {

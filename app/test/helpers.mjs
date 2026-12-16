@@ -95,3 +95,10 @@ export const SEEDED = `try {
   if (!localStorage.getItem('tidelight.agegroup.v1')) localStorage.setItem('tidelight.agegroup.v1', 'adult');
   if (!localStorage.getItem('tidelight.onboarding')) localStorage.setItem('tidelight.onboarding', '{"completed":true,"setupCelebrated":false}');
 } catch (e) { /* first load */ }`;
+
+// Simple Home (December 15, 2026, a founder's request) keeps the streak, the toolkit, All tools and the step card
+// under "More on Home". Tests that go to those open it first, as a person would.
+export async function moreOnHome(page) {
+  const more = page.locator('#tl-home-more');
+  if (await more.isVisible() && (await more.getAttribute('aria-expanded')) !== 'true') await more.click();
+}
