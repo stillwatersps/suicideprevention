@@ -164,7 +164,7 @@ contradicts. Fixed on this branch:
 | "Did this help?" said "Only you see it", and Home's question said "only you see your answer". Everywhere else the app says anyone who can unlock the phone can read what's saved | Overclaim | Now "Your answer stays on this phone" |
 | Wind down for sleep says "Nothing here is kept" and Another way to see it says "not a record", yet both asked "Did this help?" and kept the answer | Contradiction | They no longer ask. A unit test guards every screen |
 | Make Tidelight yours said Home "shows these first", and three lines said the answers decide what Home "shows first". Under Simple Home a waiting check-in comes first | Contradiction | Now "what Home suggests" |
-| Settings said "One next step", but Home still shows the two big choices at the top and the door's tools | Contradiction | The setting now says the two big choices stay. Whether they should fold away is a question for the founders |
+| Settings said "One next step", but Home still shows the two big choices at the top and the door's tools | Contradiction | The setting now says the two big choices stay. One founder chose on December 16, 2026, to keep them at the top, and a test now guards that |
 | The data copy listed "Is Tidelight helping?" answers as raw dates under the wrong heading | Bug | Its own heading, with dates as the screen says them |
 | `recordHelped` and its comment still said Ten minutes at a time was recorded; `HELPED_TOOLS` and `YOURS_CHOICES` were unused; `escapeHtml` in the build was left unused | Dead code, contradicting comment | Removed |
 | A second date formatter and a hand-made date key repeated `sayDay` and `dateKey` | Repetition | They reuse the shared ones |
@@ -190,8 +190,8 @@ Left, and why:
 
 ## Open, for both founders and the reviewer
 
-1. Whether Simple Home becomes the default for everyone, and whether the two big choices and the door's tools should fold
-   under More on Home too.
+1. Whether Simple Home becomes the default for everyone. (Settled by one founder on December 16, 2026: the two big
+   choices and the door's tools stay at the top. The other founder hasn't agreed.)
 2. Whether "Is this helping?" fits the earlier choice not to have a feedback button. That choice was about data leaving
    the website. These answers never leave the phone.
 3. Whether the plan path should be the main way into the plan after a very low check-in, rather than one of two buttons.

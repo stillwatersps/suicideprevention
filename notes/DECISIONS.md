@@ -967,3 +967,12 @@ and publishing nothing. **The other founder and the licensed reviewer haven't ag
 - **Open, for both founders:** whether Simple Home becomes the default for everyone; whether "Is this helping?" fits
   the earlier choice not to have a feedback button (that was about data leaving the website; these answers never leave
   the phone). See [[worklogs/2026-12-15-claude-plan-steps-helping-simple-home]].
+
+## December 16, 2026: Simple Home keeps the two big choices at the top
+
+One founder chose, on the prototype in pull request 40, to keep the two big choices ("Where would you like to start?")
+and the chosen door's tools at the top of Simple Home, above the one next step, rather than folding them under "More on
+Home". This keeps the earlier decision that the doors come first. **The other founder hasn't agreed.** Nothing in the
+app changed; a test now guards it (`app/test/three-test.mjs`). Still open for both founders: whether Simple Home becomes
+everyone's default.
+

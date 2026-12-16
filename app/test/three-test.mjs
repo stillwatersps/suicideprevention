@@ -205,6 +205,18 @@ for (const lang of ['en', 'es']) {
   const one = await hard.page.evaluate(() => ({ cards: Array.from(document.querySelectorAll('[data-home-candidate]')).filter((c) => c.getClientRects().length > 0).map((c) => c.id), picks: Array.from(document.querySelectorAll('#tl-home-yours [data-yours-open]')).filter((b) => b.getClientRects().length > 0).length }));
   check(one.cards.join() === 'tl-home-yours' && one.picks === 1, 'in the harder part of the day, Home\'s one step is their first pick from Make Tidelight yours');
   await hard.context.close();
+
+  // A founder's choice, December 16, 2026: Simple Home keeps the two big choices and the chosen door's tools at the
+  // top, above the one next step. They never fold under More on Home.
+  const doors = await newPage(browser, 'en', { storage: { 'tidelight.profile': JSON.stringify({ name: '', door: 'now' }) } });
+  await tab(doors.page, 'home');
+  const top = await doors.page.evaluate(() => {
+    const box = (id) => { const el = document.getElementById(id); return el && el.getClientRects().length ? { top: el.getBoundingClientRect().top, extra: el.classList.contains('tl-home-extra') } : null; };
+    const step = Array.from(document.querySelectorAll('[data-home-candidate]')).find((c) => c.getClientRects().length);
+    return { simple: document.getElementById('tl-home').classList.contains('tl-home-simple'), choices: box('tl-home-doors-box'), tools: box('tl-home-door'), step: step ? step.getBoundingClientRect().top : null };
+  });
+  check(top.simple && top.choices && top.tools && !top.choices.extra && !top.tools.extra && top.step !== null && top.choices.top < top.step && top.tools.top < top.step, 'Simple Home keeps the two big choices and the chosen door\'s tools at the top, above the one next step (a founder\'s choice, December 16, 2026)');
+  await doors.context.close();
 }
 
 await browser.close();
