@@ -105,6 +105,10 @@ Nothing else has been claimed. Add an owner above when you start.
 
 ## Ready for review
 
+- [ ] Fewer features: streaks, the meditation builder, Apple Health, the Lock Screen session and One small thing set
+  aside (not deleted), one recommendation on Home, setup in Settings, one Looking back screen. Owner: Claude, at one
+  founder's request. Branch: `app/fewer-features`, on pull request 40's branch. Not merged. Still to do on a Mac: set
+  aside Shortcuts and the Watch app. Handoff: [[worklogs/2026-12-20-claude-fewer-features]].
 - [ ] My plan step by step, "Is this helping?", and a simpler Home: a prototype at one founder's request, tested with
   all 35 personas, then reread for bugs on December 15, 2026. Owner: Claude. Branch: `app/hard-moment-simplify`, draft
   pull request 40 into pull request 39's branch. Not merged. Both founders decide; the reviewer reads every new line. Handoff:

@@ -157,7 +157,7 @@ for (const lang of ['en', 'es']) {
   // ---- the support screen after a very low check-in offers the plan ----
   await tab(page, 'home');
   if (!(await page.isVisible('#tl-home'))) await tab(page, 'home');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click('#tl-flow-faces [data-value="1"]');
   await page.click('#tl-flow-done');
@@ -183,7 +183,7 @@ for (const lang of ['en', 'es']) {
   await page.click('#tl-plan [data-tl-back]').catch(() => {});
   await tab(page, 'checkin');
   if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin');
-  await page.click('#tl-checkin [data-tl-legacy="ci-journey"]');
+  await page.click('#tl-checkin-lookback').then(() => page.click('#tl-lookback [data-tl-legacy="ci-journey"]'));
   await page.click('.ci-erase-start');
   await page.click('.ci-erase-yes');
   await page.waitForFunction((k) => localStorage.getItem(k) === null, KEY);
@@ -200,7 +200,7 @@ console.log('\nThe plan and the rest of the app');
 {
   // With nothing written, the support screen does not offer an empty plan.
   const { context, page } = await newPage(browser, 'en');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click('#tl-flow-faces [data-value="2"]');
   await page.click('#tl-flow-done');

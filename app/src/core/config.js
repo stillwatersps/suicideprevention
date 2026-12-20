@@ -104,6 +104,9 @@ export const CONFIG = deepFreeze({
   week: { days: 7, maxLines: 30 },
   // My toolkit: at most four tools pinned to Home.
   toolkit: { max: 4 },
+  // Set aside for now, at a founder's request (December 20, 2026): hidden and doing nothing, code and words kept.
+  // Change true to false to bring one back. See src/core/shelf.js.
+  shelved: { streaks: true, builder: true, health: true, live: true, step: true },
   // Make Tidelight yours: at most three "more help with" choices, and three things suggested on Home.
   yours: { maxMore: 3, maxPicks: 3 },
   // Is this helping?: answers kept at most 180 days, 200 of each kind; asked on Home every 14 days; shown for 30.

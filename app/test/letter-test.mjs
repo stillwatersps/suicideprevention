@@ -41,7 +41,7 @@ async function openLetter(page) {
 const lowCheckIn = async (page, mood) => {
   await tab(page, 'home');
   if (!(await page.isVisible('#tl-home'))) await tab(page, 'home');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click(`#tl-flow-faces [data-value="${mood}"]`);
   await page.click('#tl-flow-done');
@@ -160,7 +160,7 @@ for (const lang of ['en', 'es']) {
   await page.click('#tl-letter [data-tl-back]').catch(() => {});
   await tab(page, 'checkin');
   if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin');
-  await page.click('#tl-checkin [data-tl-legacy="ci-journey"]');
+  await page.click('#tl-checkin-lookback').then(() => page.click('#tl-lookback [data-tl-legacy="ci-journey"]'));
   await page.click('.ci-erase-start');
   await page.click('.ci-erase-yes');
   await page.waitForFunction((k) => localStorage.getItem(k) === null, KEY);

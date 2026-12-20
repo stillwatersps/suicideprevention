@@ -19,6 +19,7 @@ async function newPage(browser, lang, { seed = true, hooks = {}, storage = {}, .
   context.on('request', (r) => { if (!r.url().startsWith(base) && !/^(data|blob):/.test(r.url())) outside.push(r.url()); });
   await context.addInitScript(([given, stored]) => {
     window.__tidelight = Object.assign({
+      unshelve: ['streaks', 'builder', 'step'], // features set aside for now (src/core/shelf.js) stay tested here
       schedules: [], haptics: [], spoken: [], ambient: [], awake: [], sessions: [],
       onSchedule(list) { this.schedules.push(list); this.scheduled = list; }, onHaptic(o) { this.haptics.push(o); },
       onSpeak(o) { this.spoken.push(o); }, onAmbient(kind) { this.ambient.push(kind); }, onKeepAwake(on) { this.awake.push(on); }, onSession(o) { this.sessions.push(o); },
@@ -81,7 +82,8 @@ async function shellTests(browser, lang) {
   for (const panel of ['ci-journal', 'ci-rediscover', 'app-hope', 'ci-journey', 'ci-today']) {
     await tab(page, 'checkin');
     if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin');
-    await page.click(`#tl-checkin [data-tl-legacy="${panel}"]`);
+    if (panel === 'ci-journey') { await page.click('#tl-checkin-lookback'); await page.click('#tl-lookback [data-tl-legacy="ci-journey"]'); } // Your journey is in Looking back
+    else await page.click(`#tl-checkin [data-tl-legacy="${panel}"]`);
     check(await page.isVisible('#' + panel), `Check-in opens ${panel}`);
     check((await safetyFrame(page)).length === 0, `${panel}: the safety frame is on screen`);
   }
@@ -230,7 +232,8 @@ async function onboardingTests(browser, lang) {
   check(settings.checkInsPerDay === 4 && settings.wakeTime === '10:00' && settings.checkInStyle === 'straightforward' && settings.remindersOn === true, 'the choices are saved');
   check((await stored(page, 'tidelight.onboarding')).completed === true, 'onboarding is marked done');
 
-  // Setup ring: worked out from real state.
+  // Setup ring: worked out from real state. In Settings since December 20, 2026, so Home stays calm.
+  await openSettings(page);
   await page.waitForSelector('#tl-home-setup:not([hidden])');
   check(new RegExp('\\b6\\D+8\\b').test(await page.textContent('#tl-setup-count')), 'the setup line says 6 of 8: a first check-in and a first meditation are left');
   // Found in the iPhone Simulator: the line was drawn as a circle on top of the card's words.
@@ -278,7 +281,7 @@ async function onboardingTests(browser, lang) {
   await page.click('#tl-set-style [data-value="calm"]');
   check((await page.evaluate(() => document.documentElement.style.getPropertyValue('--tl-speed'))) === '1.4', 'Calm slows the animations (1.4 times)');
   await page.click('#tl-settings [data-tl-back]');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   check(await page.isVisible('#tl-flow [data-flow="breath"]'), 'Calm starts with one breath');
   await page.click('#tl-flow-skip');
   const calmPrompt = (await page.textContent('#tl-flow-prompt')).trim();
@@ -350,6 +353,7 @@ async function deniedTests(browser) {
   await page.click('.tl-ob-page:not([hidden]) [data-ob-next]');
   await page.click('#tl-ob-start');
   check(await page.isVisible('#tl-home'), 'refusing everything still reaches Home');
+  await openSettings(page); // Finish setting up is in Settings since December 20, 2026
   await page.waitForSelector('#tl-home-setup:not([hidden])');
   check(new RegExp('\\b0\\D+8\\b').test(await page.textContent('#tl-setup-count')), 'the setup line says 0 of 8');
   await page.click('#tl-setup-open');
@@ -452,7 +456,7 @@ const streakIs = (page, n) => page.waitForFunction((want) => document.querySelec
 async function quickCheckIn(page, mood) {
   await tab(page, 'home');
   if (!(await page.isVisible('#tl-home'))) await tab(page, 'home');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click(`#tl-flow-faces [data-value="${mood}"]`);
   await page.click('#tl-flow-done');
@@ -1234,8 +1238,10 @@ async function accessibilityTests(browser) {
       else await page.click('.tl-ob-page:not([hidden]) [data-ob-next]');
     }
     await audit(page, `${label}, Home`, '#tl-home');
+    await openSettings(page); // Finish setting up is in Settings since December 20, 2026
     await page.click('#tl-setup-open');
-    await audit(page, `${label}, the setup list`, '#tl-home');
+    await audit(page, `${label}, the setup list`, '#tl-settings');
+    await tab(page, 'home');
     await moreOnHome(page);
     await page.click('#tl-streak-card');
     await audit(page, `${label}, the streak screen`, '#tl-streak');
@@ -1243,7 +1249,7 @@ async function accessibilityTests(browser) {
     for (let i = 0; i < 7; i += 1) await page.click('#tl-version');
     await audit(page, `${label}, Settings with Developer open`, '#tl-settings');
     await page.click('#tl-settings [data-tl-back]');
-    await page.click('#tl-home [data-tl-quick="checkin"]');
+    await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
     if (await page.isVisible('#tl-flow-skip')) { await audit(page, `${label}, the check-in's breath`, '#tl-flow'); await page.click('#tl-flow-skip'); }
     await page.click('#tl-flow-faces [data-value="2"]');
     await audit(page, `${label}, the check-in`, '#tl-flow');

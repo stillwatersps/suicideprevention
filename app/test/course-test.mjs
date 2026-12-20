@@ -105,7 +105,7 @@ for (const lang of ['en', 'es']) {
   // A day with a very low check-in: the closing line stays hidden.
   const { context, page } = await newPage(browser, 'en');
   await tab(page, 'home');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click('#tl-flow-faces [data-value="1"]');
   await page.click('#tl-flow-done');

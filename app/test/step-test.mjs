@@ -20,7 +20,7 @@ async function newPage(browser, lang, { storage = {}, colorScheme = 'light', vie
   const outside = [];
   await context.route((url) => !url.href.startsWith(base), (route) => { outside.push(route.request().url()); return route.abort(); });
   await context.addInitScript((stored) => {
-    window.__tidelight = { clockRate: 1, buzz: [], onHaptic(h) { this.buzz.push(h); } };
+    window.__tidelight = { unshelve: ['step'], clockRate: 1, buzz: [], onHaptic(h) { this.buzz.push(h); } };
     try { if (!sessionStorage.getItem('seeded')) { Object.keys(stored).forEach((key) => localStorage.setItem(key, stored[key])); sessionStorage.setItem('seeded', '1'); } } catch (e) { /* first load */ }
   }, storage);
   await context.addInitScript(SEEDED);
@@ -72,7 +72,7 @@ for (const lang of ['en', 'es']) {
   check(audit.length === 0, 'no serious accessibility finding on the card' + (audit.length ? ': ' + audit.join(', ') : ''));
 
   // A very low check-in: the card is gone for the day.
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click('#tl-flow-faces [data-value="1"]');
   await page.click('#tl-flow-done');

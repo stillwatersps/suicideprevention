@@ -132,7 +132,7 @@ for (const lang of ['en', 'es']) {
   await quiet.context.close();
   const del = await newPage(browser, 'en', { storage: { [KEY]: JSON.stringify({ firstDay: dayKey(3), calm: ['breathe'], offer: 'done' }) } });
   await tab(del.page, 'checkin');
-  await del.page.click('#tl-checkin [data-tl-legacy="ci-journey"]');
+  await del.page.click('#tl-checkin-lookback').then(() => del.page.click('#tl-lookback [data-tl-legacy="ci-journey"]'));
   await del.page.click('.ci-erase-start');
   await del.page.click('.ci-erase-yes');
   await del.page.waitForTimeout(500);

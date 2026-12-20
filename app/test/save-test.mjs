@@ -43,7 +43,7 @@ const note = (page) => page.evaluate(() => {
 async function quickCheckIn(page, mood) {
   await tab(page, 'home');
   if (!(await page.isVisible('#tl-home'))) await tab(page, 'home');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click(`#tl-flow-faces [data-value="${mood}"]`);
   await page.click('#tl-flow-done');

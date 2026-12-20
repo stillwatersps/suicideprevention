@@ -657,3 +657,14 @@ html.tl .tl-app input { max-width: 100%; min-width: 0; box-sizing: border-box; }
 /* At the largest text sizes a long word in a choice (Spanish "opciones" at 331% on a small phone, found in a reread,
    December 15, 2026) could push the button off the screen. It breaks inside the word instead. */
 html.tl .tl-choice-title, html.tl .tl-choice-sub { overflow-wrap: anywhere; min-width: 0; }
+
+/* Set aside for now (src/core/shelf.js, December 20, 2026): what a shelved feature shows is hidden everywhere. */
+html[data-shelf~="streaks"] [data-shelf-item~="streaks"],
+html[data-shelf~="builder"] [data-shelf-item~="builder"],
+html[data-shelf~="health"] [data-shelf-item~="health"],
+html[data-shelf~="live"] [data-shelf-item~="live"],
+html[data-shelf~="step"] [data-shelf-item~="step"] { display: none !important; }
+/* One recommendation on Home: once Make Tidelight yours has picks, they replace the suggested meditation there (it stays
+   on the Meditate tab). On Simple Home, the Check in quick button goes while the check-in is already the one step. */
+#tl-home[data-has-picks] #tl-home-suggest { display: none !important; }
+#tl-home.tl-home-simple:not(.tl-home-open)[data-step="tl-home-next"] [data-tl-quick="checkin"] { display: none !important; }

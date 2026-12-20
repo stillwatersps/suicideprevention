@@ -23,7 +23,7 @@ async function newPage(browser, lang, { health, settings = oneADay, colorScheme 
   await context.route((url) => !url.href.startsWith(base), (route) => { outside.push(route.request().url()); return route.abort(); });
   await context.addInitScript(([given, stored]) => {
     // The clock runs 20 times fast, so a one-minute meditation takes three seconds.
-    window.__tidelight = { clockRate: 20 };
+    window.__tidelight = { clockRate: 20, unshelve: ['health'] }; // set aside for now; this test keeps it working
     if (given) window.__tidelight.health = Object.assign({ written: [], removed: 0 }, given);
     try { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('tidelight.settings', stored); sessionStorage.setItem('seeded', '1'); } } catch (e) { /* first load */ }
   }, [health || null, JSON.stringify(settings)]);
@@ -136,7 +136,7 @@ for (const lang of ['en', 'es']) {
   check((await phone(page)).written.length === 1, 'on again: a meditation is added');
   await tab(page, 'checkin');
   if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin');
-  await page.click('#tl-checkin [data-tl-legacy="ci-journey"]');
+  await page.click('#tl-checkin-lookback').then(() => page.click('#tl-lookback [data-tl-legacy="ci-journey"]'));
   await page.click('.ci-erase-start');
   await page.click('.ci-erase-yes');
   await page.waitForFunction((n) => window.__tidelight.health.removed > n, before, { timeout: 5000 }).catch(() => {});

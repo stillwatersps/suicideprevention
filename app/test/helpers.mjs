@@ -12,8 +12,10 @@ export async function openPanel(page, panelId) {
   if (!(await page.isVisible('.ci-tabs'))) {
     await tab(page, 'checkin');
     if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin');
-    await page.click(`#tl-checkin [data-tl-legacy="${panelId}"]:not([data-tl-start])`).catch(async () => {
-      await page.click('#tl-checkin [data-tl-legacy="ci-journey"]');
+    // Your journey is in Looking back since December 20, 2026; the others are rows on the Check-in tab.
+    await page.click(`#tl-checkin [data-tl-legacy="${panelId}"]:not([data-tl-start])`, { timeout: 3000 }).catch(async () => {
+      await page.click('#tl-checkin-lookback');
+      await page.click('#tl-lookback [data-tl-legacy="ci-journey"]');
     });
   }
   await page.click(`.ci-tabs a[href="#${panelId}"]`);

@@ -9,7 +9,7 @@
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, openSettings, serve, counter, pagePath, noSideways, SEEDED } from './helpers.mjs';
+import { tab, openSettings, serve, counter, pagePath, noSideways, SEEDED, moreOnHome } from './helpers.mjs';
 import { SCREENS, walk, walkFirstLaunch, home, root, startFlow } from './app-screens.mjs';
 import { openBrowser } from './quiet.mjs';
 
@@ -25,7 +25,8 @@ async function newPage(lang, { seed = true, ...options } = {}) {
   const errors = [];
   await context.route((url) => !url.href.startsWith(base), (route) => route.abort());
   await context.addInitScript(() => {
-    window.__tidelight = { clockRate: 1, locationAuthorization: 'whenInUse', notificationAuthorization: 'authorized', position: { latitude: 1, longitude: 1 }, pickContact: async () => ({ name: 'A made-up friend', phone: '555-0100' }) };
+    window.__tidelight = { unshelve: ['streaks'], clockRate: 1, locationAuthorization: 'whenInUse', // the streak screen's shapes stay checked while set aside
+      notificationAuthorization: 'authorized', position: { latitude: 1, longitude: 1 }, pickContact: async () => ({ name: 'A made-up friend', phone: '555-0100' }) };
   });
   if (seed) await context.addInitScript(SEEDED);
   const page = await context.newPage();
@@ -181,6 +182,7 @@ for (const lang of ['en', 'es']) {
   check(radios.length === 9 && radios.every((r) => r.label.length > 1 && r.group), `${lang}: the nine feelings are radio buttons in a named group, each labelled by its word`);
   // Streak days: each state has its own shape, not only its own color.
   await home(page);
+  await moreOnHome(page);
   await page.click('#tl-streak-card');
   const shapes = await page.$$eval('#tl-streak .tl-legend .tl-day', (els) => els.map((el) => { const cs = getComputedStyle(el); return [cs.backgroundColor !== 'rgba(0, 0, 0, 0)', cs.borderTopStyle, cs.boxShadow !== 'none'].join('/'); }));
   check(shapes.length === 4 && new Set(shapes).size >= 3, `${lang}: the four kinds of day in the streak legend differ in fill, outline, or ring (${shapes.join(' ')}), and each has its word beside it`);

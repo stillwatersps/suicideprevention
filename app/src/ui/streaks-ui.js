@@ -4,6 +4,7 @@
 // A founder's rules: streak language stays gentle; nothing here ever shows in
 // or near a crisis or support screen (and nothing celebrates on a day with a very low check-in);
 // streaks can be turned off in Settings, and turning them off loses nothing.
+import { shelved } from '../core/shelf.js';
 import { CONFIG } from '../core/config.js';
 import { evaluate, recordCheckIn, recordMeditation, weekRow, monthGrid, nextFreezeDay, daysFromLog, addDays, emptyStreak } from '../logic/streaks.js';
 import { t, lang } from './words.js';
@@ -26,7 +27,7 @@ export async function refreshStreak() {
   if (!state.streak && !Object.keys(state.days).length) state.days = daysFromLog(ctx.getLog(), goal());
   const out = evaluate({ streak: state.streak, days: state.days, todayKey: todayKey(), nowMs: Date.now(), goal: goal() });
   // A milestone on a quiet day, or with streaks off, passes without a celebration.
-  const show = out.events.milestone && state.settings.streaksOn && !quiet();
+  const show = out.events.milestone && state.settings.streaksOn && !shelved('streaks') && !quiet();
   if (out.events.milestone) out.streak.celebrated.push(out.events.milestone);
   await replace('days', out.days);
   await replace('streak', out.streak);
@@ -68,7 +69,7 @@ function render() {
   const card = $('#tl-home-streak');
   if (!card) return;
   const s = state.streak || emptyStreak();
-  const on = Boolean(state.settings.streaksOn) && state.onboarding.completed;
+  const on = Boolean(state.settings.streaksOn) && !shelved('streaks') && state.onboarding.completed;
   card.hidden = !on;
   const fresh = $('#tl-streak-fresh');
   fresh.hidden = !(on && s.brokenNotice && !quiet());

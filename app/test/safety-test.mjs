@@ -21,7 +21,7 @@ async function newPage(lang, { seed = true, hooks = {}, storage = {}, at = null,
   await context.route((url) => !url.href.startsWith(base), (route) => route.abort());
   await context.addInitScript(([given, stored]) => {
     window.__positionReads = 0;
-    window.__tidelight = Object.assign({ clockRate: 900, schedules: [], notificationAuthorization: 'authorized', locationAuthorization: 'whenInUse',
+    window.__tidelight = Object.assign({ unshelve: ['streaks', 'builder'], clockRate: 900, schedules: [], notificationAuthorization: 'authorized', locationAuthorization: 'whenInUse',
       onSchedule(list) { this.schedules.push(list); this.scheduled = list; } }, given);
     // Count every time the app asks where the phone is.
     Object.defineProperty(window.__tidelight, 'position', { get() { window.__positionReads += 1; return { latitude: 1, longitude: 1 }; } });
@@ -38,7 +38,7 @@ async function newPage(lang, { seed = true, hooks = {}, storage = {}, at = null,
   return { context, page, errors, outside };
 }
 const home = async (page) => { await tab(page, 'home'); if (!(await page.isVisible('#tl-home'))) await tab(page, 'home'); };
-const startFlow = async (page) => { await home(page); await page.click('#tl-home [data-tl-quick="checkin"]'); if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip'); };
+const startFlow = async (page) => { await home(page); await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible'); if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip'); };
 const stored = (page, key) => readStored(page, key);
 const supportLinks = async (page, box) => (await page.isVisible(`${box} a[href="tel:988"]`)) && (await page.isVisible(`${box} a[href^="sms:988"]`)) && (await page.isVisible(`${box} a[href="tel:911"]`));
 const localKey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -228,7 +228,7 @@ for (const lang of ['en', 'es']) {
     await openSettings(page);
     await page.waitForTimeout(200);
     check((await page.evaluate(() => window.__positionReads)) === 0, 'opening every tab and Settings never reads where the phone is');
-    await tab(page, 'home');
+    await openSettings(page); // Finish setting up is in Settings since December 20, 2026
     await page.click('#tl-setup-open');
     const save = page.locator('[data-setup-do="homeSpot"]');
     if (await save.count()) {

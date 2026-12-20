@@ -2,6 +2,7 @@
 // While a 1-minute reset or a "Breathe in a pattern" session runs, the phone's Lock Screen shows
 // the app's name, the word "Breathing", and the time left. The phone is told one thing: how long
 // the session is. It is taken down when the session ends, is paused, or is left.
+import { shelved } from '../core/shelf.js';
 import { Capacitor } from '@capacitor/core';
 import { Tidelight } from '../native.js';
 import { state, save } from './state.js';
@@ -12,7 +13,7 @@ const hooks = () => window.__tidelight || {};
 export const LIVE_TYPES = ['quick', 'breathe'];
 let showing = false;
 
-export const liveAvailable = () => Capacitor.getPlatform() === 'ios' || Boolean(hooks().onActivity);
+export const liveAvailable = () => !shelved('live') && (Capacitor.getPlatform() === 'ios' || Boolean(hooks().onActivity));
 
 export function liveStart(meditation) {
   if (!state.settings.lockScreenBreathing || !liveAvailable() || LIVE_TYPES.indexOf(meditation.type) === -1) return;

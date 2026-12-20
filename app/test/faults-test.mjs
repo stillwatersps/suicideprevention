@@ -25,7 +25,7 @@ async function open({ hooks = {}, storage = {}, seed = true, init = null, path =
     try { return route.fulfill({ status: 200, contentType: TYPES[extname(file)] || 'application/octet-stream', body: await readFile(join(www, normalize(file))) }); } catch (e) { return route.fulfill({ status: 404, body: '' }); }
   });
   await context.addInitScript(([given, stored]) => {
-    window.__tidelight = Object.assign({ clockRate: 1 }, JSON.parse(JSON.stringify(given)));
+    window.__tidelight = Object.assign({ unshelve: ['streaks', 'builder'], clockRate: 1 }, JSON.parse(JSON.stringify(given))); // shelved features stay tested here
     // Seeded once for the visit, so what the app saves afterwards is not put back by a later page.
     try { if (!sessionStorage.getItem('seeded')) { Object.keys(stored).forEach((key) => localStorage.setItem(key, stored[key])); sessionStorage.setItem('seeded', '1'); } } catch (e) { /* no storage */ }
   }, [hooks, storage]);
@@ -208,7 +208,7 @@ console.log('\nMeditations');
   page = opened.page;
   await page.waitForSelector('html.app-ready');
   await page.click('#tl-tabbar [data-tl-tab-btn="home"]');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click('#tl-flow-faces [data-value="4"]');
   await page.click('#tl-flow-done');

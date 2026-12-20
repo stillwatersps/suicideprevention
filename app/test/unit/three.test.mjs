@@ -100,3 +100,12 @@ test('no screen that promises to keep nothing asks "Did this help?" (a reread, D
     assert.equal(asks, ASKING.includes(id), id + ': asks on the screen only if it is listed as asking, and the other way round');
   }
 });
+
+test('features set aside are listed in one place, and a test can bring one back', async () => {
+  const { shelved } = await import('../../src/core/shelf.js');
+  assert.deepEqual(Object.keys(CONFIG.shelved).sort(), ['builder', 'health', 'live', 'step', 'streaks']);
+  assert.equal(shelved('streaks'), true);
+  assert.equal(shelved('plan'), false, 'nothing else is shelved');
+  globalThis.window = { __tidelight: { unshelve: ['streaks'] } };
+  try { assert.equal(shelved('streaks'), false); assert.equal(shelved('builder'), true); } finally { delete globalThis.window; }
+});

@@ -1,11 +1,12 @@
 // Every screen and state of the app a person can be on, and how to get to each, in one place.
 // The crisis test, the accessibility test, and the network test all walk this same list, so a
 // screen added here is checked by all of them.
+import { CONFIG } from '../src/core/config.js';
 import { tab, openPanel, openSettings, startDaily, birthDateYearsAgo, moreOnHome } from './helpers.mjs';
 
 export const home = async (page) => { await tab(page, 'home'); if (!(await page.isVisible('#tl-home'))) await tab(page, 'home'); };
 export const root = async (page, id) => { await tab(page, id); if (!(await page.isVisible('#tl-' + id))) await tab(page, id); };
-export const startFlow = async (page) => { await home(page); await page.click('#tl-home [data-tl-quick="checkin"]'); if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip'); };
+export const startFlow = async (page) => { await home(page); await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible'); if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip'); };
 // The test clock: 1 is real time; a large number finishes a meditation in a moment.
 export const setRate = (page, rate) => page.evaluate((r) => { window.__tidelight.clockRate = r; }, rate);
 const dailyToNeeds = async (page) => {
@@ -18,10 +19,11 @@ const dailyToNeeds = async (page) => {
 // In the order they are visited. `go` gets there from wherever the last one left off; `leave`
 // closes anything that would be in the way of the next one. The two that record a very low
 // mood come last, because they make the rest of the day "quiet".
-export const SCREENS = [
+// Screens of features set aside for now (src/core/shelf.js) can't be reached, so they are left out here.
+const ALL_SCREENS = [
   { id: 'home', name: 'Home', go: home },
   { id: 'home-menu-open', name: 'Home, with the site menu open', go: async (page) => { await home(page); await page.click('.menu-button'); }, leave: async (page) => { if ((await page.getAttribute('.menu-button', 'aria-expanded')) === 'true') await page.click('.menu-button'); } },
-  { id: 'streak', name: 'Your streak', go: async (page) => { await home(page); await moreOnHome(page); await page.click('#tl-streak-card'); } },
+  { id: 'streak', shelf: 'streaks', name: 'Your streak', go: async (page) => { await home(page); await moreOnHome(page); await page.click('#tl-streak-card'); } },
   { id: 'settings', name: 'Settings', go: openSettings },
   { id: 'checkin', name: 'Check-in tab', go: (page) => root(page, 'checkin') },
   { id: 'flow-mood', name: 'Quick check-in, choosing a mood', go: startFlow },
@@ -35,7 +37,7 @@ export const SCREENS = [
   { id: 'hope', name: 'Hope box', go: (page) => openPanel(page, 'app-hope') },
   { id: 'journey', name: 'Your journey', go: (page) => openPanel(page, 'ci-journey') },
   { id: 'meditate', name: 'Meditate', go: (page) => root(page, 'meditate') },
-  { id: 'builder', name: 'Build your own', go: async (page) => { await root(page, 'meditate'); await page.click('#tl-build-card'); } },
+  { id: 'builder', shelf: 'builder', name: 'Build your own', go: async (page) => { await root(page, 'meditate'); await page.click('#tl-build-card'); } },
   { id: 'history', name: 'Meditation history', go: async (page) => { await root(page, 'meditate'); await page.click('#tl-history-card'); } },
   { id: 'player', name: 'Meditation player, session running', go: async (page) => { await setRate(page, 1); await root(page, 'meditate'); await page.click('.tl-type[data-type="quick"] [data-type-start]'); await page.waitForSelector('#tl-stage:not([hidden])'); await page.waitForTimeout(600); } },
   { id: 'player-end', name: 'Meditation player, "End session?" open', go: async (page) => { await page.click('#tl-stage', { position: { x: 150, y: 300 } }); await page.click('#tl-player-end'); await page.waitForSelector('#tl-end-confirm:not([hidden])'); }, leave: async (page) => { if (await page.isVisible('#tl-end-yes')) await page.click('#tl-end-yes'); } },
@@ -82,7 +84,7 @@ export const SCREENS = [
   { id: 'kind', name: 'Being kind to yourself', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-kind'); } },
   { id: 'course', name: 'A first week', go: async (page) => { await root(page, 'meditate'); await page.click('#tl-meditate-course'); } },
   { id: 'toolkit', name: 'My toolkit', go: async (page) => { await root(page, 'home'); await moreOnHome(page); await page.click('#tl-home-toolkit-edit'); } },
-  { id: 'week', name: 'My week, in words', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-week'); } },
+  { id: 'week', name: 'My week, in words', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-lookback'); await page.click('#tl-checkin-week'); } },
   { id: 'tools', name: 'All tools', go: async (page) => { await root(page, 'home'); await moreOnHome(page); await page.click('#tl-home-tools'); } },
   { id: 'tell', name: 'Words for telling someone', go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-tell'); } },
   { id: 'follow', name: 'A reminder to check in on someone', go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-follow'); } },
@@ -105,11 +107,12 @@ export const SCREENS = [
   { id: 'reach', name: 'Reach someone I trust', go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-reach'); } },
   { id: 'helping', name: 'Helping someone you\'re worried about', go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-helping'); } },
   { id: 'summary', name: 'A summary for an appointment', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-summary'); } },
-  { id: 'helps', name: 'What tends to help', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-helps'); } },
+  { id: 'helps', name: 'What tends to help', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-lookback'); await page.click('#tl-checkin-helps'); } },
   { id: 'ways', name: 'Other ways to reach someone', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-plan'); await page.click('#tl-plan [data-plan-part="pros"] [data-tl-push="ways"]'); } },
   { id: 'ground', name: 'Grounding', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-ground'); } },
   { id: 'expect', name: 'What happens when you contact 988', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-plan'); await page.click('#tl-plan [data-plan-part="pros"] [data-tl-push="expect"]'); } },
 ];
+export const SCREENS = ALL_SCREENS.filter((screen) => !(screen.shelf && CONFIG.shelved[screen.shelf]));
 
 // Visits every screen in order. `each(screen, page, problem)` is called once per screen, with
 // `problem` set (and nothing to look at) if the screen could not be reached.
