@@ -15,7 +15,7 @@ async function newPage(browser, lang, { phone = true, colorScheme = 'light', vie
   const outside = [];
   await context.route((url) => !url.href.startsWith(base), (route) => { outside.push(route.request().url()); return route.abort(); });
   await context.addInitScript((isPhone) => {
-    window.__tidelight = { clockRate: 60, spoken: [], onSpeak(o) { this.spoken.push(o); }, asked: [] };
+    window.__tidelight = { clockRate: 60, unshelve: ['live'], spoken: [], onSpeak(o) { this.spoken.push(o); }, asked: [] }; // set aside for now; this test keeps it working
     if (isPhone) window.__tidelight.onActivity = function (o) { this.asked.push(o); };
   }, phone);
   await context.addInitScript(SEEDED);

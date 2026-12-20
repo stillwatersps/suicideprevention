@@ -41,6 +41,7 @@ async function newPage(browser, lang, { storage = {}, colorScheme = 'light', vie
 async function open(page) {
   await tab(page, 'checkin');
   if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin');
+  await page.click('#tl-checkin-lookback'); // in Looking back since December 20, 2026
   await page.click('#tl-checkin-helps');
   await page.waitForSelector('#tl-helps:not([hidden])');
   await page.waitForTimeout(600);
@@ -55,7 +56,7 @@ for (const lang of ['en', 'es']) {
     // Nothing recorded yet.
     const { context, page, errors, outside } = await newPage(browser, lang);
     await tab(page, 'checkin');
-    check(await page.isVisible('#tl-checkin-helps'), 'the Check-in tab has a row for it');
+    check(await page.isVisible('#tl-checkin-lookback'), 'the Check-in tab has a row for it: Looking back');
     await open(page);
     const seen = await read(page);
     check((await safetyFrame(page)).length === 0, 'the whole safety frame is on screen with it open');

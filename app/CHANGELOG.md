@@ -334,3 +334,10 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
   suggested meditation; in the harder part of the day, their pick first), the quick actions, and "More on Home" for the
   rest. Settings can show everything. All tools reads as four groups. The open-source notices moved to
   `assets/licenses.js` to keep each page under 300 KB. `notes/worklogs/2026-12-15-claude-plan-steps-helping-simple-home.md`.
+
+## Fewer features (December 20, 2026, a proposal)
+- Set aside, not deleted (one line in `CONFIG.shelved` brings each back): streaks, the meditation builder and presets,
+  Apple Health, the Lock Screen breathing session, and One small thing for today. "Places that are hard for me" stays.
+- One recommendation on Home; "Finish setting up" moved into Settings; no double Check in on Simple Home; one
+  "Looking back" row and screen for My week, What tends to help, My growth and Your journey.
+- Shortcuts and the Watch app need setting aside in Xcode on a Mac. `notes/worklogs/2026-12-20-claude-fewer-features.md`.

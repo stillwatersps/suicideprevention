@@ -33,7 +33,9 @@ const BUDGET = [
   // time (about 12 KB), and the forty features' screens need styles too. notes/LAUNCH-READINESS.md has the reason.
   // Raised on purpose on December 10, 2026, from 230: the Veterans and LGBTQ+ youth cards in Get Support Now and the
   // under-13 stop page. notes/LAUNCH-READINESS.md has the reason.
-  ['every stylesheet', assets.filter((f) => extname(f) === '.css'), 232],
+  // Raised on December 20, 2026, from 232, on the app/fewer-features proposal only: Simple Home, the shelf, and long
+  // words in choices. notes/LAUNCH-READINESS.md has the reason.
+  ['every stylesheet', assets.filter((f) => extname(f) === '.css'), 234],
   ['the bundled font', assets.filter((f) => extname(f) === '.woff2'), 60],
   // Raised on purpose on December 7, 2026, from 2,100: the website the app carries grew by four pages, the
   // signage stylesheet, and the welcome screen. notes/LAUNCH-READINESS.md has the reason.

@@ -71,6 +71,8 @@ function renderSimpleHome(checkInLeft) {
   const picks = picksFor(state.yours, CONFIG.yours.maxPicks).length > 0;
   const step = chooseStep({ checkInLeft, picks, hardTimeNow: inHardTime(state.yours, new Date().getHours()) });
   Array.from(home.querySelectorAll('[data-home-candidate]')).forEach((card) => card.toggleAttribute('data-home-step', card.id === step));
+  home.setAttribute('data-step', step);
+  home.toggleAttribute('data-has-picks', picks); // one recommendation: the picks replace the suggested meditation (src/redesign.css)
 }
 
 function setMore(open) {

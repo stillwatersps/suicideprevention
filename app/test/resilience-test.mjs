@@ -37,7 +37,7 @@ async function open(lang, { storage = {}, before = null, seed = true, prepare = 
   await context.route((url) => !url.href.startsWith(base), (route) => route.abort());
   if (seed) await context.addInitScript(SEEDED);
   await context.addInitScript((stored) => {
-    window.__tidelight = { clockRate: 900, notificationAuthorization: 'authorized', locationAuthorization: 'whenInUse', position: { latitude: 1, longitude: 1 } };
+    window.__tidelight = { unshelve: ['streaks', 'builder'], clockRate: 900, notificationAuthorization: 'authorized', locationAuthorization: 'whenInUse', position: { latitude: 1, longitude: 1 } };
     try { if (!sessionStorage.getItem('damaged')) { Object.keys(stored).forEach((key) => localStorage.setItem(key, stored[key])); sessionStorage.setItem('damaged', '1'); } } catch (e) { /* storage is the thing under test */ }
   }, storage);
   if (before) await context.addInitScript(before);

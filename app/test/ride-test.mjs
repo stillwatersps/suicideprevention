@@ -146,7 +146,7 @@ console.log('\nTen minutes and the rest of the app');
 {
   // From the support step after a very low check-in, and back to it.
   const { context, page } = await newPage(browser, 'en');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click('#tl-flow-faces [data-value="1"]');
   await page.click('#tl-flow-done');

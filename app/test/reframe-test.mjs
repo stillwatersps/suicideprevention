@@ -73,7 +73,7 @@ for (const lang of ['en', 'es']) {
 
   // Never on the support step.
   await tab(page, 'home');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click('#tl-flow-faces [data-value="1"]');
   await page.click('#tl-flow-done');

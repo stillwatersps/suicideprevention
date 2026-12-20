@@ -604,6 +604,8 @@ Simulator number is the closest thing here to a phone, and it is a Mac.
   plan, Is this helping?, and a simpler Home, in both languages. The Spanish check-in page reached 305 KB, over the
   300 KB hard stop, so the open-source notices moved to `assets/licenses.js`, shared by both languages. It is now 297 KB:
   the next screen added to the app should move another part of the page to a file of its own first.
+  **Raised on December 20, 2026, on the `app/fewer-features` proposal only:** every stylesheet's ceiling is 234 KB, from
+  232: the rules for Simple Home, long words in choices, and the shelf that hides features set aside for now.
   **Raised on purpose on December 10, 2026:** every stylesheet's ceiling is now 232 KB, from 230, and the whole folder's
   2,310 KB, from 2,300. The Veterans and LGBTQ+ youth cards in Get Support Now (on all 29 pages the app carries) and the
   under-13 stop page took both just over. The Literata font, unused since the app moved to Signage, is 52 KB and can go

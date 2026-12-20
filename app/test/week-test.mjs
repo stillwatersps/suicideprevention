@@ -27,27 +27,30 @@ async function newPage(browser, lang, { colorScheme = 'light', viewport = { widt
 async function openIt(page) {
   await tab(page, 'checkin');
   if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin');
+  await page.click('#tl-checkin-lookback'); // in Looking back since December 20, 2026
   await page.click('#tl-checkin-week');
   await page.waitForSelector('#tl-week:not([hidden])');
 }
 async function checkIn(page, value) {
   await tab(page, 'home');
   if (!(await page.isVisible('#tl-home'))) await tab(page, 'home');
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click(`#tl-flow-faces [data-value="${value}"]`);
   await page.click('#tl-flow-done');
   await page.waitForTimeout(500);
 }
 const view = (page) => page.evaluate(() => ({ lines: Array.from(document.querySelectorAll('#tl-week-lines li')).map((li) => li.textContent.trim()), own: Array.from(document.querySelectorAll('#tl-week-own li')).map((li) => li.textContent.trim()), ownShown: !document.getElementById('tl-week-own-box').hidden }));
-const keys = (page) => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort()));
+// Any tap makes the app save the older check-in page's own state (tidelight.checkin.v1), as ride-test notes; it is not
+// about this screen, and the extra tap on Looking back (December 20, 2026) now makes it appear here.
+const keys = (page) => page.evaluate(() => JSON.stringify(Object.keys(localStorage).filter((k) => k !== 'tidelight.checkin.v1').sort()));
 
 const browser = await openBrowser();
 for (const lang of ['en', 'es']) {
   console.log(`\nMy week, in words, ${name(lang)}`);
   const { context, page, errors, outside } = await newPage(browser, lang);
   await tab(page, 'checkin');
-  check(await page.isVisible('#tl-checkin-week'), 'the Check-in tab has a row for it');
+  check(await page.isVisible('#tl-checkin-lookback'), 'the Check-in tab has a row for it: Looking back');
   const before = await keys(page);
   await openIt(page);
   check((await safetyFrame(page)).length === 0, 'the whole safety frame is on screen with it open');
@@ -78,7 +81,7 @@ for (const lang of ['en', 'es']) {
   const audit = await page.evaluate(async () => { const result = await window.axe.run('#tl-week', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }, resultTypes: ['violations'] }); return result.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id} (${v.nodes.length})`); });
   check(audit.length === 0, 'no serious accessibility finding on the screen' + (audit.length ? ': ' + audit.join(', ') : ''));
   await page.click('#tl-week [data-tl-back]');
-  check(await page.isVisible('#tl-checkin'), 'Back returns to the Check-in tab');
+  check(await page.isVisible('#tl-lookback'), 'Back returns to Looking back');
   check(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
   check(outside.length === 0, 'nothing was requested from outside the app');
   await context.close();

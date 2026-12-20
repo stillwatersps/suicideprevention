@@ -51,6 +51,7 @@ import { initYours, renderYoursHome } from './ui/yours.js';
 import { initPlanwalk } from './ui/planwalk.js';
 import { initHelped, renderHelpedHome } from './ui/helped.js';
 import { initLicenses } from './ui/licenses.js';
+import { applyShelf } from './core/shelf.js';
 import { keepNamesHonest } from './ui/components.js';
 import { replace, isQuiet, goQuiet } from './ui/state.js';
 import { loadState, state, clear } from './ui/state.js';
@@ -91,6 +92,7 @@ export async function initRedesign(context) {
   }
   initSaveNote();
   await loadState();
+  applyShelf();
   // The app lock, if the person turned it on, covers the screens before any of them is filled in.
   await initLock();
   initShell();

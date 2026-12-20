@@ -976,3 +976,12 @@ Home". This keeps the earlier decision that the doors come first. **The other fo
 app changed; a test now guards it (`app/test/three-test.mjs`). Still open for both founders: whether Simple Home becomes
 everyone's default.
 
+## December 20, 2026: fewer features, a proposal
+
+One founder agreed with Claude's list of features to cut, except "Places that are hard for me", which stays as a major
+feature. Built on branch `app/fewer-features`, on top of pull request 40, not merged. **The other founder and the reviewer
+haven't agreed.** The features are set aside, not deleted: streaks, the meditation builder and presets, Apple Health,
+the Lock Screen breathing session, and One small thing for today. Also built: one recommendation on Home, "Finish setting
+up" in Settings, and one "Looking back" screen. Shortcuts and the Watch app wait for a Mac. See
+[[worklogs/2026-12-20-claude-fewer-features]].
+

@@ -91,7 +91,7 @@
             <span class="tl-card-text"><span class="tl-eyebrow">Sugerida para ti</span> <span class="tl-card-title" data-suggest-title></span> <span class="tl-card-sub" data-suggest-reason></span> <span class="tl-card-sub tl-card-why" data-suggest-why></span></span>
             <span class="tl-card-go">Empezar</span>
           </button>
-          <div class="tl-card tl-step-card tl-home-extra" id="tl-home-step" hidden>
+          <div class="tl-card tl-step-card tl-home-extra" id="tl-home-step" data-shelf-item="step" hidden>
             <span class="tl-card-icon" data-tl-icon="path"></span>
             <span class="tl-card-text"><span class="tl-eyebrow">Una cosa pequeña para hoy</span> <span class="tl-card-title" id="tl-home-step-line" hidden></span> <span class="tl-card-sub" id="tl-home-step-empty">Aquí pueden aparecer cosas que te gustaría probar, una por día. La lista la escribes tú.</span></span>
             <span class="tl-row tl-step-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-home-step-other" hidden>Otra</button> <button type="button" class="tl-btn tl-btn-quiet" data-tl-legacy="ci-rediscover" id="tl-home-step-list">Mi lista</button></span>
@@ -129,27 +129,6 @@
             <span class="tl-card-text"><span class="tl-eyebrow">Mis herramientas</span> <span class="tl-card-sub" id="tl-home-toolkit-empty">Fija las herramientas que más usas, y estarán aquí.</span></span>
             <span class="tl-row tl-toolkit-row" id="tl-home-toolkit-list" role="group" aria-label="Mis herramientas" hidden></span>
             <span class="tl-row tl-step-row"><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="toolkit" id="tl-home-toolkit-edit">Elegir herramientas</button> <button type="button" class="tl-btn tl-btn-quiet" data-tl-push="tools" id="tl-home-tools">Todas las herramientas</button></span>
-          </div>
-          <div id="tl-home-setup" hidden>
-            <button type="button" class="tl-card tl-card-action" id="tl-setup-open" aria-expanded="false" aria-controls="tl-setup-list">
-              <span class="tl-card-text"><span class="tl-card-title">Termina de configurar</span> <span class="tl-card-sub" id="tl-setup-count"></span><span class="tl-progress-label" id="tl-setup-ring-label" aria-hidden="true"></span><span class="tl-progress" id="tl-setup-ring" aria-hidden="true"><span></span></span></span>
-              <span class="tl-card-go" data-tl-icon="next"></span>
-            </button>
-            <ul class="tl-list tl-setup-list" id="tl-setup-list" hidden>
-              <li data-setup="name"><label class="tl-label" for="tl-setup-name">Tu nombre</label><span class="tl-row"><input class="tl-input" id="tl-setup-name" type="text" maxlength="30" autocomplete="off"><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="name">Guardar</button></span></li>
-              <li data-setup="count"><span class="tl-label">Registros por día</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="count">Dejar {count} al día</button></li>
-              <li data-setup="style"><span class="tl-label">Estilo del registro</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="style">Elegir un estilo</button></li>
-              <li data-setup="location"><span class="tl-label">Ubicación</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="location">Permitir la ubicación</button></li>
-              <li data-setup="homeSpot"><span class="tl-label">Lugar de casa</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="homeSpot">Guardar donde estoy</button></li>
-              <li data-setup="notifications"><span class="tl-label">Recordatorios</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="notifications">Activar recordatorios</button></li>
-              <li data-setup="firstCheckIn"><span class="tl-label">Primer registro</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="firstCheckIn">Registrarme ahora</button></li>
-              <li data-setup="firstMeditation"><span class="tl-label">Primera meditación</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="firstMeditation">Abrir Meditar</button></li>
-            </ul>
-            <p class="tl-status" id="tl-setup-note" role="status"></p>
-          </div>
-          <div class="tl-card tl-card-warm" id="tl-setup-done" role="status" hidden>
-            <span class="tl-card-icon" data-tl-icon="check"></span>
-            <span class="tl-card-text"><span class="tl-card-title">Configuración completa</span> <span class="tl-card-sub">Todo está listo</span></span>
           </div>
         </section>
 
@@ -222,19 +201,9 @@
               <span class="tl-card-text"><span class="tl-card-title">Otra manera de verlo</span> <span class="tl-card-sub">Cuatro preguntas para un pensamiento que pesa</span></span>
               <span class="tl-card-go" data-tl-icon="next"></span>
             </button></li>
-            <li><button type="button" class="tl-card tl-card-action" data-tl-push="helps" id="tl-checkin-helps">
-              <span class="tl-card-icon" data-tl-icon="sliders"></span>
-              <span class="tl-card-text"><span class="tl-card-title">Lo que suele ayudar</span> <span class="tl-card-sub">De tus propios registros</span></span>
-              <span class="tl-card-go" data-tl-icon="next"></span>
-            </button></li>
             <li><button type="button" class="tl-card tl-card-action" data-tl-push="kind" id="tl-checkin-kind">
               <span class="tl-card-icon" data-tl-icon="heart"></span>
               <span class="tl-card-text"><span class="tl-card-title">Tratarte con amabilidad</span> <span class="tl-card-sub">Tres maneras breves de estar de tu lado</span></span>
-              <span class="tl-card-go" data-tl-icon="next"></span>
-            </button></li>
-            <li><button type="button" class="tl-card tl-card-action" data-tl-push="week" id="tl-checkin-week">
-              <span class="tl-card-icon" data-tl-icon="clock"></span>
-              <span class="tl-card-text"><span class="tl-card-title">Mi semana, en palabras</span> <span class="tl-card-sub">Unas frases sencillas. Sin puntajes</span></span>
               <span class="tl-card-go" data-tl-icon="next"></span>
             </button></li>
             <li><button type="button" class="tl-card tl-card-action" data-tl-push="visit" id="tl-checkin-visit">
@@ -272,9 +241,9 @@
               <span class="tl-card-text"><span class="tl-card-title">Un resumen para una cita</span> <span class="tl-card-sub">Tú eliges qué incluye</span></span>
               <span class="tl-card-go" data-tl-icon="next"></span>
             </button></li>
-            <li><button type="button" class="tl-card tl-card-action" data-tl-legacy="ci-journey">
+            <li><button type="button" class="tl-card tl-card-action" data-tl-push="lookback" id="tl-checkin-lookback">
               <span class="tl-card-icon" data-tl-icon="path"></span>
-              <span class="tl-card-text"><span class="tl-card-title">Tu camino</span> <span class="tl-card-sub">Lo que has guardado</span></span>
+              <span class="tl-card-text"><span class="tl-card-title">Mirar atrás</span> <span class="tl-card-sub">Tu semana, lo que ayuda y lo que has guardado</span></span>
               <span class="tl-card-go" data-tl-icon="next"></span>
             </button></li>
           </ul>
@@ -657,8 +626,8 @@
               <span class="tl-card-text"><span class="tl-card-title">Prepararse para dormir</span> <span class="tl-card-sub">Cuatro pasos pequeños, y luego la sesión para dormir</span></span>
               <span class="tl-card-go" data-tl-icon="next"></span>
             </button>
-            <h3 class="tl-section-title">Tus preajustes</h3>
-            <div id="tl-presets">
+            <h3 class="tl-section-title" data-shelf-item="builder">Tus preajustes</h3>
+            <div id="tl-presets" data-shelf-item="builder">
               <p class="tl-sub" id="tl-presets-empty">Ninguno todavía. Crea uno abajo.</p>
               <ul class="tl-scroll-row tl-presets-row" id="tl-presets-list" aria-label="Tus preajustes"></ul>
               <template id="tl-preset-template">
@@ -685,7 +654,7 @@
               </template>
               <p class="tl-status" id="tl-presets-note" role="status"></p>
             </div>
-            <button type="button" class="tl-card tl-card-action" id="tl-build-card" data-tl-push="builder">
+            <button type="button" class="tl-card tl-card-action" id="tl-build-card" data-tl-push="builder" data-shelf-item="builder">
               <span class="tl-card-icon" data-tl-icon="sliders"></span>
               <span class="tl-card-text"><span class="tl-card-title">Crea la tuya</span> <span class="tl-card-sub">Duración, respiración, sonido, mundo</span></span>
               <span class="tl-card-go" data-tl-icon="next"></span>
@@ -828,7 +797,7 @@
               <button type="button" class="tl-face" data-value="5" aria-pressed="false"><span class="tl-swatch" data-mood="1" aria-hidden="true"></span><span class="tl-face-label">Muy bien</span><span class="tl-face-check" data-tl-icon="check"></span></button>
             </div>
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-player-done>Listo</button>
-            <button type="button" class="tl-btn tl-btn-secondary tl-btn-wide" id="tl-complete-favorite">Guardar como favorita</button>
+            <button type="button" class="tl-btn tl-btn-secondary tl-btn-wide" id="tl-complete-favorite" data-shelf-item="builder">Guardar como favorita</button>
             <p class="tl-status" id="tl-complete-note" role="status" hidden></p>
           </div>
         </section>
@@ -931,6 +900,28 @@
           <h2 class="tl-title" id="tl-settings-title">Ajustes</h2>
           <div id="tl-settings-sections" class="tl-stack">
             <a class="tl-btn tl-crisis-btn tl-btn-wide" href="#support">Obtén apoyo ahora</a>
+            <!-- Finish setting up: moved here from Home on December 20, 2026, at a founder's request, so Home stays calm. -->
+            <div id="tl-home-setup" hidden>
+              <button type="button" class="tl-card tl-card-action" id="tl-setup-open" aria-expanded="false" aria-controls="tl-setup-list">
+                <span class="tl-card-text"><span class="tl-card-title">Termina de configurar</span> <span class="tl-card-sub" id="tl-setup-count"></span><span class="tl-progress-label" id="tl-setup-ring-label" aria-hidden="true"></span><span class="tl-progress" id="tl-setup-ring" aria-hidden="true"><span></span></span></span>
+                <span class="tl-card-go" data-tl-icon="next"></span>
+              </button>
+              <ul class="tl-list tl-setup-list" id="tl-setup-list" hidden>
+                <li data-setup="name"><label class="tl-label" for="tl-setup-name">Tu nombre</label><span class="tl-row"><input class="tl-input" id="tl-setup-name" type="text" maxlength="30" autocomplete="off"><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="name">Guardar</button></span></li>
+                <li data-setup="count"><span class="tl-label">Registros por día</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="count">Dejar {count} al día</button></li>
+                <li data-setup="style"><span class="tl-label">Estilo del registro</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="style">Elegir un estilo</button></li>
+                <li data-setup="location"><span class="tl-label">Ubicación</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="location">Permitir la ubicación</button></li>
+                <li data-setup="homeSpot"><span class="tl-label">Lugar de casa</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="homeSpot">Guardar donde estoy</button></li>
+                <li data-setup="notifications"><span class="tl-label">Recordatorios</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="notifications">Activar recordatorios</button></li>
+                <li data-setup="firstCheckIn"><span class="tl-label">Primer registro</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="firstCheckIn">Registrarme ahora</button></li>
+                <li data-setup="firstMeditation"><span class="tl-label">Primera meditación</span><button type="button" class="tl-btn tl-btn-secondary" data-setup-do="firstMeditation">Abrir Meditar</button></li>
+              </ul>
+              <p class="tl-status" id="tl-setup-note" role="status"></p>
+            </div>
+            <div class="tl-card tl-card-warm" id="tl-setup-done" role="status" hidden>
+              <span class="tl-card-icon" data-tl-icon="check"></span>
+              <span class="tl-card-text"><span class="tl-card-title">Configuración completa</span> <span class="tl-card-sub">Todo está listo</span></span>
+            </div>
             <h3 class="tl-section-title">Tú</h3>
             <p class="tl-field"><label for="tl-set-name">Tu nombre (opcional, se queda en este teléfono)</label><input class="tl-input" id="tl-set-name" type="text" maxlength="30" autocomplete="off"></p>
             <div class="tl-panel" id="tl-set-yours-box">
@@ -1028,8 +1019,8 @@
             <div class="tl-panel">
               <label class="tl-switch"><span>Vibraciones</span><input type="checkbox" id="tl-set-haptics"></label>
               <label class="tl-switch"><span>Reducir animaciones</span><input type="checkbox" id="tl-set-reduce"></label>
-              <label class="tl-switch"><span>Rachas</span><input type="checkbox" id="tl-set-streaks"></label>
-              <p class="tl-sub">Las rachas cuentan los días en que te registras. Desactívalas cuando quieras. No se pierde nada.</p>
+              <label class="tl-switch" data-shelf-item="streaks"><span>Rachas</span><input type="checkbox" id="tl-set-streaks"></label>
+              <p class="tl-sub" data-shelf-item="streaks">Las rachas cuentan los días en que te registras. Desactívalas cuando quieras. No se pierde nada.</p>
             </div>
 
             <h3 class="tl-section-title" id="tl-set-places">Lugares</h3>
@@ -1849,6 +1840,35 @@
           <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
           <!-- WAYS -->
+        </section>
+
+        <section class="tl-screen" id="tl-lookback" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-lookback-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
+          <h2 class="tl-title" id="tl-lookback-title">Mirar atrás</h2>
+          <p>Cuatro maneras de mirar atrás lo que has registrado. Nada aquí es una puntuación, y no se envía nada a ningún lugar.</p>
+          <ul class="tl-list" aria-labelledby="tl-lookback-title">
+            <li><button type="button" class="tl-card tl-card-action" data-tl-push="week" id="tl-checkin-week">
+              <span class="tl-card-icon" data-tl-icon="clock"></span>
+              <span class="tl-card-text"><span class="tl-card-title">Mi semana, en palabras</span> <span class="tl-card-sub">Unas frases sencillas. Sin puntajes</span></span>
+              <span class="tl-card-go" data-tl-icon="next"></span>
+            </button></li>
+            <li><button type="button" class="tl-card tl-card-action" data-tl-push="helps" id="tl-checkin-helps">
+              <span class="tl-card-icon" data-tl-icon="sliders"></span>
+              <span class="tl-card-text"><span class="tl-card-title">Lo que suele ayudar</span> <span class="tl-card-sub">De tus propios registros</span></span>
+              <span class="tl-card-go" data-tl-icon="next"></span>
+            </button></li>
+            <li><button type="button" class="tl-card tl-card-action" data-tl-push="growth" id="tl-lookback-growth">
+            <span class="tl-card-icon" data-tl-icon="horizon"></span>
+            <span class="tl-card-text"><span class="tl-card-title">Mi propio crecimiento</span> <span class="tl-card-sub">Con qué frecuencia usas Tidelight. Es tuyo para compartir, si quieres</span></span>
+            <span class="tl-card-go" data-tl-icon="next"></span>
+          </button></li>
+            <li><button type="button" class="tl-card tl-card-action" data-tl-legacy="ci-journey">
+              <span class="tl-card-icon" data-tl-icon="path"></span>
+              <span class="tl-card-text"><span class="tl-card-title">Tu camino</span> <span class="tl-card-sub">Lo que has guardado</span></span>
+              <span class="tl-card-go" data-tl-icon="next"></span>
+            </button></li>
+          </ul>
         </section>
 
         <section class="tl-screen" id="tl-helps" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-helps-title" hidden>

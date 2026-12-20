@@ -116,7 +116,7 @@ for (const lang of ['en', 'es']) {
   await page.waitForFunction((k) => JSON.parse(localStorage.getItem(k)).days.length === 1, KEY);
   check((await stored(page)).days[0].day === dayKey(1), 'clearing today\'s lines and saving removes today');
   await page.click('#tl-good [data-tl-back]');
-  await page.click('#tl-checkin [data-tl-legacy="ci-journey"]');
+  await page.click('#tl-checkin-lookback').then(() => page.click('#tl-lookback [data-tl-legacy="ci-journey"]'));
   await page.click('.ci-erase-start');
   await page.click('.ci-erase-yes');
   await page.waitForFunction((k) => localStorage.getItem(k) === null, KEY);
@@ -132,7 +132,7 @@ console.log('\nThree good things and the rest of the app');
 {
   // It is never offered on the support step: a hard moment is not the time to be asked for good things.
   const { context, page } = await newPage(browser, 'en', { storage: { [KEY]: JSON.stringify(EARLIER) } });
-  await page.click('#tl-home [data-tl-quick="checkin"]');
+  await page.click('#tl-home [data-tl-quick="checkin"]:visible, #tl-home-next:visible');
   if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
   await page.click('#tl-flow-faces [data-value="1"]');
   await page.click('#tl-flow-done');

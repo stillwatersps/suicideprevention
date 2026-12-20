@@ -3,6 +3,7 @@
 // when it started and how long it lasted. Never a mood, a check-in, or a word, and it reads
 // nothing from Health. The phone's part is in TidelightHealth.swift; a browser, an Android phone,
 // and an iPad without Health have none, and there the setting is not shown at all. A draft.
+import { shelved } from '../core/shelf.js';
 import { Tidelight } from '../native.js';
 import { CONFIG } from '../core/config.js';
 import { state, save } from './state.js';
@@ -16,6 +17,7 @@ const added = new Set();
 
 // 'unavailable', 'notDetermined', 'allowed', or 'denied'. Anything unexpected counts as unavailable.
 async function healthStatus() {
+  if (shelved('health')) return 'unavailable'; // set aside for now: Settings never offers it, and nothing is written
   try {
     const status = (await Tidelight.healthStatus()).status;
     return ['notDetermined', 'allowed', 'denied'].includes(status) ? status : 'unavailable';
@@ -24,7 +26,7 @@ async function healthStatus() {
 
 // One finished meditation. Says nothing if it can't be added: the meditation itself is kept either way.
 export async function addMindfulMinutes(entry) {
-  if (!state.settings.health || !entry || !entry.completed || added.has(entry.id)) return false;
+  if (shelved('health') || !state.settings.health || !entry || !entry.completed || added.has(entry.id)) return false;
   const startedAt = new Date(entry.startedAt).getTime();
   const seconds = Math.round(Number(entry.completedSeconds) || 0);
   if (isNaN(startedAt) || seconds < CONFIG.health.minSeconds) return false;

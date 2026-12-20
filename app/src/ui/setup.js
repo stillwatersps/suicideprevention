@@ -80,6 +80,8 @@ async function act(what) {
     if (answer === 'granted') { await save('settings', { remindersOn: true }); await syncReminders(ctx.checkInsToday()); }
     else note.textContent = t(answer === 'denied' ? 'setup.denied' : 'setup.unavailable');
   } else if (what === 'firstCheckIn') {
+    // From Home's own first screen, so "Back to Home" lands on Home, not on Settings, where this list now is.
+    shellRef.home();
     shellRef.push('flow');
     return;
   } else if (what === 'firstMeditation') {

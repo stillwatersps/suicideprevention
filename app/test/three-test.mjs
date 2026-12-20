@@ -164,7 +164,7 @@ for (const lang of ['en', 'es']) {
     check(!(await ride.page.isVisible('#tl-' + id + ' [data-helped-answer]')) && (await ride.page.$$eval('#tl-' + id + ' [data-helped-slot]', (l) => l.length)) === 0, `${id === 'wind' ? 'Wind down for sleep' : 'Another way to see it'} promises to keep nothing, and doesn't ask`);
   }
   await tab(ride.page, 'checkin');
-  await ride.page.click('#tl-checkin [data-tl-legacy="ci-journey"]');
+  await ride.page.click('#tl-checkin-lookback').then(() => ride.page.click('#tl-lookback [data-tl-legacy="ci-journey"]'));
   await ride.page.click('.ci-erase-start');
   await ride.page.click('.ci-erase-yes');
   await ride.page.waitForTimeout(500);
