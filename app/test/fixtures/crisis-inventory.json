@@ -1978,7 +1978,7 @@
       "href": "#support",
       "text": "Get Support Now",
       "fullTarget": true,
-      "aboveFold": true
+      "aboveFold": false
      },
      {
       "key": "tl-stage|#support|1",
@@ -5910,6 +5910,20 @@
       "key": "tl-ways|sms:741741|1",
       "href": "sms:741741",
       "text": "Text HOME to 741741",
+      "fullTarget": true,
+      "aboveFold": false
+     },
+     {
+      "key": "tl-ways|tel:+18007997233|1",
+      "href": "tel:+18007997233",
+      "text": "Call 1-800-799-7233",
+      "fullTarget": true,
+      "aboveFold": false
+     },
+     {
+      "key": "tl-ways|sms:88788|1",
+      "href": "sms:88788",
+      "text": "Text START to 88788",
       "fullTarget": true,
       "aboveFold": false
      },
@@ -12118,6 +12132,20 @@
       "key": "tl-ways|sms:741741|1",
       "href": "sms:741741",
       "text": "Enviar HOME al 741741",
+      "fullTarget": true,
+      "aboveFold": false
+     },
+     {
+      "key": "tl-ways|tel:+18007997233|1",
+      "href": "tel:+18007997233",
+      "text": "Llamar al 1-800-799-7233",
+      "fullTarget": true,
+      "aboveFold": false
+     },
+     {
+      "key": "tl-ways|sms:88788|1",
+      "href": "sms:88788",
+      "text": "Enviar START al 88788",
       "fullTarget": true,
       "aboveFold": false
      },

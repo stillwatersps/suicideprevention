@@ -279,7 +279,9 @@ for (const page of everyPage(www, 0)) {
   // page (a founder, December 8, 2026). The About page already says all of it: that Tidelight is not a crisis
   // service, what the web host logs, and the review status. The public website keeps its footer.
   html = html.replace(/\n *<footer class="site-footer"[\s\S]*?<\/footer>\n/, '\n');
-  if (appPages.includes(page.path)) html = wordsToFile(languageInBar(unindent(html)), page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en', page.up);
+  // The notes for whoever edits the source (<!-- ... -->) stay in src/text/ and the website's pages. The app's
+  // two big pages leave them out: nobody using the app sees them, and they take about 2.5 KB of a 300 KB limit.
+  if (appPages.includes(page.path)) html = wordsToFile(languageInBar(unindent(html)), page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en', page.up).replace(/\n *<!--[\s\S]*?-->(?=\n)/g, '').replace(/<!--[\s\S]*?-->/g, '');
   writeFileSync(page.path, html);
 }
 mkdirSync(join(www, 'assets'), { recursive: true });

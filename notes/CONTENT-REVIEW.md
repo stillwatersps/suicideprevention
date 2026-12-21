@@ -655,6 +655,28 @@ The other founder hasn't agreed yet. Wording is proposed.
 AI auditors raised these on November 7, 2026, after checking the pages against their sources; a
 qualified reviewer decides each one, and nothing here has been reviewed.
 
+### The National Domestic Violence Hotline card, December 21, 2026
+
+Added to "Other ways to reach someone" on both Get Help pages, which the app shows word for word. Built at a
+founder's request for a person in the December 9 persona walk-through who lives with someone who may check
+their phone. Every detail is from the Hotline's own pages, read December 21, 2026, and recorded in [[SAFETY]].
+A founder chose Call and Text buttons, a short safety note, and the teen helpline left for later.
+
+- **Call and Text buttons on a shared phone.** A call or text to the Hotline stays in the phone's history.
+  The card says so, from the Hotline's own pages, and repeats its advice to delete its number afterward. Is
+  that enough, or should the card come before the buttons on its own screen, or be shown only on request?
+- **No chat link.** The Hotline offers chat, but its website loads Google Tag Manager, so the card doesn't
+  link there. Should it?
+- **Spanish.** The Hotline's Spanish site gives the same number and START, and doesn't say whether texts are
+  answered in Spanish. Its English page says callers can reach an advocate in more than 290 languages
+  through an interpreter. A person should ask the Hotline which holds for Spanish texts.
+- **Confidentiality.** The provider note under the list names four services' limits on confidentiality.
+  Nobody has read the Hotline's own policy on when it contacts anyone else, so the note leaves it out.
+- **Teens.** The Hotline lists a teen dating abuse helpline. A founder chose to wait for the reviewer, since
+  the app's age groups decide what each person sees. Should it be added, and for which ages?
+- **Where it sits.** The card is between Crisis Text Line and 911. Should a person whose concern is abuse
+  find it sooner, for example from Get Support Now itself?
+
 ### Every page
 
 - Should the pinned strip say what to do if you aren't sure it's an emergency, such as "Not sure
