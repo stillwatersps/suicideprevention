@@ -103,6 +103,9 @@ Planning tasks below are suggestions; ownership has not been agreed.
   confirmed", and ask the Hotline whether texts in Spanish are answered in Spanish. Owner: unassigned. Card
   on `app/dv-card`.
 
+- [ ] Choose which of the 12 problems in [[worklogs/2026-12-22-claude-live-persona-walks]] to fix, and whether to
+  walk the other 29 people. Owner: both.
+
 ## In progress
 
 Nothing else has been claimed. Add an owner above when you start.
