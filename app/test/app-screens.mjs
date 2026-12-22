@@ -93,6 +93,7 @@ const ALL_SCREENS = [
   { id: 'teens', name: "If you're a teen and things feel hard", go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-teens'); } },
   { id: 'parents', name: "If it's a child or teen", go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-parents'); } },
   { id: 'vets', name: "For veterans and service members", go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-vets'); } },
+  { id: 'dv', name: "If a partner is hurting you", go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-dv'); } },
   { id: 'lgbtq', name: "For LGBTQ+ young people", go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-lgbtq'); } },
   { id: 'after', name: 'After a crisis', go: async (page) => { await root(page, 'checkin'); await page.click('#tl-checkin-after'); } },
   { id: 'loss', name: "If you've lost someone to suicide", go: async (page) => { await root(page, 'friends'); await page.click('#tl-friends-loss'); } },

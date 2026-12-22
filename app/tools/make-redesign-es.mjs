@@ -32,7 +32,7 @@ const body = en.slice(headerEnd).split('\n').map((line) => {
   out = out.replace(/>([^<>]+)</g, (all, text) => '>' + word(text) + '<');
   // A line that is only text (a wrapped paragraph) has no tags around it.
   if (!/[<>]/.test(out)) out = word(out);
-  return out.replace(/href="\.\.\/about\//g, 'href="../acerca-de/').replace(/href="\.\.\/check-in\//g, 'href="../registro-diario/');
+  return out.replace(/href="\.\.\/about\//g, 'href="../acerca-de/').replace(/href="\.\.\/check-in\//g, 'href="../registro-diario/').replace(/href="\.\.\/help-someone\//g, 'href="../ayudar-a-alguien/');
 }).join('\n');
 
 if (missing.size) {
