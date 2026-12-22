@@ -1376,6 +1376,21 @@ nothing the person saved. Questions:
 - Should the widget offer Call 988? It was left off, because a crisis number on a Home Screen is not discreet;
   the app's own screens all have it.
 
+### The calm scene widget (iPhone), December 22, 2026
+
+A picture of a sky over water that changes at 5 AM, 9 AM, 5 PM and 9 PM, with one button the person picks. Drafts:
+
+| Where | English | Spanish (AI translation) |
+| --- | --- | --- |
+| Its name | Calm scene | Escena tranquila |
+| The widget picker's description | A quiet sky that changes through the day, with one button you choose. | Un cielo tranquilo que cambia durante el día, con un botón que tú eliges. |
+| The setting | Button | Botón |
+| Its choices | Just the picture, Breathe, Grounding, Journal, Hope box, My plan | Solo la imagen, Respirar, Volver al presente, Diario, Caja de esperanza, Mi plan |
+
+- Are "Hope box" and "My plan" discreet enough on a screen others can see, given that the person picks them?
+- Is still water a calm picture for everyone, including someone who has lost a person to drowning? Another scene, such
+  as hills, would be a small change.
+
 ### "Other ways to reach someone", inside the app
 
 A second screen made the same way as the 988 screen: it shows the Get Help page's own section of that name

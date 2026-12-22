@@ -295,6 +295,15 @@ placed by the automated taps. Please do this by hand.
   "Tidelight / A minute to breathe". Decide whether you want the app's name on a Lock Screen at all.
 - [ ] Set the phone to Spanish. *Expected:* "Un minuto para respirar", "Respirar", "Mi plan".
 
+### The calm scene (added December 22, 2026; never built or run)
+
+- [ ] Build the app in Xcode. *Expected:* the TidelightWidget target compiles. It was written without Xcode.
+- [ ] Add "Calm scene" in small, medium and large. *Expected:* a sky over water, and a "Breathe" button.
+- [ ] Touch and hold it, Edit Widget, and try each choice. *Expected:* each opens that place in the app; "Just the
+  picture" shows no words and opens Home. With the app lock on, the lock screen comes first.
+- [ ] Look at it after 5 AM, 9 AM, 5 PM and 9 PM. *Expected:* four different skies.
+- [ ] Turn on VoiceOver, larger text, Spanish, and a tinted Home Screen. *Expected:* the button is read and stays readable.
+
 ## 1e. Texting 988 in Spanish (added November 15, 2026). Do this on an iPhone AND an Android phone
 
 - [ ] In Spanish, tap "envía AYUDA al 988" in the strip. *Expected:* Messages opens on a new message,

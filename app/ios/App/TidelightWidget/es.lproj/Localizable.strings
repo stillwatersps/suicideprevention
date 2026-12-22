@@ -8,3 +8,10 @@
 "widget.start" = "Empezar aquí";
 "widget.pace" = "Inhala 4, exhala 6";
 "widget.breathing" = "Respirando";
+"scene.name" = "Escena tranquila";
+"scene.description" = "Un cielo tranquilo que cambia durante el día, con un botón que tú eliges.";
+"scene.button" = "Botón";
+"scene.picture" = "Solo la imagen";
+"scene.ground" = "Volver al presente";
+"scene.journal" = "Diario";
+"scene.hope" = "Caja de esperanza";

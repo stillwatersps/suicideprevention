@@ -28,6 +28,7 @@
 		7A1D00050000000000000000 /* DwellTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1D01050000000000000000 /* DwellTracker.swift */; };
 		7A1D00070000000000000000 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7A1D01070000000000000000 /* PrivacyInfo.xcprivacy */; };
 		7A1D01060000000000000000 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1D00060000000000000000 /* SceneDelegate.swift */; };
+		7E1B99A2085979B1BA670541 /* TidelightScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 770B9AEFD2F8C6AD08CD8547 /* TidelightScene.swift */; };
 		8ADFF5DC1C5A42B49B858E68 /* BreathingLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8651EC75B1D4B3284F6F496 /* BreathingLive.swift */; };
 		92E5ACB6173BD0422D23FADF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 238AA0C7C73F34F2A156D08D /* Foundation.framework */; };
 		94EFEA4F4217D7E8A7A91E19 /* TidelightWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EEC88041F0BA6979F8D390B /* TidelightWidget.swift */; };
@@ -105,6 +106,7 @@
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		57B376D896E6CA46195CB00A /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5DC1DCDC3E485FA71807E8AF /* es */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		770B9AEFD2F8C6AD08CD8547 /* TidelightScene.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TidelightScene.swift; sourceTree = "<group>"; };
 		7A1D00060000000000000000 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		7A1D01010000000000000000 /* TidelightPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TidelightPlugin.swift; path = TidelightPlugin.swift; sourceTree = "<group>"; };
 		7A1D01020000000000000000 /* PlaceWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PlaceWatcher.swift; path = PlaceWatcher.swift; sourceTree = "<group>"; };
@@ -247,6 +249,7 @@
 				095FF357817B3B2E5867EC08 /* Localizable.strings */,
 				C273CDE9E88739FF842D1010 /* BreathingAttributes.swift */,
 				B8651EC75B1D4B3284F6F496 /* BreathingLive.swift */,
+				770B9AEFD2F8C6AD08CD8547 /* TidelightScene.swift */,
 			);
 			name = TidelightWidget;
 			path = TidelightWidget;
@@ -454,6 +457,7 @@
 				94EFEA4F4217D7E8A7A91E19 /* TidelightWidget.swift in Sources */,
 				9FF0FDBC4BE865D221AB8185 /* BreathingAttributes.swift in Sources */,
 				8ADFF5DC1C5A42B49B858E68 /* BreathingLive.swift in Sources */,
+				7E1B99A2085979B1BA670541 /* TidelightScene.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
