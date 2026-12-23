@@ -1,7 +1,7 @@
 # A calm scene widget for iPhone
 
 - **Owner:** Claude, at a founder's request. **Date:** December 22, 2026.
-- **Branch:** `app/calm-widget`, on top of `app/live-fixes`. No pull request. Publishes nothing.
+- **Branch:** `app/calm-widget`, on top of `app/live-fixes`. Draft pull request 43. Publishes nothing.
 
 ## What changed
 

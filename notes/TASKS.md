@@ -104,7 +104,7 @@ Planning tasks below are suggestions; ownership has not been agreed.
   on `app/dv-card`.
 
 - [ ] Fix the 12 problems the live walks found. Owner: Claude, at a founder's request. Branch: `app/live-fixes`, on top
-  of `app/live-personas`. No pull request yet. The new words need the reviewer. See
+  of `app/live-personas`, draft pull request 42. The new words need the reviewer. See
   [[worklogs/2026-12-22-claude-live-persona-walks]].
 - [ ] Build the calm scene widget in Xcode and try it on a real iPhone, using `app/TESTING_CHECKLIST.md`. Owner:
   unassigned. Branch: `app/calm-widget`. See [[worklogs/2026-12-22-claude-calm-widget]].
