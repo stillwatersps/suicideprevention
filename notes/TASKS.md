@@ -104,7 +104,7 @@ Planning tasks below are suggestions; ownership has not been agreed.
   on `app/dv-card`.
 
 - [ ] Fix the 12 problems the live walks found. Owner: Claude, at a founder's request. Branch: `app/live-fixes`, on top
-  of `app/live-personas`. No pull request yet. The new words need the reviewer. See
+  of `app/live-personas`, draft pull request 42. The new words need the reviewer. See
   [[worklogs/2026-12-22-claude-live-persona-walks]].
 - [ ] Decide whether to walk the other 29 people. Owner: both.
 
