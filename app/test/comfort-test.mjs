@@ -11,12 +11,12 @@ const { check, tally } = counter();
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const name = (lang) => (lang === 'es' ? 'Spanish' : 'English');
 
-async function newPage(browser, lang, { colorScheme = 'light', viewport = { width: 390, height: 844 } } = {}) {
+async function newPage(browser, lang, { colorScheme = 'light', viewport = { width: 390, height: 844 }, own = false } = {}) {
   const context = await browser.newContext({ viewport, colorScheme });
   const errors = [];
   const outside = [];
   await context.route((url) => !url.href.startsWith(base), (route) => { outside.push(route.request().url()); return route.abort(); });
-  await context.addInitScript(() => { window.__tidelight = { clockRate: 1, read: [], onReadAloud(o) { this.read.push(o); } }; });
+  if (!own) await context.addInitScript(() => { window.__tidelight = { clockRate: 1, read: [], onReadAloud(o) { this.read.push(o); } }; });
   await context.addInitScript(SEEDED);
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
@@ -138,6 +138,41 @@ for (const lang of ['en', 'es']) {
   }
   check((await safetyFrame(page)).length === 0, 'and the safety frame is whole');
   await context.close();
+}
+{ // The phone's own voice, through the silent stand-in: told to stop, it says so at once, as a phone may.
+  for (const lang of ['en', 'es']) {
+    const { context, page, errors } = await newPage(browser, lang, { own: true });
+    await page.evaluate(() => localStorage.setItem('tidelight.settings', JSON.stringify({ readAloud: true })));
+    await page.reload();
+    await page.waitForSelector('html.app-ready');
+    const button = () => page.$eval('#tl-kind .tl-read', (b) => b.getAttribute('aria-pressed') + ' ' + b.textContent.trim());
+    await openKind(page);
+    const quiet = await button();
+    await page.click('#tl-kind .tl-read');
+    const going = await button();
+    await page.click('#tl-kind .tl-read');
+    const stopped = await button();
+    check(going.startsWith('true') && stopped === quiet && !(await page.evaluate(() => window.speechSynthesis.speaking)), `${lang}: Read aloud starts, and stops, with the phone's own voice`);
+    await page.click('#tl-kind .tl-read');
+    await page.evaluate(() => { window.scrollTo(0, 300); window.moved = 0; document.addEventListener('tidelight-moved', () => { window.moved += 1; }); });
+    await tab(page, 'friends'); // a fault here once left out all that follows a change of screen
+    check(await page.evaluate(() => !document.getElementById('tl-friends').hidden && document.getElementById('tl-kind').hidden && window.scrollY === 0 && window.moved > 0
+      && document.activeElement.id === 'tl-friends' && document.querySelector('.tl-tab[aria-current]').getAttribute('data-tl-tab-btn') === 'friends' && !window.speechSynthesis.speaking),
+    `${lang}: going to another tab while it reads stops it, and the new tab is marked, at its top, and holds the focus`);
+    // A phone that only says later that it stopped can't stop the reading that came after.
+    await page.evaluate(() => {
+      const voice = window.speechSynthesis; window.said = [];
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: (line) => { window.said.push(line); }, cancel: () => {}, getVoices: () => voice.getVoices() } });
+    });
+    await openKind(page);
+    for (let i = 0; i < 3; i += 1) await page.click('#tl-kind .tl-read');
+    await page.evaluate(() => window.said[0].onend());
+    check((await button()).startsWith('true'), `${lang}: a voice stopped earlier can't stop the one reading now`);
+    await page.evaluate(() => window.said[1].onend());
+    check(await button() === quiet, `${lang}: and when that one ends, the button says so`);
+    check(errors.length === 0, `${lang}: no script errors` + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
+    await context.close();
+  }
 }
 await browser.close();
 close();

@@ -6,6 +6,8 @@ import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Tidelight } from '../native.js';
 import { devLog } from '../core/dev.js';
+import { CONFIG } from '../core/config.js';
+import { strayReminders } from '../logic/spread.js';
 
 const native = Capacitor.isNativePlatform();
 const android = Capacitor.getPlatform() === 'android';
@@ -54,6 +56,7 @@ export async function currentPosition() {
     });
   }
   try {
+    if (!native && hooks().locationDelayMs) await wait(hooks().locationDelayMs); // a stand-in for tests
     const found = await Tidelight.getCurrentLocation();
     return found && Number.isFinite(found.latitude) && Number.isFinite(found.longitude) ? { latitude: found.latitude, longitude: found.longitude } : null;
   } catch (e) { devLog('location', e); return null; }
@@ -79,19 +82,53 @@ export async function requestNotificationPermission() {
   return notificationPermission();
 }
 
+// One change to the phone's reminders at a time, in the order asked. Two at once could cross on a slow phone:
+// "off" finished while "on" was still setting them, and the reminders stayed.
+let lastChange = Promise.resolve();
+export function inTurn(work) {
+  const mine = lastChange.then(work, work);
+  lastChange = mine.catch((e) => devLog('reminders', e));
+  return mine;
+}
+
 // Replaces the app's reminders: cancels every id in cancelIds, then sets `list`
 // ([{ id, title, body, at: Date }]). The phone shows them itself; nothing is sent anywhere.
+// Answers false when the phone refused.
 export async function setNotifications(list, cancelIds) {
   if (hooks().onSchedule) hooks().onSchedule(list.map((n) => ({ id: n.id, title: n.title, body: n.body, at: n.at.toISOString() })), cancelIds);
-  if (!native) return;
+  if (!native) {
+    // A stand-in for tests: a phone that takes a moment to cancel, then to set, like the real one.
+    const phone = hooks().reminderPhone;
+    if (!phone) return true;
+    if (phone.refuses) return false;
+    await wait(phone.delayMs);
+    const stray = strayReminders(phone.set.map((n) => n.id), cancelIds, CONFIG.reminders);
+    phone.set = phone.set.filter((n) => !cancelIds.includes(n.id) && !stray.includes(n.id));
+    await wait(phone.delayMs);
+    phone.set = phone.set.concat(list.map((n) => ({ id: n.id, title: n.title, body: n.body })));
+    return true;
+  }
   try {
-    if (cancelIds.length) await LocalNotifications.cancel({ notifications: cancelIds.map((id) => ({ id })) });
+    const cancel = cancelIds.concat(strayReminders((await pendingNotifications()).map((n) => n.id), cancelIds, CONFIG.reminders));
+    if (cancel.length) await LocalNotifications.cancel({ notifications: cancel.map((id) => ({ id })) });
     if (list.length) {
       await LocalNotifications.schedule({
         notifications: list.map((n) => ({ id: n.id, title: n.title, body: n.body, schedule: { at: n.at, allowWhileIdle: true } })),
       });
     }
-  } catch (e) { devLog('reminders', e); }
+    return true;
+  } catch (e) { devLog('reminders', e); return false; }
+}
+// Takes back reminders the phone has already shown, which stay on the lock screen with their words: cancelling stops
+// only those still to come. A place alert has no number, so it is never one of these. Answers false when the phone refused.
+export async function takeBackShown(ids) {
+  if (!native) return true;
+  try {
+    const held = (await LocalNotifications.getDeliveredNotifications()).notifications.map((n) => n.id);
+    const gone = ids.concat(strayReminders(held, ids, CONFIG.reminders));
+    await LocalNotifications.removeDeliveredNotifications({ notifications: gone.map((id) => ({ id })) });
+    return true;
+  } catch (e) { devLog('reminders already shown', e); return false; }
 }
 // A reminder was tapped. The phone keeps the tap until the page asks, so it also arrives when the
 // tap is what opened the app.

@@ -2,8 +2,10 @@
 // Pure rules, no browser and no phone. What the phone shows for it is fixed words that say
 // nothing about anyone; the name the person may type is only ever shown inside the app.
 
+import { unforced } from './reminder-words.js';
+
 export const emptyOnce = () => ({ who: '', at: '' });
-const tidy = (value, maxLength) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, maxLength) : '');
+const tidy = (value, maxLength) => (typeof value === 'string' ? unforced(value).replace(/\s+/g, ' ').trim().slice(0, maxLength) : '');
 
 // The time typed into the page ("2026-11-20T09:30", the phone's own clock), as a Date: only if it
 // is a real time, later than now, and no more than `maxDays` ahead. Otherwise null.

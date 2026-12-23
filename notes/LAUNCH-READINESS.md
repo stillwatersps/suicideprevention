@@ -875,6 +875,9 @@ Behavior did not change in this phase; the full suite passed before and after.
 
 - **Lint:** 0 problems, 0 warnings (`npm run lint`: scripts parse, nothing can leave the phone,
   token-only styles, word files match, muted browsers). The project has no type checker.
+- **Debug logging, corrected December 23, 2026:** the page never writes to the console, but the iPhone code did write each
+  arrival at a hard place to the phone's system log, in every build. It now does so in test builds only, and a release build was
+  searched for the words. The line below was about the page.
 - **Debug logging:** the app never writes to the console. Its developer log (`src/core/dev.js`)
   keeps the last 40 lines in memory only, each a fixed label and an error's message: for example
   "location permission: denied". No check-in, note, journal entry, name, or location is ever put

@@ -14,30 +14,39 @@
 import { Share } from '@capacitor/share';
 import { Capacitor } from '@capacitor/core';
 // Places that are hard for me (idea E1): the phone side and the pure logic. A draft.
-import { Tidelight } from './native.js';
+import { Tidelight, pickContact } from './native.js';
 import './extras.js'; // Hope box and My circle, in their own file
 import { initRedesign } from './redesign.js'; // tabs, onboarding, streaks, meditation
-import { store } from './core/device-storage.js';
+import { store, erasing } from './core/device-storage.js';
+import { initErase } from './ui/erase.js';
+import { wordsGone } from './ui/forget-typing.js'; // after words are taken away, the phone's own Undo can't bring them back
+import { isLocked } from './ui/lock.js';
 import { devLog } from './core/dev.js';
 import { yesterdayNoon } from './logic/missed.js';
-import { stayPut } from './ui/components.js';
+import { cleanStored, readClean } from './logic/clean.js';
+import { CONFIG } from './core/config.js';
+import { samePhone, callable } from './logic/phone.js';
+import { unforced } from './logic/reminder-words.js';
+import { stayPut, drawNumber } from './ui/components.js';
+import { REMOVES } from './ui/repeat-tap.js';
+import { lockOlderLayout } from './older-lock.js';
 import { fill, MAX_PLACES, MAX_PEOPLE, DWELL_CHOICES, defaultPlacesConfig, newId, joinNames } from './logic.js';
+import { $, $$ } from './core/dom.js';
 
 const STATE_KEY = 'tidelight.checkin.v1';
 const GROUP_KEY = 'tidelight.agegroup.v1';
 const TEXT_KEY = 'tidelight.textsize.v1';
 const LOG_KEY = 'tidelight.log.v1';
 const PLACES_KEY = 'tidelight.places.v1';
-const CIRCLE_KEY = 'tidelight.circle.v1';
 const GROUPS = ['child', 'teen', 'young', 'adult', 'older'];
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const native = Capacitor.isNativePlatform();
 
 // ---- Storage on this phone only, through the app's one storage layer (core/storage.js).
 const load = (key) => store.getRaw(key);
 const save = (key, value) => store.setRaw(key, value);
+// Saves without anything on screen waiting for it. A failure has already been reported, and is tried again.
+const keep = (key, value) => { save(key, value).catch(() => {}); };
 
 // Age in whole years on a given day. Exported for the tests.
 export function ageOn(birth, today) {
@@ -72,6 +81,9 @@ function leaveNewerScreens() {
   root.hidden = false;
 }
 
+// What the phone's own question says, from the words on the page.
+const lockReason = () => { const word = document.querySelector('[data-word="lock.reason"]'); return word ? word.textContent : 'Tidelight'; };
+
 // True when one of the newer screens (or onboarding) is on the page and the tab bar has its tabs.
 function newerScreensAreShowing() {
   const showing = (el) => !el.hidden && el.getClientRects().length > 0;
@@ -84,6 +96,9 @@ function start() {
   const body = $('.ci-body');
   if (!api || !body) return;
   document.documentElement.classList.add('app');
+  // As much as a field takes, so that what is typed is what is kept. Something longer from before stays whole.
+  [['#ci-entry', CONFIG.stored.entry], ['#app-places-message', CONFIG.stored.message], ['.ci-body textarea:not([maxlength]):not(#app-share-text)', CONFIG.stored.line]]
+    .forEach(([boxes, most]) => $$(boxes).forEach((box) => { if (box.maxLength < 0) box.maxLength = most; }));
 
   // ---- Age setup.
   const ageBox = $('#app-age');
@@ -105,11 +120,15 @@ function start() {
 
   // Larger text: on by default for 65 and over, and anyone can change it.
   let largeText = false;
-  function applyText() { document.documentElement.classList.toggle('app-large-text', largeText); }
+  function applyText() {
+    document.documentElement.classList.toggle('app-large-text', largeText);
+    // For this visit only, for the website's pages inside the app, which can't read what is saved (app-return.js).
+    try { if (largeText) window.sessionStorage.setItem('tidelight.text-large', '1'); else window.sessionStorage.removeItem('tidelight.text-large'); } catch (e) { /* those pages use the phone's size */ }
+  }
   $('.app-text-toggle').addEventListener('click', async (event) => {
     largeText = !largeText;
     stayPut(event.currentTarget, applyText);
-    await save(TEXT_KEY, largeText ? 'large' : 'regular');
+    keep(TEXT_KEY, largeText ? 'large' : 'regular');
   });
 
   function askAge(on) {
@@ -146,7 +165,7 @@ function start() {
     if (!pending) return;
     const first = group === null;
     group = pending;
-    await save(GROUP_KEY, group);
+    keep(GROUP_KEY, group);
     if (first || (await load(TEXT_KEY)) === null) {
       largeText = group === 'older';
       applyText();
@@ -172,10 +191,12 @@ function start() {
     await save(STATE_KEY, json);
   }
   let timer = null;
-  function soon() { clearTimeout(timer); timer = setTimeout(persist, 250); }
+  // Saving by itself, with nobody waiting for it. A failure has already been reported by the storage layer.
+  const quietly = () => { persist().catch(() => {}); };
+  function soon() { clearTimeout(timer); timer = setTimeout(quietly, 250); }
   body.addEventListener('click', soon, true);
   body.addEventListener('change', soon, true);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') persist(); else renderLog(); /* a new day may have started */ });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') quietly(); else renderLog(); /* a new day may have started */ });
 
   // ---- Share one entry through the phone's share sheet.
   const panel = $('#app-share-panel');
@@ -187,7 +208,7 @@ function start() {
   let returnTo = null;
   function openShare(text, from) {
     returnTo = from;
-    shareText.value = text;
+    window.TidelightCheckIn.fill(shareText, text);
     intro.checked = false;
     if (worry) worry.checked = false; // never added unless the person asks, each time
     copied.classList.add('ci-off');
@@ -200,11 +221,18 @@ function start() {
     panel.focus({ preventScroll: true });
   }
   function closeShare() {
+    shareText.value = ''; // a copy of an entry, out of sight, would outlast the entry
     panel.classList.add('ci-off');
     if (returnTo) returnTo.focus();
   }
   // After Quick exit nothing the person had open is left on the page, the words to share included.
-  document.addEventListener('tidelight-back-from-exit', () => { shareText.value = ''; returnTo = null; panel.classList.add('ci-off'); });
+  const putShareAway = () => { if (shareText.value) wordsGone(); shareText.value = ''; returnTo = null; panel.classList.add('ci-off'); };
+  document.addEventListener('tidelight-back-from-exit', putShareAway);
+  // Nor once the person has moved on, or taken away what the words were copied from. The panel is under every tab.
+  document.addEventListener('tidelight-moved', putShareAway);
+  document.addEventListener('click', (event) => { if (event.target.closest(REMOVES + ', .ci-tabs a')) putShareAway(); });
+  // Nor after Delete everything: an open panel still held the check-ins, ready to send.
+  window.addEventListener('tidelight-erased', putShareAway);
   function textOf(button) {
     const kind = button.getAttribute('data-share');
     if (kind === 'result') {
@@ -244,7 +272,7 @@ function start() {
   const lang = document.documentElement.lang || 'en';
   let log = [];
   const word = (sel) => { const el = $(sel); return el ? el.textContent.trim() : ''; };
-  const slotName = (slot) => word('.app-slot[data-slot="' + slot + '"]') || slot;
+  const slotName = (slot) => { const el = $$('.app-slot').find((one) => one.getAttribute('data-slot') === slot); return el ? el.textContent.trim() : slot; };
   function timeOf(date) {
     try { return date.toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; }
   }
@@ -259,7 +287,9 @@ function start() {
     if (item.feeling) parts.push(word('.app-log-feeling-text') + ' ' + item.feeling);
     if (item.needs && item.needs.length) parts.push(word('.app-log-needs-text') + ' ' + item.needs.join(', '));
     if (item.tags && item.tags.length) parts.push(item.tags.join(', '));
-    return slotName(item.slot) + ', ' + timeOf(new Date(item.t)) + ': ' + parts.join('. ') + '.';
+    // An entry from an older backup may not say its part of the day, or hold only its time.
+    const when = slotName(item.slot || slotFor(new Date(item.t))) + ', ' + timeOf(new Date(item.t));
+    return parts.length ? when + ': ' + parts.join('. ') + '.' : when + '.';
   }
   function renderLog() {
     const list = $('.app-log');
@@ -272,13 +302,13 @@ function start() {
       li.className = 'ci-item';
       const text = document.createElement('span');
       text.className = 'ci-item-text';
-      text.textContent = lineFor(item);
+      window.TidelightCheckIn.write(text, lineFor(item));
       // One check-in can be taken out by itself, without "Delete everything".
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'app-log-remove';
       remove.textContent = word('.app-log-remove-text');
-      remove.addEventListener('click', async () => { await removeCheckIn(item.t); const title = $('#app-log-title'); if (title) { title.setAttribute('tabindex', '-1'); title.focus(); } });
+      remove.addEventListener('click', () => { removeCheckIn(item.t); const title = $('#app-log-title'); if (title) { title.setAttribute('tabindex', '-1'); title.focus(); } });
       li.append(text, ' ', remove);
       list.appendChild(li);
     });
@@ -288,17 +318,24 @@ function start() {
   // Takes one check-in's words off the phone. The day stays marked on the calendar and in the
   // streak, which hold no words; the page says so.
   async function removeCheckIn(t) {
-    const before = log.length;
+    const gone = log.find((item) => item.t === t);
+    if (!gone) return false;
     log = log.filter((item) => item.t !== t);
-    if (log.length === before) return;
     renderLog();
-    await saveLog();
+    // The Daily check-in's own page still holds the feeling and the needs last chosen there. They go with it.
+    const daily = (item) => item.kind !== 'quick';
+    const lastDaily = daily(gone) && !log.some((item) => daily(item) && item.t > gone.t);
+    if (lastDaily && api.forgetChoices) api.forgetChoices();
+    const saved = Promise.all([saveLog(), lastDaily ? persist() : null]);
+    window.dispatchEvent(new CustomEvent('tidelight-checkin-removed'));
+    // The list follows at once. "Removed" is said only when it is off the phone too; true means it is.
+    try { await saved; } catch (e) { return false; }
     const note = $('.app-log-removed');
     if (note) note.classList.remove('ci-off');
-    window.dispatchEvent(new CustomEvent('tidelight-checkin-removed'));
+    return true;
   }
   // The page's own script records the check-in on this same click. This runs after it.
-  document.addEventListener('click', async (event) => {
+  document.addEventListener('click', (event) => {
     if (!event.target.closest('.ci-finish')) return;
     const current = api.getState();
     const needs = $$('#ci-step-need input:checked').map((input) => {
@@ -309,8 +346,9 @@ function start() {
     const now = new Date();
     log.push({ t: now.toISOString(), slot: slotFor(now), feeling: current.feelingLabel || '', needs });
     renderLog();
-    // Whether or not the phone could save it, the rest of the app hears about the check-in.
-    try { await saveLog(); } finally { window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'daily', feeling: current.feeling || '' } })); }
+    // The rest of the app hears about the check-in at once, however long the phone takes to save it.
+    keep(LOG_KEY, JSON.stringify(log));
+    window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'daily', feeling: current.feeling || '' } }));
   });
   // The redesign's quick check-in: a mood, optional tags, and a note, kept the same way.
   // With `yesterday`, from the welcome back on Home, it is kept at midday yesterday and marked late.
@@ -322,15 +360,31 @@ function start() {
     log.sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
     if (api.addCheckIn) api.addCheckIn(now);
     renderLog();
-    try { await saveLog(); await persist(); } finally { window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'quick', mood: entry.mood, late: Boolean(entry.yesterday) } })); }
+    // The rest of the app hears about it at once, so a very low check-in makes the day quiet, and today's
+    // list is right, even while a slow phone is still saving. Both saves are tried, whatever the other does.
+    const saves = Promise.allSettled([saveLog(), persist()]);
+    window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'quick', mood: entry.mood, late: Boolean(entry.yesterday) } }));
+    const failed = (await saves).find((one) => one.status === 'rejected');
+    if (failed) throw failed.reason;
   }
   const todaysLog = () => { const today = new Date(); return log.filter((item) => sameDay(new Date(item.t), today)); };
-  document.addEventListener('click', async (event) => {
-    if (!event.target.closest('.ci-erase-yes')) return;
+  // Delete everything: the log, the places and the people go from memory at once, and the rest of the app hears
+  // about it (`tidelight-erased`). src/ui/erase.js says "deleted" only when the phone has confirmed it.
+  initErase(() => {
     log = [];
     renderLog();
-    await saveLog();
-    window.dispatchEvent(new CustomEvent('tidelight-erased'));
+    keep(LOG_KEY, '[]');
+    places = defaultPlacesConfig($('.app-places-message-default').textContent.trim());
+    keep(PLACES_KEY, JSON.stringify(places));
+    renderPlaces();
+    quietly();
+  });
+  // The phone keeps its own copy of the places and the people, for watching them. A phone without that part of
+  // the app (Android) has no copy.
+  erasing.part('places', async () => {
+    try { placesStatus = Object.assign(placesStatus || {}, await Tidelight.setPlaces({ config: nativeConfig() })); } catch (e) { return Boolean(e && e.code === 'UNIMPLEMENTED'); }
+    renderPlaces();
+    return true;
   });
   // A day's or a week's check-ins as plain text, which the person reads and can change first.
   function summary(days) {
@@ -388,7 +442,7 @@ function start() {
       message: places.message,
       showPlaceOnLockScreen: places.showPlaceOnLockScreen,
       places: places.places.map((p) => ({ id: p.id, name: p.name, latitude: p.latitude, longitude: p.longitude, radius: p.radius })),
-      contacts: places.contacts.map((c) => ({ name: c.name, phone: c.phone })),
+      contacts: places.contacts.map((c) => ({ name: c.name, phone: callable(c.phone) || c.phone })), // the address a message goes to
       words: {
         title: placeWords.notifTitle, body: placeWords.notifBody, bodyWithPlace: placeWords.notifBodyWithPlace,
         okay: placeWords.notifOkay, send: placeWords.notifSend, call988: placeWords.notifCall988, call911: placeWords.notifCall911,
@@ -420,12 +474,12 @@ function start() {
     const people = $('.app-people-list');
     people.textContent = '';
     const personTemplate = $('.app-person-template');
-    places.contacts.forEach((contact, index) => {
+    places.contacts.forEach((contact) => {
       const item = personTemplate.content.firstElementChild.cloneNode(true);
       $('.app-person-name', item).textContent = contact.name;
-      $('.app-person-phone', item).textContent = contact.phone;
+      drawNumber($('.app-person-phone', item), contact.phone);
       $('.app-person-remove', item).addEventListener('click', async () => {
-        places.contacts.splice(index, 1);
+        places.contacts = places.contacts.filter((other) => other !== contact);
         await applyPlaces();
         $('.app-person-add').focus();
       });
@@ -438,24 +492,30 @@ function start() {
 
     dwellSelect.value = String(places.dwellMinutes);
     $('.app-places-lock').checked = places.showPlaceOnLockScreen;
-    $('.app-places-message').value = places.message;
+    window.TidelightCheckIn.fill($('.app-places-message'), places.message);
     renderPlacesStatus();
   }
   function renderPlacesStatus() {
+    // On a phone that can't watch places, only that is said: the line on permission promises they "can be noticed".
+    const cannot = Boolean(native && placesStatus && placesStatus.monitoringAvailable === false);
     const auth = placesStatus ? placesStatus.locationAuthorization : 'notDetermined';
-    $$('.app-places-perm-state [data-auth]').forEach((el) => el.classList.toggle('ci-off', el.getAttribute('data-auth') !== auth));
-    $('.app-places-allow').classList.toggle('ci-off', !native || auth === 'always' || auth === 'denied' || auth === 'restricted');
+    $$('.app-places-perm-state [data-auth]').forEach((el) => el.classList.toggle('ci-off', cannot || el.getAttribute('data-auth') !== auth));
+    $('.app-places-allow').classList.toggle('ci-off', !native || cannot || auth === 'always' || auth === 'denied' || auth === 'restricted');
     $('.app-places-notif').classList.toggle('ci-off', !(placesStatus && placesStatus.notificationAuthorization === 'denied'));
     $('.app-dwell-test').classList.toggle('ci-off', !(placesStatus && placesStatus.debugBuild));
     $('.app-places-test').classList.toggle('ci-off', !(placesStatus && placesStatus.debugBuild && places.places.length));
-    $('.app-places-unavailable').classList.toggle('ci-off', !(native && placesStatus && placesStatus.monitoringAvailable === false));
+    $('.app-places-unavailable').classList.toggle('ci-off', !cannot);
     if (!places.enabled) placesStatusLine.textContent = placeWords.off;
     else if (!places.places.length) placesStatusLine.textContent = placeWords.watchingNone;
-    else if (native && placesStatus && placesStatus.monitoringAvailable === false) placesStatusLine.textContent = '';
+    else if (cannot) placesStatusLine.textContent = '';
     else placesStatusLine.textContent = fill(placeWords.watching, { count: placesStatus && native ? placesStatus.monitoredCount : places.places.length });
   }
   async function applyPlaces() {
-    await save(PLACES_KEY, JSON.stringify(places));
+    keep(PLACES_KEY, JSON.stringify(places)); // the phone hears about the change whatever becomes of the save
+    // An alert that was answered and left open goes with its place. One still waiting for an answer never goes for this.
+    if (alertInfo && alertAnswered() && !(places.enabled && places.places.some((place) => place.id === alertInfo.placeId))) putAlertAway();
+    // The lists follow at once. Drawn only after the phone had answered, a second tap on Remove took out the next person.
+    renderPlaces();
     try { placesStatus = Object.assign(placesStatus || {}, await Tidelight.setPlaces({ config: nativeConfig() })); } catch (e) { /* keep the last status */ }
     if (native && places.enabled) {
       // A phone without this part of the app (Android, so far) must still redraw the list below.
@@ -495,38 +555,38 @@ function start() {
     if (existing) Object.assign(options, { name: existing.name, latitude: existing.latitude, longitude: existing.longitude });
     let picked;
     try { picked = await Tidelight.pickPlace(options); } catch (e) { picked = { cancelled: true }; }
-    if (!picked || picked.cancelled) return;
+    if (!picked || picked.cancelled || isLocked()) return; // locked meanwhile: whoever answered may not be the person
+    picked.name = unforced(picked.name || '');
     if (existing) {
       Object.assign(existing, { name: picked.name, latitude: picked.latitude, longitude: picked.longitude, radius: picked.radius });
     } else {
       places.places.push({ id: newId(), name: picked.name, latitude: picked.latitude, longitude: picked.longitude, radius: picked.radius });
     }
     await applyPlaces();
+    const again = existing && document.querySelectorAll('.app-places-list .app-place-edit')[places.places.indexOf(existing)];
+    if (again) again.focus(); // the list was drawn again: back to the same place's button
   }
   $('.app-place-add').addEventListener('click', () => { if (places.places.length < MAX_PLACES) editPlace(null); });
   $('.app-person-add').addEventListener('click', async () => {
     if (places.contacts.length >= MAX_PEOPLE) return;
-    let picked;
-    try { picked = await Tidelight.pickContact(); } catch (e) { picked = { cancelled: true }; }
-    if (!picked || picked.cancelled || !picked.phone) return;
+    const picked = await pickContact();
+    if (picked.cancelled || !picked.phone || isLocked()) return;
     places.contacts.push({ name: picked.name || picked.phone, phone: picked.phone });
     await applyPlaces();
   });
   // The people in My circle can be added here in one tap, and My circle can add these (src/extras.js).
   // Each list stays the person's own: adding copies names and numbers on this phone, and tells nobody.
-  const samePhone = (a, b) => String(a).replace(/\D/g, '') === String(b).replace(/\D/g, '');
   async function circlePeople() {
-    let circle = null;
-    try { circle = JSON.parse((await load(CIRCLE_KEY)) || 'null'); } catch (e) { circle = null; }
-    const list = circle && Array.isArray(circle.people) ? circle.people : [];
-    return list.filter((p) => p && p.phone && !places.contacts.some((mine) => samePhone(mine.phone, p.phone)));
+    const list = (await readClean(store, 'circle')).people;
+    return list.filter((p) => !places.contacts.some((mine) => samePhone(mine.phone, p.phone)));
   }
   async function renderPeopleImport() {
     $('.app-people-import').classList.toggle('ci-off', places.contacts.length >= MAX_PEOPLE || (await circlePeople()).length === 0);
   }
   $('.app-people-import').addEventListener('click', async () => {
     (await circlePeople()).forEach((p) => {
-      if (places.contacts.length < MAX_PEOPLE) places.contacts.push({ name: p.name || p.phone, phone: p.phone });
+      // Looked at again here: a second tap may have added them while the list was being read.
+      if (places.contacts.length < MAX_PEOPLE && !places.contacts.some((mine) => samePhone(mine.phone, p.phone))) places.contacts.push({ name: p.name || p.phone, phone: p.phone });
     });
     await applyPlaces();
     $('.app-person-add').focus();
@@ -553,12 +613,43 @@ function start() {
   const alertBox = $('.app-place-alert');
   alertBox.classList.add('ci-off');
   let alertInfo = null;
+  let before = null; // where the person was when the alert opened
+  const screenOn = () => $('.tl-screen:not([hidden])');
   let countdown = null;
   let secondsLeft = 0;
+  let asking = 0; // the phone is being asked whether the alert still holds: the countdown waits
+  const PATIENCE = 2900; // how long a phone that doesn't answer is waited for, in milliseconds
+  let patience = PATIENCE;
+  let alertsReady = false; // the places and the people have been read and the screens are drawn: an alert can be shown
+  let toldEarly = null; // one the phone told of before that
+  let messages = 0; // Messages is opening or open
+  let sentAt = 0;
+  let settled = null; // the alert "I'm okay" was tapped on, or whose message was sent
+  const alertAnswered = () => alertBox.classList.contains('app-alert-answered');
+  const sameVisit = (a, b) => Boolean(a && b) && a.placeId === b.placeId && a.since === b.since;
   function alertLine(selector, on) { $(selector, alertBox).classList.toggle('ci-off', !on); }
+  // What became of the alert: the lines named are shown, and none of the others.
+  const sayAnswer = (...shown) => {
+    ['okay-done', 'opened', 'fallback', 'sent', 'cancelled', 'close-row'].forEach((name) => alertLine('.app-alert-' + name, shown.includes(name)));
+    // Answered, the question goes, and the answer is where the person sees it, not under the tab bar.
+    if (shown.includes('okay-done') || shown.includes('sent')) {
+      alertLine('.app-alert-intro', false);
+      $('.app-alert-names').textContent = '';
+    }
+    const said = shown.find(Boolean);
+    if (said) $('.app-alert-' + said).scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  };
   function stopCountdown() { clearInterval(countdown); countdown = null; alertLine('.app-alert-countdown', false); }
   function showAlert(info, sendNow) {
+    // One visit is one alert, whatever brings it: it isn't drawn again and its countdown doesn't start again. Send, tapped
+    // on the notification, still opens Messages, unless that is open already or the alert has been answered.
+    if (sameVisit(info, alertInfo)) {
+      if (sendNow && !messages && !alertAnswered() && places.contacts.length) sendAlertMessage();
+      return;
+    }
+    if (!alertInfo) before = { screen: screenOn(), top: window.scrollY, on: document.activeElement };
     alertInfo = info;
+    alertBox.classList.remove('app-alert-answered');
     $('.app-alert-place').textContent = info.placeName || '';
     $('.app-alert-minutes').textContent = String(info.minutes != null ? info.minutes : places.dwellMinutes);
     const names = places.contacts.map((c) => c.name);
@@ -567,89 +658,160 @@ function start() {
     alertLine('.app-alert-intro', !nobody);
     alertLine('.app-alert-nobody', nobody);
     $('.app-alert-send').disabled = nobody;
-    ['.app-alert-okay-done', '.app-alert-opened', '.app-alert-fallback', '.app-alert-sent', '.app-alert-cancelled', '.app-alert-close-row'].forEach((sel) => alertLine(sel, false));
+    sayAnswer();
     alertLine('.ci-step-buttons', true);
     alertBox.classList.remove('ci-off');
-    alertBox.scrollIntoView({ block: 'start' });
-    alertBox.focus();
+    alertBox.scrollIntoView({ block: 'start', behavior: 'instant' });
+    // Someone may be typing: the keyboard goes, and the page gets its room back a moment later, with the alert elsewhere on it.
+    const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (document.activeElement === alertBox && !alertAnswered()) alertBox.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }));
+    ['tidelight-keyboard', 'resize'].forEach((name) => {
+      window.addEventListener(name, settle);
+      setTimeout(() => window.removeEventListener(name, settle), 1500);
+    });
+    alertBox.focus({ preventScroll: true });
     stopCountdown();
+    // The phone finds out where it is now, once, so the message can say so. Nothing here waits for it.
+    Tidelight.alertOpened().catch(() => {});
     if (nobody) return;
-    if (sendNow) { sendAlertMessage(); return; }
+    if (sendNow && !messages) { sendAlertMessage(); return; }
     secondsLeft = places.countdownSeconds;
     $('.app-alert-seconds').textContent = String(secondsLeft);
     alertLine('.app-alert-countdown', true);
     countdown = setInterval(() => {
-      secondsLeft -= 1;
-      $('.app-alert-seconds').textContent = String(Math.max(0, secondsLeft));
-      if (secondsLeft <= 0) { stopCountdown(); sendAlertMessage(); }
+      if (asking || messages || document.visibilityState !== 'visible') return;
+      secondsLeft = Math.max(0, secondsLeft - 1);
+      $('.app-alert-seconds').textContent = String(secondsLeft);
+      if (!secondsLeft) sendAtTheEnd();
     }, 1000);
+  }
+  // Nobody has tapped anything, so Messages opens by itself only once the phone has had the chance to say they have left.
+  async function sendAtTheEnd() {
+    const about = alertInfo;
+    const due = await askPhone();
+    if (alertInfo !== about || messages || alertAnswered() || document.visibilityState !== 'visible') return;
+    if (due && due.none) putAlertAway(); else sendAlertMessage();
+  }
+  async function answerAlert(about, okay) {
+    if (about && about.placeId) { try { await Tidelight.acknowledgeAlert({ placeId: about.placeId, okay }); } catch (e) { /* web */ } }
   }
   async function sendAlertMessage() {
     stopCountdown();
+    if (messages && Date.now() - sentAt < 3000) return; // a second quick tap: the message is on its way
+    sentAt = Date.now();
+    const about = alertInfo; // another alert may take its place on the page while Messages is open
     let outcome;
+    messages += 1;
     try {
-      outcome = await Tidelight.composeMessage({ placeId: alertInfo ? alertInfo.placeId : null, message: places.message, linkLabel: placeWords.linkLabel });
+      outcome = await Tidelight.composeMessage({ placeId: about ? about.placeId : null, message: places.message, linkLabel: placeWords.linkLabel });
     } catch (e) { outcome = { result: 'failed' }; }
-    if (alertInfo && alertInfo.placeId) { try { await Tidelight.acknowledgeAlert({ placeId: alertInfo.placeId }); } catch (e) { /* web */ } }
-    alertLine('.app-alert-opened', false);
-    alertLine('.app-alert-fallback', Boolean(outcome.fallback));
-    alertLine('.app-alert-sent', outcome.result === 'sent');
-    alertLine('.app-alert-cancelled', outcome.result === 'cancelled' || outcome.result === 'failed');
-    alertLine('.app-alert-close-row', true);
+    messages -= 1;
+    const sent = outcome.result === 'sent';
+    const unsent = outcome.result === 'cancelled' || outcome.result === 'failed';
+    // Messages is open already, from an earlier Send or from before the phone loaded this page again: how that one ends is the
+    // answer. And what was settled stays so: "I'm okay" tapped before Messages had opened, or a message that did go out.
+    if (outcome.result === 'open' || (messages && !sent) || (unsent && sameVisit(settled, about))) return;
+    if (sent) settled = about;
+    if (sameVisit(alertInfo, about)) { // said before the phone is told, or an alert that is over could be put away without a word
+      sayAnswer(sent && 'sent', unsent && 'cancelled', outcome.fallback && 'fallback', 'close-row');
+      alertBox.classList.add('app-alert-answered');
+    }
+    await answerAlert(about);
   }
   $('.app-alert-send').addEventListener('click', () => { if (places.contacts.length) sendAlertMessage(); });
-  $('.app-alert-okay').addEventListener('click', async () => {
+  $('.app-alert-okay').addEventListener('click', () => {
     stopCountdown();
-    if (alertInfo && alertInfo.placeId) { try { await Tidelight.acknowledgeAlert({ placeId: alertInfo.placeId }); } catch (e) { /* web */ } }
+    settled = alertInfo;
+    answerAlert(alertInfo, true);
     alertLine('.ci-step-buttons', false);
-    alertLine('.app-alert-okay-done', true);
-    alertLine('.app-alert-close-row', true);
+    sayAnswer('okay-done', 'close-row');
+    alertBox.classList.add('app-alert-answered');
+    const said = $('.app-alert-okay-done'); // the buttons are gone, and focus with them
+    said.tabIndex = -1;
+    said.focus({ preventScroll: true });
   });
-  $('.app-alert-close').addEventListener('click', () => { stopCountdown(); alertBox.classList.add('ci-off'); alertInfo = null; });
-  async function checkForAlert(sendNow) {
-    let pending = {};
-    try { pending = await Tidelight.getPendingAlert(); } catch (e) { pending = {}; }
-    if (pending && pending.placeId) showAlert(pending, sendNow);
+  // Off the page, words and all: which place it was, and who the people are, stay nowhere on it.
+  function putAlertAway() {
+    stopCountdown();
+    alertBox.classList.add('ci-off');
+    alertBox.classList.remove('app-alert-answered');
+    ['.app-alert-place', '.app-alert-names'].forEach((sel) => { $(sel, alertBox).textContent = ''; });
+    alertInfo = null;
   }
-  try { Tidelight.addListener('placeAlert', (info) => showAlert(info, false)); } catch (e) { /* web */ }
+  // The person goes back to where they were: the alert sits at the end of the page, and going, it would leave them there.
+  function backToPage() {
+    putAlertAway();
+    const { screen, top, on: was } = before || {};
+    window.scrollTo({ top: screen === screenOn() ? top || 0 : 0, behavior: 'instant' });
+    const on = [was, screenOn()].find((el) => el && el !== document.body && el.getClientRects().length);
+    if (on) on.focus({ preventScroll: true });
+  }
+  $('.app-alert-close').addEventListener('click', backToPage);
+  // One that has been answered goes with the rest of the page at Exit. One that hasn't stays, as it does over the app lock.
+  document.addEventListener('tidelight-back-from-exit', () => { if (alertAnswered()) putAlertAway(); });
+  // Delete everything takes the places and the people, so an alert about them goes too, answered or not.
+  window.addEventListener('tidelight-erased', putAlertAway);
+  // What the phone says is due: an alert, or a clear `none`. null when it can't say. The countdown waits meanwhile, for three
+  // seconds at the most: a phone that was waited for once gets only a moment more, until it answers again.
+  async function askPhone() {
+    asking += 1;
+    const due = await Promise.race([Tidelight.getPendingAlert(), new Promise((done) => { setTimeout(done, patience); })]).catch(() => null);
+    asking -= 1;
+    patience = due ? PATIENCE : 100;
+    return due;
+  }
+  async function checkForAlert(sendNow) {
+    // One on screen that waits for an answer is the one that was tapped: the phone told of it first.
+    if (alertInfo && !alertAnswered()) { showAlert(alertInfo, sendNow); return; }
+    const due = await askPhone();
+    const info = due && (due.none || due.placeId) ? due : toldEarly;
+    toldEarly = null;
+    if (info && info.placeId) showAlert(info, sendNow);
+  }
+  // Back in the app, or the phone says that an alert is over: is the one on screen still true? The person may have left the
+  // place meanwhile, and then their message must not open by itself. Only a clear `none` from the phone puts it away: never an
+  // error or an empty answer, never while Messages is open.
+  async function lookAgain() {
+    if (messages || !alertsReady) return;
+    const shown = alertInfo;
+    const due = await askPhone();
+    if (!due || messages || alertInfo !== shown) return;
+    if (due.none) { if (shown && !alertAnswered()) backToPage(); } else if (due.placeId) showAlert(due, false);
+  }
+  try { Tidelight.addListener('placeAlert', (info) => { if (alertsReady) showAlert(info, false); else toldEarly = info; }); } catch (e) { /* web */ }
+  try { Tidelight.addListener('placeAlertOver', lookAgain); } catch (e) { /* web */ }
+  // The word that opened the app here is used once: the phone keeps it until it is taken. "-send" is "Send my message", tapped
+  // on the notification.
   window.addEventListener('tidelight-launch', (event) => {
-    const target = event.detail || '';
-    if (target === '#app-place-alert-send') checkForAlert(true);
-    else if (target === '#app-place-alert') checkForAlert(false);
+    const [, send] = /^#app-place-alert(-send)?$/.exec(event.detail) || [0, 0];
+    if (send === 0 || !alertsReady) return; // too early: it waits on the phone, and is taken below
+    Tidelight.takeLaunchTarget().catch(() => {});
+    checkForAlert(send);
   });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshPlacesStatus(); if (!alertInfo) checkForAlert(false); } });
-
-  // Delete everything also removes the places and the people, and turns the feature off.
-  document.addEventListener('click', async (event) => {
-    if (!event.target.closest('.ci-erase-yes')) return;
-    places = defaultPlacesConfig($('.app-places-message-default').textContent.trim());
-    await applyPlaces();
-  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { refreshPlacesStatus(); lookAgain(); } });
 
   // ---- Load what's saved, then ask for the age group if it isn't known yet.
   (async () => {
     panel.classList.add('ci-off');
     try { await store.migrate(); } catch (e) { /* storage blocked: start with defaults */ }
     try { await store.compact(); } catch (e) { /* left as it is; read the same either way */ }
-    try { log = JSON.parse((await load(LOG_KEY)) || '[]'); } catch (e) { log = []; }
+    // The older layout has its own lock, up before anything saved is drawn (see where the newer screens are started).
+    let olderLayout = false;
+    try { olderLayout = window.sessionStorage.getItem(OLDER_LAYOUT_KEY) === '1'; } catch (e) { /* no session storage: try the newer screens */ }
+    if (olderLayout) await lockOlderLayout(load, lockReason());
     // Whatever was stored, the log is a list of check-ins, each with a time that can be read. A
     // damaged entry is left out here, once, so nothing later has to guard against it: one bad
-    // entry used to stop the whole app from starting.
-    log = (Array.isArray(log) ? log : []).filter((item) => item && typeof item === 'object' && !Array.isArray(item) && typeof item.t === 'string' && !isNaN(new Date(item.t)));
-    if (!Array.isArray(log)) log = [];
+    // entry used to stop the whole app from starting. The rules are in logic/clean.js.
+    log = await readClean(store, 'log');
     renderLog();
     const saved = await load(STATE_KEY);
     if (saved) {
-      try { api.setState(JSON.parse(saved)); lastSaved = saved; } catch (e) { /* unreadable: start fresh */ }
+      try { api.setState(cleanStored('checkin', JSON.parse(saved))); lastSaved = saved; } catch (e) { /* unreadable: start fresh */ }
     }
     loaded = true;
-    // Places that are hard for me (E1).
-    try {
-      const savedPlaces = JSON.parse((await load(PLACES_KEY)) || 'null');
-      if (savedPlaces && typeof savedPlaces === 'object') places = Object.assign(places, savedPlaces);
-      if (!Array.isArray(places.places)) places.places = [];
-      if (!Array.isArray(places.contacts)) places.contacts = [];
-    } catch (e) { /* unreadable: start fresh */ }
+    // Places that are hard for me (E1). Its numbers go to the phone below, at every start: never one it can't take.
+    places = Object.assign(places, await readClean(store, 'places'));
     await refreshPlacesStatus();
     renderPlaces();
     if (native) {
@@ -667,8 +829,6 @@ function start() {
     // not be left with a half-built or blank page. The page is opened once more in its older
     // layout, which needs none of that code and has the same crisis strip, Support, and check-in.
     // "Older layout" lasts until the app is next closed; the next launch tries the newer screens again.
-    let olderLayout = false;
-    try { olderLayout = window.sessionStorage.getItem(OLDER_LAYOUT_KEY) === '1'; } catch (e) { /* no session storage: try the newer screens */ }
     if (!olderLayout) {
       try {
         const started = await initRedesign({
@@ -676,8 +836,18 @@ function start() {
           // Anything shared goes through the one notice: who sees it, and that it can't be taken back.
           share: (text, from) => openShare(text, from),
           getLog: () => log, todaysLog, removeCheckIn,
-          // Every check-in kept, oldest first, as the words a person reads (for a copy of their data).
-          logLines: () => log.map((item) => ({ t: item.t, day: dayOf(new Date(item.t)), line: lineFor(item) + (item.note ? ' ' + item.note : '') })),
+          // Every check-in kept, oldest first, as the words a person reads (for a copy of their data). With `since`, a Date,
+          // only those from about then on (never too few): after years of them, putting every one into words takes seconds.
+          logLines: (since) => {
+            const from = since ? since.getTime() - 2 * 86400000 : -Infinity;
+            let day = '';
+            let words = '';
+            return log.filter((item) => Date.parse(item.t) >= from).map((item) => {
+              const date = new Date(item.t);
+              if (date.toDateString() !== day) { day = date.toDateString(); words = dayOf(date); }
+              return { t: item.t, day: words, line: lineFor(item) + (item.note ? ' ' + item.note : '') };
+            });
+          },
           todayLines: () => todaysLog().map((item) => ({ t: item.t, line: lineFor(item) + (item.note ? ' ' + item.note : '') })),
         });
         // The page is on its way to the other language: leave everything for the page it opens.
@@ -690,21 +860,24 @@ function start() {
         try { window.sessionStorage.setItem(OLDER_LAYOUT_KEY, '1'); reloading = window.sessionStorage.getItem(OLDER_LAYOUT_KEY) === '1'; } catch (e2) { /* can't remember it: fall through */ }
         if (reloading) { window.location.reload(); return; }
         leaveNewerScreens();
+        await lockOlderLayout(load, lockReason());
       }
     }
     document.documentElement.classList.add('app-ready');
     // Places that are hard for me (E1): opened from a notification, or with an alert already due.
-    const hash = location.hash;
-    if (hash === '#app-place-alert' || hash === '#app-place-alert-send') checkForAlert(hash === '#app-place-alert-send');
-    else checkForAlert(false);
+    alertsReady = true;
+    checkForAlert();
     try { const launch = await Tidelight.takeLaunchTarget(); if (launch && launch.target) window.dispatchEvent(new CustomEvent('tidelight-launch', { detail: launch.target })); } catch (e) { /* web */ }
   })().catch((e) => {
     // The app's own start-up failed part-way. Show the page as the website has it (the crisis
     // strip, Support, and the Daily check-in all work there) rather than a page stuck half-ready.
     devLog('the app did not start', e);
     leaveNewerScreens();
+    lockOlderLayout(load, lockReason()).catch(() => {});
     ['app', 'app-asking-age'].forEach((name) => document.documentElement.classList.remove(name));
     document.documentElement.classList.add('app-ready');
+    alertsReady = true;
+    checkForAlert();
   });
 }
 

@@ -1235,6 +1235,82 @@ For a fluent Spanish reader: "Bloquear la app", "Tidelight está bloqueada", "De
 "Crear una copia de mis datos", "Lugar de casa", and the sentences around them are an unreviewed AI
 translation. The license notices are left in English on purpose.
 
+## Questions about Delete everything in the app (December 22, 2026)
+
+New lines on `app/sim-walk-fixes`, drafts, recorded as added and not reviewed. The line "Everything on this page has been
+deleted." is unchanged; it now waits until it is true. The Spanish is an unreviewed AI translation.
+
+| When | English | Spanish |
+| --- | --- | --- |
+| The phone is still at it | Deleting what's saved on this phone. This can take a moment. | Borrando lo que está guardado en este teléfono. Puede tardar un momento. |
+| The phone refused, or hasn't answered in ten seconds | Not everything has been deleted yet. This phone hasn't confirmed it, so some of what you saved may still be here. Tidelight keeps trying while it's open. If you close it now, some of it may come back. | Todavía no se ha borrado todo. Este teléfono no lo ha confirmado, así que algo de lo que guardaste puede seguir aquí. Tidelight lo sigue intentando mientras está abierta. Si la cierras ahora, algo puede volver a aparecer. |
+| Its button | Try deleting again | Intentar borrar otra vez |
+| Setup, under "Skip the rest for now" (it said Home) | What you skip waits in Settings, under Finish setting up. | Lo que omitas te espera en Ajustes, en Termina de configurar. |
+
+- Is the second line calm enough for someone who is worried that another person will read their phone, and clear enough
+  that they don't hand the phone over?
+- Should that person be told what else they can do, such as removing the app, which removes everything?
+- After any deletion the rest of that day has the quieter greeting and nothing celebrates, whatever was recorded before.
+  Is that right for someone who deletes after a very low check-in, and for someone who doesn't?
+- For the lawyer: the page says what a deletion covers. Should it also name the date kept until the next day?
+
+## Questions from the attack on our own app (December 23, 2026)
+
+A team of AI agents tried to get private things out of the app on one computer; see [[worklogs/2026-12-23-claude-overnight]].
+What could be fixed without changing a word was fixed. These are left, and nothing was changed for them.
+
+- **Apple sees map searches.** Adding a place uses Apple's map, so what is typed in its search goes to Apple. The privacy screen
+  says nothing leaves the phone except what the person sends. For the reviewer and the lawyer: is this line right, and where
+  should it go? Proposed: "When you search the map for a place, the words you type go to Apple, not to Tidelight." Proposed
+  Spanish, an unreviewed AI translation: "Cuando buscas un lugar en el mapa, las palabras que escribes van a Apple, no a
+  Tidelight."
+- **What a backup file doesn't bring back.** The app lock, the age group, and whether places are watched stay as the phone has
+  them. The Restore words don't say so. Should they?
+- **Turning the lock off now asks for Face ID, Touch ID or the passcode,** as turning it on did. No words changed. Is a refusal
+  clear enough? The switch simply stays on.
+- **The messages about a place stay open when the app is locked,** because someone may need to send one in a hard moment. The
+  person holding the phone can then read the place and the names. Is that the right way round?
+
+- **"Where I am" can be the saved place.** The message about a hard place ends "Here's where I am:" with a map link. The app
+  now asks the phone where it is, once, when the alert opens. If the phone doesn't answer in two seconds, the link is to the
+  place the person saved, still labelled "Where I am". Proposed label for that case: "A place I saved". Proposed Spanish, an
+  unreviewed AI translation: "Un lugar que guardé".
+- **"Tidelight reads where you are only when you ask it to"** (Your privacy in Tidelight). It also reads it that once, when an
+  alert opens, for someone who turned on Places that are hard for me. For the reviewer and the lawyer: does the next sentence,
+  "If you turn on Places that are hard for me, your phone itself watches for the places you chose", cover it?
+- **An alert that no longer holds is put away** when the person comes back to the app after leaving the place. Its own 988 and
+  911 lines go with it; the ones at the top of the screen and in Support stay. Is that right?
+
+- **A backup file from a nearly new phone,** with only settings and the age group in it, is now refused, so that it can't erase what
+  is on a phone. The line people see is the existing one, "That isn't a Tidelight backup file", which isn't quite true of it.
+  Proposed: "There's nothing to restore in this file." Proposed Spanish, an unreviewed AI translation: "No hay nada que
+  restaurar en este archivo."
+- **A hard-place alert may stay silent during Focus or Do Not Disturb.** Getting through them needs a permission from Apple that a
+  founder adds in Xcode (see [[DECISIONS]], December 23). Until then, or if Apple or the person says no, should "Good to know" say
+  so? Proposed: "If your phone is in a Focus, such as Do Not Disturb or Sleep, this notification may wait until it ends." Proposed
+  Spanish, an unreviewed AI translation: "Si tu teléfono está en un modo de concentración, como No molestar o Sueño, esta
+  notificación puede esperar hasta que termine." Not built.
+- **Someone in My circle with no number that can be dialled** has no button beside them, and nothing says why. When a message is
+  opened for them, nobody is filled in. Proposed: "{name}'s number can't be used for messages. Check it in your contacts." Proposed
+  Spanish, an unreviewed AI translation: "El número de {name} no sirve para enviar mensajes. Revísalo en tus contactos." Not built.
+- **"Save 988 to your contacts" while the app is locked** does nothing, because it opens one of the phone's screens and the lock
+  allows only the message about a hard place. The card holds nothing private. Should it be allowed? Call 988 and Text 988 work.
+
+- **Before Restore replaces everything,** should the question say when the file was made and what is in it ("Made December 20:
+  42 check-ins, a safety plan")? It would help someone notice the wrong file. New words, so not built.
+
+- **"During this visit" in the app.** The website keeps nothing, so its Daily check-in says "during this visit". The app shows
+  the same page and does keep things. Most important: its last question before deleting is "Delete everything you shared
+  during this visit?", and Yes deletes everything saved on the phone. A smaller line above it says so. Proposed for the app
+  only: "Delete everything saved in Tidelight on this phone?" Proposed Spanish, an unreviewed AI translation: "¿Borrar todo
+  lo guardado en Tidelight en este teléfono?" The same words are in "No check-ins during this visit yet" and "Entries from
+  this visit". Not changed, because the wording is locked.
+- **Two lines about under-13s disagree.** The date of birth page says "If you're under 13, please use Tidelight with a parent,
+  carer, or another adult you trust." ("Si tienes menos de 13 años, usa Tidelight con tu mamá, tu papá, la persona que te cuida
+  u otra persona adulta de confianza."). A birth date under 13 then stops at a page that says "Tidelight is for people 13 and
+  older, so it stops here for now." The first line was written before the stop page. It is locked wording, so it was left. Which
+  is right, and what should a child read before giving a birth date?
+
 ## Questions about the app's next features
 
 Added from November 15, 2026, on `app/next-features`, at one founder's request, one feature at a time. **The other

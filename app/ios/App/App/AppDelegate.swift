@@ -1,5 +1,6 @@
 import UIKit
 import Capacitor
+import UserNotifications
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -7,10 +8,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        // First, and before this returns: iOS gives a tap on a notification to whoever is there by then, and to nobody later.
+        NotificationTaps.shared.start()
         // Watch the person's own places from the first moment, so a launch in the background caused by
         // entering one (with the app closed) is handled. Nothing is watched until the person turns it on.
         PlaceWatcher.shared.start()
         return true
+    }
+
+    /// The phone has been unlocked. If the app was started before that for the first time since a restart, what was saved can
+    /// be read only now.
+    func applicationProtectedDataDidBecomeAvailable(_ application: UIApplication) {
+        PlaceWatcher.shared.readAgain()
     }
 
     func applicationWillResignActive(_ application: UIApplication) {
@@ -48,4 +57,61 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+}
+
+/// Takes every tap on a notification, from the moment the app starts. Capacitor has something of its own for this, but only once
+/// the app's screen exists, and "I'm okay" on an alert about a hard place can start the app without any. What isn't about a hard
+/// place, such as a check-in reminder, goes on to Capacitor as before. The rules are in AppShell.swift. Main thread only.
+final class NotificationTaps: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = NotificationTaps()
+    private weak var page: NotificationRouter?
+    private var forThePage = WaitingWork()
+    private var forTheFront = WaitingWork()
+    private var seen = TapsSeen()
+
+    func start() {
+        UNUserNotificationCenter.current().delegate = self // the phone holds it weakly; `shared` keeps it
+        NotificationCenter.default.addObserver(self, selector: #selector(inFront), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    /// The app's screen is there and its plugins are listening (TidelightPlugin.load).
+    func pageIsThere(_ router: NotificationRouter) {
+        page = router
+        forThePage.take().forEach { $0() }
+    }
+
+    @objc private func inFront() { forTheFront.take().forEach { $0() } }
+
+    func take(_ response: UNNotificationResponse) {
+        let notification = response.notification
+        let info = notification.request.content.userInfo
+        guard seen.isNew("\(notification.request.identifier) \(notification.date.timeIntervalSince1970) \(response.actionIdentifier)") else { return }
+        switch PlaceTap(kind: info["kind"] as? String, action: response.actionIdentifier) {
+        case .okay:
+            PlaceWatcher.shared.answeredElsewhere(placeId: info["placeId"] as? String ?? "")
+        case .call(let number):
+            forTheFront.add { if let url = URL(string: "tel:" + number) { UIApplication.shared.open(url) } }
+            if UIApplication.shared.applicationState == .active { inFront() }
+        case .page, nil:
+            forThePage.add { [weak self] in self?.page?.userNotificationCenter(.current(), didReceive: response, withCompletionHandler: {}) }
+            if let router = page { pageIsThere(router) }
+        }
+    }
+
+    // MARK: - UNUserNotificationCenterDelegate
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+        DispatchQueue.main.async {
+            self.take(response)
+            completionHandler()
+        }
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        DispatchQueue.main.async {
+            // With no page to ask yet, it is shown.
+            guard let router = self.page else { completionHandler([.sound, .banner, .list]); return }
+            router.userNotificationCenter(center, willPresent: notification, withCompletionHandler: completionHandler)
+        }
+    }
 }

@@ -6,8 +6,8 @@ import { shelved } from '../core/shelf.js';
 import { Capacitor } from '@capacitor/core';
 import { Tidelight } from '../native.js';
 import { state, save } from './state.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel) => document.querySelector(sel);
 const hooks = () => window.__tidelight || {};
 // Only sessions that are breathing and nothing else. A sleep session never shows on the Lock Screen.
 export const LIVE_TYPES = ['quick', 'breathe'];

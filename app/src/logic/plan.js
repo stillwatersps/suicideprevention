@@ -3,6 +3,11 @@
 // Planning Intervention). Pure: no browser and no phone in here, so Node can test it.
 // A draft. No licensed reviewer has seen the parts, their order, or their names.
 
+import { dialable, samePhone } from './phone.js';
+import { unforced } from './reminder-words.js';
+
+export { dialable };
+
 // Parts that hold a line of text, and parts that hold a person (a name, and a phone number if
 // they gave one).
 export const TEXT_PARTS = ['signs', 'coping', 'distract', 'safer'];
@@ -16,12 +21,10 @@ export const emptyPlan = () => ({ signs: [], coping: [], distract: [], people: [
 export function tidyLine(value, maxLength) {
   return String(value === null || value === undefined ? '' : value).replace(/\s+/g, ' ').trim().slice(0, maxLength);
 }
-// A phone number as typed, kept to what a phone can dial.
+// A phone number as typed, with its letters and its extension. What is dialled is worked out from it (phone.js).
 export function tidyPhone(value) {
-  return String(value === null || value === undefined ? '' : value).replace(/[^\d+*#(). -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+  return String(value === null || value === undefined ? '' : value).replace(/<\/?[a-z][^>]*>?/gi, '').replace(/\s+/g, ' ').replace(/[\p{Cc}\p{Cf}]/gu, '').trim().slice(0, 40).trim();
 }
-// What goes after "tel:" for a number as typed.
-export const dialable = (phone) => tidyPhone(phone).replace(/[^\d+*#]/g, '');
 
 // Whatever was stored, made safe to use: damaged parts become empty, damaged entries are left
 // out, long ones are cut, and no part holds more than the limit.
@@ -35,7 +38,7 @@ export function cleanPlan(value, limits) {
   for (const part of PEOPLE_PARTS) {
     plan[part] = (Array.isArray(from[part]) ? from[part] : [])
       .filter((item) => item && typeof item === 'object' && typeof item.name === 'string')
-      .map((item) => ({ name: tidyLine(item.name, limits.maxLength), phone: tidyPhone(item.phone) }))
+      .map((item) => ({ name: tidyLine(unforced(item.name), limits.maxLength), phone: tidyPhone(item.phone) }))
       .filter((item) => item.name).slice(0, limits.maxItems);
   }
   plan.updatedAt = typeof from.updatedAt === 'string' ? from.updatedAt.slice(0, 40) : '';
@@ -51,11 +54,11 @@ export function addEntry(plan, part, entry, limits, now) {
   if (!PARTS.includes(part) || isFull(plan, part, limits)) return plan;
   let item;
   if (PEOPLE_PARTS.includes(part)) {
-    const name = tidyLine(entry && entry.name, limits.maxLength);
+    const name = tidyLine(unforced((entry && entry.name) || ''), limits.maxLength);
     const phone = tidyPhone(entry && entry.phone);
     if (!name && !phone) return plan;
     item = { name: name || phone, phone };
-    if (plan[part].some((mine) => mine.name === item.name && dialable(mine.phone) === dialable(item.phone))) return plan;
+    if (plan[part].some((mine) => mine.name === item.name && samePhone(mine.phone, item.phone))) return plan;
   } else {
     item = tidyLine(entry, limits.maxLength);
     if (!item || plan[part].includes(item)) return plan;

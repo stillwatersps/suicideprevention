@@ -6,12 +6,15 @@
 // there is nothing to forget: if the phone has no passcode any more, the app opens.
 import { t } from './words.js';
 import { state, save } from './state.js';
-import { Tidelight } from '../native.js';
+import { Tidelight, closeScreens } from '../native.js';
+import { store } from '../core/device-storage.js';
+import { KEYS } from '../core/storage.js';
 import { devLog } from '../core/dev.js';
 import { toTop } from './components.js';
+import { wordsGone } from './forget-typing.js';
+import { $ } from '../core/dom.js';
 
 const root = document.documentElement;
-const $ = (sel) => document.querySelector(sel);
 let asking = false;
 
 async function status() {
@@ -28,7 +31,7 @@ function stripBottom() {
 // While the lock is on, the phone puts a plain cover over the app as it leaves the screen, for
 // the app switcher, and keeps it until this page has its lock screen up again
 // (TidelightPlugin.swift). The cover starts below the crisis strip, so the strip is never under it.
-async function tellPhone(enabled) {
+export async function tellPhone(enabled) {
   try { await Tidelight.setLock({ enabled, top: stripBottom() }); } catch (e) { devLog('lock setting', e); }
 }
 
@@ -36,7 +39,7 @@ async function tellPhone(enabled) {
 // the phone lifts its cover only after that and after the app is fully in front again. Otherwise
 // the screen the person left could show for a moment. Resolves when the cover is off, or after a
 // short wait if the phone never answers, so the person is never left waiting.
-function phoneCoverLifted() {
+export function phoneCoverLifted() {
   const drawn = new Promise((resolve) => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       try { Promise.resolve(Tidelight.lockDrawn()).then(resolve, (e) => { devLog('lock drawn', e); resolve(); }); } catch (e) { devLog('lock drawn', e); resolve(); }
@@ -60,6 +63,8 @@ function cover() {
   const screen = $('#tl-lock');
   if (!screen || isLocked()) return;
   root.classList.add('tl-locked');
+  closeScreens(); // the map or a share sheet would stay in front of the lock screen
+  wordsGone(); // and the phone's Undo reaches a field behind it
   screen.hidden = false;
   $('#tl-lock-note').hidden = true;
   toTop();
@@ -86,10 +91,20 @@ async function ask() {
   if (open) uncover(); else if (isLocked()) $('#tl-lock-note').hidden = false;
 }
 
+// First launch is never behind the lock: this phone holds nothing of anyone's yet. What can't be read counts as something.
+const NOT_ANYONES = ['settings', 'textSize', 'language', 'oldReminders'];
+async function firstLaunch() {
+  if (state.onboarding.completed) return false;
+  try {
+    for (const name of Object.keys(KEYS)) if (!NOT_ANYONES.includes(name) && (await store.getRaw(KEYS[name])) !== null) return false;
+    return true;
+  } catch (e) { return false; }
+}
 // Covers the app if the lock is on and the phone hasn't confirmed the person since the app was
-// last in the background. True when the app is covered.
+// last in the background. True when the app is covered. The setting decides, wherever setup stands: starting setup again
+// once took the lock away without the phone being asked.
 export async function checkLock({ prompt = true } = {}) {
-  if (!state.settings.appLock || !state.onboarding.completed) { uncover(); return false; }
+  if (!state.settings.appLock || await firstLaunch()) { uncover(); return false; }
   const now = await status();
   if (!now.available || now.unlocked) { uncover(); return false; }
   cover();
@@ -102,9 +117,13 @@ export async function initLock() {
   $('#tl-lock-open').addEventListener('click', ask);
   document.addEventListener('visibilitychange', () => {
     // Leaving the app covers it at once, so the app switcher shows the lock screen.
-    if (document.visibilityState === 'hidden') { if (state.settings.appLock && state.onboarding.completed && !asking) { cover(); tellPhone(true); } } else cameBack();
+    if (document.visibilityState === 'hidden') { if (state.settings.appLock && !asking) { cover(); tellPhone(true); } } else cameBack();
   });
   await tellPhone(Boolean(state.settings.appLock));
+  // The strip is a different height once the phone is turned or the text grows. The phone's cover, and the map
+  // for a place, start where it ends, so the phone hears about it each time.
+  const strip = $('.crisis-bar');
+  if (strip && window.ResizeObserver) new ResizeObserver(() => tellPhone(Boolean(state.settings.appLock))).observe(strip);
   return checkLock();
 }
 
@@ -122,7 +141,14 @@ export async function turnLockOn() {
   await tellPhone(true);
   return 'on';
 }
+// Turning it off asks too, or anyone handed the open app could. A phone that can't check any more (its passcode was
+// turned off) lets it go, as opening the app does. Returns 'off', or 'kept' when the phone didn't confirm the person.
 export async function turnLockOff() {
+  let ok = false;
+  asking = true;
+  try { const result = await Tidelight.unlock({ reason: t('lock.reason') }); ok = Boolean(result && (result.ok || result.available === false)); } catch (e) { devLog('lock off', e); }
+  asking = false;
+  if (!ok) return 'kept';
   await save('settings', { appLock: false });
   await tellPhone(false);
   uncover();

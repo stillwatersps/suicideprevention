@@ -6,9 +6,7 @@ import { state, save } from './state.js';
 import { t } from './words.js';
 import { el, icon } from './components.js';
 import { startType } from './meditate.js';
-
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
+import { $, $$ } from '../core/dom.js';
 
 // Opens a tool the way its own row or card does.
 export function openTool(shell, id) {

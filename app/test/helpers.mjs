@@ -1,8 +1,21 @@
 // Shared steps for the browser tests: getting around the redesigned app the way a person would.
 import { unpacked } from '../src/core/compact.js';
+import { cleanText, CLEANED } from '../src/logic/clean.js';
+import { KEYS } from '../src/core/storage.js';
 // A saved value, as the app reads it: the compact form (src/core/compact.js) unpacked, then parsed. null when absent.
-export async function readStored(page, key) {
+// What the app reads back goes through src/logic/clean.js, which leaves out any part it has no rule for. So whatever the
+// app itself wrote must come through it unchanged: without this, a new field nobody gave a rule is lost, and no test says so.
+// (Only what has a rule there: the four older reminders are read once, by the step that brings them over, and left as they are.)
+const READ_CLEAN = CLEANED.map((name) => KEYS[name]);
+export const lostOnReading = (key, raw) => typeof raw === 'string' && READ_CLEAN.includes(key) && cleanText(key, raw, new Date()) !== raw;
+// One stored thing as text, straight from the pretend phone. `damaged` is for tests that put something broken there.
+export async function readBack(page, key, { damaged = false } = {}) {
   const raw = await page.evaluate((k) => localStorage.getItem(k), key);
+  if (!damaged && lostOnReading(key, raw)) throw new Error(`${key} isn't read back as it was written: a part of it needs a rule in src/logic/clean.js. It holds ${raw.slice(0, 300)}`);
+  return raw;
+}
+export async function readStored(page, key, options) {
+  const raw = await readBack(page, key, options);
   try { return JSON.parse(unpacked(key, raw) || 'null'); } catch (e) { return null; }
 }
 export const tab = (page, id) => page.click(`#tl-tabbar [data-tl-tab-btn="${id}"]`);
@@ -53,9 +66,9 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 export async function serve() {
   const www = fileURLToPath(new URL('../www/', import.meta.url));
   const server = createServer(async (req, res) => {
-    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    if (path.endsWith('/')) path += 'index.html';
     try {
+      let path = decodeURIComponent(new URL(req.url, 'http://x').pathname); // a garbled address is not found; it stops nothing
+      if (path.endsWith('/')) path += 'index.html';
       const file = join(www, normalize(path));
       const body = await readFile(file); // read first: a missing file or a folder must answer 404, not half a 200
       res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' });
@@ -81,7 +94,7 @@ export function birthDateYearsAgo(years) {
   return d.toISOString().slice(0, 10);
 }
 export const pagePath = (lang) => (lang === 'es' ? 'es/registro-diario/' : 'check-in/');
-export const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+export const noSideways = (page) => page.evaluate(() => document.body.scrollWidth <= window.innerWidth + 1);
 
 // Onboarding: leave every page that can be skipped, then start.
 export async function skipOnboarding(page) {

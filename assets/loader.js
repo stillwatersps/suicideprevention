@@ -9,8 +9,8 @@
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || window.name === 'tidelight-welcomed') return;
-  window.name = 'tidelight-welcomed';
+  if (reduce || window.name === '1') return;
+  window.name = '1'; // says nothing about Tidelight, in case the next site in this tab can read it
   root.classList.add('tl-loading');
   var started = Date.now();
   var MIN = 1400;

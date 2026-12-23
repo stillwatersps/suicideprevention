@@ -7,8 +7,8 @@ import { state, save, onChange } from './state.js';
 import { el, icon, choiceGroup } from './components.js';
 import { cleanDoor, toolsForDoor } from '../logic/door.js';
 import { CONFIG } from '../core/config.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
 let shellRef = null;
 let settingsGroup = null;
 let homeGroup = null;

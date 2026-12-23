@@ -4,38 +4,29 @@
 // - My circle: up to 5 chosen people. "Send to my circle" opens the phone's Messages app with
 //   those people and the words filled in; the person taps Send. Tidelight receives nothing.
 // Every word shown is in app/src/text/extras.*.html.
-import { Preferences } from '@capacitor/preferences';
-import { saveFailed } from './core/save-note.js';
+import { store, erasing, resumed } from './core/device-storage.js';
 import { Capacitor } from '@capacitor/core';
-import { Tidelight } from './native.js';
+import { Tidelight, pickContact } from './native.js';
+import { isLocked } from './ui/lock.js';
+import { drawNumber } from './ui/components.js';
+import { fill } from './logic.js';
 import { smsLink, preview, fitInside } from './extras-logic.js';
+import { samePhone } from './logic/phone.js';
+import { readClean } from './logic/clean.js';
+import { $, $$ } from './core/dom.js';
 
 const HOPE_KEY = 'tidelight.hope.v1';
 const CIRCLE_KEY = 'tidelight.circle.v1';
-const PLACES_KEY = 'tidelight.places.v1'; // read only, to offer the same people
 const MAX_CIRCLE = 5;
 const MAX_LOG = 30;
 const PHOTO_EDGE = 1080; // the longest edge of the copy kept; a phone screen shows it full width
 const DB_NAME = 'tidelight-hope';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const native = Capacitor.isNativePlatform();
 const show = (el, on) => { if (el) el.classList.toggle('ci-off', !on); };
 
-async function load(key) {
-  if (native) return (await Preferences.get({ key })).value;
-  try { return window.localStorage.getItem(key); } catch (e) { return null; }
-}
-async function save(key, value) {
-  // A write that fails is reported (the person is told, once), then handled as it was before.
-  if (native) { try { return await Preferences.set({ key, value }); } catch (e) { saveFailed(); throw e; } }
-  try { window.localStorage.setItem(key, value); } catch (e) { saveFailed(); /* storage blocked: nothing kept */ }
-  return undefined;
-}
-async function loadJson(key, fallback) {
-  try { const value = JSON.parse((await load(key)) || 'null'); return value === null ? fallback : value; } catch (e) { return fallback; }
-}
+// The app's one storage layer: writes in order, a failed one reported and tried again.
+const save = (key, value) => { store.setRaw(key, value).catch(() => {}); }; // nothing on screen waits for it
 
 // ---- Photos live in the app's own database on the phone (IndexedDB).
 function photoDb() {
@@ -53,6 +44,7 @@ async function photoStore(mode, work) {
     const request = work(tx.objectStore('photos'));
     tx.oncomplete = () => { db.close(); resolve(request && request.result); };
     tx.onerror = () => { db.close(); reject(tx.error); };
+    tx.onabort = () => { db.close(); reject(tx.error); }; // a full phone ends it this way, with no other word
   });
 }
 // The phone's photo picker is used on iPhone, and in a test that pretends to be one.
@@ -86,9 +78,10 @@ function start() {
 
   // ---- Hope box.
   let words = [];
+  let erased = 0; // how often Delete everything was tapped
   const urls = [];
   const kindLabel = (kind) => {
-    const input = $('input[name="app-hope-kind"][value="' + kind + '"]', hopeBox);
+    const input = $$('input[name="app-hope-kind"]', hopeBox).find((one) => one.value === kind);
     return input ? input.parentElement.textContent.trim() : '';
   };
   async function renderHope() {
@@ -97,10 +90,10 @@ function start() {
     words.forEach((word) => {
       const item = $('.app-hope-word-template', hopeBox).content.firstElementChild.cloneNode(true);
       $('.app-hope-word-kind', item).textContent = kindLabel(word.kind) + ':';
-      $('.app-hope-word-text', item).textContent = word.text;
+      window.TidelightCheckIn.write($('.app-hope-word-text', item), word.text);
       $('.app-hope-remove', item).addEventListener('click', async () => {
         words = words.filter((other) => other.id !== word.id);
-        await save(HOPE_KEY, JSON.stringify(words));
+        save(HOPE_KEY, JSON.stringify(words));
         await renderHope();
         $('#app-hope-text').focus();
       });
@@ -132,7 +125,7 @@ function start() {
     const kind = ($('input[name="app-hope-kind"]:checked', hopeBox) || {}).value || 'other';
     words.push({ id: newId(), kind, text, when: Date.now() });
     window.dispatchEvent(new CustomEvent('tidelight-activity', { detail: { kind: 'hope' } })); // a count only (My growth)
-    await save(HOPE_KEY, JSON.stringify(words));
+    save(HOPE_KEY, JSON.stringify(words));
     box.value = '';
     await renderHope();
     box.focus();
@@ -141,9 +134,15 @@ function start() {
   async function addPhoto(file) {
     show(photoProblem, false);
     if (!file) return;
+    const before = erased;
     try {
       const blob = await smallCopy(file);
-      await photoStore('readwrite', (store) => store.put({ id: newId(), blob, when: Date.now() }));
+      await resumed; // a deletion that goes on from last time has its name by then
+      if (erased !== before) return; // Delete everything was tapped meanwhile: this photo is not kept either
+      const photo = { id: newId(), blob, when: Date.now() };
+      const mark = erasing.mark('photos');
+      if (mark !== undefined) photo.after = mark; // added after that deletion was asked for: not one of those it takes
+      await photoStore('readwrite', (store) => store.put(photo));
       window.dispatchEvent(new CustomEvent('tidelight-activity', { detail: { kind: 'hope' } })); // a count only (My growth)
       await renderHope();
     } catch (e) {
@@ -160,9 +159,10 @@ function start() {
   $('#app-hope-photo').addEventListener('click', async (event) => {
     if (!usesPhotoPicker()) return;
     event.preventDefault();
+    const before = erased; // the picker can hand over a photo late, after Delete everything
     let picked;
     try { picked = await Tidelight.pickPhoto(); } catch (e) { picked = { problem: true }; }
-    if (!picked || picked.cancelled) return;
+    if (!picked || picked.cancelled || erased !== before) return;
     let blob = null;
     try { blob = blobOfDataUrl(picked.dataUrl); } catch (e) { blob = null; }
     if (!blob) { show(photoProblem, true); return; }
@@ -171,12 +171,10 @@ function start() {
 
   // ---- My circle.
   let circle = { people: [], log: [] };
-  const saveCircle = async () => { const done = await save(CIRCLE_KEY, JSON.stringify(circle)); document.dispatchEvent(new Event('tidelight-circle-changed')); return done; };
-  const samePhone = (a, b) => String(a).replace(/\D/g, '') === String(b).replace(/\D/g, '');
+  const saveCircle = () => { save(CIRCLE_KEY, JSON.stringify(circle)); document.dispatchEvent(new Event('tidelight-circle-changed')); };
   async function placesPeople() {
-    const places = await loadJson(PLACES_KEY, null);
-    const list = places && Array.isArray(places.contacts) ? places.contacts : [];
-    return list.filter((p) => p && p.phone && !circle.people.some((mine) => samePhone(mine.phone, p.phone)));
+    const list = (await readClean(store, 'places')).contacts; // read only, to offer the same people
+    return list.filter((p) => !circle.people.some((mine) => samePhone(mine.phone, p.phone)));
   }
   async function renderCircle() {
     const list = $('.app-circle-list', circleBox);
@@ -184,20 +182,23 @@ function start() {
     circle.people.forEach((person) => {
       const item = $('.app-circle-person-template', circleBox).content.firstElementChild.cloneNode(true);
       $('.app-circle-name', item).textContent = person.name;
-      $('.app-circle-phone', item).textContent = person.phone;
+      drawNumber($('.app-circle-phone', item), person.phone);
       // "Let them know": Messages opens with a short note to this one person; nothing is sent until they tap Send.
       $('.app-circle-invite', item).addEventListener('click', () => {
         const words = $('.app-circle-invite-text', circleBox).textContent.trim();
         const link = smsLink([person.phone], words, Capacitor.getPlatform());
         const note = $('.app-circle-invited', circleBox);
-        note.textContent = (note.getAttribute('data-words') || '').replace('{name}', person.name);
+        note.textContent = fill(note.getAttribute('data-words'), person);
         note.hidden = false;
         const hook = window.__tidelight && window.__tidelight.onSms;
         if (hook) hook(link); else window.location.href = link;
       });
       $('.app-circle-remove', item).addEventListener('click', async () => {
         circle.people = circle.people.filter((other) => other !== person);
-        await saveCircle();
+        saveCircle();
+        const note = $('.app-circle-invited', circleBox); // it says a name
+        note.textContent = '';
+        note.hidden = true;
         await renderCircle();
         $('.app-circle-add', circleBox).focus();
       });
@@ -223,13 +224,12 @@ function start() {
   }
   $('.app-circle-add', circleBox).addEventListener('click', async () => {
     show($('.app-circle-no-phone', circleBox), false);
-    let picked;
-    try { picked = await Tidelight.pickContact(); } catch (e) { picked = { cancelled: true }; }
-    if (!picked || picked.cancelled || circle.people.length >= MAX_CIRCLE) return;
+    const picked = await pickContact();
+    if (picked.cancelled || isLocked() || circle.people.length >= MAX_CIRCLE) return;
     if (!picked.phone) { show($('.app-circle-no-phone', circleBox), true); return; }
     if (!circle.people.some((mine) => samePhone(mine.phone, picked.phone))) {
       circle.people.push({ name: picked.name || picked.phone, phone: picked.phone });
-      await saveCircle();
+      saveCircle();
     }
     await renderCircle();
   });
@@ -237,12 +237,12 @@ function start() {
     (await placesPeople()).forEach((p) => {
       if (circle.people.length < MAX_CIRCLE) circle.people.push({ name: p.name || p.phone, phone: p.phone });
     });
-    await saveCircle();
+    saveCircle();
     await renderCircle();
   });
   $('.app-circle-log-clear', circleBox).addEventListener('click', async () => {
     circle.log = [];
-    await saveCircle();
+    saveCircle();
     await renderCircle();
   });
 
@@ -267,7 +267,7 @@ function start() {
       const link = smsLink(circle.people.map((p) => p.phone), text, Capacitor.getPlatform());
       circle.log.push({ when: Date.now(), preview: preview(text) });
       circle.log = circle.log.slice(-MAX_LOG);
-      await saveCircle();
+      saveCircle();
       await renderCircle();
       show(opened, true);
       const hook = window.__tidelight && window.__tidelight.onSms;
@@ -276,30 +276,32 @@ function start() {
   }
 
   // ---- Delete everything also empties the hope box and the circle.
-  const erase = $('.ci-erase-yes');
-  if (erase) {
-    erase.addEventListener('click', async () => {
-      words = [];
-      circle = { people: [], log: [] };
-      await save(HOPE_KEY, '[]');
-      await saveCircle();
-      try { await photoStore('readwrite', (store) => store.clear()); } catch (e) { /* nothing kept */ }
-      await renderHope();
-      await renderCircle();
-    });
-  }
+  window.addEventListener('tidelight-erased', async () => {
+    words = [];
+    circle = { people: [], log: [] };
+    erased += 1;
+    save(HOPE_KEY, '[]');
+    saveCircle();
+    await renderHope(); // whatever becomes of the photos, the words are off the screen
+    await renderCircle();
+  });
+  // The photos are gone when the phone, looked at again, has none but those added after the person said yes. Those say so
+  // themselves; the time on a photo doesn't count, because the phone's clock may have been wrong when it was added.
+  erasing.part('photos', async (since) => {
+    const older = async () => ((await photoStore('readonly', (store) => store.getAll())) || []).filter((photo) => photo.after !== since);
+    const ids = (await older()).map((photo) => photo.id);
+    if (ids.length) await photoStore('readwrite', (store) => { ids.forEach((id) => store.delete(id)); return null; });
+    const left = await older();
+    await renderHope();
+    return left.length === 0;
+  });
 
   (async () => {
     show($('.app-hope-photo-problem', hopeBox), false);
     show($('.app-circle-no-phone', circleBox), false);
-    const savedWords = await loadJson(HOPE_KEY, []);
     // Damaged entries (anything that isn't a kept item with its words) are left out, not shown broken.
-    words = (Array.isArray(savedWords) ? savedWords : []).filter((word) => word && typeof word === 'object' && typeof word.text === 'string');
-    const savedCircle = await loadJson(CIRCLE_KEY, null);
-    if (savedCircle && Array.isArray(savedCircle.people)) {
-      const realPeople = savedCircle.people.filter((person) => person && typeof person === 'object' && typeof person.phone === 'string' && person.phone);
-      circle = { people: realPeople.slice(0, MAX_CIRCLE), log: (Array.isArray(savedCircle.log) ? savedCircle.log : []).filter((line) => line && typeof line === 'object') };
-    }
+    words = await readClean(store, 'hope');
+    circle = await readClean(store, 'circle');
     await renderHope();
     await renderCircle();
     document.documentElement.classList.add('app-extras-ready');

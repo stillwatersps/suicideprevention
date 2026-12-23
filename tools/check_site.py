@@ -94,6 +94,10 @@ SHOWN_BY_SCRIPT = {"print-button", "print-hint"}
 # What is typed there stays in the page: assets/check-in.js may not send or store it, which the asset
 # checks below enforce, and the page has no <form>.
 INTERACTIVE_PAGES = {"check-in/index.html", "es/registro-diario/index.html"}
+# Where the Daily check-in shows what the person wrote or chose, by class. A browser's page translation sends a page's text to the
+# company that makes it, so each needs translate="no". Each text box needs writingsuggestions="false" and
+# spellcheck="false" for the same reason.
+OWN_WORDS = {"ci-entry-text", "ci-entry-prompt", "ci-item-text", "ci-fill-feeling", "ci-entry-mood"}
 # Attributes whose words a screen reader says, or a braille display shows, though the screen doesn't. With the
 # page's title, each image's description, the skip link, and text with the visually-hidden class, the review packets
 # list what they hold on every page, and this check fails on any of it that no packet shows.
@@ -185,6 +189,8 @@ class Page(html.parser.HTMLParser):
         # check can tell which of the parts every page shares holds them.
         self.heard_where = []
         self._heard_open = None
+        self.open_boxes = []  # text boxes a browser's own writing suggestions may read
+        self.translated = []  # places showing the person's own words that a browser may translate
         self.csp = None
         self._open_links = []
         self._heading_text = None
@@ -248,6 +254,8 @@ class Page(html.parser.HTMLParser):
             self.ids.add(attrs["id"])
         classes = attrs.get("class", "").split()
         self.classes.update(classes)
+        if OWN_WORDS & set(classes) and attrs.get("translate", "").lower() != "no":
+            self.translated.append(" ".join(classes))
         if not self._unheard(tag, attrs):
             around = self.stack + [(tag, attrs)]
             for key in HEARD_ATTRIBUTES:
@@ -293,6 +301,8 @@ class Page(html.parser.HTMLParser):
             # radio buttons, and text boxes that browsers don't autofill. See INTERACTIVE_PAGES.
             kind = attrs.get("type", "text" if tag == "input" else "textarea").lower()
             self.inputs.append((tag, kind, attrs.get("autocomplete", "")))
+            if tag == "textarea" and (attrs.get("writingsuggestions", "").lower() != "false" or attrs.get("spellcheck", "").lower() != "false"):
+                self.open_boxes.append(attrs.get("id", "?"))
         elif tag in {"form", "select", "iframe", "embed", "object", "video", "audio"}:
             self.forbidden.append(tag)
         elif re.fullmatch(r"h[1-6]", tag):
@@ -595,6 +605,12 @@ def check_pages(failures, notes):
                 fail(f"the Daily check-in may only use checkboxes and radio buttons, not input type=\"{kind}\"")
             if tag == "textarea" and autocomplete != "off":
                 fail("every text box on the Daily check-in needs autocomplete=\"off\", so browsers don't keep what was typed")
+        if page.open_boxes:
+            fail(f"every text box on the Daily check-in needs writingsuggestions=\"false\" and spellcheck=\"false\", so a browser's online writing help or spell check isn't sent what is typed: {page.open_boxes}")
+        if page.translated:
+            fail(f"what the person wrote needs translate=\"no\", so a browser's translation doesn't send it: {page.translated}")
+        if name in INTERACTIVE_PAGES and OWN_WORDS - page.classes:
+            fail(f"OWN_WORDS in tools/check_site.py names classes this page no longer has: {sorted(OWN_WORDS - page.classes)}")
         if page.third_party:
             fail(f"loads something from another site (SAFETY rule 5): {page.third_party}")
         for script in page.inline_scripts:

@@ -4,15 +4,14 @@
 // per day, never the words. A draft: no licensed reviewer has seen it.
 import { Capacitor } from '@capacitor/core';
 import { CONFIG } from '../core/config.js';
-import { KEYS } from '../core/storage.js';
 import { store } from '../core/device-storage.js';
 import { growthWeeks, growthMessage, addToTally } from '../logic/growth.js';
+import { readClean } from '../logic/clean.js';
 import { smsLink } from '../extras-logic.js';
 import { state, replace } from './state.js';
 import { t } from './words.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const ROWS = ['checkins', 'meditations', 'hope', 'reflections', 'journal', 'goodDays'];
 let ctxRef = null;
 
@@ -68,9 +67,7 @@ export function renderGrowth() {
   $('#tl-growth-preview').textContent = message(list);
 }
 
-async function circlePhones() {
-  try { const circle = JSON.parse((await store.getRaw(KEYS.circle)) || 'null'); return circle && Array.isArray(circle.people) ? circle.people.map((p) => p && p.phone).filter(Boolean) : []; } catch (e) { return []; }
-}
+async function circlePhones() { return (await readClean(store, 'circle')).people.map((p) => p.phone); }
 
 export function initGrowth(shell, ctx) {
   ctxRef = ctx;

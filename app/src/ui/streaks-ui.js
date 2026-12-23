@@ -12,8 +12,8 @@ import { state, replace, reducedMotion, isQuiet as quiet, todayKey } from './sta
 import { el, animateNumber } from './components.js';
 import { haptic } from './haptics.js';
 import { addDevAction } from './settings.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
 let ctx = null;
 const goal = () => state.settings.checkInsPerDay;
 

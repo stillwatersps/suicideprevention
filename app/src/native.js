@@ -3,8 +3,19 @@
 // instead: it keeps what it's given in memory, shows no notification, watches no place, and sends
 // nothing. Tests set window.__tidelight hooks to pretend a place or a person was chosen.
 import { registerPlugin } from '@capacitor/core';
+import { CONFIG } from './core/config.js';
+import { tidyPerson } from './logic/phone.js';
 
 const hooks = () => (typeof window !== 'undefined' && window.__tidelight) || {};
+
+// One of the phone's own screens at a time (the map, a picker, the share sheet), as on the phone: a second one
+// asked for meanwhile answers cancelled without opening, and closeScreens ends the one that is open as cancelled.
+let endOpen = null;
+async function phoneScreen(open, cancelled) {
+  if (endOpen) return cancelled;
+  const ended = new Promise((resolve) => { endOpen = () => resolve(cancelled); });
+  try { return await Promise.race([open(), ended]); } finally { endOpen = null; }
+}
 
 const webStandIn = {
   config: null,
@@ -26,16 +37,28 @@ const webStandIn = {
   },
   async pickPlace(options) {
     const pick = hooks().pickPlace;
-    return pick ? pick(options) : { cancelled: true };
+    return pick ? phoneScreen(async () => pick(options), { cancelled: true }) : { cancelled: true };
   },
   async pickContact() {
     const pick = hooks().pickContact;
-    return pick ? pick() : { cancelled: true };
+    return pick ? phoneScreen(async () => pick(), { cancelled: true }) : { cancelled: true };
   },
   // One photo from the phone's library, as a data URL. Never the camera.
   async pickPhoto() {
     const pick = hooks().pickPhoto;
-    return pick ? pick() : { cancelled: true };
+    return pick ? phoneScreen(async () => pick(), { cancelled: true }) : { cancelled: true };
+  },
+  // Ends whichever of them is open. A test reads how often it was asked in window.__tidelight.closedScreens, and sets
+  // screensStay to pretend to be a phone that was too late to end one.
+  async closeScreens() {
+    hooks().closedScreens = (hooks().closedScreens || 0) + 1;
+    if (endOpen && !hooks().screensStay) endOpen();
+    return { shareFolderEmpty: hooks().shareFolderStuck !== true };
+  },
+  // The phone's list for Undo and Redo is emptied. A test reads how often it was asked in window.__tidelight.forgotTyping.
+  async forgetTyping() {
+    hooks().forgotTyping = (hooks().forgotTyping || 0) + 1;
+    if (hooks().onForgetTyping) hooks().onForgetTyping();
   },
   // The app lock. A test sets window.__tidelight.lock = { unlocked, allow, noPasscode } to pretend
   // to be a phone with a passcode; without it, the lock is not available here.
@@ -80,12 +103,14 @@ const webStandIn = {
   },
   // One text file handed to the phone's share sheet. Here a test reads it; nothing is sent.
   async shareFile(options) {
-    if (hooks().onShareFile) return hooks().onShareFile(options) || { completed: true };
+    hooks().filesAsked = (hooks().filesAsked || 0) + 1;
+    if (hooks().onShareFile) return phoneScreen(async () => (await hooks().onShareFile(options)) || { completed: true }, { completed: false });
     return { unavailable: true };
   },
   async setPlaces({ config }) {
     this.config = config;
     if (hooks().onSetPlaces) hooks().onSetPlaces(config);
+    if (hooks().placesDelayMs) await new Promise((ok) => setTimeout(ok, hooks().placesDelayMs)); // a slow phone, for tests
     return this.getStatus();
   },
   async getPendingAlert() { return hooks().pendingAlert || {}; },
@@ -114,3 +139,24 @@ const webStandIn = {
 };
 
 export const Tidelight = registerPlugin('Tidelight', { web: () => webStandIn });
+
+// One person from the phone's contacts, tidied before anything else sees them; { cancelled: true } where nobody was chosen.
+export async function pickContact() {
+  let picked = null;
+  try { picked = await Tidelight.pickContact(); } catch (e) { /* no picker here, or it failed */ }
+  if (!picked || picked.cancelled) return { cancelled: true };
+  return tidyPerson(String(picked.name || '').slice(0, CONFIG.stored.label), String(picked.phone || '').slice(0, CONFIG.stored.phone));
+}
+
+// Ends the phone's own screens that the app has open over the page (the map, a picker, a share sheet, Messages), as
+// cancelled. They are in front of the page, so nothing the page does can cover them. Never throws: a phone without
+// this (Android) has none of them open either.
+export async function closeScreens() {
+  try { await Tidelight.closeScreens(); } catch (e) { /* nothing to end */ }
+}
+
+// Has the phone forget what was typed, so its own Undo and Redo can't put it back. Asked only by
+// src/ui/forget-typing.js. Never throws: Android's web view forgets by itself, and has no such method.
+export async function forgetTyping() {
+  try { await Tidelight.forgetTyping(); } catch (e) { /* nothing to forget */ }
+}

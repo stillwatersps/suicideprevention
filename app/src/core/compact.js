@@ -1,6 +1,8 @@
 // Compact forms for what grows on the phone. Every function here is pure and round-trips exactly: decode(encode(x))
 // gives back x, field for field, so the rest of the app never sees the difference. Only how it sits on the phone
 // changes: shorter names, times as numbers, and no empty or default fields. Nothing a person wrote is shortened.
+import { CONFIG } from './config.js';
+
 export const COMPACT_MARK = 'c1'; // a compact value starts with this, so an older full value is still read as is
 
 // A time, to the millisecond, in base 36: "2026-12-08T21:04:05.123Z" (24 characters) becomes 8.
@@ -67,6 +69,22 @@ export function decodeDay(key, c) {
   return { dateKey: key, checkInsCompleted: c[0], checkInGoal: c[1], meditationsCompleted: c[2] || 0, status };
 }
 
+// Unpacks one entry, or leaves an empty place where it is damaged: one bad entry never takes the others with it.
+// (Nothing the app packs has one: `packed` compares what comes back.) The app leaves empty places out when it reads.
+const each = (unpack) => (...given) => { try { return unpack(...given); } catch (e) { return null; } };
+
+// A few letters of a made-up packed value could stand for a great many: enough to stop the app each time it opens. So
+// how long each check-in would be is worked out before any is unpacked, and the shortest are kept first (of two alike,
+// the newer) while there is room. All that anyone could really have fits. `whole`, for a backup file: all of it or none.
+const MAX = CONFIG.stored;
+const within = (fits, whole) => { if (whole && !fits) throw new RangeError('too long'); };
+function thatFit(items, length, whole) {
+  let room = MAX.unfolded;
+  const kept = new Set(items.map((item, at) => [length(item), at]).sort((a, b) => a[0] - b[0] || b[1] - a[1]).filter(([long]) => { room -= long; return room >= 0; }).map(([, at]) => at));
+  within(kept.size === items.length, whole);
+  return items.filter((item, at) => kept.has(at));
+}
+
 // What is stored for each key, compact, and how it comes back. A value that doesn't start with the mark is an
 // older, full value, and is read as it is.
 export const CODECS = {
@@ -88,26 +106,33 @@ export const CODECS = {
       });
       return COMPACT_MARK + JSON.stringify({ w: words, i: items });
     },
-    decode: (text) => {
+    decode: (text, whole) => {
       const { w, i } = JSON.parse(text.slice(COMPACT_MARK.length));
-      return JSON.stringify(i.map((c) => {
+      const long = w.map((word) => JSON.stringify(word).length + 1);
+      // Its own letters, what every check-in has (under 150), and each word it points to.
+      const length = (c) => JSON.stringify(c).length + 150 + (c ? [].concat(c.f, c.n, c.g).reduce((sum, k) => sum + (long[k] > 0 ? long[k] : 5), 0) : 0);
+      return JSON.stringify(thatFit(i, length, whole).map(each((c) => {
         if (c.x) return decodeCheckIn(c);
         const o = Object.assign({}, c);
         if (o.f !== undefined) o.f = w[o.f];
         if (o.n) o.n = o.n.map((k) => w[k]);
         if (o.g) o.g = o.g.map((k) => w[k]);
         return decodeCheckIn(o);
-      }));
+      })));
     },
   },
   'tidelight.days': {
     encode: (text) => { const days = JSON.parse(text); if (!days || typeof days !== 'object' || Array.isArray(days)) return text; return COMPACT_MARK + JSON.stringify(Object.fromEntries(Object.entries(days).map(([k, d]) => [k, encodeDay(k, d)]))); },
-    decode: (text) => JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(text.slice(COMPACT_MARK.length))).map(([k, c]) => [k, decodeDay(k, c)]))),
+    decode: (text, whole) => {
+      const days = Object.entries(JSON.parse(text.slice(COMPACT_MARK.length)));
+      within(days.length <= MAX.days, whole);
+      return JSON.stringify(Object.fromEntries(days.slice(-MAX.days).map(([k, c]) => [k, each(decodeDay)(k, c)])));
+    },
   },
   'tidelight.checkin.v1': {
     // The Daily check-in's own list of check-in times; its journal and lists are left exactly as they are.
     encode: (text) => { const s = JSON.parse(text); if (!s || !Array.isArray(s.checkins)) return text; const times = s.checkins.map((d) => t36(d)); if (times.some((v) => v === null)) return text; return COMPACT_MARK + JSON.stringify(Object.assign({}, s, { checkins: undefined, c36: times.join(',') })); },
-    decode: (text) => { const s = JSON.parse(text.slice(COMPACT_MARK.length)); const out = Object.assign({}, s); delete out.c36; out.checkins = s.c36 ? s.c36.split(',').map(iso36) : []; return JSON.stringify(out); },
+    decode: (text, whole) => { const s = JSON.parse(text.slice(COMPACT_MARK.length)); const out = Object.assign({}, s); delete out.c36; const times = s.c36 ? s.c36.split(',') : []; within(times.length <= MAX.checkIns, whole); out.checkins = times.slice(-MAX.checkIns).map(each(iso36)); return JSON.stringify(out); },
   },
 };
 export function packed(key, text) {
@@ -115,10 +140,11 @@ export function packed(key, text) {
   if (!codec || typeof text !== 'string' || text.startsWith(COMPACT_MARK)) return text;
   try { const out = codec.encode(text); return out !== text && normal(codec.decode(out)) === normal(text) ? out : text; } catch (e) { return text; } // never store what wouldn't come back the same
 }
-export function unpacked(key, text) {
+// What doesn't fit (see thatFit) is left out; with `whole` it is an error instead.
+export function unpacked(key, text, whole) {
   const codec = CODECS[key];
   if (!codec || typeof text !== 'string' || !text.startsWith(COMPACT_MARK)) return text;
-  return codec.decode(text);
+  return codec.decode(text, whole);
 }
 // The same data, whatever order its fields were written in.
 const sortKeys = (v) => (Array.isArray(v) ? v.map(sortKeys) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])])) : v);

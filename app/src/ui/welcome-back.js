@@ -4,8 +4,7 @@
 import { state, save, todayKey } from './state.js';
 import { showWelcomeBack } from '../logic/missed.js';
 import { checkInForYesterday } from './checkin.js';
-
-const $ = (sel) => document.querySelector(sel);
+import { $ } from '../core/dom.js';
 
 export function renderWelcomeBack(ctx) {
   const card = $('#tl-home-back');

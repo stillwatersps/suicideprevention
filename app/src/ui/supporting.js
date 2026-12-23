@@ -6,8 +6,8 @@ import { CONFIG } from '../core/config.js';
 import { addSupported, updateSupported, removeSupported } from '../logic/supporting.js';
 import { state, replace } from './state.js';
 import { t } from './words.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 function say(key, values) {
@@ -16,13 +16,16 @@ function say(key, values) {
   status.hidden = !key;
 }
 
-export function renderSupporting() {
+// `typing`: someone else on the list changed, so words typed for the others and not saved yet stay in their fields.
+export function renderSupporting(typing) {
   const box = $('#tl-supporting');
   if (!box) return;
   const kept = state.supporting;
   $('#tl-supporting-off').hidden = kept.on;
   $('#tl-supporting-on').hidden = !kept.on;
   const list = $('#tl-supporting-list');
+  const typed = new Map();
+  if (typing) $$('.tl-supporting-person', list).forEach((item) => { typed.set(item.dataset.id, $('.tl-supporting-helps', item).value); });
   list.textContent = '';
   kept.people.forEach((person) => {
     const item = $('#tl-supporting-person').content.firstElementChild.cloneNode(true);
@@ -31,7 +34,7 @@ export function renderSupporting() {
     const field = $('.tl-supporting-helps', item);
     const fieldId = 'tl-supporting-helps-' + person.id;
     field.id = fieldId;
-    field.value = person.helps;
+    window.TidelightCheckIn.fill(field, typed.has(person.id) ? typed.get(person.id) : person.helps);
     const label = $('.tl-supporting-helps-label', item);
     label.setAttribute('for', fieldId);
     label.textContent = t('supporting.helpsFor', { name: person.name });
@@ -41,7 +44,7 @@ export function renderSupporting() {
   $('#tl-supporting-add').disabled = kept.people.length >= CONFIG.supporting.maxPeople;
 }
 
-export function initSupporting() {
+export function initSupporting(shell) {
   const box = $('#tl-supporting');
   if (!box) return;
   const limits = CONFIG.supporting;
@@ -62,7 +65,7 @@ export function initSupporting() {
     await replace('supporting', list);
     const name = list.people[list.people.length - 1].name;
     input.value = '';
-    renderSupporting();
+    renderSupporting(true);
     say('supporting.added', { name });
     input.focus();
   };
@@ -80,7 +83,7 @@ export function initSupporting() {
     }
     if (event.target.closest('.tl-supporting-remove')) {
       await replace('supporting', removeSupported(state.supporting, id));
-      renderSupporting();
+      renderSupporting(true);
       say('supporting.removed', { name: person.name });
       $('#tl-supporting-title').focus({ preventScroll: true });
     }
@@ -93,6 +96,13 @@ export function initSupporting() {
     say('');
     renderSupporting();
     $('#tl-supporting-title').focus({ preventScroll: true });
+  });
+  // Two lines on this tab say someone's name: this one, and "Messages opened" (src/extras.js). Neither waits there for
+  // whoever opens the tab next. Exit leaves the tab too.
+  shell.onHide('friends', () => {
+    say('');
+    const opened = $('.app-circle-invited');
+    if (opened) { opened.textContent = ''; opened.hidden = true; }
   });
   renderSupporting();
 }

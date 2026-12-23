@@ -18,12 +18,16 @@ export function fitStrip(strip) {
 }
 
 // Fit now, and again whenever the room, the text size, or the words change.
-export function watchStrip(strip) {
+// `also` runs first, at the same moments: how large the text is decides more than the strip.
+export function watchStrip(strip, also = () => {}) {
+  also();
   if (!strip) return;
   let waiting = false;
-  const soon = () => { if (waiting) return; waiting = true; requestAnimationFrame(() => { waiting = false; fitStrip(strip); }); };
+  const soon = () => { if (waiting) return; waiting = true; requestAnimationFrame(() => { waiting = false; also(); fitStrip(strip); }); };
   window.addEventListener('resize', soon);
   if (window.MutationObserver) new MutationObserver(soon).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'lang', 'data-text-size'] });
+  // An iPhone says nothing when its text size is changed in Settings: look again when the app comes back.
+  document.addEventListener('visibilitychange', soon);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
   fitStrip(strip);
 }

@@ -14,7 +14,7 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 const { check, tally } = counter();
 const browser = await openBrowser();
 
-async function open({ hooks = {}, storage = {}, seed = true, init = null, path = 'check-in/' } = {}) {
+async function open({ hooks = {}, storage = {}, seed = true, init = null, path = 'check-in/', never = '' } = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
   const errors = [];
   await context.route('**/*', async (route) => {
@@ -22,6 +22,7 @@ async function open({ hooks = {}, storage = {}, seed = true, init = null, path =
     if (url.origin + '/' !== BASE) return route.abort();
     let file = decodeURIComponent(url.pathname);
     if (file.endsWith('/')) file += 'index.html';
+    if (never && file.endsWith(never)) return undefined; // on its way for ever, as on a very slow phone
     try { return route.fulfill({ status: 200, contentType: TYPES[extname(file)] || 'application/octet-stream', body: await readFile(join(www, normalize(file))) }); } catch (e) { return route.fulfill({ status: 404, body: '' }); }
   });
   await context.addInitScript(([given, stored]) => {
@@ -33,7 +34,7 @@ async function open({ hooks = {}, storage = {}, seed = true, init = null, path =
   if (seed) await context.addInitScript(SEEDED);
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(BASE + path);
+  await page.goto(BASE + path, { waitUntil: never ? 'commit' : 'load' });
   return { context, page, errors };
 }
 const stored = (page, key) => page.evaluate((k) => localStorage.getItem(k), key);
@@ -332,6 +333,130 @@ console.log('\nA check-in the phone could not save still reaches support');
   check(await page.evaluate(() => Boolean(document.querySelector('#tl-flow-support a[href="tel:988"]'))), 'with Call 988 on it');
   await context.close();
   void errors; // a refused write is reported by the app's own line, not as a script error
+}
+
+console.log('\nCrisis lines written on a page of setup are there at once');
+for (const [lang, path] of [['en', 'check-in/'], ['es', 'es/registro-diario/']]) {
+  const { context, page } = await open({ seed: false, path });
+  await page.waitForSelector('html.app-ready');
+  // The first moment each one could be seen, and how solid it is then. The strip at the top is always there as well.
+  await page.evaluate(() => {
+    window.__first = {};
+    const solid = (el) => { let all = 1; for (let n = el; n && n.nodeType === 1; n = n.parentElement) all *= Number(getComputedStyle(n).opacity); return all; };
+    const look = () => {
+      document.querySelectorAll('#app-age a[href^="tel:"], #app-age a[href^="sms:"]').forEach((a) => { const to = a.getAttribute('href'); if (!a.getClientRects().length) delete window.__first[to]; else if (!(to in window.__first)) window.__first[to] = solid(a); });
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  const first = async () => { await page.waitForFunction(() => Object.keys(window.__first).length > 2); return Object.values(await page.evaluate(() => window.__first)); };
+  await page.click('#tl-onboarding .tl-btn-primary:visible');
+  check((await first()).every((one) => one === 1), `${lang}: 988 and 911 beside the date of birth are solid in the first moment, not faded in`);
+  await context.close();
+}
+
+console.log('\nWhile the app starts, on a slow phone');
+for (const [lang, path] of [['en', 'check-in/'], ['es', 'es/registro-diario/']]) {
+  const { context, page } = await open({ path, never: '/assets/app.js' });
+  await page.waitForSelector('#support a[href="tel:988"]', { state: 'attached' });
+  // The height, as the iPhone app gives it (MainViewController.swift).
+  await page.evaluate(() => { document.documentElement.style.setProperty('--tl-phone-top', '54px'); });
+  const look = () => page.evaluate(() => ({
+    top: Math.min(...Array.from(document.querySelectorAll('.crisis-bar a, .crisis-bar .quick-exit')).map((a) => a.getBoundingClientRect().top)),
+    help: Array.from(document.querySelectorAll('.crisis-bar a, .header-cta, #support a, .review-note')).every((a) => a.checkVisibility({ checkVisibilityCSS: true })),
+    heading: document.querySelector('.page-hero h1').checkVisibility({ checkVisibilityCSS: true }),
+  }));
+  const early = await look();
+  check(early.top >= 54, `${lang}: no crisis link is under the clock before the phone has said how tall its status bar is (${Math.round(early.top)} px down)`);
+  check(early.help && !early.heading, `${lang}: 988, 911, Support and the draft notice show; the website's own heading waits`);
+  await page.waitForTimeout(4200);
+  check((await look()).heading, `${lang}: if the app never starts, the page is whole after four seconds`);
+  await context.close();
+}
+
+console.log('\nThe phone on its side');
+for (const [lang, path] of [['en', 'check-in/'], ['es', 'es/registro-diario/'], ['en', 'get-help/'], ['es', 'es/obtener-ayuda/']]) {
+  const { context, page } = await open({ path });
+  if (/check|registro/.test(path)) await page.waitForSelector('html.app-ready');
+  await page.setViewportSize({ width: 852, height: 393 });
+  const phone = await context.newCDPSession(page);
+  await phone.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 0, left: 59, right: 59, bottom: 21 } });
+  await page.waitForTimeout(150);
+  const seen = await page.evaluate(() => {
+    const strip = document.querySelector('.crisis-bar').getBoundingClientRect();
+    const links = Array.from(document.querySelectorAll('.crisis-bar a, .crisis-bar .quick-exit')).map((a) => a.getBoundingClientRect());
+    // How far apart two words in a link are drawn, for a link laid out as a row (which drops the space between them).
+    const link = document.querySelector('.tl-bar-lang a');
+    const [first, last] = link ? [link.firstElementChild, link.lastChild].map((n) => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); }) : [];
+    const letters = link && link.firstElementChild.getClientRects().length ? (() => { const r = document.createRange(); const text = link.firstElementChild.firstChild; r.setStart(text, 0); r.setEnd(text, text.data.trimEnd().length); return r.getBoundingClientRect(); })() : null;
+    return { left: strip.left, right: innerWidth - strip.right, clear: links.every((r) => r.left >= 59 && r.right <= innerWidth - 59), sideways: document.body.scrollWidth - innerWidth, gap: letters && first ? last.left - letters.right : null };
+  });
+  check(seen.left === 0 && seen.right === 0 && seen.clear && seen.sideways <= 0, `${lang} ${path}: the crisis strip reaches both edges, with every link clear of the camera and nothing sideways`);
+  if (seen.gap !== null) check(seen.gap >= 3, `${lang}: the link to the other language keeps the space between its words (${seen.gap.toFixed(1)} px)`);
+  await context.close();
+}
+
+// ---- an iPhone zooms a page when a field under 16px is tapped, and the strip can leave the screen (December 23, 2026) ----
+console.log('\nNo field is small enough for an iPhone to zoom the page');
+for (const path of ['check-in/', 'es/registro-diario/']) {
+  const { context, page } = await open({ path });
+  const small = await page.evaluate(() => [14, 15, 16, 17].map((size) => { // the phone's text at Extra Small, Small, Medium and Large
+    document.documentElement.style.setProperty('font-size', size + 'px', 'important');
+    return Array.from(document.querySelectorAll('textarea, select, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])')).filter((f) => parseFloat(getComputedStyle(f).fontSize) < 16).length;
+  }));
+  check(small.every((n) => n === 0), `${path}: with the phone's text at any size, every field has words of 16px or more (${small.join(', ')} under)`);
+  await context.close();
+}
+
+// ---- the phone's keyboard pushed the crisis strip off the top while someone typed (December 23, 2026) ----
+console.log('\nWith the keyboard up, the crisis strip and what is being typed are both on screen');
+// The iPhone app gives the page the room above the keyboard and says so (MainViewController.swift). This does the same by hand; that the
+// iPhone really does it was seen in the Simulator.
+for (const path of ['check-in/', 'es/registro-diario/']) {
+  for (const [width, height, room, text] of [[402, 874, 488, '100%'], [375, 667, 363, '100%'], [375, 667, 363, '200%'], [320, 568, 300, '100%'], [320, 568, 300, '200%'], [402, 874, 488, '310%'], [750, 402, 110, '100%'], [750, 402, 110, '310%'],
+    [568, 320, 100, '100%'], [568, 320, 100, '125%'], [667, 375, 118, '100%'], [667, 375, 118, '125%']]) {
+    const { context, page } = await open({ path });
+    await page.setViewportSize({ width, height });
+    await page.evaluate((size) => document.documentElement.style.setProperty('font-size', size, 'important'), text);
+    const bad = [];
+    for (const [screen, field] of [['settings', '#tl-set-name'], ['letter', '#tl-letter-text'], ['plan', '#tl-plan input'], ['reframe', '#tl-reframe textarea']]) {
+      await page.evaluate((name) => { const s = document.querySelector('[data-tl-push="' + name + '"]'); s.click(); }, screen);
+      const at = page.locator(field + ':visible').first();
+      if (!(await at.count())) { bad.push(screen + ': no field'); continue; }
+      await at.focus();
+      await page.setViewportSize({ width, height: room });
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('tidelight-keyboard', { detail: true })));
+      await page.waitForTimeout(150);
+      const seen = await page.evaluate(() => {
+        const strip = document.querySelector('.crisis-bar').getBoundingClientRect();
+        const box = document.activeElement.getBoundingClientRect();
+        const first = document.querySelector('.crisis-bar a[href="tel:988"]').getBoundingClientRect();
+        const exit = document.querySelector('.quick-exit').getBoundingClientRect();
+        return { top: Math.round(strip.top), exit: exit.top >= strip.top && exit.bottom <= strip.bottom + 1, call: ((hit) => Boolean(hit && hit.closest('a[href="tel:988"]')))(document.elementFromPoint(first.left + first.width / 2, first.top + first.height / 2)),
+          shows: Math.round(Math.min(box.bottom, innerHeight) - Math.max(box.top, strip.bottom)), needs: Math.round(Math.min(40, box.height, (innerHeight - strip.bottom) * 0.7)), bar: document.querySelector('#tl-tabbar').getClientRects().length };
+      });
+      if (seen.top !== 0 || !seen.call || (!seen.exit && room > 200) || seen.shows < seen.needs || seen.bar) bad.push(screen + ' ' + JSON.stringify(seen));
+      // Whatever the strip can't show in so little room is a slide of the strip away, never gone.
+      const slid = await page.evaluate(() => {
+        const strip = document.querySelector('.crisis-bar');
+        const out = ['a[href="tel:911"]', '.quick-exit'].filter((name) => {
+          const el = document.querySelector('.crisis-bar ' + name) || document.querySelector(name);
+          el.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+          const r = el.getClientRects()[0];
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return !(hit && (el.contains(hit) || hit.contains(el)));
+        });
+        strip.scrollTop = 0;
+        return out;
+      });
+      if (slid.length) bad.push(screen + ': out of reach ' + slid.join(' '));
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => { document.activeElement.blur(); window.dispatchEvent(new CustomEvent('tidelight-keyboard', { detail: false })); });
+      if (!(await page.isVisible('#tl-tabbar'))) bad.push(screen + ': the tab bar did not come back');
+    }
+    check(!bad.length, `${path} ${width} by ${height}, text ${text}: Call 988 and Exit at the top, and the field above the keyboard${bad.length ? ': ' + bad.join(' | ') : ''}`);
+    await context.close();
+  }
 }
 
 await browser.close();

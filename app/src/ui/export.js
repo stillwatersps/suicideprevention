@@ -4,9 +4,9 @@
 import { Share } from '@capacitor/share';
 import { Capacitor } from '@capacitor/core';
 import { Tidelight } from '../native.js';
-import { store } from '../core/device-storage.js';
-import { KEYS } from '../core/storage.js';
+import { store, erasing } from '../core/device-storage.js';
 import { buildExport, oneLine, listOf } from '../logic/export.js';
+import { readClean } from '../logic/clean.js';
 import { PARTS, planLines } from '../logic/plan.js';
 import { courseLines } from '../logic/course.js';
 import { letterLines } from '../logic/letter.js';
@@ -19,17 +19,14 @@ import { t, lang } from './words.js';
 import { state } from './state.js';
 import { sayWhen } from './once.js';
 import { devLog } from '../core/dev.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
 const heading = (sel) => { const node = $(sel); return node ? node.textContent.trim() : ''; };
 const when = (value) => {
   const date = new Date(value);
   if (isNaN(date)) return '';
   try { return date.toLocaleString(lang(), { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return date.toISOString(); }
 };
-async function stored(key) {
-  try { return JSON.parse((await store.getRaw(key)) || 'null'); } catch (e) { return null; }
-}
 
 // Exported for the tests: the text of the file, from what is kept right now.
 export async function exportText(ctx) {
@@ -57,7 +54,7 @@ export async function exportText(ctx) {
     sections.push({ heading: heading(title), lines: (Array.isArray(page[name]) ? page[name] : []).map((text) => '- ' + oneLine(text)) });
   });
 
-  const hope = listOf(await stored(KEYS.hope), (word) => typeof word.text === 'string').map((word) => '- ' + oneLine(word.text));
+  const hope = listOf(await readClean(store, 'hope'), (word) => typeof word.text === 'string').map((word) => '- ' + oneLine(word.text));
   const photos = document.querySelectorAll('#app-hope .app-hope-photos img').length;
   if (photos) hope.push(t('export.photos', { count: photos }));
   sections.push({ heading: heading('#app-hope-title'), lines: hope });
@@ -76,12 +73,12 @@ export async function exportText(ctx) {
   sections.push({ heading: t('good.title'), lines: goodLines(state.good, sayDay) });
   sections.push({ heading: t('reach.title'), lines: state.reach && state.reach.message ? state.reach.message.split('\n') : [] });
 
-  const circle = (await stored(KEYS.circle)) || {};
+  const circle = await readClean(store, 'circle');
   const person = (p) => '- ' + [oneLine(p.name), oneLine(p.phone)].filter(Boolean).join(', ');
   sections.push({ heading: heading('#app-circle-title'), lines: listOf(circle.people).map(person) });
   sections.push({ heading: heading('#app-circle-log-title'), lines: listOf(circle.log).map((entry) => '- ' + [when(entry.when), oneLine(entry.preview)].filter(Boolean).join(': ')) });
 
-  const places = (await stored(KEYS.places)) || {};
+  const places = await readClean(store, 'places');
   const placeLines = listOf(places.places).map((place) => '- ' + oneLine(place.name) + ' (' + [place.latitude, place.longitude].map((n) => oneLine(n)).join(', ') + ')');
   const contacts = listOf(places.contacts).map(person);
   if (contacts.length) placeLines.push(t('export.people'), ...contacts);
@@ -111,7 +108,14 @@ export async function exportText(ctx) {
 
 // Hands the file to the phone's share sheet. 'done' when the person sent or saved it there,
 // 'cancelled' when they closed the sheet. Anything that goes wrong is thrown.
+// One at a time: a second tap while a file is being shared does nothing, whichever button it was.
+let sharing = false;
 export async function handFile(name, text) {
+  if (sharing) return 'cancelled';
+  sharing = true;
+  try { return await handOver(name, text); } finally { sharing = false; }
+}
+async function handOver(name, text) {
   let result = null;
   try { result = await Tidelight.shareFile({ name, text }); } catch (e) { devLog('share file', e); result = { unavailable: true }; }
   if (result && !result.unavailable) return result.completed === false ? 'cancelled' : 'done';
@@ -130,6 +134,12 @@ export async function handFile(name, text) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return 'done';
 }
+
+// A file still being shared, or one left on the phone when the app was closed with the share sheet open, holds what
+// the person saved. Delete everything is done only once the phone says that folder is gone. Android has no such folder.
+erasing.part('files', async () => {
+  try { return (await Tidelight.closeScreens()).shareFolderEmpty === true; } catch (e) { return Boolean(e && e.code === 'UNIMPLEMENTED'); }
+});
 
 export function initExport(ctx) {
   const button = $('#tl-set-export');

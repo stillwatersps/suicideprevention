@@ -16,9 +16,8 @@ import { keepAwake } from './device.js';
 import { liveStart, liveEnd } from './live.js';
 import { isLowMood } from './checkin.js';
 import { devLog } from '../core/dev.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const hooks = () => (typeof window !== 'undefined' && window.__tidelight) || {};
 let shellRef = null;
 let ctx = null;

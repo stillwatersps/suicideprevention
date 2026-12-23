@@ -4,36 +4,43 @@
 // circleIds), set again each time the app opens. It turns off when the circle is emptied, by removing
 // everyone or by Delete everything. Words are in the page (extras.*.html).
 import { CONFIG } from '../core/config.js';
-import { KEYS } from '../core/storage.js';
 import { store } from '../core/device-storage.js';
 import { state, save } from './state.js';
 import { onceWords } from './once.js';
-import { notificationPermission, requestNotificationPermission, setNotifications } from './device.js';
+import { notificationPermission, requestNotificationPermission, setNotifications, inTurn } from './device.js';
 import { planCircleReminders, cleanTime } from '../logic/circle-remind.js';
+import { readClean } from '../logic/clean.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel) => document.querySelector(sel);
 const IDS = CONFIG.reminders.circleIds;
 const word = (name) => { const el = $('.app-circle-remind-words .app-circle-remind-' + name); return el ? el.textContent.trim() : ''; };
 
 async function hasPeople() {
-  const circle = await store.get(KEYS.circle, null);
-  return Boolean(circle && Array.isArray(circle.people) && circle.people.some((p) => p && typeof p.phone === 'string' && p.phone));
+  return (await readClean(store, 'circle')).people.length > 0;
 }
 function say(text) { const note = $('.app-circle-remind-note'); if (note) note.textContent = text; }
-function sayState() {
+// "On" is only said when the phone will ring. Notifications may have been turned off in its Settings since, or never asked for
+// on this phone, when the time came in a backup file. The time chosen is kept either way.
+let allowed = false; // what the phone said when its reminders were last put in line
+async function sayState() {
+  const permission = state.settings.circleRemindAt ? await notificationPermission() : '';
+  if (permission === 'granted' && !allowed) await sync(); // allowed since, in Settings
   const at = cleanTime(state.settings.circleRemindAt);
-  say(at ? word('on').replace('{time}', at) : word('offline'));
+  if (at && permission === 'granted') say(word('on').replace('{time}', () => at));
+  else say(word(at && permission === 'denied' ? 'denied' : 'offline'));
 }
 // Puts the phone's reminders in line with the setting, without asking for permission.
-async function sync() {
+const sync = () => inTurn(setFromSetting);
+async function setFromSetting() {
+  allowed = (await notificationPermission()) === 'granted';
   const at = cleanTime(state.settings.circleRemindAt);
-  if (!at || !(await hasPeople()) || (await notificationPermission()) !== 'granted') { await setNotifications([], IDS); return; }
+  if (!at || !allowed || !(await hasPeople())) { await setNotifications([], IDS); return; }
   const words = onceWords();
   await setNotifications(planCircleReminders(new Date(), at, IDS).map((r) => ({ id: r.id, at: r.at, title: words.title, body: words.body })), IDS);
 }
 async function turnOff() {
   if (state.settings.circleRemindAt) await save('settings', { circleRemindAt: null });
-  await setNotifications([], IDS);
+  await inTurn(() => setNotifications([], IDS));
 }
 
 export function initCircleRemind() {
@@ -56,7 +63,9 @@ export function initCircleRemind() {
     sayState();
   });
   $('.app-circle-remind-off').addEventListener('click', async () => { await turnOff(); sayState(); });
-  document.addEventListener('tidelight-circle-changed', async () => { if (!(await hasPeople())) { await turnOff(); sayState(); } });
+  // With no reminder set there is nothing to turn off, and nothing to ask the phone for.
+  document.addEventListener('tidelight-circle-changed', async () => { if (state.settings.circleRemindAt && !(await hasPeople())) { await turnOff(); sayState(); } });
   window.addEventListener('tidelight-erased', async () => { await turnOff(); sayState(); });
+  document.addEventListener('tidelight-moved', () => { if (state.settings.circleRemindAt) sayState(); });
   sync();
 }

@@ -3,17 +3,18 @@
 // saves it. Call 988, Text 988, and Call 911 are part of the screen itself (part 5) and are never
 // entries a person can remove. A draft: no licensed reviewer has seen it.
 import { CONFIG } from '../core/config.js';
-import { PARTS, PEOPLE_PARTS, addEntry, removeEntry, isFull, isEmpty, planLines, planPage, dialable } from '../logic/plan.js';
-import { Tidelight } from '../native.js';
+import { PARTS, PEOPLE_PARTS, addEntry, removeEntry, isFull, isEmpty, planLines, planPage } from '../logic/plan.js';
+import { callable, calledBy, turns } from '../logic/phone.js';
+import { pickContact } from '../native.js';
 import { state, replace } from './state.js';
 import { t, lang } from './words.js';
 import { handFile } from './export.js';
-import { el } from './components.js';
+import { isLocked } from './lock.js';
+import { el, drawNumber } from './components.js';
 import { haptic } from './haptics.js';
 import { devLog } from '../core/dev.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const limits = CONFIG.plan;
 const partBox = (part) => $('#tl-plan [data-plan-part="' + part + '"]');
 // Each part's name as the screen shows it, for a copy of the plan.
@@ -42,12 +43,16 @@ function row(part, item, index) {
   const line = el('li', 'tl-plan-item');
   const person = PEOPLE_PARTS.includes(part);
   const text = person ? [item.name, item.phone].filter(Boolean).join(', ') : item;
-  line.appendChild(el('span', 'tl-plan-text', text));
+  const shown = el('span', 'tl-plan-text', text);
+  // Beside a name in Arabic or Hebrew the number is a piece of its own, or its digits would be drawn in another order.
+  if (person && item.phone && turns(text)) shown.replaceChildren(el('bdi', '', item.name), ', ', drawNumber(el('span'), item.phone));
+  line.appendChild(shown);
   const actions = el('span', 'tl-row');
   // A person with a number can be called from here. It is their own person, never a crisis line.
-  if (person && dialable(item.phone)) {
-    const call = el('a', 'tl-btn tl-btn-secondary tl-plan-call', t('plan.call', { name: item.name }));
-    call.href = 'tel:' + dialable(item.phone);
+  const number = person && callable(item.phone);
+  if (number) {
+    const call = el('a', 'tl-btn tl-btn-secondary tl-plan-call', t('plan.call', { name: calledBy(item.name, item.phone) }));
+    call.href = 'tel:' + number;
     actions.appendChild(call);
   }
   const remove = el('button', 'tl-btn tl-btn-quiet', t('plan.remove'));
@@ -123,9 +128,8 @@ export function initPlan(shell, ctx) {
     }
     if (event.target.closest('[data-plan-pick]')) {
       // The phone's own contact picker hands over the one person tapped, and nothing else.
-      let picked;
-      try { picked = await Tidelight.pickContact(); } catch (e) { picked = { cancelled: true }; }
-      if (!picked || picked.cancelled) return;
+      const picked = await pickContact();
+      if (picked.cancelled || isLocked()) return;
       await keep(addEntry(state.plan, part, { name: picked.name || picked.phone, phone: picked.phone }, limits, now()), 'plan.saved');
     }
   });

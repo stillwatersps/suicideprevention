@@ -53,9 +53,10 @@ public struct DwellTracker: Codable, Equatable {
         return .cancel(placeId: placeId)
     }
 
-    /// The person tapped "I'm okay" or sent their message. Nothing more happens until they leave.
+    /// The person tapped "I'm okay" or sent their message. Nothing more happens until they leave. An answer belongs
+    /// to a visit: one given after leaving, to an alert still on screen, must not silence the next visit's alert.
     public mutating func acknowledge(_ placeId: String) -> Action {
-        acknowledged.insert(placeId)
+        if inside[placeId] != nil { acknowledged.insert(placeId) }
         return .cancel(placeId: placeId)
     }
 
@@ -69,13 +70,24 @@ public struct DwellTracker: Codable, Equatable {
             .map { DueAlert(placeId: $0.key, since: $0.value) }
     }
 
-    /// The person changed the dwell time. Every visit in progress is rescheduled from its own
-    /// entry time, so a longer dwell waits longer and a shorter one may be due at once.
+    /// The person changed the dwell time, or the page handed over the settings again, as it does at every start. Every
+    /// visit whose alert is still ahead is rescheduled from its own entry time, with the words as they are now: a longer
+    /// dwell waits longer, and a shorter one may be due at once. A visit that was due already has had its notification,
+    /// and is never rung for a second time.
     public mutating func setDwell(_ seconds: TimeInterval, at now: Date) -> [Action] {
+        let before = dwell
         dwell = max(0, seconds)
         return inside.keys.sorted().compactMap { id in
-            acknowledged.contains(id) ? nil : .schedule(placeId: id, fireAt: inside[id]!.addingTimeInterval(dwell))
+            let since = inside[id]!
+            let hasRung = now >= since.addingTimeInterval(before)
+            let isAhead = now < since.addingTimeInterval(dwell)
+            return acknowledged.contains(id) || (hasRung && !isAhead) ? nil : .schedule(placeId: id, fireAt: since.addingTimeInterval(dwell))
         }
+    }
+
+    /// When the visit under way to this place began, unless the person has answered its alert.
+    public func unanswered(_ placeId: String) -> Date? {
+        acknowledged.contains(placeId) ? nil : inside[placeId]
     }
 
     /// The person removed places or turned the feature off. Visits to places no longer watched end
@@ -95,4 +107,16 @@ public struct DwellTracker: Codable, Equatable {
 
     /// iOS monitors at most this many regions for one app.
     public static let maxMonitoredPlaces = 20
+}
+
+extension DwellTracker {
+    /// Reads what the phone saved. An answer with no visit under way, which could be saved until December 23, 2026,
+    /// is left out, so a phone that has one is alerted at its next visit again.
+    public init(from decoder: Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(dwell: try saved.decode(TimeInterval.self, forKey: .dwell))
+        let visits = try saved.decode([String: Date].self, forKey: .inside)
+        inside = visits
+        acknowledged = try saved.decode(Set<String>.self, forKey: .acknowledged).filter { visits[$0] != nil }
+    }
 }

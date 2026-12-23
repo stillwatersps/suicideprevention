@@ -193,6 +193,32 @@ for (const lang of ['en', 'es']) {
   await context.close();
 }
 
+// ---- after five years of check-ins ----
+{
+  const at = (n, hour, minute) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(hour, minute, 0, 0); return d.toISOString(); };
+  const log = [];
+  for (let n = 1825; n > 0; n -= 1) for (let i = 0; i < 5; i += 1) log.push({ t: at(n, 8 + i * 2, 0), slot: 'midday', feeling: 'made-up', needs: [], kind: 'quick', mood: 3, tags: [], note: '' });
+  log.push({ t: at(14, 23, 59), slot: 'evening', feeling: 'made-up', needs: [], kind: 'quick', mood: 3, tags: [], note: 'the minute before the first day' }, { t: at(13, 0, 0), slot: 'evening', feeling: 'made-up', needs: [], kind: 'quick', mood: 3, tags: [], note: 'the first minute of the first day' });
+  log.sort((a, b) => (a.t < b.t ? -1 : 1));
+  const { context, page, errors } = await newPage(browser, 'en', { storage: { 'tidelight.log.v1': JSON.stringify(log) } });
+  // How many dates are put into words: what took the time, and the same on any computer.
+  await page.evaluate(() => { window.__dates = 0; ['toLocaleDateString', 'toLocaleTimeString', 'toLocaleString'].forEach((name) => { const real = Date.prototype[name]; Date.prototype[name] = function (...given) { window.__dates += 1; return real.apply(this, given); }; }); });
+  const dates = async (doing) => { await page.evaluate(() => { window.__dates = 0; }); await doing(); return page.evaluate(() => window.__dates); };
+  const opening = await dates(() => open(page));
+  const text = await page.textContent('#tl-summary-preview');
+  check(opening < 400 && /the first minute of the first day/.test(text) && !/the minute before the first day/.test(text) && text.split('\n').filter((line) => /made-up/.test(line)).length === 13, `with ${log.length} check-ins, the page is made from the days asked for alone, from the first minute of the first (${opening} dates written)`);
+  const typing = await dates(() => page.locator('#tl-summary-ask').pressSequentially('Sleep, please'));
+  check(typing < 40 && /Sleep, please/.test(await page.textContent('#tl-summary-preview')), `and each letter typed only adds the words (${typing} dates written for 13 letters)`);
+  await page.click('#tl-summary label:has(input[name="tl-summary-days"][value="30"])');
+  check((await page.textContent('#tl-summary-preview')).includes('the minute before the first day') && /Sleep, please/.test(await page.textContent('#tl-summary-preview')), 'choosing 30 days brings in the earlier ones and keeps what was typed');
+  await tab(page, 'checkin');
+  if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin');
+  await page.click('#tl-checkin-lookback');
+  const week = await dates(async () => { await page.click('#tl-checkin-week'); await page.waitForSelector('#tl-week:not([hidden])'); });
+  check(week < 200 && await page.locator('#tl-week-own li').count() > 20 && errors.length === 0, `My week opens the same way (${week} dates written)` + (errors.length ? ': ' + errors[0] : ''));
+  await context.close();
+}
+
 await browser.close();
 close();
 console.log(`\n${tally.passes} passed, ${tally.failures} failed. Desktop Chromium only, with a stand-in for the share sheet; nothing was shared. Not a phone. No call, text, or chat was started.`);

@@ -135,3 +135,14 @@ export async function walkFirstLaunch(page, each, { settle = 450 } = {}) {
     else { if (name === 'style') await page.click('#tl-ob-style [data-value="calm"]'); await page.click('.tl-ob-page:not([hidden]) [data-ob-next]'); }
   }
 }
+
+// Five screens that came after the crisis inventory was locked, so they are not in SCREENS, which is compared with it.
+// test/other-screens-test.mjs gives them the same looks; the focus and press tests walk both lists.
+const checkInTab = async (page) => { await tab(page, 'checkin'); if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin'); };
+export const OTHER_SCREENS = [
+  { id: 'planwalk', go: async (page) => { await checkInTab(page); await page.click('#tl-checkin [data-tl-push="plan"]:visible'); await page.click('#tl-plan [data-tl-push="planwalk"]:visible'); } },
+  { id: 'growth', go: async (page) => { await tab(page, 'friends'); await page.click('#tl-friends-growth'); } },
+  { id: 'lookback', go: async (page) => { await checkInTab(page); await page.click('#tl-checkin-lookback'); } },
+  { id: 'yours', go: async (page) => { await openSettings(page); await page.click('#tl-set-yours'); } },
+  { id: 'share-privacy', go: async (page) => { await tab(page, 'home'); await page.click('.app-privacy-open:visible, [data-tl-push="share-privacy"]:visible'); } },
+];

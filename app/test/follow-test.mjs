@@ -4,7 +4,7 @@
 // Desktop Chromium with a stand-in for the phone's notifications. No notification is shown.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, safetyFrame, serve, counter, pagePath, SEEDED } from './helpers.mjs';
+import { tab, safetyFrame, serve, counter, pagePath, SEEDED, readBack } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -37,7 +37,7 @@ async function openIt(page) {
   await page.waitForSelector('#tl-follow:not([hidden])');
 }
 const status = (page) => page.evaluate(() => { const s = document.getElementById('tl-follow-status'); return s.hidden ? '' : s.textContent.trim(); });
-const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
+const stored = async (page) => JSON.parse((await readBack(page, KEY)) || 'null');
 // What the phone was asked to do for this reminder's id (298), newest last.
 const asked = (page) => page.evaluate(() => window.__tidelight.calls.filter((c) => c.cancel.includes(298) && c.cancel.length === 1).map((c) => c.list));
 const set = async (page, who, when) => { await page.fill('#tl-follow-who', who); await page.fill('#tl-follow-when', when); await page.click('#tl-follow-set'); await page.waitForTimeout(250); };

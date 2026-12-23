@@ -4,8 +4,8 @@
 // the build (tools/night-css.mjs). The crisis strip's colors are the same by day and by night.
 import { isNight, nightEnd } from '../logic/night.js';
 import { state, save, onChange } from './state.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel) => document.querySelector(sel);
 const root = document.documentElement;
 // For this visit only: when tonight ends. The website's pages inside the app can't read the
 // settings, so app-return.js reads this instead and is dark until then.

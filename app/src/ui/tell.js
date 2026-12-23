@@ -2,9 +2,7 @@
 // Copy button. Copy puts the words on the phone's clipboard and nothing else: the app sends
 // nothing, keeps nothing, and doesn't know where the words go. A draft.
 import { t } from './words.js';
-
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
+import { $, $$ } from '../core/dom.js';
 
 async function copy(words) {
   try {

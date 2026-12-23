@@ -129,19 +129,19 @@
           <li class="ci-step" id="ci-step-mind" tabindex="-1">
             <h3><label for="ci-mind">¿Qué has tenido en mente últimamente?</label></h3>
             <p>Opcional. Escribe tanto o tan poco como quieras.</p>
-            <textarea id="ci-mind" rows="4" autocomplete="off" data-ci-answer="mind"></textarea>
+            <textarea id="ci-mind" rows="4" autocomplete="off" writingsuggestions="false" spellcheck="false" data-ci-answer="mind"></textarea>
             <p class="ci-step-buttons"><button type="button" class="ci-next">Siguiente</button> <button type="button" class="ci-skip">Saltar esta pregunta</button> <button type="button" class="ci-back">Atrás</button></p>
           </li>
           <li class="ci-step" id="ci-step-difficult" tabindex="-1">
             <h3><label for="ci-difficult">¿Qué ha sido difícil hoy?</label></h3>
             <p>Opcional. Está bien si no se te ocurre nada.</p>
-            <textarea id="ci-difficult" rows="4" autocomplete="off" data-ci-answer="difficult"></textarea>
+            <textarea id="ci-difficult" rows="4" autocomplete="off" writingsuggestions="false" spellcheck="false" data-ci-answer="difficult"></textarea>
             <p class="ci-step-buttons"><button type="button" class="ci-next">Siguiente</button> <button type="button" class="ci-skip">Saltar esta pregunta</button> <button type="button" class="ci-back">Atrás</button></p>
           </li>
           <li class="ci-step" id="ci-step-self" tabindex="-1">
             <h3><label for="ci-self">¿Hubo algún momento hoy en que te sentiste más como tú?</label></h3>
             <p>Opcional. Hasta un momento pequeño cuenta.</p>
-            <textarea id="ci-self" rows="4" autocomplete="off" data-ci-answer="self"></textarea>
+            <textarea id="ci-self" rows="4" autocomplete="off" writingsuggestions="false" spellcheck="false" data-ci-answer="self"></textarea>
             <p class="ci-step-buttons"><button type="button" class="ci-next">Siguiente</button> <button type="button" class="ci-skip">Saltar esta pregunta</button> <button type="button" class="ci-back">Atrás</button></p>
           </li>
           <li class="ci-step" id="ci-step-need" tabindex="-1">
@@ -163,7 +163,7 @@
 
         <section class="ci-result" id="ci-result" tabindex="-1" aria-labelledby="ci-result-title">
           <h3 id="ci-result-title">Gracias por hacer tu registro.</h3>
-          <p class="ci-chosen">Dijiste que hoy te sientes así: <strong class="ci-fill-feeling"></strong>.</p>
+          <p class="ci-chosen">Dijiste que hoy te sientes así: <strong class="ci-fill-feeling" translate="no"></strong>.</p>
           <p>Aquí tienes algunas cosas pequeñas que podrías probar. Son ideas, no instrucciones, y ninguna es un tratamiento. Salta las que no te sirvan.</p>
           <div class="ci-talk-first">
             <p>Dijiste que te gustaría tener a alguien con quien hablar. Puedes <a class="tel-link" href="tel:988">llamar al 988</a> y marcar 2, o <a class="tel-link" href="sms:988">enviar AYUDA al 988</a>, a cualquier hora, o comunicarte con alguien de confianza.</p>
@@ -229,32 +229,32 @@
         <div class="ci-cards">
           <article class="ci-card" data-reflection="excited">
             <h3><label for="ci-r1">¿Qué solías esperar con ganas?</label></h3>
-            <textarea id="ci-r1" rows="3" autocomplete="off"></textarea>
+            <textarea id="ci-r1" rows="3" autocomplete="off" writingsuggestions="false" spellcheck="false"></textarea>
             <p class="ci-card-buttons"><button type="button" class="ci-keep-reflection">Guardar esta reflexión</button></p>
           </article>
           <article class="ci-card" data-reflection="peace">
             <h3><label for="ci-r2">¿Cuándo fue la última vez que sentiste paz de verdad?</label></h3>
-            <textarea id="ci-r2" rows="3" autocomplete="off"></textarea>
+            <textarea id="ci-r2" rows="3" autocomplete="off" writingsuggestions="false" spellcheck="false"></textarea>
             <p class="ci-card-buttons"><button type="button" class="ci-keep-reflection">Guardar esta reflexión</button></p>
           </article>
           <article class="ci-card" data-reflection="try">
             <h3><label for="ci-r3">¿Qué es algo que siempre has querido probar?</label></h3>
-            <textarea id="ci-r3" rows="3" autocomplete="off"></textarea>
+            <textarea id="ci-r3" rows="3" autocomplete="off" writingsuggestions="false" spellcheck="false"></textarea>
             <p class="ci-card-buttons"><button type="button" class="ci-keep-reflection">Guardar esta reflexión</button></p>
           </article>
           <article class="ci-card" data-reflection="understood">
             <h3><label for="ci-r4">¿Quién, o qué, te hace sentir que te entienden?</label></h3>
-            <textarea id="ci-r4" rows="3" autocomplete="off"></textarea>
+            <textarea id="ci-r4" rows="3" autocomplete="off" writingsuggestions="false" spellcheck="false"></textarea>
             <p class="ci-card-buttons"><button type="button" class="ci-keep-reflection">Guardar esta reflexión</button></p>
           </article>
           <article class="ci-card" data-reflection="appreciate">
             <h3><label for="ci-r5">¿Qué es algo que valoras de ti?</label></h3>
-            <textarea id="ci-r5" rows="3" autocomplete="off"></textarea>
+            <textarea id="ci-r5" rows="3" autocomplete="off" writingsuggestions="false" spellcheck="false"></textarea>
             <p class="ci-card-buttons"><button type="button" class="ci-keep-reflection">Guardar esta reflexión</button></p>
           </article>
           <article class="ci-card" data-reflection="again">
             <h3><label for="ci-r6">¿Qué te gustaría volver a vivir?</label></h3>
-            <textarea id="ci-r6" rows="3" autocomplete="off"></textarea>
+            <textarea id="ci-r6" rows="3" autocomplete="off" writingsuggestions="false" spellcheck="false"></textarea>
             <p class="ci-card-buttons"><button type="button" class="ci-keep-reflection">Guardar esta reflexión</button></p>
           </article>
         </div>
@@ -314,7 +314,7 @@
         </div>
         <p class="ci-prompt-chosen">Tema: <strong class="ci-fill-prompt"></strong> <button type="button" class="ci-prompt-clear">Quitar el tema</button></p>
         <p class="ci-field"><label for="ci-entry">Escribe lo que quieras</label></p>
-        <textarea id="ci-entry" rows="8" autocomplete="off"></textarea>
+        <textarea id="ci-entry" rows="8" autocomplete="off" writingsuggestions="false" spellcheck="false"></textarea>
         <div class="ci-mood">
           <p id="ci-mood-title">Etiqueta de ánimo, opcional</p>
           <div class="ci-choices ci-choices-small" role="radiogroup" aria-labelledby="ci-mood-title">
@@ -336,9 +336,9 @@
         <ol class="ci-entries" aria-labelledby="ci-entries-title"></ol>
         <template id="ci-entry-template">
           <li class="ci-entry">
-            <p class="ci-entry-meta"><span class="ci-entry-date"></span><span class="ci-entry-mood"></span></p>
-            <p class="ci-entry-prompt"></p>
-            <p class="ci-entry-text"></p>
+            <p class="ci-entry-meta"><span class="ci-entry-date"></span><span class="ci-entry-mood" translate="no"></span></p>
+            <p class="ci-entry-prompt" translate="no"></p>
+            <p class="ci-entry-text" translate="no"></p>
             <p class="ci-entry-buttons"><button type="button" class="ci-edit-entry">Editar</button> <button type="button" class="ci-delete-entry">Borrar</button></p>
           </li>
         </template>
@@ -370,7 +370,7 @@
         <section aria-labelledby="ci-enjoyed-title">
           <h3 id="ci-enjoyed-title">Cosas que has disfrutado</h3>
           <p class="ci-field"><label for="ci-enjoyed-input">Agrega algo que disfrutaste</label></p>
-          <textarea id="ci-enjoyed-input" rows="2" autocomplete="off" data-ci-list="enjoyed"></textarea>
+          <textarea id="ci-enjoyed-input" rows="2" autocomplete="off" writingsuggestions="false" spellcheck="false" data-ci-list="enjoyed"></textarea>
           <p class="ci-step-buttons"><button type="button" class="ci-add-item" data-ci-list="enjoyed">Agregar</button></p>
           <ul class="ci-list ci-list-enjoyed" aria-labelledby="ci-enjoyed-title"></ul>
         </section>
@@ -378,12 +378,12 @@
         <section aria-labelledby="ci-learned-title">
           <h3 id="ci-learned-title">Cosas que he aprendido de mí</h3>
           <p class="ci-field"><label for="ci-learned-input">Agrega algo que has notado de ti</label></p>
-          <textarea id="ci-learned-input" rows="2" autocomplete="off" data-ci-list="learned"></textarea>
+          <textarea id="ci-learned-input" rows="2" autocomplete="off" writingsuggestions="false" spellcheck="false" data-ci-list="learned"></textarea>
           <p class="ci-step-buttons"><button type="button" class="ci-add-item" data-ci-list="learned">Agregar</button></p>
           <ul class="ci-list ci-list-learned" aria-labelledby="ci-learned-title"></ul>
         </section>
         <template id="ci-item-template">
-          <li class="ci-item"><span class="ci-item-text"></span> <button type="button" class="ci-remove-item">Quitar</button></li>
+          <li class="ci-item"><span class="ci-item-text" translate="no"></span> <button type="button" class="ci-remove-item">Quitar</button></li>
         </template>
 
         <section class="ci-erase" aria-labelledby="ci-erase-title">

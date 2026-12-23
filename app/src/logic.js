@@ -1,9 +1,11 @@
 // Pure logic for "Places that are hard for me", with no browser or phone in it, so Node can test it.
 // Draft, not reviewed.
 
+import { unforced } from './logic/reminder-words.js';
+
 // Fills {name} placeholders. A missing value leaves an empty string, never the placeholder.
 export function fill(template, values) {
-  return String(template || '').replace(/\{([a-zA-Z]+)\}/g, (all, key) => (values[key] === undefined || values[key] === null ? '' : String(values[key])));
+  return String(template || '').replace(/\{([a-zA-Z]+)\}/g, (all, key) => (values[key] === undefined || values[key] === null ? '' : unforced(values[key])));
 }
 
 // The phone watches at most 20 places; the design allows at most 5 people and three dwell times.

@@ -9,8 +9,8 @@ import { goQuiet } from './state.js';
 import { t } from './words.js';
 import { haptic } from './haptics.js';
 import { keepAwake } from './device.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
 const config = CONFIG.ride;
 const hooks = () => (typeof window !== 'undefined' && window.__tidelight) || {};
 // A running ten minutes: seconds already counted, and when counting last (re)started.

@@ -7,12 +7,13 @@ import { t } from './words.js';
 import { state, save, clear } from './state.js';
 import { stepper, choiceGroup, el } from './components.js';
 import { haptic } from './haptics.js';
-import { isNative, notificationPermission, requestNotificationPermission, requestLocationPermission, currentPosition, pendingNotifications } from './device.js';
+import { isNative, notificationPermission, requestNotificationPermission, requestLocationPermission, pendingNotifications } from './device.js';
+import { saveHomeSpot } from './home-spot.js';
 import { syncReminders, sendTestReminder, reminderWords } from './reminders.js';
 import { turnLockOn, turnLockOff } from './lock.js';
 import { initExport } from './export.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
 let ctx = null;
 let count = null;
 let styleGroup = null;
@@ -65,6 +66,7 @@ function renderTimesEditor() {
   });
 }
 
+let unasked = false;
 export function renderSettings(reminderResult) {
   const s = state.settings;
   if (!$('#tl-settings')) return;
@@ -75,7 +77,9 @@ export function renderSettings(reminderResult) {
   renderTimesEditor();
   styleGroup.set(s.checkInStyle);
   homeShowGroup.set(s.homeSimple === false ? 'all' : 'simple');
-  $('#tl-set-reminders').checked = Boolean(s.remindersOn);
+  // Never shown as on where the phone hasn't been asked yet (the choice came in a backup file): turning it on asks.
+  if (reminderResult) unasked = reminderResult.blocked === 'prompt';
+  $('#tl-set-reminders').checked = Boolean(s.remindersOn) && !unasked;
   document.querySelectorAll('.tl-rem-sample').forEach((node) => { node.textContent = reminderWords().body; });
   $('#tl-set-rem-web').hidden = isNative() || !s.remindersOn || Boolean(reminderResult && reminderResult.set);
   $('#tl-set-rem-denied').hidden = !(reminderResult && reminderResult.blocked === 'denied');
@@ -152,10 +156,10 @@ export function initSettings(shell, context) {
 
   $('#tl-set-home-save').addEventListener('click', async () => {
     const permission = await requestLocationPermission();
-    const here = permission === 'granted' ? await currentPosition() : null;
-    if (here) { await save('home', { latitude: here.latitude, longitude: here.longitude, savedAt: new Date().toISOString() }); haptic('success'); }
+    const found = permission === 'granted' ? await saveHomeSpot() : 'none';
+    if (found === 'saved') haptic('success');
     renderSettings();
-    if (!here) $('#tl-set-home-state').textContent = t(permission === 'denied' ? 'ob.locationDenied' : permission === 'unavailable' ? 'ob.locationUnavailable' : 'ob.homeFailed');
+    if (found === 'none') $('#tl-set-home-state').textContent = t(permission === 'denied' ? 'ob.locationDenied' : permission === 'unavailable' ? 'ob.locationUnavailable' : 'ob.homeFailed');
     if (ctx.onSettings) ctx.onSettings();
   });
   $('#tl-set-home-clear').addEventListener('click', async () => { haptic('warning'); await clear('home'); renderSettings(); if (ctx.onSettings) ctx.onSettings(); });

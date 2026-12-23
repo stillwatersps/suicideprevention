@@ -3,6 +3,7 @@
 import { haptic } from './haptics.js';
 import { CONFIG } from '../core/config.js';
 import { ICONS } from './icons.js';
+import { turns } from '../logic/phone.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 export function icon(name, large) {
@@ -28,7 +29,21 @@ export function drawIcons(scope) {
 export function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  if (text !== undefined && text !== null) node.textContent = text;
+  if (text !== undefined && text !== null) window.TidelightCheckIn.write(node, text);
+  return node;
+}
+
+// A phone number as typed, with its digits always drawn in the order they are dialled. Beside Arabic or Hebrew they would
+// be drawn group by group from the right, which reads as another number. A word in it is drawn as its own alphabet is.
+export function drawNumber(node, phone) {
+  node.dir = 'ltr';
+  node.textContent = '';
+  (turns(phone) ? phone.split(/(\p{L}[\p{L}\p{M}]*)/u).filter(Boolean) : []).forEach((part) => {
+    const piece = el(/\p{L}/u.test(part) ? 'bdi' : 'bdo', '', part);
+    if (piece.localName === 'bdo') piece.dir = 'ltr';
+    node.appendChild(piece);
+  });
+  if (!node.firstChild) node.textContent = phone;
   return node;
 }
 

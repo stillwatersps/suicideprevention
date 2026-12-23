@@ -397,6 +397,13 @@ async function deniedTests(browser) {
   await page.check('#tl-set-reduce');
   await page.waitForFunction(() => document.documentElement.classList.contains('tl-reduce'));
   check(true, 'Reduce animations applies at once');
+  // Watched while Home and a check-in open: a soft fade is fine, anything that slides, grows, or breathes isn't.
+  await page.evaluate(() => { window.__moved = new Set(); const look = () => { document.getAnimations().forEach((a) => { if (a.animationName && a.animationName !== 'tl-appear' && a.effect.target && a.effect.target.getClientRects().length) window.__moved.add(a.animationName + ' on ' + a.effect.target.className); }); window.__look = requestAnimationFrame(look); }; look(); });
+  for (const place of ['home', 'checkin', 'meditate']) { await tab(page, place); await page.waitForTimeout(150); }
+  await tab(page, 'checkin'); await page.click('#tl-checkin-quick'); await page.waitForTimeout(400);
+  const moved = await page.evaluate(() => { cancelAnimationFrame(window.__look); return Array.from(window.__moved); });
+  check(!moved.length, 'and then nothing slides, grows, or breathes on Home, the tabs, or a check-in' + (moved.length ? ', but ' + moved.join('; ') : ''));
+  await openSettings(page);
   check(!(await page.isVisible('#tl-developer')), 'the Developer section is hidden');
   for (let i = 0; i < 7; i += 1) await page.click('#tl-version');
   check(await page.isVisible('#tl-developer') && (await page.textContent('#tl-dev-phase')).trim().length > 10, 'seven taps on the version open it, with the build phase');
@@ -1220,7 +1227,7 @@ async function accessibilityTests(browser) {
       const named = (e) => Boolean(e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.textContent.trim() || (e.labels && e.labels.length) || e.getAttribute('title'));
       const unnamed = controls.filter((e) => !named(e)).map((e) => e.id || e.className || e.tagName);
       const small = controls.filter((e) => /\btl-/.test(e.className) && e.tagName !== 'INPUT').filter((e) => { const r = e.getBoundingClientRect(); return r.height < 43.5 || r.width < 43.5; }).map((e) => (e.id || e.className) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height));
-      return { count: controls.length, unnamed, small, sideways: document.documentElement.scrollWidth > window.innerWidth + 1 };
+      return { count: controls.length, unnamed, small, sideways: document.body.scrollWidth > window.innerWidth + 1 };
     }, scope);
     check(result.unnamed.length === 0, `${name}: all ${result.count} controls have a spoken name` + (result.unnamed.length ? ': ' + result.unnamed.slice(0, 3).join(', ') : ''));
     check(result.small.length === 0, `${name}: every new control is at least 44 points` + (result.small.length ? ': ' + result.small.slice(0, 3).join('; ') : ''));

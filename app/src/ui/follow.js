@@ -6,8 +6,8 @@ import { pickedTime, onceState, fieldValue, emptyOnce } from '../logic/once.js';
 import { state, save } from './state.js';
 import { t } from './words.js';
 import { setOnce, cancelOnce, sayWhen, onceWords } from './once.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel) => document.querySelector(sel);
 const ID = () => CONFIG.reminders.followId;
 
 export function renderFollow() {
@@ -31,6 +31,7 @@ export function initFollow(shell) {
     const date = pickedTime($('#tl-follow-when').value, new Date(), CONFIG.follow.maxDays);
     if (!date) { say('once.past'); return; }
     const outcome = await setOnce(ID(), date);
+    if (outcome === 'changed') return; // removed, or set again, since
     if (outcome !== 'set') { say('once.denied'); return; }
     await save('follow', { who: $('#tl-follow-who').value.replace(/\s+/g, ' ').trim().slice(0, CONFIG.follow.maxLength), at: date.toISOString() });
     renderFollow();

@@ -34,6 +34,7 @@ Our shared notebook for building a suicide prevention website.
 | [[DECISIONS\|Decisions]] | What we agreed, what is proposed, and what is still open |
 | [[DESIGN\|Homepage design]] | The supplied design and a preview |
 | [[SAFETY\|Safety baseline]] | Crisis resources and content ground rules |
+| [[REVIEW-FIRST-PAGE\|Review: the first page]] | Who has to look at what: the reviewer, the Spanish reader, the lawyer, and both founders, one page |
 | [[CONTENT-REVIEW\|Content review]] | What each control does and what a reviewer needs to check |
 | [[RESEARCH-BRIEF\|Research brief]] | Research and website copy, awaiting therapist review |
 | [[IDEAS\|Ideas]] | Improvement ideas and which ones are approved |

@@ -20,8 +20,11 @@ export function cleanGood(stored, limits) {
     seen.add(entry.day);
     out.push({ day: entry.day, things });
   }
-  out.sort((a, b) => (a.day < b.day ? 1 : -1));
-  return { days: out.slice(0, limits.keepDays) };
+  // Where there are too many, days still to come go first, or a file full of them would push out what is written today.
+  const soon = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
+  const newest = (a, b) => (a.day < b.day ? 1 : -1);
+  out.sort((a, b) => (a.day > soon) - (b.day > soon) || newest(a, b));
+  return { days: out.slice(0, limits.keepDays).sort(newest) };
 }
 
 // The things kept for one day (a copy), or none.

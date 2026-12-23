@@ -9,15 +9,14 @@ import { dateKey } from '../logic/streaks.js';
 import { state } from './state.js';
 import { t } from './words.js';
 import { el } from './components.js';
-
-const $ = (sel) => document.querySelector(sel);
+import { $ } from '../core/dom.js';
 
 function render(ctx) {
   const since = new Date();
   since.setDate(since.getDate() - (CONFIG.week.days - 1));
   const sinceKey = dateKey(since);
   let log = [];
-  try { log = sincePeriod(ctx.logLines(), (entry) => entry.t, sinceKey, dateKey); } catch (e) { log = []; }
+  try { log = sincePeriod(ctx.logLines(since), (entry) => entry.t, sinceKey, dateKey); } catch (e) { log = []; }
   const sessions = sincePeriod(state.sessions, (s) => s.startedAt, sinceKey, dateKey);
   const goodDays = (state.good && Array.isArray(state.good.days) ? state.good.days : []).filter((d) => d.day >= sinceKey).length;
   const lines = $('#tl-week-lines');
@@ -36,4 +35,6 @@ function render(ctx) {
 export function initWeek(shell, ctx) {
   if (!$('#tl-week')) return;
   shell.onShow('week', () => render(ctx));
+  // The person's lines are drawn again each time: a copy on a hidden screen would outlast the check-in itself.
+  shell.onHide('week', () => { $('#tl-week-own').textContent = ''; });
 }

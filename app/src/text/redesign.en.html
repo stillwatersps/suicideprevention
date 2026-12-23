@@ -279,8 +279,9 @@
                 <button type="button" class="tl-chip" data-value="grateful" aria-pressed="false">Grateful</button>
               </div>
               <p class="tl-field"><label for="tl-flow-note">A note, if you like</label><input class="tl-input" id="tl-flow-note" type="text" maxlength="120" autocomplete="off"></p>
-              <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" id="tl-flow-done">Done</button>
             </div>
+            <!-- Outside the optional part, so it can stay at the bottom of the screen while that part is still below it. -->
+            <div class="tl-flow-finish" id="tl-flow-finish" hidden><button type="button" class="tl-btn tl-btn-primary tl-btn-wide" id="tl-flow-done">Done</button></div>
           </div>
           <div class="tl-flow-step" data-flow="done" hidden>
             <p class="tl-display" id="tl-flow-thanks" role="status"></p>
@@ -451,7 +452,7 @@
           </div>
 
           <p class="tl-ob-later-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-ob-later" hidden>Skip the rest for now</button></p>
-          <p class="tl-sub tl-ob-later-note" id="tl-ob-later-note" hidden>What you skip waits on Home, under Finish setting up.</p>
+          <p class="tl-sub tl-ob-later-note" id="tl-ob-later-note" hidden>What you skip waits in Settings, under Finish setting up.</p>
 
           <!-- Under 13: the founders decided (November 9, 2026) that the app isn't offered to children under 13 until a lawyer has advised. -->
           <!-- So it stops here, kindly, and still says how to get help now. The crisis strip and Quick exit stay above this page. A draft for the reviewer. -->
@@ -1214,7 +1215,7 @@
             <p class="tl-sub">Family or friends I can tell that I'm struggling.</p>
             <ul class="tl-list tl-plan-list" aria-labelledby="tl-plan-people-title"></ul>
             <p class="tl-field"><label for="tl-plan-people-name">Name</label><input class="tl-input" id="tl-plan-people-name" type="text" maxlength="120" autocomplete="off" data-plan-name></p>
-            <p class="tl-field"><label for="tl-plan-people-phone">Phone number (optional)</label><input class="tl-input" id="tl-plan-people-phone" type="tel" maxlength="24" autocomplete="off" data-plan-phone></p>
+            <p class="tl-field"><label for="tl-plan-people-phone">Phone number (optional)</label><input class="tl-input" id="tl-plan-people-phone" type="tel" maxlength="40" autocomplete="off" data-plan-phone></p>
             <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-plan-add>Add</button><button type="button" class="tl-btn tl-btn-quiet" data-plan-pick>Choose someone from my contacts</button></p>
             <p class="tl-sub" data-plan-full hidden></p>
           </div>
@@ -1229,7 +1230,7 @@
             <p class="tl-row"><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="expect" data-tl-over>What happens when you contact 988</button><button type="button" class="tl-btn tl-btn-quiet" data-tl-push="ways" data-tl-over>Other ways to reach someone</button></p>
             <ul class="tl-list tl-plan-list" aria-labelledby="tl-plan-pros-title"></ul>
             <p class="tl-field"><label for="tl-plan-pros-name">Name</label><input class="tl-input" id="tl-plan-pros-name" type="text" maxlength="120" autocomplete="off" data-plan-name></p>
-            <p class="tl-field"><label for="tl-plan-pros-phone">Phone number (optional)</label><input class="tl-input" id="tl-plan-pros-phone" type="tel" maxlength="24" autocomplete="off" data-plan-phone></p>
+            <p class="tl-field"><label for="tl-plan-pros-phone">Phone number (optional)</label><input class="tl-input" id="tl-plan-pros-phone" type="tel" maxlength="40" autocomplete="off" data-plan-phone></p>
             <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-plan-add>Add</button></p>
             <p class="tl-sub" data-plan-full hidden></p>
           </div>
@@ -2087,6 +2088,8 @@
         <!-- The tab was called Friends until December 8, 2026. A founder renamed it, because "Friends" sounded like followers. -->
         <!-- The two reviewed words stay here, unused, until the reviewer approves the rename and the word lock is rewritten. -->
         <span data-word="retired.friendsTab">Friends</span>
+        <!-- "Finish setting up" moved from Home to Settings on December 20, 2026. A founder asked on December 22 for the line to say so. -->
+        <span data-word="retired.skipWaitsHome">What you skip waits on Home, under Finish setting up.</span>
         <span data-word="retired.friendsTitle">Friends</span>
         <span data-word="greet.morning">Good morning</span>
         <span data-word="greet.afternoon">Good afternoon</span>

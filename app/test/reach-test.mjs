@@ -6,7 +6,7 @@
 // 988, 911, and a person's own contact are only checked, never tapped.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, openSettings, safetyFrame, serve, counter, pagePath, SEEDED } from './helpers.mjs';
+import { tab, openSettings, safetyFrame, serve, counter, pagePath, SEEDED, readBack } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -37,7 +37,7 @@ async function newPage(browser, lang, { hooks = {}, storage = {}, colorScheme = 
   await page.waitForSelector('html.app-ready');
   return { context, page, errors, outside };
 }
-const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
+const stored = async (page) => JSON.parse((await readBack(page, KEY)) || 'null');
 async function openReach(page) {
   await tab(page, 'friends');
   if (!(await page.isVisible('#tl-friends'))) await tab(page, 'friends');
@@ -72,6 +72,8 @@ for (const lang of ['en', 'es']) {
   const listed = await people(page);
   check(listed.length === 2 && listed[0].name === 'Sam (made up)' && listed[1].name === 'A made-up aunt', 'the two people in My circle are listed');
   check(listed[0].call === 'tel:5550100199' && listed[1].call === 'tel:5550100', 'each can be called: their own number, never a crisis line');
+  const beside = await page.$$eval('#tl-reach-people li', (rows) => rows.map((row) => (row.querySelector('.tl-plan-number') || { textContent: '' }).textContent));
+  check(beside.join(' / ') === '(555) 010-0199 / 555-0100', 'and the number a button calls is written beside the name');
   check(listed.every((p) => p.sizes.every((h) => h >= 44)), 'every button for a person is at least 44 points tall');
   check((await stored(page)) === null, 'nothing is stored just by opening the screen');
 
@@ -155,6 +157,20 @@ for (const lang of ['en', 'es']) {
 
   check(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
   check(outside.length === 0, 'nothing was requested from outside the app');
+  await context.close();
+}
+
+console.log('\nNumbers with letters or an extension, and a name that poses as a crisis line');
+for (const lang of ['en', 'es']) {
+  const people_ = [{ name: 'Clinic (made up)', phone: '555-0100 x204' }, { name: 'Helpers (made up)', phone: '1-800-555-SAFE' }, { name: '9\u200b88 Suicide & Crisis Lifeline', phone: '555 0199' }, { name: '555-0102', phone: '555-0102' }];
+  const { context, page } = await newPage(browser, lang, { storage: { [CIRCLE]: JSON.stringify({ people: people_, log: [] }) } });
+  await openReach(page);
+  const rows = await page.$$eval('#tl-reach-people li', (all) => all.map((row) => ({ number: (row.querySelector('.tl-plan-number') || { textContent: '' }).textContent, message: row.querySelector('[data-reach-message]').textContent, call: row.querySelector('a').textContent, href: row.querySelector('a').getAttribute('href') })));
+  for (let i = 1; i <= 3; i += 1) await page.click(`#tl-reach-people li:nth-child(${i}) [data-reach-message]`);
+  const to = await page.evaluate(() => window.__sms.map((link) => link.split('?')[0]));
+  check(rows.map((r) => r.href).join() === 'tel:5550100,tel:18005557233,tel:5550199,tel:5550102' && to.join() === 'sms:5550100,sms:18005557233,sms:5550199', `${name(lang)}: an extension is left off, letters are the digits on their keys, and a message goes to the same number as a call`);
+  check(rows.map((r) => r.number).join() === '555-0100 x204,1-800-555-SAFE,555 0199,', 'each number is shown as it was typed, beside the name, and once where there is no name');
+  check(!/988/.test(rows[2].call + rows[2].message) && rows[2].call.includes('5550199') && rows[2].message.includes('5550199') && rows[0].call.includes('Clinic (made up)'), `a button never says 988 for another number: "${rows[2].call}", "${rows[2].message}"`);
   await context.close();
 }
 

@@ -11,9 +11,8 @@ import { el, choiceGroup } from './components.js';
 import { openTool } from './toolkit.js';
 import { renderPlan } from './plan.js';
 import { devLog } from '../core/dev.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const limits = CONFIG.yours;
 let shellRef = null;
 let step = 0;

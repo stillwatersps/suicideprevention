@@ -72,6 +72,13 @@ for (const lang of ['en', 'es']) {
   check((await bodies(page)).join() === 'Water the plants' && (await kept(page)) === 'Water the plants' && said !== before && said.length > 20, `"${refusedWith}" is refused, with a reason, and the reminders don't change`);
   for (const words of ['Call 988 now', 'crisis', 'Open Tidelight']) await save(page, words);
   check((await bodies(page)).join() === 'Water the plants', 'so are a crisis line, the word "crisis", and the app\'s own name');
+  const hidden = ['Sui\u00adcide plan', 'Your sui\u200bcide safety pl\u200ban', 'su\u0456cide', '\uff33uicide', '\u202eCrisis', 'me sien\u200bto mal'];
+  const answers = [];
+  for (const words of hidden) { await save(page, words); answers.push((await status(page)) === said); }
+  check(answers.every(Boolean) && (await bodies(page)).join() === 'Water the plants', 'and so are such words with characters in them that can\'t be seen, or letters that only look the same');
+  await save(page, 'Té con mamá \u{1f469}\u200d\u{1f467}\u200b');
+  check((await kept(page)) === 'Té con mamá \u{1f469}\u200d\u{1f467}' && (await bodies(page)).join() === 'Té con mamá \u{1f469}\u200d\u{1f467}', 'accents and emoji are kept as they were written, without what can\'t be seen');
+  await save(page, 'Water the plants');
 
   await page.reload();
   await page.waitForSelector('html.app-ready');
@@ -92,11 +99,13 @@ for (const lang of ['en', 'es']) {
   check((await bodies(page)).join() === usual.join() && !(await kept(page)) && (await page.inputValue('#tl-set-rem-words')) === '', 'Delete everything removes the words, and reminders already set go back to the usual words');
 
   // Words that got onto the phone some other way are never used if they aren't discreet.
-  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('tidelight.settings') || '{}'); s.reminderWords = 'Feeling sad? Call 988'; localStorage.setItem('tidelight.settings', JSON.stringify(s)); });
-  await page.reload();
-  await page.waitForSelector('html.app-ready');
-  await page.waitForFunction(() => window.__tidelight.scheduled.length > 0);
-  check((await bodies(page)).join() === usual.join(), 'words already on the phone that name mood or a crisis line are not used');
+  for (const words of ['Feeling sad? Call 988', 'Your sui\u200bcide plan, call 9\u200b88']) {
+    await page.evaluate((mine) => { const s = JSON.parse(localStorage.getItem('tidelight.settings') || '{}'); s.reminderWords = mine; localStorage.setItem('tidelight.settings', JSON.stringify(s)); }, words);
+    await page.reload();
+    await page.waitForSelector('html.app-ready');
+    await page.waitForFunction(() => window.__tidelight.scheduled.length > 0);
+    check((await bodies(page)).join() === usual.join(), 'words already on the phone that name mood or a crisis line are not used' + (words.startsWith('Your') ? ', however they are hidden' : ''));
+  }
   check(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''));
   check(outside.length === 0, 'nothing was requested from outside the app');
   await context.close();

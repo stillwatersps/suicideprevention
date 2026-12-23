@@ -5217,5 +5217,25 @@
   ]
  },
  "picturesNowIcons": {},
- "addedSince": {}
+ "addedSince": {
+  "en.html": [
+   "Deleting what's saved on this phone. This can take a moment.",
+   "Not everything has been deleted yet. This phone hasn't confirmed it, so some of what you saved may still be here. Tidelight keeps trying while it's open. If you close it now, some of it may come back.",
+   "Try deleting again"
+  ],
+  "es.html": [
+   "Borrando lo que está guardado en este teléfono. Puede tardar un momento.",
+   "Intentar borrar otra vez",
+   "Todavía no se ha borrado todo. Este teléfono no lo ha confirmado, así que algo de lo que guardaste puede seguir aquí. Tidelight lo sigue intentando mientras está abierta. Si la cierras ahora, algo puede volver a aparecer."
+  ],
+  "redesign.en.html": [
+   "What you skip waits in Settings, under Finish setting up."
+  ],
+  "redesign.es.html": [
+   "Lo que omitas te espera en Ajustes, en Termina de configurar."
+  ],
+  "redesign.es.json": [
+   "[words] What you skip waits in Settings, under Finish setting up. => Lo que omitas te espera en Ajustes, en Termina de configurar."
+  ]
+ }
 }

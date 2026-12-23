@@ -1255,6 +1255,11 @@ textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; b
 .ci-entry-prompt { font-style: italic; color: var(--muted); }
 .ci-entry-text { white-space: pre-wrap; color: var(--ink); }
 .ci-empty { color: var(--muted); font-style: italic; }
+/* Writing that turns direction again and again (assets/check-in.js). */
+.ci-turning { line-break: anywhere; font-family: Arial, sans-serif; text-wrap: wrap; }
+/* The pieces of a very long text (assets/check-in.js), and what is far down a very long list, are laid out as they come near. */
+.ci-piece { display: block; }
+.ci-piece, .ci-entries > :nth-child(n + 100), .ci-list > :nth-child(n + 100) { content-visibility: auto; contain-intrinsic-size: auto 12rem; overflow-clip-margin: 8px; }
 
 /* Your journey */
 .ci-panel > section { display: grid; gap: 10px; }

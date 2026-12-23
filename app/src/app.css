@@ -144,6 +144,10 @@ html.app-large-text .app-text-large-off { display: none; }
 .app-places-message { width: 100%; font: inherit; }
 .app-places-status { font-weight: 600; }
 .app-places-on, .app-places-lock { width: 24px; height: 24px; vertical-align: middle; }
+/* A person's own words, wherever they are shown, break inside a very long word (a name that is an email address) instead of
+   pushing the page sideways. */
+.app .ci-item-text, .app-place-name, .app-place-radius, .app-person-name, .app-person-phone, .app-circle-name, .app-circle-phone,
+.app .ci-entry-mood, .app .ci-entry-prompt { min-width: 0; overflow-wrap: anywhere; }
 .app-item-buttons { display: inline-flex; gap: 8px; flex-wrap: wrap; }
 .app-place-edit, .app-place-remove, .app-person-remove,
 .app-places-allow, .app-place-add, .app-person-add {
@@ -186,3 +190,11 @@ html.app-large-text .app-text-large-off { display: none; }
 @media print {
   .app-place-alert, .app-places { display: none !important; }
 }
+
+/* Delete everything: the page's own "deleted" line waits until the phone has confirmed it (src/ui/erase.js). */
+.app-erase-held { display: none !important; }
+.app-erase-state p { max-width: 60ch; }
+.app-erase-left { font-weight: 700; }
+html.tl-big .app-erase-state { hyphenate-limit-chars: 8 3 3; overflow-wrap: break-word; }
+/* The calendar's day numbers stay inside their squares at the largest text: seven squares share the width. */
+html.tl-big .ci-cal-day { font-size: min(1em, 7vw); }

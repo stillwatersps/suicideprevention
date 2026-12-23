@@ -5,8 +5,7 @@ import { EVERY, GROUPS, anyTool, findTools, asksForHelp } from '../logic/tools.j
 import { t } from './words.js';
 import { el, icon } from './components.js';
 import { openTool } from './toolkit.js';
-
-const $ = (sel) => document.querySelector(sel);
+import { $ } from '../core/dom.js';
 
 export function initToolsList(shell) {
   const list = $('#tl-tools-list');

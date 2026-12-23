@@ -1,5 +1,7 @@
 // Scripts never hold words for people. Every word is in the page, from src/text/redesign.*.html,
 // in a hidden table of `data-word` entries. Some words come in two voices, keyed by check-in style.
+import { unforced } from '../logic/reminder-words.js';
+
 const cache = new Map();
 
 // The page carries an empty table; its words come from assets/words-<lang>.js (tools/build-redesign.mjs keeps the page
@@ -21,7 +23,7 @@ const cache = new Map();
 function find(key, style) {
   const id = key + '|' + (style || '');
   if (cache.has(id)) return cache.get(id);
-  const all = Array.from(document.querySelectorAll('.tl-words [data-word="' + key + '"]'));
+  const all = Array.from(document.querySelectorAll('.tl-words [data-word="' + CSS.escape(key) + '"]'));
   const hit = (style && all.find((el) => el.getAttribute('data-style') === style)) || all.find((el) => !el.hasAttribute('data-style')) || all[0];
   const text = hit ? hit.textContent.trim() : '';
   cache.set(id, text);
@@ -32,7 +34,7 @@ function find(key, style) {
 export function t(key, values, style) {
   const text = find(key, style);
   if (!values) return text;
-  return text.replace(/\{([a-zA-Z]+)\}/g, (all, name) => (values[name] === undefined || values[name] === null ? '' : String(values[name])));
+  return text.replace(/\{([a-zA-Z]+)\}/g, (all, name) => (values[name] === undefined || values[name] === null ? '' : unforced(values[name])));
 }
 export function lang() { return document.documentElement.lang || 'en'; }
 

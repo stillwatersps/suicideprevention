@@ -100,6 +100,39 @@ for (const lang of ['en', 'es']) {
   }
 }
 
+// The website's pages inside the app (Get help, and the rest) carry the same strip, with the website's own
+// style sheet. At the largest text it filled the whole screen there, and nothing on the page could be read.
+for (const [lang, path] of [['en', 'get-help/'], ['es', 'es/obtener-ayuda/']]) {
+  for (const [phone, viewport, most, font] of PHONES) {
+    console.log(`\nThe crisis strip on the Get Help page inside the app, ${name(lang)}, ${phone}`);
+    const context = await browser.newContext({ viewport });
+    await context.route((url) => !url.href.startsWith(base), (route) => route.abort());
+    const page = await context.newPage();
+    await page.goto(base + path);
+    if (font) await widen(page, font);
+    let usual = null;
+    for (const [size, points] of SIZES) {
+      await page.evaluate((s) => { document.documentElement.style.fontSize = s; window.scrollTo(0, 0); }, size);
+      await page.waitForTimeout(250);
+      const m = await measure(page);
+      if (!usual) usual = m;
+      const what = `a ${points}-point body (${size})`;
+      check(m.words === usual.words && m.words.length > 40, `${what}: every word of the strip is there, in the same order`);
+      const fittedTo = m.fitted === null ? CAP : m.fitted;
+      const expected = Math.min((usual.font / usual.root) * m.root, fittedTo);
+      check((m.fitted === null || (viewport.height < 800 && m.fitted >= FLOOR && !m.roomForMore)) && Math.abs(m.font - expected) < 0.2, `${what}: the strip's words are ${Math.round(m.font * 10) / 10} points, growing with the phone's text and never past ${CAP}`);
+      const small = m.controls.filter((c) => c.w < 43.5 || c.h < 43.5 || !c.inside || !c.clear);
+      check(m.controls.length === 4 && small.length === 0, `${what}: Quick exit, Call 988, Text 988, and Call 911 are each at least 44 points, on screen, and uncovered` + (small.length ? ': ' + small.map((c) => `${c.href} ${Math.round(c.w)}x${Math.round(c.h)}`).join(', ') : ''));
+      check(m.share <= most && !m.sideways, `${what}: the strip takes ${Math.round(m.share)}% of the screen (at most ${most}%), so the page can be read`);
+      await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; location.hash = ''; document.querySelector('.header-cta').click(); });
+      await page.waitForTimeout(350);
+      const landed = await page.evaluate(() => { const to = document.querySelector('.header-cta').getAttribute('href').split('#')[1]; const strip = document.querySelector('.crisis-bar').getBoundingClientRect(); const support = document.getElementById(to).getBoundingClientRect(); const bar = document.getElementById('tl-tabbar').getBoundingClientRect(); return { top: Math.round(support.top), strip: Math.round(strip.bottom), bar: Math.round(bar.top) }; });
+      check(landed.top >= landed.strip - 1 && landed.top < landed.bar - 20, `${what}: Get Support Now brings Support onto the screen, just under the strip (${landed.top}, between ${landed.strip} and ${landed.bar})`);
+    }
+    await context.close();
+  }
+}
+
 await browser.close();
 close();
 console.log(`\n${tally.passes} passed, ${tally.failures} failed. Desktop Chromium only; not a phone. No call, text, or chat was started.`);

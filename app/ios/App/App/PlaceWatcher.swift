@@ -10,40 +10,8 @@ import UserNotifications
 // history of visits, or sends anything anywhere. Everything is stored on the phone, in the app's
 // own defaults. The words it shows all come from the app's text files, through the plugin.
 
-struct WatchedPlace: Codable, Equatable {
-    var id: String
-    var name: String
-    var latitude: Double
-    var longitude: Double
-    var radius: Double
-}
-
-struct TrustedContact: Codable, Equatable {
-    var name: String
-    var phone: String
-}
-
-/// Every word the notification can show. Filled from app/src/text/*.html, never from here.
-struct PlaceWords: Codable, Equatable {
-    var title = "Tidelight"
-    var body = ""              // neutral, for the lock screen
-    var bodyWithPlace = ""     // "{place}" and "{minutes}" are filled in
-    var okay = ""
-    var send = ""
-    var call988 = ""
-    var call911 = ""
-}
-
-struct PlacesConfig: Codable, Equatable {
-    var enabled = false
-    var dwellMinutes = 20
-    var countdownSeconds = 30
-    var message = ""
-    var showPlaceOnLockScreen = false
-    var places: [WatchedPlace] = []
-    var contacts: [TrustedContact] = []
-    var words = PlaceWords()
-}
+// The settings themselves, and the limits every number in them is held to, are in PlacesConfig.swift
+// (app/ios/TidelightLogic), where `npm run test:ios` tests them.
 
 /// What the app shows when an alert is due.
 struct DueAlertInfo {
@@ -59,10 +27,6 @@ struct DueAlertInfo {
 final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
     static let shared = PlaceWatcher()
     static let placeCategory = "TIDELIGHT_PLACE"
-    static let actionOkay = "TIDELIGHT_OKAY"
-    static let actionSend = "TIDELIGHT_SEND"
-    static let action988 = "TIDELIGHT_988"
-    static let action911 = "TIDELIGHT_911"
     static let notificationPrefix = "tidelight.place."
     static let regionPrefix = "tidelight.place."
 
@@ -72,26 +36,59 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
     private let trackerKey = "tidelight.places.tracker.v1"
 
     private(set) var config = PlacesConfig()
-    private(set) var tracker = DwellTracker(dwell: 20 * 60)
-    private(set) var lastLocation: CLLocation?
+    private(set) var tracker = DwellTracker(dwell: PlacesConfig().dwellSeconds)
+    // Where the phone said it was, for the message about a hard place. In memory only, for two minutes.
+    private(set) var lastLocation: PhoneLocation?
+    private var locating = false
+    private var afterLocating: [() -> Void] = []
     private(set) var monitoringFailures: [String: String] = [:]
     private var started = false
+    private var settingsFound = false
+    private var answeredUnread: [String] = [] // "I'm okay", tapped before what was saved could be read
 
     /// The plugin sets this to tell the page when an alert comes due while the app is open.
     var onAlertDue: ((DueAlertInfo) -> Void)?
+    /// And this, to have the page look again at the alert on screen: a visit has ended, or was answered outside the page.
+    var onAlertOver: (() -> Void)?
     /// The plugin sets this to learn when location permission changes.
     var onAuthorizationChange: (() -> Void)?
 
     private override init() {
         super.init()
-        if let data = defaults.data(forKey: configKey), let saved = try? JSONDecoder().decode(PlacesConfig.self, from: data) {
-            config = saved
-        }
+        readSaved()
+    }
+
+    // MARK: - What was saved
+
+    private func readSaved() {
+        guard let data = defaults.data(forKey: configKey) else { return }
+        settingsFound = true
+        // Reading mends a damaged number (PlacesConfig.swift): one that was saved before it was checked
+        // must not end the app here, at every opening.
+        if let saved = try? JSONDecoder().decode(PlacesConfig.self, from: data) { config = saved }
         if let data = defaults.data(forKey: trackerKey), let saved = try? JSONDecoder().decode(DwellTracker.self, from: data) {
             tracker = saved
         } else {
-            tracker = DwellTracker(dwell: TimeInterval(config.dwellMinutes * 60))
+            tracker = DwellTracker(dwell: config.dwellSeconds)
         }
+        answeredUnread.forEach { _ = tracker.acknowledge($0) }
+        answeredUnread = []
+    }
+
+    /// The phone has restarted and hasn't been unlocked yet (SavedSettings): the settings only look empty. Until they have
+    /// been read, nothing is saved over them and no place is given up, or no alert could ever come again.
+    private var unreadable: Bool {
+        SavedSettings.cannotBeReadYet(found: settingsFound, watching: manager.monitoredRegions.contains { $0.identifier.hasPrefix(PlaceWatcher.regionPrefix) })
+    }
+
+    /// Asked when the phone has been unlocked, at each place event, and when the app opens. Reads the settings if they
+    /// couldn't be read before, and carries on from there. Then the phone says again which places it is in.
+    func readAgain() {
+        guard started, !settingsFound else { return }
+        readSaved()
+        guard settingsFound else { return }
+        saveTracker()
+        carryOn()
     }
 
     // MARK: - Starting
@@ -99,11 +96,20 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
     /// Called from the app delegate at every launch, including a launch in the background caused by
     /// a region event, so the location manager exists before iOS delivers the event.
     func start() {
-        guard !started else { return }
+        guard !started else { readAgain(); return }
         started = true
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
         manager.pausesLocationUpdatesAutomatically = true
+        if !unreadable { carryOn() }
+    }
+
+    private func carryOn() {
+        // A wait that was saved before it was checked can differ from the mended one in the settings.
+        if tracker.dwell != config.dwellSeconds {
+            perform(tracker.setDwell(config.dwellSeconds, at: Date()))
+            saveTracker()
+        }
         syncRegions()
         registerCategories()
     }
@@ -116,16 +122,22 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
             next.places = Array(next.places.prefix(DwellTracker.maxMonitoredPlaces))
         }
         let now = Date()
+        if !settingsFound { readSaved() }
+        settingsFound = true // the page has read them
+        let hidesNames = config.showPlaceOnLockScreen && !next.showPlaceOnLockScreen
         config = next
         saveConfig()
         var actions: [DwellTracker.Action] = []
         if !config.enabled {
             actions += tracker.reset()
+            forgetLocation()
         } else {
             actions += tracker.keepOnly(Set(config.places.map { $0.id }), at: now)
-            actions += tracker.setDwell(TimeInterval(config.dwellMinutes * 60), at: now)
+            actions += tracker.setDwell(config.dwellSeconds, at: now)
         }
         saveTracker()
+        // One that came up with the place's name on it isn't shown again without it, so it goes. The page has the alert.
+        if hidesNames { UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: tracker.inside.keys.map { PlaceWatcher.notificationPrefix + $0 }) }
         perform(actions)
         registerCategories()
         syncRegions()
@@ -153,7 +165,36 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
 
     func requestWhenInUse() { manager.requestWhenInUseAuthorization() }
     func requestAlways() { manager.requestAlwaysAuthorization() }
-    func requestOneLocation() { manager.requestLocation() }
+
+    // MARK: - Where the phone is, once, for the message
+
+    /// Asked when the alert screen opens, with the app in front, and at no other time (TidelightPlugin.alertOpened).
+    /// Only with the permission already given: nothing here ever brings up the phone's question.
+    func requestOneLocation() {
+        let allowed = manager.authorizationStatus == .authorizedAlways || manager.authorizationStatus == .authorizedWhenInUse
+        guard allowed, !locating, !MessageLocation.isUsable(lastLocation, at: Date()) else { return }
+        locating = true
+        manager.requestLocation()
+    }
+
+    /// Runs `then` once the phone has answered, or after `seconds` whether or not it has. At once when nothing was asked.
+    func whenLocated(atMost seconds: TimeInterval, _ then: @escaping () -> Void) {
+        guard locating else { then(); return }
+        afterLocating.append(then)
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { self.doneLocating() }
+    }
+
+    private func doneLocating() {
+        locating = false
+        let waiting = afterLocating
+        afterLocating = []
+        waiting.forEach { $0() }
+    }
+
+    private func forgetLocation() {
+        lastLocation = nil
+        doneLocating()
+    }
 
     // MARK: - Alerts
 
@@ -164,37 +205,49 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
 
     /// "I'm okay", or the message was sent: nothing more until the phone leaves the place.
     func acknowledge(placeId: String) {
+        if unreadable { answeredUnread.append(placeId) }
         perform([tracker.acknowledge(placeId)])
         saveTracker()
     }
 
+    /// The same, when it wasn't the page that was answered: on the notification, or in Messages. There may be no page.
+    func answeredElsewhere(placeId: String) {
+        acknowledge(placeId: placeId)
+        onAlertOver?()
+    }
+
     func place(withId id: String) -> WatchedPlace? { config.places.first { $0.id == id } }
 
-    /// The coordinates to put in the message: the phone's recent location, or the place itself.
-    func locationForMessage(placeId: String?) -> (latitude: Double, longitude: Double)? {
-        if let last = lastLocation, Date().timeIntervalSince(last.timestamp) < 10 * 60 {
-            return (last.coordinate.latitude, last.coordinate.longitude)
-        }
-        if let id = placeId, let place = place(withId: id) { return (place.latitude, place.longitude) }
-        if let last = lastLocation { return (last.coordinate.latitude, last.coordinate.longitude) }
-        return nil
+    /// The coordinates to put in the message (MessageLocation.swift).
+    func locationForMessage(placeId: String?) -> MapPoint? {
+        let pin = placeId.flatMap(place(withId:)).map { MapPoint(latitude: $0.latitude, longitude: $0.longitude) }
+        return MessageLocation.choose(phone: lastLocation, place: pin, at: Date())
     }
 
     private func info(for placeId: String, since: Date, now: Date) -> DueAlertInfo {
         let name = place(withId: placeId)?.name ?? ""
-        return DueAlertInfo(placeId: placeId, placeName: name, since: since, minutes: Int(now.timeIntervalSince(since) / 60))
+        return DueAlertInfo(placeId: placeId, placeName: name, since: since, minutes: PlaceLimits.minutes(from: since, to: now))
     }
 
     // MARK: - Region events
 
+    // Test builds only. The phone's own log keeps a time with every line, so a line for each arrival
+    // would be the history of visits this app promises not to keep, and Delete everything can't reach
+    // it. In a build people use, nothing is written there, and the text isn't even put together.
+    private func note(_ line: @autoclosure () -> String) {
+        #if DEBUG
+        NSLog("%@", "Tidelight places: " + line())
+        #endif
+    }
+
     private func syncRegions() {
+        guard !unreadable else { return }
         let wanted = config.enabled ? config.places : []
         let wantedIds = Set(wanted.map { PlaceWatcher.regionPrefix + $0.id })
         for region in manager.monitoredRegions where region.identifier.hasPrefix(PlaceWatcher.regionPrefix) {
             if !wantedIds.contains(region.identifier) { manager.stopMonitoring(for: region) }
         }
-        NSLog("Tidelight places: sync, enabled=%d wanted=%d available=%d auth=%d", config.enabled ? 1 : 0, wanted.count,
-              CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self) ? 1 : 0, manager.authorizationStatus.rawValue)
+        note("sync, enabled=\(config.enabled) wanted=\(wanted.count) available=\(CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self)) auth=\(manager.authorizationStatus.rawValue)")
         guard config.enabled, CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self) else { return }
         let existing = Set(manager.monitoredRegions.map { $0.identifier })
         for place in wanted {
@@ -218,24 +271,28 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didStartMonitoringFor region: CLRegion) {
-        NSLog("Tidelight places: now watching %@", region.identifier)
+        note("now watching \(region.identifier)")
     }
 
     func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
-        NSLog("Tidelight places: entered %@", region.identifier)
+        note("entered \(region.identifier)")
+        readAgain()
         guard config.enabled, let id = placeId(from: region) else { return }
         if let action = tracker.entered(id, at: Date()) { perform([action]) }
         saveTracker()
     }
 
     func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
+        readAgain()
         guard let id = placeId(from: region) else { return }
-        if let action = tracker.exited(id, at: Date()) { perform([action]) }
+        let ended = tracker.exited(id, at: Date())
+        if let action = ended { perform([action]) }
         saveTracker()
+        if ended != nil { onAlertOver?() }
     }
 
     func locationManager(_ manager: CLLocationManager, didDetermineState state: CLRegionState, for region: CLRegion) {
-        NSLog("Tidelight places: state %d for %@", state.rawValue, region.identifier)
+        note("state \(state.rawValue) for \(region.identifier)")
         guard let id = placeId(from: region) else { return }
         switch state {
         case .inside: locationManager(manager, didEnterRegion: region)
@@ -247,16 +304,24 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, monitoringDidFailFor region: CLRegion?, withError error: Error) {
-        NSLog("Tidelight places: monitoring failed for %@: %@", region?.identifier ?? "?", error.localizedDescription)
+        note("monitoring failed for \(region?.identifier ?? "?"): \(error.localizedDescription)")
         if let id = region.flatMap(placeId(from:)) { monitoringFailures[id] = error.localizedDescription }
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        lastLocation = locations.last
+        // Too late to be used: the message has opened without it, or everything was turned off.
+        guard locating else { return }
+        lastLocation = locations.last.map {
+            PhoneLocation(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude, accuracy: $0.horizontalAccuracy, takenAt: $0.timestamp)
+        }
+        doneLocating()
+        let found = lastLocation
+        DispatchQueue.main.asyncAfter(deadline: .now() + MessageLocation.freshFor) { if self.lastLocation == found { self.lastLocation = nil } }
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        // A one-shot location request failed. The message falls back to the place itself.
+        // The message falls back to the place itself.
+        doneLocating()
     }
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
@@ -269,10 +334,10 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
     private func registerCategories() {
         let w = config.words
         let actions = [
-            UNNotificationAction(identifier: PlaceWatcher.actionOkay, title: w.okay.isEmpty ? "OK" : w.okay, options: []),
-            UNNotificationAction(identifier: PlaceWatcher.actionSend, title: w.send.isEmpty ? "Send" : w.send, options: [.foreground]),
-            UNNotificationAction(identifier: PlaceWatcher.action988, title: w.call988.isEmpty ? "988" : w.call988, options: [.foreground]),
-            UNNotificationAction(identifier: PlaceWatcher.action911, title: w.call911.isEmpty ? "911" : w.call911, options: [.foreground, .destructive]),
+            UNNotificationAction(identifier: PlaceTap.okayAction, title: w.okay.isEmpty ? "OK" : w.okay, options: []),
+            UNNotificationAction(identifier: PlaceTap.sendAction, title: w.send.isEmpty ? "Send" : w.send, options: [.foreground]),
+            UNNotificationAction(identifier: PlaceTap.action988, title: w.call988.isEmpty ? "988" : w.call988, options: [.foreground]),
+            UNNotificationAction(identifier: PlaceTap.action911, title: w.call911.isEmpty ? "911" : w.call911, options: [.foreground, .destructive]),
         ]
         let category = UNNotificationCategory(identifier: PlaceWatcher.placeCategory, actions: actions, intentIdentifiers: [], options: [])
         // Only our own category: the reminders plugin registers nothing, and categories replace each other.
@@ -296,7 +361,7 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
                     : w.body
                 content.sound = .default
                 content.categoryIdentifier = PlaceWatcher.placeCategory
-                content.userInfo = ["kind": "tidelightPlace", "placeId": placeId]
+                content.userInfo = ["kind": PlaceTap.kind, "placeId": placeId]
                 if #available(iOS 15.0, *) { content.interruptionLevel = .timeSensitive }
                 let seconds = max(1, fireAt.timeIntervalSinceNow)
                 let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
@@ -317,16 +382,22 @@ final class PlaceWatcher: NSObject, CLLocationManagerDelegate {
     }
     #endif
 
-    /// The dwell notification fired while the app was open, or the person tapped it.
-    func alertFired(placeId: String) {
-        guard config.enabled, let since = tracker.inside[placeId] else { return }
-        onAlertDue?(info(for: placeId, since: since, now: Date()))
+    /// The dwell notification fired while the app was open, or the person tapped it. Answers the visit it is about.
+    @discardableResult
+    func alertFired(placeId: String) -> DueAlertInfo? {
+        guard config.enabled, let since = tracker.unanswered(placeId) else { return nil }
+        let due = info(for: placeId, since: since, now: Date())
+        onAlertDue?(due)
+        return due
     }
 
+    /// Whether that visit is still under way and hasn't been answered.
+    func isUnanswered(_ visit: DueAlertInfo?) -> Bool { visit.map { tracker.unanswered($0.placeId) == $0.since } ?? false }
+
     private func saveConfig() {
-        if let data = try? JSONEncoder().encode(config) { defaults.set(data, forKey: configKey) }
+        if !unreadable, let data = try? JSONEncoder().encode(config) { defaults.set(data, forKey: configKey) }
     }
     private func saveTracker() {
-        if let data = try? JSONEncoder().encode(tracker) { defaults.set(data, forKey: trackerKey) }
+        if !unreadable, let data = try? JSONEncoder().encode(tracker) { defaults.set(data, forKey: trackerKey) }
     }
 }

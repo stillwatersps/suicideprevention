@@ -64,3 +64,12 @@ test('the numbers are in one place, the screen says them, and it has its own key
   assert.match(screen, /up to three/i);
   assert.equal(KEYS.good, 'tidelight.good.v1');
 });
+
+test('days still to come, as in a file made to harm, never push out what is written today', () => {
+  const at = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+  const full = cleanGood({ days: Array.from({ length: limits.keepDays + 5 }, (_, i) => ({ day: at(i + 5), things: ['later'] })) }, limits);
+  assert.equal(full.days.length, limits.keepDays);
+  const kept = setDay(full, at(0), ['A cup of tea'], limits);
+  assert.deepEqual(thingsOn(kept, at(0)), ['A cup of tea']);
+  assert.ok(kept.days.length === limits.keepDays && kept.days.every((d, i) => !i || d.day < kept.days[i - 1].day), 'still newest first');
+});

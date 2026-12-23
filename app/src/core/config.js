@@ -10,6 +10,11 @@ function deepFreeze(value) {
 }
 
 export const CONFIG = deepFreeze({
+  // Saving on the phone (src/core/ordered.js): how long one write may hold up the next one for the same thing,
+  // and when a write that failed is tried again by itself.
+  saving: { waitMs: 8000, retryMs: [2000, 10000, 60000] },
+  // Delete everything: how soon it says it is still working, when it says it isn't finished, and when it tries again.
+  erase: { sayMs: 400, slowMs: 10000, retryMs: [2500, 10500, 60500] },
   checkIn: {
     perDayMin: 1,
     perDayMax: 5,
@@ -22,6 +27,11 @@ export const CONFIG = deepFreeze({
     // Feelings in the five-question Daily check-in that show support at the top of its results.
     distressFeelings: ['overwhelmed', 'sad', 'anxious', 'disconnected', 'exhausted'],
     noteMaxLength: 120,
+    doneRoomShare: 0.4, // Done stays at the bottom of the screen while it takes no more than this much of the room there
+    // A thumb that lands in the same place this soon after is the same tap repeated, not a new choice.
+    repeatTapMs: 350,
+    repeatTapMaxMs: 1500,
+    repeatTapPoints: 24,
     tags: ['tired', 'stressed', 'happy', 'focused', 'anxious', 'grateful'],
   },
   reminders: {
@@ -94,8 +104,9 @@ export const CONFIG = deepFreeze({
   health: { minSeconds: 60 },
   // The safety plan: a short list, so each part stays short enough to read in a hard moment.
   plan: { maxItems: 8, maxLength: 120 },
-  // A backup file: no larger than this in all, and no one stored thing larger than this.
-  backup: { maxBytes: 8000000, maxValue: 4000000 },
+  // A backup file: no more bytes than this in all, and no one stored thing with more characters than this. Room for what
+  // the app itself keeps: a journal of 10,000 entries (`stored`, below) of 1,900 characters each, in any alphabet.
+  backup: { maxBytes: 64000000, maxValue: 20000000 },
   // For my next appointment: a few short lines, and a reminder time within the next year.
   visit: { maxItems: 8, maxLength: 140, maxDays: 366 },
   // A reminder to check in on someone: a short name (optional), and a time within the next year.
@@ -125,4 +136,9 @@ export const CONFIG = deepFreeze({
   supporting: { maxPeople: 10, nameMax: 40, helpsMax: 300 },
   // My growth: how often, never what. Four weeks shown; the small tally (Hope box, reflections) keeps 120 days.
   growth: { weeks: 4, keepDays: 120 },
+  // What is read back from the phone or from a backup file (src/logic/clean.js): more than anyone could have, so nothing
+  // real is ever cut, and little enough that the app always opens. `label` is a name or a short line; `phone` a number.
+  stored: { checkIns: 40000, checkInsADay: 200, inOne: 30, journal: 10000, lines: 2000, days: 20000, circleLog: 30, labels: 100, label: 300, phone: 100, note: 2000, message: 20000,
+    line: 20000, entry: 100000, // the most their fields take: a line for the Hope box or Your journey, and a journal entry; longer ones from before stay whole
+    unfolded: 24000000 }, // characters the packed log may unfold to (src/core/compact.js): 40,000 of the fullest check-ins fit
 });

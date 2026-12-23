@@ -4,7 +4,7 @@
 // links are caught and never followed.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, safetyFrame, serve, counter, pagePath, SEEDED } from './helpers.mjs';
+import { tab, safetyFrame, serve, counter, pagePath, SEEDED, readBack } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -37,7 +37,7 @@ const audit = async (page, sel) => {
   return page.evaluate(async (s) => { const r = await window.axe.run(s, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }, resultTypes: ['violations'] }); return r.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id} (${v.nodes.length})`); }, sel);
 };
 const goHome = async (page) => { await tab(page, 'home'); if (!(await page.isVisible('#tl-home'))) await tab(page, 'home'); };
-const helped = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('tidelight.helped.v1') || 'null'));
+const helped = async (page) => JSON.parse((await readBack(page, 'tidelight.helped.v1')) || 'null');
 async function openTool(page, id) {
   await goHome(page);
   if (!(await page.isVisible('#tl-home [data-tl-push="tools"]'))) await page.click('#tl-home-more');
@@ -59,13 +59,14 @@ for (const lang of ['en', 'es']) {
     check(await page.isVisible('#tl-planwalk .tl-draft-tag'), 'the screen is marked "Draft for review"');
     const seen = [];
     for (let i = 0; i < 8 && await page.isVisible('#tl-planwalk-step'); i += 1) {
-      seen.push(await page.evaluate(() => ({ count: document.getElementById('tl-planwalk-count').textContent, title: document.getElementById('tl-planwalk-step-title').textContent, items: Array.from(document.querySelectorAll('#tl-planwalk-items > li')).map((li) => li.querySelector('.tl-plan-text').textContent), links: Array.from(document.querySelectorAll('#tl-planwalk-items a')).map((a) => a.getAttribute('href')), crisis: !document.getElementById('tl-planwalk-crisis').hidden, prompt: Array.from(document.querySelectorAll('[data-planwalk-prompt]')).filter((p) => !p.hidden).length, focus: document.activeElement.id })));
+      seen.push(await page.evaluate(() => ({ count: document.getElementById('tl-planwalk-count').textContent, title: document.getElementById('tl-planwalk-step-title').textContent, items: Array.from(document.querySelectorAll('#tl-planwalk-items > li')).map((li) => li.querySelector('.tl-plan-text').textContent), links: Array.from(document.querySelectorAll('#tl-planwalk-items a')).map((a) => a.getAttribute('href')), crisis: !document.getElementById('tl-planwalk-crisis').hidden, prompt: Array.from(document.querySelectorAll('[data-planwalk-prompt]')).filter((p) => !p.hidden).length, numbers: Array.from(document.querySelectorAll('#tl-planwalk-items .tl-plan-number')).map((el) => el.textContent), focus: document.activeElement.id })));
       await page.click('#tl-planwalk-next');
       await page.waitForTimeout(100);
     }
     check(seen.length === 5, 'five parts: the four with something written, and part 5 for 988: ' + seen.map((s) => s.title).join(' / '));
     check(seen[0].items.join() === PLAN.signs.join() && seen[1].items.join() === PLAN.coping.join() && seen[4].items.join() === PLAN.safer.join(), 'each part shows the person\'s own words, in the order of the plan');
     check(seen[2].items.join() === 'Sam' && seen[2].links.join() === 'tel:5550100,sms:5550100', 'a person with a number can be called or texted from it, on their own number');
+    check(seen[2].numbers.join() === '555 0100', 'and the number is written beside the name');
     check(seen.every((s, i) => s.crisis === (i === 3)) && seen.every((s) => s.prompt === 1), 'Call 988, Text 988 and Call 911 are in part 5; every part has one line of its own');
     check(seen.slice(1).every((s) => s.focus === 'tl-planwalk-step-title'), 'Next moves focus to the next part\'s name');
     check(seen.every((s, i) => /\d/.test(s.count) && s.count.includes(String(i + 1)) && s.count.includes('5')), 'each part says where it is: ' + seen[0].count);
@@ -217,6 +218,29 @@ for (const lang of ['en', 'es']) {
   });
   check(top.simple && top.choices && top.tools && !top.choices.extra && !top.tools.extra && top.step !== null && top.choices.top < top.step && top.tools.top < top.step, 'Simple Home keeps the two big choices and the chosen door\'s tools at the top, above the one next step (a founder\'s choice, December 16, 2026)');
   await doors.context.close();
+}
+
+console.log('\nA name that poses as a crisis line, and a number with an extension');
+for (const lang of ['en', 'es']) {
+  const plan = Object.assign({}, PLAN, { signs: [], coping: [], safer: [], people: [{ name: 'Sam', phone: '555-0100 ext. 12' }], pros: [{ name: '988 Suicide & Crisis Lifeline', phone: '555 0199' }, { name: '988 Lifeline', phone: '988, then 1' }] });
+  const { context, page } = await newPage(browser, lang, { storage: { 'tidelight.plan.v1': JSON.stringify(plan) } });
+  await openTool(page, 'plan');
+  const read = (list) => page.$$eval(list + ' a', (links) => links.map((a) => a.textContent.trim() + ' > ' + a.getAttribute('href')));
+  const call = lang === 'es' ? 'Llamar a ' : 'Call ';
+  const onPlan = (await read('#tl-plan .tl-plan-list'));
+  const shown = await page.$$eval('#tl-plan .tl-plan-list .tl-plan-text', (els) => els.map((el) => el.textContent));
+  await page.click('#tl-plan [data-planwalk-open]');
+  await page.waitForSelector('#tl-planwalk:not([hidden])');
+  const people = await read('#tl-planwalk-items');
+  await page.click('#tl-planwalk-next');
+  await page.waitForTimeout(100);
+  const pros = await read('#tl-planwalk-items');
+  const numbers = await page.$$eval('#tl-planwalk-items .tl-plan-number', (els) => els.map((el) => el.textContent));
+  const real = await page.$$eval('#tl-planwalk-crisis a', (links) => links.map((a) => a.getAttribute('href')));
+  check(onPlan.length === 3 && onPlan[0].endsWith('Sam > tel:5550100') && onPlan[1] === call + '5550199 > tel:5550199' && onPlan[2].endsWith('988 Lifeline > tel:988') && shown[0] === 'Sam, 555-0100 ext. 12', `${lang}: on the plan, the button for another number says that number, not 988: ${onPlan[1]}`);
+  check(people.join().includes('Sam > tel:5550100') && people.join().includes('Sam > sms:5550100') && pros.slice(0, 2).every((one) => !/988/.test(one) && one.includes('5550199')) && pros[2].endsWith('988 Lifeline > tel:988'), `${lang}: nor step by step, to call or to text: ${pros.slice(0, 2).join(', ')}`);
+  check(numbers.join(' / ') === '555 0199 / 988, then 1' && real.some((href) => href === 'tel:988') && real.some((href) => href.startsWith('sms:988')) && real.includes('tel:911'), `${lang}: each number is beside its name, and the real 988 and 911 are as they were`);
+  await context.close();
 }
 
 await browser.close();

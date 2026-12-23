@@ -22,7 +22,9 @@ policy.** No privacy policy or terms exist yet; that is a launch blocker listed 
   from the phone's own Messages screen, the phone's Share sheet, and the phone's own backup
   (iCloud or Google) if they have backups turned on.
 - Location is read only when the person asks, or, if they turn on "Places that are hard for me",
-  watched by the phone itself for the places they chose. It is never sent anywhere by the app.
+  watched by the phone itself for the places they chose. When an alert about one of those places opens, the phone is also
+  asked once where it is, for the map link in the message; the answer is held in memory for two minutes at most and never
+  saved. Location is never sent anywhere by the app.
 
 ## Everything stored
 
@@ -54,7 +56,8 @@ key-value storage. Formats are JSON unless marked plain text. The stored format'
 | `tidelight.follow.v1` | A reminder to check in on someone: a name the person may type (at most 40 characters) and the time they picked. The phone's notification shows neither: only "A reminder you set." | To show the reminder on this screen and set it on the phone | The app; the phone's notification system gets the time and the fixed words only | No |
 | `tidelight.visit.v1` | For my next appointment: up to eight short lines in the person's own words, and the time they asked to be reminded. The phone's notification shows only "A reminder you set." | To show them on this screen and set the reminder on the phone | The app; the phone's notification system gets the time and the fixed words only | No |
 | `tidelight.plan.v1` | The safety plan: six short lists in the person's own words (warning signs, things to do, people and places, people to ask for help and professionals, each with a name and an optional phone number, and ways to make their space safer), and when it was last changed | To read in a hard moment | The person | Only if they share it. "Delete everything" removes it, the app lock covers it, and it is in "a copy of my data" |
-| `tidelight.onboarding` | Whether setup is finished; the date of a day with a very low check-in (the "quiet day") | To skip onboarding next time; to keep that day free of celebration | The app | No |
+| `tidelight.onboarding` | Whether setup is finished; the date of a day with a very low check-in (the "quiet day"), dropped once that day is over and by Delete everything; and, after any Delete everything, that day's date (`calmDay`), the same whatever was recorded before, dropped the next day | To skip onboarding next time; to keep that day free of celebration | The app | No |
+| `tidelight.erasing` | Only while a deletion isn't finished: when the person said yes, and the names of what is still to go (such as `tidelight.log.v1` or `photos`), never what they held. Removed when it is done | To finish a deletion if the app is closed half-way | The app | No. Left out of the backup file |
 | `tidelight.log.v1` | Each check-in: the time, the part of the day, the mood or feeling chosen, needs chosen, tags, and an optional short note | "Today" and "Your journey"; the streak | The person | Only if they share it (below) |
 | `tidelight.checkin.v1` | The Daily check-in's own state: journal entries, reflections, ideas kept or set aside, and calendar marks | Journal, Rediscover, Your journey | The person | Only if they share an entry |
 | `tidelight.days`, `tidelight.streak` | For each day, how many check-ins and meditations were finished; the streak count, best streak, and freezes | The streak | The app, from check-ins | No |
@@ -64,10 +67,11 @@ key-value storage. Formats are JSON unless marked plain text. The stored format'
 | `tidelight.places.v1`, and a copy in the phone's `UserDefaults` for the watcher | "Places that are hard for me": each place's name, location, and size; up to 5 people's names and phone numbers; the wait time; the message; whether the place's name may show on the lock screen; whether it is on | So the phone can notice a chosen place and offer to send the message | The person | Only in a text message they choose to send |
 | `tidelight.circle.v1` | "My circle": up to 5 people's names and phone numbers; a list of what the person opened in Messages for them | To address a message; a record for the person | The person | Names and numbers go to the phone's Messages screen when they share |
 | `tidelight.hope.v1` | Hope box words: the kind and the text | The Hope box | The person | Only if they share an item |
-| IndexedDB `tidelight-hope` | Hope box photos. On `app/pre-review-fixes` an iPhone uses the phone's own photo picker: the app sees only the photo chosen, asks for no access to the library, and never opens the camera. The app redraws the photo smaller, which leaves out where and when it was taken | The Hope box | The person, from their photo library | Only if they share one |
+| IndexedDB `tidelight-hope` | Hope box photos. One added while a deletion is unfinished also carries that deletion's mark, so it isn't taken with the rest. On `app/pre-review-fixes` an iPhone uses the phone's own photo picker: the app sees only the photo chosen, asks for no access to the library, and never opens the camera. The app redraws the photo smaller, which leaves out where and when it was taken | The Hope box | The person, from their photo library | Only if they share one |
 | `tidelight.reminders.v1` | The four reminders of an older version | Read once when upgrading; kept unchanged | The older version | No |
 | `tidelight.schema` (plain text) | The stored format's version number | Upgrades | The app | No |
 | Session only: `tidelight.night-until` | The time tonight ends, while "Darker at night" is on and it is night | So every page in the app is dark at night | The app | No; gone when the app closes |
+| Session only: `tidelight.text-large` | "1" while the app's Larger text is on | So the website's pages inside the app use it too | The app | No; gone when the app closes |
 | Session only: `tidelight.language.tapped` | "en" or "es", when the language link is tapped on a website page inside the app, until the Daily check-in page saves it as the language | Remembering the language | The app | No; gone when the app closes |
 | Session only: `tidelight.older-layout` | A mark that the newer screens failed to start, so the older layout is used until the app is closed | Reliability | The app | No; gone when the app closes |
 
@@ -106,7 +110,8 @@ A separate small program inside the app. It stores nothing and can read nothing 
 shared storage between them. It shows only fixed words and never changes. A tap passes the app one word,
 "breathe", "plan", or "home", through the app's own address (`tidelight://open/...`); any other app on the
 phone could open that address too, and all it can do is open Tidelight at one of those places, behind the app
-lock if it is on.
+lock if it is on. An app that already knows the address could also ask the phone whether Tidelight is installed;
+it is told yes or no, and nothing else.
 
 ## When data leaves the phone
 
@@ -127,6 +132,7 @@ Tidelight, uses the person's location under its own privacy policy, and may keep
 | Call 988, Text 988, Call 911, Chat Online | Nothing from the app. The phone's own dialer, Messages, or browser opens | 988 or 911 | The person |
 | "Make a backup file" (Settings, on `app/forty-features`) | One file with everything the app stores under its `tidelight.` keys, as stored: check-ins, journal, safety plan, letter, lists, people, places, settings, and the rest. No photos. Not locked | Wherever the person sends or saves it, through the phone's share sheet | The person, each time. The app keeps no record of where it went |
 | A breathing session on the Lock Screen (a Live Activity; Settings, off until turned on; on `app/forty-features`) | Nothing leaves. The phone is told how long the session is, and shows "Tidelight", "Breathing", and the time left on the Lock Screen | Anyone who can see the phone | The person, by turning it on; the app takes it down when the session ends or is paused |
+| The map's search, when adding a place or a home spot (iPhone) | What is typed in the search box, and the part of the map in view | Apple, which answers the search and draws the map. Tidelight receives nothing. **The app's privacy screen doesn't say this yet**: see the question in [[CONTENT-REVIEW]] | The person, by searching or moving the map |
 | Local notifications | Nothing leaves. They are scheduled on the phone | Nobody | The app, if reminders or Places are on |
 
 ## How long it is kept, and how it is deleted
@@ -136,6 +142,21 @@ Tidelight, uses the person's location under its own privacy policy, and may keep
   list; places and their people; My circle; the Hope box and its photos; the name; the home spot;
   the streak; and meditation history. It keeps: the age group, settings, and saved meditations (so
   the person isn't asked again). This is as the screen itself says.
+  **Since December 22, 2026, on `app/sim-walk-fixes`:** it also removes the day of a very low check-in, and it says "deleted"
+  only after the phone has answered for each thing, no older save is still on its way, and the phone's storage, read again,
+  holds none of it. Photos, the app's reminders, Apple Health entries, and the phone's own copy of the places count too.
+  If the phone refuses, or takes more than ten seconds, the page says it isn't finished, tries again by itself, and offers
+  a button. A deletion cut short is finished the next time the app opens, before anything saved is read.
+- **What the app can't confirm:** how and when iOS clears the freed space, and copies in earlier backups. If the phone refuses every write and the app is then closed, nothing can remember that a deletion was asked for; the
+  person was told it wasn't finished.
+- **A file made for sharing** (a copy of the data, a summary, a backup) is written to one folder inside the app, with the
+  iPhone's own file protection. It is removed when the share sheet closes, when the app is locked, before the next file, by
+  Delete everything, and at the next opening if the app was ended while the sheet was open. Before December 23, 2026, one could
+  stay until iOS cleared it. Copies the person sent or saved elsewhere are theirs.
+- **A backup file put back** never changes the app lock, this phone's age group, or whether places are watched, and what it
+  holds is checked before any of it is kept (`app/sim-walk-fixes`, December 23, 2026).
+- **The phone's system log:** test builds write when a place was reached, for developers. Since December 23, 2026, builds
+  made for release don't.
 - Removing the app removes everything on the phone.
 - A copy in an earlier phone backup can last until the next backup replaces it. The app says so.
 - Single items can be removed one at a time: a journal entry, a kept idea, a Hope box item, a

@@ -54,3 +54,17 @@ test('keys the format doesn\'t cover are stored exactly as given', () => {
   assert.equal(packed('tidelight.profile', text), text);
   assert.equal(unpacked('tidelight.profile', text), text);
 });
+
+test('the largest history a person could have still comes back whole: 40,000 of the fullest check-ins', () => {
+  const list = [];
+  for (let i = 0; i < 40000; i += 1) {
+    const t = new Date(Date.UTC(2004, 0, 1) + i * 17280000).toISOString(); // five a day for twenty-two years
+    if (i % 2) list.push({ t, slot: 'afternoon', feeling: 'Muy abrumado/a', needs: [], kind: 'quick', mood: 1, tags: ['Cansado/a', 'Estresado/a', 'Feliz', 'Concentrado/a', 'Ansioso/a', 'Agradecido/a'], note: '"ñ'.repeat(60), late: true });
+    else list.push({ t, slot: 'afternoon', feeling: 'Desconectado/a', needs: Array.from({ length: 8 }, (_, k) => 'Un descanso de mis pensamientos ' + k) });
+  }
+  const text = JSON.stringify(list);
+  const stored = packed(LOG, text);
+  assert.ok(stored.startsWith(COMPACT_MARK));
+  same(unpacked(LOG, stored), text);
+  same(unpacked(LOG, stored, true), text);
+});

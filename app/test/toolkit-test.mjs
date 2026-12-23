@@ -3,7 +3,7 @@
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, safetyFrame, serve, counter, pagePath, SEEDED, moreOnHome } from './helpers.mjs';
+import { tab, safetyFrame, serve, counter, pagePath, SEEDED, moreOnHome, readBack } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -28,7 +28,7 @@ async function newPage(browser, lang, { colorScheme = 'light', viewport = { widt
 const home = async (page) => { await tab(page, 'home'); if (!(await page.isVisible('#tl-home'))) await tab(page, 'home'); };
 const choose = async (page) => { await home(page); await moreOnHome(page); await page.click('#tl-home-toolkit-edit'); await page.waitForSelector('#tl-toolkit:not([hidden])'); };
 const pin = async (page, id) => { await page.click(`#tl-toolkit-list input[data-tool="${id}"]`); await page.waitForTimeout(120); };
-const stored = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
+const stored = (page) => readBack(page, KEY);
 const onHome = (page) => page.evaluate(() => ({ ids: Array.from(document.querySelectorAll('#tl-home-toolkit-list [data-toolkit-open]')).map((b) => b.getAttribute('data-toolkit-open')).join(), names: Array.from(document.querySelectorAll('#tl-home-toolkit-list [data-toolkit-open]')).map((b) => b.textContent.trim()), small: Array.from(document.querySelectorAll('#tl-home-toolkit-list [data-toolkit-open]')).filter((b) => b.getBoundingClientRect().height < 44).length, empty: document.getElementById('tl-home-toolkit-empty').getClientRects().length > 0 }));
 const audit = async (page, sel) => { await page.waitForTimeout(600); await page.evaluate(axeSource); return page.evaluate(async (s) => { const result = await window.axe.run(s, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }, resultTypes: ['violations'] }); return result.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id} (${v.nodes.length})`); }, sel); };
 
