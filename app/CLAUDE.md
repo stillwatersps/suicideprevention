@@ -172,8 +172,9 @@ each covers and what only a real phone can show.
   screens must listen for it too.
 - **Nothing celebrates on a quiet day**, the setup list included (`isQuiet()` before any success haptic or
   "done" card).
-- **Reminders:** `TidelightPlugin.swift` takes over the phone's notification handler and passes reminders on
-  to the reminders plugin's own handler, which it must keep hold of at load. A tapped reminder reaches the
+- **Reminders:** `NotificationTaps` (`AppDelegate.swift`) takes every tap on a notification first, from the moment the app starts,
+  with or without a page. What isn't about a hard place goes on to `TidelightPlugin.swift`, which passes reminders
+  to the reminders plugin's own handler, and must keep hold of it at load. A tapped reminder reaches the
   page through `onReminderTap` in `src/ui/device.js`.
 - **Why the phone asks for a permission** is written three times and must stay the same: `Info.plist`,
   `en.lproj/InfoPlist.strings`, and (in Spanish) `es.lproj/InfoPlist.strings`. A unit test compares them.
@@ -630,6 +631,121 @@ each covers and what only a real phone can show.
   them back on every page inside the app (`.pill > span[lang]`). The website's own pages still have the fault.
 - A field that opens below the button that asked for it is scrolled into view (the preset's name).
 - `test/faults-test.mjs` holds each of these, with the faults from the check on November 16.
+
+## The quick check-in's Done (December 22, 2026, a draft)
+
+- **Nothing on screen waits for the phone to save.** `finish()` in `src/ui/checkin.js` shows the next step, support
+  above all, and only then hands the check-in over (`keep`). `addQuickCheckIn` tells the rest of the app at once, so a
+  very low check-in makes the day quiet even while a slow phone is saving. Never put an `await` in front of support.
+- **One submission per check-in** (`submitted`), without switching anything off. `start()` clears it.
+- **Done (`#tl-flow-finish`) sits outside the optional part** so it can stay above the tab bar from the moment a mood is
+  picked (`fitDone`, `CONFIG.checkIn.doneRoomShare`). It is always after the note in the page's order.
+- **A repeated touch in the same place is let go for a third of a second** (`letRepeatsGo`). It never holds back anything
+  in `NEVER_HELD`: the crisis strip, Exit, Get Support Now, the tab bar, any call or text link. Never shorten that list.
+- `test/quick-test.mjs` measures where Done is before anything scrolls. Keep it that way: Playwright scrolls to what it
+  clicks, so a click proves nothing about what a person sees. `window.__tidelight.storage = { delayMs, fail }` pretends a
+  slow or failing phone. `node test/quick-test.mjs support,taps` runs only the parts named.
+
+## Saves in order, large text, and what Delete everything puts away (December 22, 2026, a draft)
+
+- **Every write to the phone goes through `src/core/ordered.js`**: one at a time for each key, the newest wins, a removal
+  counts as a write, and a refused write is tried again without putting an older value back. Never call Preferences
+  directly. Never make a screen wait for a write, support above all. `test/order-test.mjs` checks it.
+- **Reminder changes take turns** (`inTurn` in `src/ui/device.js`), and each reads the settings when its turn comes. An answer
+  from the phone that arrives after things changed is dropped (`changesTo` in `src/ui/state.js`). `test/late-test.mjs`.
+- **`tidelight-erased` is fired by Delete everything.** Anything that holds a person's words outside the store (an open share
+  panel, a preview, a typed field) must listen for it and clear itself.
+- **`tl-big` on the root element means the text is large for the screen** (`src/ui/big-text.js`), on the app's screens and on
+  the website's pages inside the app (`src/app-tabbar.css`). Text keeps its size; empty space stops growing, and what stood
+  beside a title goes under it. Never use it to hide or shorten anything. `test/bigtext-test.mjs` walks every screen.
+- **Every page in the app follows the phone's text size on iPhone** (`font: -apple-system-body` in `src/redesign.css` and
+  `src/app-tabbar.css`), and "Larger text" gives way to a phone set larger (`tl-phone-text`). Chromium can't show either:
+  look in the Simulator with `xcrun simctl ui <device> content_size accessibility-extra-extra-extra-large`.
+- The site menu's list is brought into sight when it would open off the screen (`src/ui/menu-fit.js`).
+- `tools/build.mjs` leaves CSS comments out of the shipped styles, to stay inside the size budget.
+- `test/people-test.mjs` takes four made-up people from first launch to Delete everything, in both languages.
+
+## Delete everything (December 22, 2026, a draft)
+
+- **Never show or speak "deleted" before it is true.** `src/ui/erase.js` holds the website's line back until
+  `erasing.settle()` (`src/core/erase.js`) answers true: every write has landed, no older save is still on its way, and the
+  phone's storage, read directly, holds none of it. Never judge by what the app remembers asking for.
+- **A new stored key goes in one list in `src/core/erase-keys.js`** (`ERASED` is everything not in `KEPT`); a unit test fails
+  otherwise. Something kept outside the store (photos, the phone's reminders, its places, Health) registers with
+  `erasing.part(name, work)`, where `work(since)` answers true once it is gone and leaves alone anything newer than `since`.
+- **`tidelight.erasing`** lists what is still to go, names only, and when the person said yes. It is finished in `device-storage.js` before anything saved
+  is read. A key written again since comes off the list at once, so finishing later never takes something new.
+- **After any deletion the rest of the day is calm** (`onboarding.calmDay`), whatever came before it, so what is kept is the
+  same after a hard day and a good one. Never write it only for some.
+- `test/erase-test.mjs` writes down every moment the "deleted" line is on screen. `window.__tidelight.storage` also takes
+  `only: 'log|letter'`, to make some keys slow or refused.
+
+## Rules from the attack on our own app (December 23, 2026, a draft)
+
+- **Everything saved is read through `src/logic/clean.js`** (`readClean`, `cleanStored`), and a backup file goes through
+  `cleanText` before any of it is stored. A new key in `KEYS` needs one line in `CLEAN`; a unit test fails without it. It must
+  leave everything a person could really have exactly as it was: `test/fixtures/stored.mjs` holds a full example.
+  **A new field on something already saved needs its rule there too, or it is dropped the next time it is read.** Add it to
+  that example as well; `test/people-test.mjs` compares what it saved with what is read back.
+- **A backup never decides four things** (`forThisPhone` in `src/logic/backup.js`): the app lock, the age group once this
+  phone has one, whether places are watched, and showing a place's name on the lock screen. **A file is refused, with nothing
+  changed, when it holds nothing of the person's own or a part of it can't be used** (`cleanPart`, `OWN` in `clean.js`).
+- **Every number that is called or texted goes through `src/logic/phone.js`** (`dialable`, `callable`). A button for one of the
+  person's own people takes its name from `calledBy`, so none can say "Call 988" and call someone else.
+- **Anything packed says how long it will be before it is unpacked** (`thatFit` in `src/core/compact.js`).
+- **An answer to a place alert belongs to a visit.** Only a clear `none` from the phone puts an alert away; an error never does.
+- **Private words drawn on a screen are taken off it when it is left** (`shell.onHide`), and a line that says a name goes with it.
+- **Call 988, Text 988 and Call 911 never fade in** on a page of setup, nor does what holds them (`src/redesign-identity.css`).
+- **Numbers that go to the iPhone code are checked there too** (`PlacesConfig.swift`). A number that isn't finite once stopped
+  the app from opening, for good.
+- **One visit to a hard place is one alert** (`sameVisit` in `src/app.js`, `unanswered` in `DwellTracker.swift`). An answer, a tap on
+  the notification and a sent message all belong to that visit; never draw it again, ring again, or say "Nothing was sent" after one
+  was. `test/watcher-test.mjs` runs `PlaceWatcher.swift` itself on a Mac with a pretend phone (`npm run test:ios`).
+- **A button that takes words away joins `TAKES_AWAY`** in `src/ui/forget-typing.js`, or the phone's Undo brings them back.
+- **A person's own words are drawn with `window.TidelightCheckIn.write`** where they can be long, and a phone number with
+  `drawNumber` (`src/ui/components.js`), so its digits are never drawn in another order than they are dialled.
+- **Deletion never compares clock times for photos** (`erasing.mark`): the phone's clock may have been wrong.
+- **The page can't slide sideways** (`html, body { overflow-x: clip }`, `src/app-safe-area.css`), or one very long letter lets a
+  finger drag the crisis strip off the screen. Tests measure `document.body.scrollWidth`: `documentElement` no longer tells.
+- **The share panel is under every tab**, so it empties itself when the screen changes (`tidelight-moved`, `src/ui/shell.js`) and on
+  any Remove. A new panel outside the screens listens for the same.
+- **Never change a person's words to make them quicker to draw.** Letters that turn from left to right and back again and again take
+  Safari's engine a minute; Chromium shows nothing. Such text gets the class `ci-turning` (it may break anywhere) from
+  `TidelightCheckIn.write`, and a text box from `TidelightCheckIn.fill`. Fill a box with a person's words only that way.
+  Such text is drawn 400 letters at a time and only near the screen. To time a change, lay it out in WKWebView on a Mac.
+- **No field's text is under 16px in the app**, or an iPhone zooms the page when it is tapped and the strip can leave the screen.
+- **With the phone's keyboard up the page gets the room above it** (`keepAboveTheKeyboard` in `MainViewController.swift`; class
+  `tl-typing`, `src/ui/typing.js`). Left alone, an iPhone pushes the whole page up and the crisis strip goes off the top. Desktop
+  Chromium can't show this: after a change to the strip, the tab bar or a screen with a field, tap a field in the Simulator, upright
+  and on its side. The map for a place opens under the strip on its side too, and gives way to the field being typed in.
+- **A screen drawn again because something else on it changed keeps what is typed and not saved** (`typing` in `renderSupporting`,
+  `renderGood`, `renderVisit`). After Delete everything, Remove of that thing, or opening the screen, it doesn't. `test/typing-test.mjs`.
+- **What runs when a screen is shown or left goes through `each`** in `src/ui/shell.js`, so one fault never stops the change of screen.
+- **Test places are open farmland or sea**, never a real spot that could be a hard place for someone.
+- `$` and `$$` come from `src/core/dom.js`. Don't write them again in a screen.
+- **When the app is left with the lock on, `closeScreens` ends whatever the phone has open**: the map, the pickers, a share
+  sheet. A message about a hard place is left open on purpose. A new phone screen goes through `startScreen` in
+  `TidelightPlugin.swift`, one at a time. Exit calls `closeScreens` too.
+- **Turning the lock off asks the phone first.** The older layout, used when the newer screens can't start, has the same lock
+  (`src/older-lock.js`).
+- **Files made for sharing go in one folder**, `tidelight-share`, emptied at opening, before each file, after sharing, and by
+  Delete everything.
+- **A tap on Remove calls `noteTap`** (`src/ui/repeat-tap.js`), so a second quick tap can't take what moved up under the finger.
+- **Typed but not added words** are cleared by `tidelight-erased`. A new field must be in reach of that (`src/app.js`).
+- `NSLog` in the plugin is for test builds only (`#if DEBUG`).
+- **A button that takes itself off the screen hands focus on**, to what came in its place, or VoiceOver starts again at the top
+  of the page. `test/focus-test.mjs` presses every button on every screen and looks. `step()` in `src/ui/checkin.js` does it for
+  the quick check-in.
+- The card "What happens to what you share here" is the one app screen that opens over the lock (`tl-lock-reading`): its words
+  are fixed. Never put anything a person saved in it.
+- **The first moment after an install is slower than any other**, and the page is drawn before the phone has said how tall its
+  status bar is. The iPhone app gives the page that height with its first line (`--tl-phone-top`, `MainViewController.swift`), or
+  the clock covers "Call 988". To look: install, record the screen (`xcrun simctl io <device> recordVideo`), `npm run sim:launch`.
+- **While the app starts, only the website's own heading waits out of sight** (`app-starting`, `src/app-return.js`), four seconds at
+  most. Nothing about help ever waits.
+- `npm run test:press` presses every control on every screen, one at a time, in both languages (about 25 minutes; not in
+  `npm test`). `node test/wander-test.mjs seeds=40 steps=300` walks at random; a failure prints its seed, and
+  `seed=7 log` walks the same way again.
 
 ## The safety plan (November 15, 2026, a draft)
 

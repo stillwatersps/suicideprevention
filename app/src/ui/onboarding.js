@@ -8,12 +8,12 @@ import { t, clockText } from './words.js';
 import { state, save, applyStyle, todayKey, reducedMotion } from './state.js';
 import { stepper, choiceGroup, el, toTop } from './components.js';
 import { haptic } from './haptics.js';
-import { locationPermission, requestLocationPermission, currentPosition, requestNotificationPermission } from './device.js';
+import { locationPermission, requestLocationPermission, requestNotificationPermission } from './device.js';
+import { saveHomeSpot } from './home-spot.js';
 import { syncReminders } from './reminders.js';
 import { keepDoor, chosenDoor } from './door.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const ALL = ['welcome', 'age', 'name', 'helper', 'count', 'times', 'style', 'location', 'notifications', 'done'];
 // Under 13 (the founders, November 9, 2026: the app isn't offered to under-13s until a lawyer has advised). Never in
 // the setup pages: it replaces them, at the age check and at every later launch.
@@ -30,9 +30,10 @@ let pickedDoor = null;
 let doorGroup = null;
 let previewTimer = null;
 
-// The pages for this person: the date of birth only if no age group is kept yet, and the one question
+// The pages for this person: the date of birth only if no age group is kept yet (or the one kept is under 13, while
+// a wrong date is being put right), and the one question
 // for helpers ("check-ins for yourself too?") only after "I want to learn or help someone".
-const pagesFor = (door) => ALL.filter((name) => (name !== 'age' || !ctx.getGroup()) && (name !== 'helper' || door === 'learn'));
+const pagesFor = (door) => ALL.filter((name) => (name !== 'age' || !ctx.getGroup() || heldBack()) && (name !== 'helper' || door === 'learn'));
 
 const screen = () => $('#tl-onboarding');
 const pageEl = (name) => $('.tl-ob-page[data-ob="' + name + '"]', screen());
@@ -130,6 +131,8 @@ function previewStyle(value) {
 }
 
 async function finish() {
+  // However the last page was reached: while the date of birth says under 13, setup ends on the stop page.
+  if (heldBack()) { holdBack(); return; }
   // The day setup was finished: the welcome back on Home waits until the person has had a day here.
   await save('onboarding', { completed: true, firstDay: state.onboarding.firstDay || todayKey() });
   haptic('success');
@@ -250,10 +253,9 @@ export function initOnboarding(shell, context) {
     if (ctx.onPermission) ctx.onPermission();
   });
   $('#tl-ob-home').addEventListener('click', async () => {
-    const here = await currentPosition();
-    if (here) await save('home', { latitude: here.latitude, longitude: here.longitude, savedAt: new Date().toISOString() });
-    else $('#tl-ob-location-note').textContent = t('ob.homeFailed');
-    if (here) { haptic('success'); await refreshLocation(); }
+    const found = await saveHomeSpot();
+    if (found === 'none') $('#tl-ob-location-note').textContent = t('ob.homeFailed');
+    if (found === 'saved') { haptic('success'); await refreshLocation(); }
   });
   $('#tl-ob-notify').addEventListener('click', async () => {
     const permission = await requestNotificationPermission();

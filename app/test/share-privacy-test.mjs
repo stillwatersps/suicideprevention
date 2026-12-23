@@ -33,7 +33,7 @@ for (const lang of ['en', 'es']) {
   check((await words(page)) === said, 'every word is there, unchanged');
   check(!(await page.isVisible('.app-privacy-open')), 'the row is hidden on that screen');
   check((await safetyFrame(page)).length === 0, 'the safety frame stays on screen');
-  check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'nothing scrolls sideways');
+  check(await page.evaluate(() => document.body.scrollWidth <= innerWidth), 'nothing scrolls sideways');
   await page.click('#tl-share-privacy [data-tl-back]');
   await page.waitForTimeout(400);
   check(await page.isVisible('#tl-friends') && await page.isVisible('.app-privacy-open button'), 'Back returns to the tab it was opened from');

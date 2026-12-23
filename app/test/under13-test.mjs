@@ -73,6 +73,18 @@ for (const lang of ['en', 'es']) {
   // Quick exit, then back.
   await page.evaluate(() => { if (window.tidelightShowDoors) window.tidelightShowDoors(); }); await page.waitForTimeout(300);
   check(await stopShown(page), `${lang}: after Exit, the stop page again`);
+  // A wrong date, then every way out of putting it right: Back, on again, and skipping the rest.
+  await page.click('#tl-ob-under13-redo');
+  for (let i = 0; i < 6 && await page.isVisible('#tl-ob-back'); i += 1) { await page.click('#tl-ob-back'); await page.waitForTimeout(60); }
+  for (let i = 0; i < 12; i += 1) {
+    if (await page.isVisible('#tl-home')) break;
+    const way = await page.evaluate(() => { const on = (el) => el && !el.disabled && el.getClientRects().length; const next = Array.from(document.querySelectorAll('.tl-ob-page:not([hidden]) [data-ob-next]')).find(on); const later = document.querySelector('#tl-ob-later'); const skip = document.querySelector('#tl-ob-skip'); const go = on(later) ? later : on(next) ? next : on(skip) ? skip : null; if (go) go.click(); return Boolean(go); });
+    await page.waitForTimeout(120);
+    if (!way) break;
+  }
+  check(!(await page.isVisible('#tl-home')), `${lang}: "${WORDS[lang].redo}", Back, and on again never reaches the app while the date says under 13`);
+  await page.reload(); await page.waitForSelector('html.app-ready'); await page.waitForTimeout(300);
+  check(await stopShown(page), `${lang}: and the next launch still shows the stop page`);
   // A wrong date: back to the date of birth, then on through setup.
   await page.click('#tl-ob-under13-redo');
   check(await page.isVisible('#app-birth-date'), `${lang}: "${WORDS[lang].redo}" opens the date of birth again`);

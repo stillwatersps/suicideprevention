@@ -1,6 +1,8 @@
 // People I support (src/logic/supporting.js): the list on a supporter's phone stays whole, short, and theirs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { fill } from '../../src/logic.js';
 import { emptySupporting, cleanSupporting, addSupported, updateSupported, removeSupported } from '../../src/logic/supporting.js';
 
 const limits = { maxPeople: 3, nameMax: 10, helpsMax: 20 };
@@ -26,4 +28,13 @@ test('notes are kept to their limit, and removing takes out only that person', (
   list = updateSupported(list, 's', 'y'.repeat(40), limits);
   assert.equal(list.people[0].helps.length, 20);
   assert.deepEqual(removeSupported(list, 's').people.map((p) => p.name), ['Jo']);
+});
+
+test('a name, or anything else, put into a sentence is put in as it is', () => {
+  // replace('{name}', name) gives "$&" and "$'" in a name a meaning of their own. A function's answer is used as it is.
+  assert.equal(fill('To {name}.', { name: "A$$ $& $' $`" }), "To A$$ $& $' $`.");
+  const src = new URL('../../src/', import.meta.url);
+  const loose = readdirSync(src, { recursive: true }).filter((file) => file.endsWith('.js'))
+    .filter((file) => /\.replace(All)?\((['"`]\{|\/\\\{)[^,]*,(?!\s*\()/.test(readFileSync(new URL(file, src), 'utf8')));
+  assert.deepEqual(loose, []);
 });

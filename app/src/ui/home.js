@@ -6,8 +6,7 @@ import { state, isQuiet } from './state.js';
 import { picksFor, inHardTime } from '../logic/yours.js';
 import { chooseStep } from '../logic/homestep.js';
 import { CONFIG } from '../core/config.js';
-
-const $ = (sel, scope) => (scope || document).querySelector(sel);
+import { $ } from '../core/dom.js';
 
 // Which greeting fits the hour. Exported for the tests.
 export function greetingKey(hour) {

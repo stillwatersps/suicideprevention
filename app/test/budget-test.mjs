@@ -4,7 +4,7 @@
 // "Performance"). Raise one only on purpose, and write down why.
 // The timings are desktop Chromium on whatever computer runs this: they catch a large slip, and
 // are not what a phone would measure.
-import { readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serve, counter, pagePath, SEEDED } from './helpers.mjs';
@@ -51,6 +51,7 @@ const BUDGET = [
   ['the whole app folder', files, 2380],
 ];
 for (const [name, list, ceiling] of BUDGET) check(total(list) <= ceiling * KB, `${name}: ${kb(total(list))} KB, within its ${ceiling} KB budget`);
+check(!/Capacitor(Http|Cookies)/.test(readFileSync(join(www, 'assets', 'app.js'), 'utf8')), 'the framework\'s own web requests and cookies, which nothing here uses, are left out of the script (tools/build.mjs)');
 const big = files.filter((f) => size(f) > 300 * KB).map((f) => `${f.slice(www.length)} (${kb(size(f))} KB)`);
 check(big.length === 0, 'no single file is over 300 KB' + (big.length ? ': ' + big.join(', ') : ''));
 

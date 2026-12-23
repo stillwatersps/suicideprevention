@@ -7,11 +7,12 @@ html.tl { --bg: var(--tl-bg); scroll-padding-bottom: calc(min(var(--tl-tabbar), 
    tall the strip is. The website allows a fixed 7 or 12 lines of text for it, which at the phone's
    largest text is more than a small screen is tall, so the thing scrolled to landed off the screen. */
 html.tl { scroll-padding-top: calc(var(--tl-top, var(--strip-room)) + var(--tl-space-sm)); }
+html.tl.tl-typing { scroll-padding-bottom: var(--tl-space-sm); }
 html.tl body { padding-bottom: calc(var(--tl-tabbar) + env(safe-area-inset-bottom, 0)); }
 html.tl-full body { padding-bottom: 0; }
 /* On iPhone, follow the phone's text size setting. */
 @supports (font: -apple-system-body) {
-  html.tl:not(.app-large-text) { font: -apple-system-body; }
+  html.tl:not(.app-large-text), html.tl.app-large-text.tl-phone-text { font: -apple-system-body; }
 }
 
 /* The website's page title block gives way to the app's screens. The Spanish link stays. */
@@ -26,6 +27,9 @@ html.tl .page-body.ci-body { margin-left: auto; margin-right: auto; }
 html.tl .page-body.ci-body > .tl-app { max-width: var(--tl-content); }
 html.app:not(.app-ready) .tl-app,
 html.app:not(.app-ready) .tl-tabbar { visibility: hidden; }
+/* The older sections stand outside .tl-app until the new screens take them in, and are filled in before the app lock is
+   up: opened at #ci-journal, the page drew an entry first. The crisis strip, Support, and a place alert always show. */
+html.app:not(.app-ready) :is(.ci-tabs, .ci-panel, .app-places, .app-circle) { visibility: hidden; }
 html:not(.tl) .tl-app,
 html:not(.tl) .tl-tabbar,
 html:not(.tl) .tl-overlay { display: none; }
@@ -40,7 +44,7 @@ html:not(.tl) .tl-overlay { display: none; }
 }
 .tl-app { width: 100%; max-width: var(--tl-content); justify-self: center; margin: 0 0 var(--tl-space-lg); min-width: 0; }
 .tl-screen { display: grid; gap: var(--tl-space-md); align-content: start; }
-.tl-screen:focus { outline: none; }
+.tl-screen:focus, .tl-flow-step:focus { outline: none; }
 .tl-stack { display: grid; gap: var(--tl-space-md); align-content: start; }
 .tl-fade { animation: tl-fade var(--tl-normal) var(--tl-ease); }
 html.tl-style-straightforward .tl-fade { animation-name: tl-slide; }
@@ -198,7 +202,7 @@ html.tl .tl-tab {
 html.tl .tl-tab[aria-current="page"] { color: var(--tl-primary); font-weight: var(--tl-weight-strong); }
 html.tl .tl-tab[aria-current="page"] .tl-icon { stroke-width: 2.4; }
 .tl-tab-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-html.tl-full .tl-tabbar, html.app-asking-age .tl-tabbar { display: none; }
+html.tl-full .tl-tabbar, html.app-asking-age .tl-tabbar, html.tl-typing .tl-tabbar { display: none; }
 
 /* Home */
 
@@ -266,7 +270,7 @@ html.tl #tl-version { justify-self: start; max-width: 100%; white-space: normal;
 @media (prefers-reduced-motion: reduce) {
   .tl-breath .tl-breath-dot, .tl-style-preview.is-playing .tl-breath-dot, .tl-ob-page, .tl-flow-more { animation: none; }
 }
-html.tl-reduce html.tl-reduce .tl-breath .tl-breath-dot, html.tl-reduce .tl-style-preview.is-playing .tl-breath-dot, html.tl-reduce .tl-ob-page, html.tl-reduce .tl-flow-more { animation: none; }
+html.tl-reduce .tl-breath .tl-breath-dot, html.tl-reduce .tl-style-preview.is-playing .tl-breath-dot, html.tl-reduce .tl-ob-page, html.tl-reduce .tl-flow-more { animation: none; }
 
 /* ---- Phase 3: streaks ---- */
 .tl-app { position: relative; }
@@ -427,11 +431,15 @@ html.tl body { touch-action: manipulation; }
 /* The phone's own font for everything read or tapped; Literata, bundled, for headlines only. */
 html.tl body { font-family: var(--font-body); color: var(--ink-body); background: var(--sand); }
 html.tl h1, html.tl h2, html.tl h3 { font-family: var(--font-display); font-variation-settings: var(--display-settings); font-weight: var(--wt-heading); letter-spacing: 0; }
+/* A heading no other rule sizes: the older sections' and the website's own words were left at the browser's size. */
+:where(html.tl .tl-app) h3 { font-size: var(--text-heading); line-height: var(--lh-heading); }
 html.tl .tl-stat, html.tl .tl-stepper-value, html.tl .tl-slider-value { font-variant-numeric: tabular-nums; }
 
 /* ==== Privacy (November 14, 2026): remove one item, a copy of your data, licenses, the app lock ==== */
 .tl-today-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tl-space-xs) var(--tl-space-sm); }
 .tl-today-item > span { flex: 1 1 60%; min-width: 0; overflow-wrap: anywhere; }
+/* Far more check-ins than a day has: each is laid out as it comes near. */
+.tl-today-item:nth-child(n + 20), .app-log > :nth-child(n + 20) { content-visibility: auto; contain-intrinsic-size: auto var(--tl-tap); overflow-clip-margin: var(--tl-space-xs); }
 #tl-history-list .tl-card { grid-template-columns: 1fr auto; }
 .tl-license-name, html.tl .tl-app .tl-license-name { margin: var(--tl-space-lg) 0 0; overflow-wrap: anywhere; font-family: var(--tl-font); font-size: var(--tl-font-body); font-weight: var(--wt-strong); }
 .tl-license { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--tl-text-secondary); font-size: var(--tl-font-caption); }
@@ -440,10 +448,15 @@ html.tl .tl-stat, html.tl .tl-stepper-value, html.tl .tl-slider-value { font-var
 .tl-lock { display: grid; gap: var(--tl-space-md); align-content: start; justify-items: start; }
 /* Focus goes to the lock screen so a screen reader says it; the whole screen gets no ring (its button does). */
 .tl-lock:focus, html.tl .tl-app .tl-lock:focus-visible { outline: none; }
-html.tl-locked .tl-screen,
+html.tl-locked .tl-screen:not(#tl-share-privacy),
+html.tl-locked:not(.tl-lock-reading) .tl-screen,
 html.tl-locked .tl-tabbar,
 html.tl-locked #app-share-panel,
+html.tl-locked .app-place-alert.app-alert-answered,
 html.tl-locked #app-age { display: none !important; }
+/* The same lock over the older layout (src/older-lock.js), which shows when these screens can't start. */
+.tl-lock[hidden] { display: none; }
+html.app-older-locked :is(.ci-tabs, .ci-panel, #app-age, #app-share-panel, .app-place-alert.app-alert-answered) { display: none !important; }
 
 /* The safety plan: each entry is a line of the person's own words, with what can be done to it
    beside it or, when there isn't room, under it. */
@@ -477,9 +490,10 @@ html.tl #tl-letter .tl-btn { max-width: 100%; white-space: normal; overflow-wrap
 .tl-plan-list { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
 .tl-plan-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tl-space-sm); padding: var(--tl-space-sm) 0; border-top: var(--tl-border) solid var(--tl-line); }
 .tl-plan-text { flex: 1 1 50%; min-width: 0; overflow-wrap: anywhere; }
-.tl-plan-part .tl-row { flex-wrap: wrap; min-width: 0; max-width: 100%; }
-/* At the phone's largest text a button's words wrap inside it instead of pushing it off the side. */
-html.tl .tl-plan-part .tl-btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+.tl-plan-number { min-width: 0; overflow-wrap: anywhere; }
+.tl-plan-part .tl-row, .tl-plan-item .tl-row { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+/* At the phone's largest text, or with a very long name on it, a button's words wrap inside it instead of pushing it off the side. */
+html.tl :is(.tl-plan-part, .tl-plan-item) .tl-btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
 .tl-plan-part .tl-row .tl-input { flex: 1 1 50%; min-width: 0; }
 
 /* "What happens when you reach out to 988": the Get Help page's own words, on a screen of the app. */
@@ -510,6 +524,16 @@ html.tl .tl-ground-part .tl-btn { max-width: 100%; white-space: normal; overflow
 /* "What tends to help": a plain list of what was also recorded on better days. */
 .tl-helps-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); }
 .tl-helps-item { padding: var(--tl-space-sm) 0; border-top: var(--tl-border) solid var(--tl-line); overflow-wrap: anywhere; }
+
+/* The quick check-in's Done stays at the bottom of the screen. A column: a sticky part can't leave its grid row. */
+.tl-flow-step[data-flow="mood"] { display: flex; flex-direction: column; align-items: center; }
+.tl-flow-finish { width: 100%; padding-block: var(--tl-space-sm); }
+.tl-flow-finish.is-staying {
+  position: sticky; z-index: 40; background: var(--bg);
+  bottom: calc(min(var(--tl-tabbar), var(--cap-tabbar)) + env(safe-area-inset-bottom) + var(--tl-save-note));
+}
+html.tl-save-noted .tl-flow-finish.is-staying { padding-bottom: var(--tl-space-md); }
+html.tl.tl-done-staying { scroll-padding-bottom: calc(min(var(--tl-tabbar), var(--cap-tabbar)) + env(safe-area-inset-bottom) + var(--tl-done) + var(--tl-space-md)); }
 
 /* "Tidelight can't save on this phone right now": one line at the bottom of the screen, above the
    tab bar (or at the very bottom when the tab bar steps aside). The page grows by its height while

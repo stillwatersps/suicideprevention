@@ -13,9 +13,8 @@ import { audioRoute, locationPermission, currentPosition, distanceMeters } from 
 import { playMeditation } from './player.js';
 import { addDevAction } from './settings.js';
 import { devLog } from '../core/dev.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const cards = {}; // per type: { length, world, sound } choice groups
 let suggestion = { type: 'silent', reason: 'anywhere', voice: false };
 let nearHome = { at: 0, value: null };

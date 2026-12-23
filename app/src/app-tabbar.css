@@ -27,11 +27,26 @@ body { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
 }
 .tl-tab-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tl-tabbar.is-compact .tl-tab { justify-content: center; }
-.tl-tabbar.is-compact .tl-tab .tl-icon { width: min(2.5rem, 40px); height: min(2.5rem, 40px); padding: 0.25rem; }
+.tl-tabbar.is-compact .tl-tab .tl-icon { width: min(2.5rem, 40px); height: min(2.5rem, 40px); padding: min(0.25rem, 4px); } /* 4px at most, or at the largest text the icon was a third of its size */
 @media print {
   .tl-tabbar { display: none; }
   body { padding-bottom: 0; }
 }
+
+/* On iPhone these pages follow the phone's text size, and the app's "Larger text", as the app's own screens do. They
+   didn't: with the phone at its largest text, Get Help opened at the usual size. app-return.js carries the choice here. */
+html.app-large-text { font-size: 118.75%; }
+@supports (font: -apple-system-body) {
+  html:not(.app-large-text), html.app-large-text.tl-phone-text { font: -apple-system-body; }
+}
+
+/* The crisis strip's words stop growing at 28 points here too, as on the app's own screens (tokens.css,
+   --crisis-size-cap; ui/strip-fit.js sets it lower on a short screen). Without this the strip filled the whole
+   screen at the phone's largest text, and nothing on these pages could be read. Every word and control stays.
+   The rem sizes are the website's own, so below about twice the usual text nothing changes. */
+.crisis-bar { font-size: min(0.9rem, var(--crisis-size-cap, 28px)); }
+@media (max-width: 24em) { .crisis-bar { font-size: min(0.85rem, var(--crisis-size-cap, 28px)); } }
+.crisis-bar .quick-exit { font-size: min(0.9rem, var(--crisis-size-cap, 28px)); }
 
 /* The website's welcome screen (assets/loader.js) is for the website only. In the app, the app's own welcome and
    setup come first, and that screen covered the tab bar on the homepage for its second and a half. */
@@ -41,3 +56,26 @@ body { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
    page in the app (December 8, 2026). The smallest type the app uses (--text-caption); the bar keeps its height. */
 .site-header .menu-button { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0 10px; }
 .site-header .menu-button span { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: .8125rem; line-height: 1; }
+
+/* Large text on a narrow screen (tl-big, ui/big-text.js), as on the app's own screens: the words keep their size,
+   what stood beside them goes under them, and the empty space round them stops growing. Before this a title, a
+   card's words, or "Enviar START al 88788" broke into pieces of two or three letters. */
+html.tl-big { --gutter: 16px; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 11 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }
+html.tl-big .page-hero h1, html.tl-big .hero h1, html.tl-big .pc-poster .pc-big, html.tl-big .pc-poster .pc-kicker { font-size: clamp(1rem, 11vw, 2.2rem); }
+html.tl-big :is(h2, h3, .pc-big, .pc-card .pc-big) { font-size: clamp(1rem, 11vw, 1.4rem); }
+html.tl-big .tl-tab { min-height: 64px; } /* icons only at this size, as tall as on the app's own screens */
+html.tl-big .card { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+html.tl-big .card > :is(h3, p) { grid-column: 1; }
+html.tl-big .card::before, html.tl-big .card-arrow { display: none; }
+html.tl-big .pill { display: inline-block; padding-inline: 8px; }
+html.tl-big :is(.more, .feeling, .source-toggle) > summary { padding-inline: 8px; flex-wrap: wrap; gap: 4px; }
+html.tl-big :is(.crisis-panel, .closing, .card, .feeling, .service) :is(ul, ol, li, div, p, h2, h3, h4, a, summary) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+html.tl-big .crisis-actions, html.tl-big .support-cards, html.tl-big .support-card { grid-template-columns: minmax(0, 1fr); }
+html.tl-big .crisis-panel .action { flex-wrap: wrap; } /* the icon above the words, so the button only grows */
+html.tl-big :is(.button, .text-link) { max-width: 100%; white-space: normal; padding-inline: 8px; overflow-wrap: anywhere; }
+html.tl-big .closing { padding-inline: 12px; }
+html.tl-big :is(.service, .right-now, .urgent, .review-note, .page-status, .pc-poster, .pc-card) { padding-inline: 12px; }
+html.tl-big .steps > li { padding-left: 0; }
+html.tl-big .steps > li::before { position: static; margin-bottom: 4px; }
+html.tl-big :is(ul, ol), html.tl-big .prose :is(ul, ol):not([class]) { padding-left: min(1.2em, 20px); }
+html.tl-big :is(.cards, .steps, .tl-tabbar ul, .site-nav ul, .crisis-actions, .pc-cards) { padding-left: 0; }

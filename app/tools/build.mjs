@@ -1,7 +1,7 @@
 // Builds app/www from the website: copies the same files the website publishes, then adds the
 // app-only parts to the Daily check-in pages and their About pages. The website itself is never
 // changed. Run from app/: `npm run build`.
-import { build } from 'esbuild';
+import { build, transform } from 'esbuild';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -72,9 +72,13 @@ for (const page of PAGES) {
   // redesign's Settings screen; see tools/build-redesign.mjs.)
   html = once(html, '        <section class="ci-erase"', b.places + b.settings + '        <section class="ci-erase"', 'settings');
   html = once(html, /(<h3 id="ci-erase-title">[^<]*<\/h3>\n {10}<p>[^\n]*<\/p>\n)/, `$1${b['erase-note']}`, 'erase note');
+  html = once(html, /( {10}<p class="ci-erase-done" role="status">[^\n]*<\/p>\n)/, `$1${b['erase-state']}`, 'erase state');
   const share = ` <button type="button" class="app-share" data-share="entry">${b['share-label'].trim()}</button>`;
   html = once(html, /(<button type="button" class="ci-delete-entry">[^<]*<\/button>)/, `$1${share}`, 'entry share');
   html = once(html, /(<button type="button" class="ci-remove-item">[^<]*<\/button>)/, `$1${share.replace('"entry"', '"item"')}`, 'item share');
+  // On the website a browser's online spell check could be sent what is typed. In the app the phone checks spelling itself.
+  if (html.split(' spellcheck="false"').length !== 13) throw new Error('spell check: expected 12 text boxes');
+  html = html.replaceAll(' spellcheck="false"', '');
   const up = page.lang === 'es' ? '../../' : '../';
   html = once(html, '</head>', `  <link rel="stylesheet" href="${up}assets/app.css">\n</head>`, 'stylesheet');
   html = once(html, /(  <script src="[./]*assets\/check-in\.js" defer><\/script>\n)/,
@@ -88,7 +92,16 @@ for (const page of PAGES) {
 }
 
 cpSync(join(appDir, 'src', 'app.css'), join(www, 'assets', 'app.css'));
+// Reminders and storage are asked of these two packages on a phone only (src/ui/device.js, src/core/device-storage.js), so
+// the part of each that is for a desktop browser never runs. It is left out, to stay inside the size budget.
+// So are the page's side of Capacitor's own web requests and cookies: the app makes no request and sets no cookie, and
+// nothing in it asks for either. Marked as unused, they are left out like any other unused code.
+const phoneOnly = { name: 'phone-only', setup(b) {
+  b.onLoad({ filter: /@capacitor\/(local-notifications|preferences)\/dist\/esm\/web\.js$/ }, () => ({ contents: 'export {};' }));
+  b.onLoad({ filter: /@capacitor\/core\/dist\/index\.js$/ }, ({ path }) => ({ contents: readFileSync(path, 'utf8').replace(/^(const Capacitor(?:Cookies|Http) = )(?=registerPlugin\()/gm, '$1/* @__PURE__ */ ') }));
+} };
 await build({
+  plugins: [phoneOnly],
   entryPoints: [join(appDir, 'src', 'app.js')],
   bundle: true,
   format: 'iife',
@@ -97,6 +110,7 @@ await build({
   legalComments: 'none',
   // Smaller to read and parse at launch. Behavior is unchanged; every browser test runs against this file.
   minify: true,
+  charset: 'utf8', // accented letters as they are: every page says it is UTF-8
 });
 // The website's pages inside the app carry the app's tab bar; this keeps its labels fitting.
 await build({
@@ -117,8 +131,11 @@ await import('./build-redesign.mjs'); // tabs, onboarding, streaks, meditation
   const { readdirSync } = await import('node:fs');
   const folder = join(www, 'assets');
   for (const name of readdirSync(folder).filter((file) => file.endsWith('.css'))) {
-    const css = readFileSync(join(folder, name), 'utf8');
-    const night = nightCss(css);
-    if (night) writeFileSync(join(folder, name), css + night);
+    // The notes in the styles are for whoever changes them, not for the phone: they stay in src/.
+    const css = readFileSync(join(folder, name), 'utf8').replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\/\*[\s\S]*?\*\//g, (all, text) => text || '').replace(/\n\s*\n+/g, '\n');
+    writeFileSync(join(folder, name), css + (nightCss(css) || ''));
   }
+  // The same for the notes and spaces in the website's check-in script: its code is unchanged.
+  const script = join(folder, 'check-in.js');
+  writeFileSync(script, (await transform(readFileSync(script, 'utf8'), { minifyWhitespace: true, minifySyntax: true, target: 'es2017', legalComments: 'none' })).code);
 }

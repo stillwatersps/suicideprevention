@@ -4,7 +4,7 @@
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, openSettings, safetyFrame, serve, counter, pagePath, SEEDED } from './helpers.mjs';
+import { tab, openSettings, safetyFrame, serve, counter, pagePath, SEEDED, readBack } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -32,7 +32,7 @@ async function newPage(browser, lang, { hooks = {}, storage = {}, colorScheme = 
   await page.waitForSelector('html.app-ready');
   return { context, page, errors, outside };
 }
-const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
+const stored = async (page) => JSON.parse((await readBack(page, KEY)) || 'null');
 async function openGood(page) {
   await tab(page, 'checkin');
   if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin');

@@ -26,6 +26,9 @@
 		7A1D00030000000000000000 /* PlacePickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1D01030000000000000000 /* PlacePickerViewController.swift */; };
 		7A1D00040000000000000000 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1D01040000000000000000 /* MainViewController.swift */; };
 		7A1D00050000000000000000 /* DwellTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1D01050000000000000000 /* DwellTracker.swift */; };
+		7A1D00080000000000000000 /* PlacesConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1D01080000000000000000 /* PlacesConfig.swift */; };
+		7A1D000A0000000000000000 /* AppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1D010A0000000000000000 /* AppShell.swift */; };
+		7A1D00090000000000000000 /* MessageLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1D01090000000000000000 /* MessageLocation.swift */; };
 		7A1D00070000000000000000 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7A1D01070000000000000000 /* PrivacyInfo.xcprivacy */; };
 		7A1D01060000000000000000 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1D00060000000000000000 /* SceneDelegate.swift */; };
 		8ADFF5DC1C5A42B49B858E68 /* BreathingLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8651EC75B1D4B3284F6F496 /* BreathingLive.swift */; };
@@ -111,6 +114,9 @@
 		7A1D01030000000000000000 /* PlacePickerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PlacePickerViewController.swift; path = PlacePickerViewController.swift; sourceTree = "<group>"; };
 		7A1D01040000000000000000 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MainViewController.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		7A1D01050000000000000000 /* DwellTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DwellTracker.swift; path = ../../TidelightLogic/Sources/TidelightLogic/DwellTracker.swift; sourceTree = "<group>"; };
+		7A1D01080000000000000000 /* PlacesConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PlacesConfig.swift; path = ../../TidelightLogic/Sources/TidelightLogic/PlacesConfig.swift; sourceTree = "<group>"; };
+		7A1D010A0000000000000000 /* AppShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppShell.swift; path = ../../TidelightLogic/Sources/TidelightLogic/AppShell.swift; sourceTree = "<group>"; };
+		7A1D01090000000000000000 /* MessageLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MessageLocation.swift; path = ../../TidelightLogic/Sources/TidelightLogic/MessageLocation.swift; sourceTree = "<group>"; };
 		7A1D01070000000000000000 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8B2423FA816E93F701FB3C0C /* TidelightShortcuts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TidelightShortcuts.swift; sourceTree = "<group>"; };
 		96B8026EB067CFEDC300FEC4 /* TidelightWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TidelightWatchApp.swift; sourceTree = "<group>"; };
@@ -212,6 +218,9 @@
 				7A1D01030000000000000000 /* PlacePickerViewController.swift */,
 				7A1D01040000000000000000 /* MainViewController.swift */,
 				7A1D01050000000000000000 /* DwellTracker.swift */,
+				7A1D01080000000000000000 /* PlacesConfig.swift */,
+				7A1D010A0000000000000000 /* AppShell.swift */,
+				7A1D01090000000000000000 /* MessageLocation.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -468,6 +477,9 @@
 				7A1D00030000000000000000 /* PlacePickerViewController.swift in Sources */,
 				7A1D00040000000000000000 /* MainViewController.swift in Sources */,
 				7A1D00050000000000000000 /* DwellTracker.swift in Sources */,
+				7A1D00080000000000000000 /* PlacesConfig.swift in Sources */,
+				7A1D000A0000000000000000 /* AppShell.swift in Sources */,
+				7A1D00090000000000000000 /* MessageLocation.swift in Sources */,
 				57049C7FCC7FE83194E6B12E /* TidelightShortcuts.swift in Sources */,
 				C3E8E13E3D6BC275AA7A07AD /* TidelightHealth.swift in Sources */,
 				A2FC68AE5F77519BC0DF7C53 /* BreathingAttributes.swift in Sources */,

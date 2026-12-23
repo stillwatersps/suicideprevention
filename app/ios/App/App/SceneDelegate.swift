@@ -13,6 +13,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         for activity in connectionOptions.userActivities {
             _ = ApplicationDelegateProxy.shared.application(UIApplication.shared, continue: activity, restorationHandler: { _ in })
         }
+        // The tap that opened the app. iOS may also give it to NotificationTaps directly, which counts it once.
+        if let tap = connectionOptions.notificationResponse { NotificationTaps.shared.take(tap) }
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {

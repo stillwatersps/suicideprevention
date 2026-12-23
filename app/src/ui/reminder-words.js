@@ -5,9 +5,9 @@ import { CONFIG } from '../core/config.js';
 import { tidyWords, isDiscreet } from '../logic/reminder-words.js';
 import { state, save } from './state.js';
 import { t } from './words.js';
-import { syncReminders, reminderWords } from './reminders.js';
-
-const $ = (sel) => document.querySelector(sel);
+import { syncReminders, reminderWords, takeBackReminders } from './reminders.js';
+import { wordsGone } from './forget-typing.js';
+import { $ } from '../core/dom.js';
 
 export function initReminderWords(shell, ctx) {
   const field = $('#tl-set-rem-words');
@@ -19,6 +19,7 @@ export function initReminderWords(shell, ctx) {
   const keep = async (words) => {
     await save('settings', { reminderWords: words });
     await syncReminders(ctx.checkInsToday());
+    await takeBackReminders(); // those on the lock screen have the old words
     sample();
   };
   $('#tl-set-rem-words-save').addEventListener('click', async () => {
@@ -26,6 +27,7 @@ export function initReminderWords(shell, ctx) {
     if (words && !isDiscreet(words)) { say('rem.ownRefused'); return; }
     field.value = words;
     await keep(words);
+    if (!words) wordsGone();
     say(words ? 'rem.ownSaved' : 'rem.ownCleared');
   });
   // Delete everything: the words go, and reminders already set go back to the usual words.

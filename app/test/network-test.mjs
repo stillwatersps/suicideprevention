@@ -89,6 +89,10 @@ console.log('\nWhat the app\'s own files point at');
   check(loadedOutside.length === 0, 'the page loads no script, style, image, sound, or frame from another site' + (loadedOutside.length ? ': ' + loadedOutside.join(', ') : ''));
 }
 
+// Capacitor's own web requests and cookies are left out when the app is built (tools/build.mjs).
+const script = readFileSync(join(fileURLToPath(new URL('../www/assets/', import.meta.url)), 'app.js'), 'utf8');
+check(!/CapacitorHttp|CapacitorCookies|XMLHttpRequest|sendBeacon|WebSocket/.test(script), 'the app carries no code for web requests or cookies');
+
 await browser.close();
 close();
 console.log(`\n${tally.passes} passed, ${tally.failures} failed. Desktop Chromium only, with stand-ins for the phone; not a phone.`);

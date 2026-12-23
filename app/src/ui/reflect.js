@@ -3,8 +3,8 @@
 // is kept until the person taps "Keep this reflection", as before. The words are in redesign.en.html (reflect.*).
 // A draft: no licensed reviewer has seen it.
 import { t } from './words.js';
+import { $$ } from '../core/dom.js';
 
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const ELLIPSIS = '…';
 
 // "Weekends, because…" becomes "Weekends, because " in the box.

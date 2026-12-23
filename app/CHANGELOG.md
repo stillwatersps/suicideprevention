@@ -341,3 +341,62 @@ At a founder's request. New words wait for the reviewer and a fluent Spanish rea
 - One recommendation on Home; "Finish setting up" moved into Settings; no double Check in on Simple Home; one
   "Looking back" row and screen for My week, What tends to help, My growth and Your journey.
 - Shortcuts and the Watch app need setting aside in Xcode on a Mac. `notes/worklogs/2026-12-20-claude-fewer-features.md`.
+
+## December 22, 2026: the quick check-in, easier to finish and steadier
+- Done is in sight as soon as a mood is picked, at every size and text size tested.
+- Support after a low mood no longer waits for the phone to save. One check-in is kept, however often Done is tapped.
+- Saves happen in order: a slow old one can't undo a newer check-in, a removal, or Delete everything.
+- At large text, titles and buttons keep their words whole, the whole of Done is in sight, and the crisis strip leaves
+  room to read on the website's pages inside the app too.
+- On iPhone, Get Help and the website's other pages inside the app follow the phone's text size, "Larger text" is never
+  smaller than the phone's own size, and the menu opens in sight at the largest text.
+- Reminders, the home spot, and an open share panel no longer outlast being turned off or Delete everything.
+  `notes/worklogs/2026-12-22-claude-evening-integrity.md`.
+
+## December 22, 2026: Delete everything tells the truth
+- "Everything on this page has been deleted." shows only once the phone's storage, read again, holds none of it. Before, it
+  showed at once, and on a phone that refused, the check-ins came back after reopening.
+- If the phone refuses or is slow, the page says so, keeps trying, and offers "Try deleting again". Closed half-way, it
+  finishes the next time the app opens. Photos, reminders and the phone's copy of the places count too.
+- The day of a very low check-in goes too. The rest of the day after any deletion is calm.
+- Setup says what was skipped waits in Settings.
+- The calendar's numbers and one link under the 988 panel no longer push the page sideways at the largest text.
+
+## The night of December 22 to 23, 2026: pressed, attacked, and mended
+- With the app lock on, a map, share sheet or picker left open is closed when the app is left, so nothing stays in front of
+  the lock screen. Exit closes the map. Turning the lock off asks the phone first, and the older layout has the lock too.
+- A backup file is made safe before any of it is kept: a bad number can't stop the app from opening. The app lock, the age
+  group and whether places are watched stay as this phone has them.
+- Two quick taps on Remove take one thing. Removing a Daily check-in also clears its feeling and needs.
+- After Delete everything, words typed but not added are cleared. An answered place alert puts the place and names away.
+- The under-13 page can't be walked round with Back.
+- A long word breaks instead of running off the screen; a few buttons and cards line up.
+- An answer to a hard-place alert, given after leaving the place, no longer switches off the next visit's alert. The message
+  links to where the phone is, and to the saved place only when the phone doesn't answer.
+- Restore refuses a file with nothing of the person's own in it, or with a part it can't read, before anything on the phone
+  changes. The phone's own copy of the chosen file is removed at once.
+- What is dialled is the number as typed, letters and extensions included, and each person's number shows beside the name.
+- Delete everything also takes back reminders already on the lock screen, and stops Read aloud.
+- Call 988, Text 988 and Call 911 beside the date of birth are there at once. They used to fade in over most of a second.
+- With VoiceOver or a keyboard, no button leaves the person at the top of the page again. "Reduce animations" stops everything
+  that moves. "What happens to what you share here" opens on the lock screen.
+- "Call 988" is clear of the phone's clock from the first moment, right after an install too, and the website's heading no longer
+  flashes by. With the phone on its side, the strip's color reaches both edges.
+- A hard-place alert is one alert a visit: it rings once, "I'm okay" and Send count from the moment the app starts, what was sent stays
+  said, and an alert for a place already left never opens Messages. Its lines no longer touch, and its answer is in sight.
+- Phone numbers are dialled as written, from any country, and drawn in the order they are dialled. Hidden marks in a name can't make
+  a button say 988 for someone else.
+- A backup is checked by the app before it says it is ready, and has room for the longest journal the app keeps. One endless line
+  can't freeze a screen. The appointment summary answers at once after years of check-ins.
+- Undo can't bring back what was removed. Photos no longer escape Delete everything when the phone's clock was wrong.
+- "Save 988 to your contacts" works in the app. A phone that can't watch places says only that. Ticks are Tidelight's green.
+- Typing no longer pushes the crisis strip off an iPhone's screen, upright or on its side; the tab bar steps aside and the field stays
+  in sight. The map for a place opens under the strip on its side too, and the name being typed there keeps its room.
+- Read aloud can't trip over itself when it is stopped, and one screen's fault never stops a change of screen.
+- Words typed and not saved yet stay when another button on the same screen is used. After Delete everything no setting tells which
+  door was chosen. A hard-place alert that comes while typing ends up in sight. The map says what is missing while a name is typed.
+- Writing made on purpose to be slow to draw can't freeze the journal. Restoring a backup takes back the reminders from before.
+- The screens share one copy of their two lookups (`src/core/dom.js`), and Capacitor's unused web requests are left out of the script.
+- New tests: undo, live-walk, watcher (the iPhone's place watcher, on a Mac), press (every control on every screen), wander (a seeded random walk), lock-screens, traces, write, clock, back,
+  focus, iphone, leftovers, typing.
+  `notes/worklogs/2026-12-23-claude-overnight.md`.

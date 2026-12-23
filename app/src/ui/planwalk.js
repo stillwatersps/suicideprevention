@@ -2,15 +2,15 @@
 // for a hard moment. Parts with nothing in them are left out, except part 5, which always holds 988 and 911. The plan
 // itself is never changed here; only the optional "Did this help?" at the end is kept (src/ui/helped.js). The crisis
 // bar stays at the top the whole time. A draft: no licensed reviewer has seen it.
-import { PEOPLE_PARTS, dialable } from '../logic/plan.js';
+import { PEOPLE_PARTS } from '../logic/plan.js';
+import { callable, calledBy } from '../logic/phone.js';
 import { walkParts, hasWritten, stepTo } from '../logic/planwalk.js';
 import { state, onChange } from './state.js';
 import { t } from './words.js';
-import { el } from './components.js';
+import { el, drawNumber } from './components.js';
 import { showHelped } from './helped.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 let parts = [];
 let at = 0;
 
@@ -21,13 +21,15 @@ function itemRow(part, item) {
   const li = el('li', 'tl-plan-item');
   if (!PEOPLE_PARTS.includes(part)) { li.appendChild(el('span', 'tl-plan-text', item)); return li; }
   li.appendChild(el('span', 'tl-plan-text', item.name));
-  const number = dialable(item.phone);
+  if (item.phone && item.phone !== item.name) li.appendChild(drawNumber(el('span', 'tl-plan-number'), item.phone));
+  const number = callable(item.phone);
   if (number) {
     // The person's own people, with their own numbers: never a crisis line, and nothing is dialled until they tap.
     const row = el('span', 'tl-row');
-    const call = el('a', 'tl-btn tl-btn-secondary tl-plan-call', t('plan.call', { name: item.name }));
+    const name = calledBy(item.name, item.phone);
+    const call = el('a', 'tl-btn tl-btn-secondary tl-plan-call', t('plan.call', { name }));
     call.href = 'tel:' + number;
-    const text = el('a', 'tl-btn tl-btn-quiet tl-plan-call', t('planwalk.text', { name: item.name }));
+    const text = el('a', 'tl-btn tl-btn-quiet tl-plan-call', t('planwalk.text', { name }));
     text.href = 'sms:' + number;
     row.append(call, text);
     li.appendChild(row);
@@ -89,6 +91,7 @@ export function initPlanwalk(shell) {
   });
   $('#tl-planwalk-again').addEventListener('click', () => start(true));
   shell.onShow('planwalk', () => start(false));
+  shell.onHide('planwalk', () => { $('#tl-planwalk-items').textContent = ''; }); // drawn again each time; no copy waits here
   onChange((what) => { if (what === 'plan') renderPlanwalkEntries(); });
   renderPlanwalkEntries();
 }

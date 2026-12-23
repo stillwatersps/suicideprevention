@@ -52,7 +52,7 @@ async function run(browser, lang) {
     // records of what the phone would be told. Nothing is watched or sent.
     window.__tidelight = {
       configs: [], composed: [], acknowledged: [],
-      pickPlace: async (options) => ({ name: options.name ? options.name + ' (changed)' : 'The old footbridge', latitude: 40.7, longitude: -74.0, radius: options.radius || 200 }),
+      pickPlace: async (options) => ({ name: options.name ? options.name + ' (changed)' : 'The old footbridge', latitude: 39.7, longitude: -98.5, radius: options.radius || 200 }),
       pickContact: async () => ({ name: 'A made-up friend', phone: '555-0100' }),
       onSetPlaces: (config) => window.__tidelight.configs.push(config),
       onCompose: (options) => window.__tidelight.composed.push(options),
@@ -276,7 +276,7 @@ async function run(browser, lang) {
   await page.reload();
   await page.waitForSelector('html.app-ready');
   check(!(await page.evaluate(() => document.documentElement.classList.contains('app-large-text'))), 'the text size choice is remembered');
-  const sideways = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  const sideways = await page.evaluate(() => document.body.scrollWidth > window.innerWidth + 1);
   check(!sideways, 'the page doesn\'t scroll sideways');
 
   // Under 13, the app stops (the founders, November 9, 2026), even when the age is changed in Settings:
@@ -289,7 +289,7 @@ async function run(browser, lang) {
   await page.waitForTimeout(300);
   check(await page.isVisible('.tl-ob-page[data-ob="under13"]'), 'under 13, from Settings: the stop page, not the app');
   await page.evaluate(() => document.documentElement.classList.add('app-large-text'));
-  const sidewaysLarge = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  const sidewaysLarge = await page.evaluate(() => document.body.scrollWidth > window.innerWidth + 1);
   check(!sidewaysLarge, 'larger text doesn\'t make the page scroll sideways');
 
   // The About page describes the app, not the website.

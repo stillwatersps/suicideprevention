@@ -32,7 +32,7 @@ export function cleanTally(value, keepDays, now) {
   const out = emptyTally();
   if (!value || typeof value !== 'object' || !value.days || typeof value.days !== 'object') return out;
   const oldest = startOfDay(now); oldest.setDate(oldest.getDate() - keepDays);
-  Object.keys(value.days).filter((k) => /^\d{4}-\d\d-\d\d$/.test(k) && new Date(k + 'T00:00') >= oldest).sort().forEach((k) => {
+  Object.keys(value.days).filter((k) => /^\d{4}-\d\d-\d\d$/.test(k) && new Date(k + 'T00:00') >= oldest).sort().slice(-keepDays - 2).forEach((k) => {
     const day = {};
     TALLY_KINDS.forEach((kind) => { const n = value.days[k] && value.days[k][kind]; if (Number.isInteger(n) && n > 0) day[kind] = Math.min(n, 999); });
     if (Object.keys(day).length) out.days[k] = day;

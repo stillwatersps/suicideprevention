@@ -5,21 +5,22 @@ import { store } from '../core/device-storage.js';
 import { KEYS } from '../core/storage.js';
 import { defaultSettings } from '../core/migrations.js';
 import { profileFor } from '../logic/style-profile.js';
-import { dateKey } from '../logic/streaks.js';
+import { dateKey, addDays } from '../logic/streaks.js';
 import { isQuietDay } from '../logic/safety.js';
-import { emptyPlan, cleanPlan } from '../logic/plan.js';
-import { emptyVisit, cleanVisit } from '../logic/visit.js';
-import { emptyOnce, cleanOnce } from '../logic/once.js';
-import { emptyToolkit, cleanToolkit } from '../logic/tools.js';
-import { emptyCourse, cleanCourse } from '../logic/course.js';
-import { emptyLetter, cleanLetter } from '../logic/letter.js';
-import { emptyReach, cleanReach } from '../logic/reach.js';
-import { emptyGood, cleanGood } from '../logic/good.js';
-import { emptySupporting, cleanSupporting } from '../logic/supporting.js';
-import { emptyTally, cleanTally } from '../logic/growth.js';
-import { emptyYours, cleanYours } from '../logic/yours.js';
-import { emptyHelped, cleanHelped } from '../logic/helped.js';
-import { CONFIG } from '../core/config.js';
+import { emptyPlan } from '../logic/plan.js';
+import { emptyVisit } from '../logic/visit.js';
+import { emptyOnce } from '../logic/once.js';
+import { emptyToolkit } from '../logic/tools.js';
+import { emptyCourse } from '../logic/course.js';
+import { emptyLetter } from '../logic/letter.js';
+import { emptyReach } from '../logic/reach.js';
+import { emptyGood } from '../logic/good.js';
+import { emptySupporting } from '../logic/supporting.js';
+import { emptyTally } from '../logic/growth.js';
+import { emptyYours } from '../logic/yours.js';
+import { emptyHelped } from '../logic/helped.js';
+import { readClean } from '../logic/clean.js';
+import { devLog } from '../core/dev.js';
 
 export const state = {
   settings: defaultSettings(),
@@ -69,25 +70,22 @@ const DEFAULTS = {
 const listeners = [];
 
 export function onChange(fn) { listeners.push(fn); }
-function tell(what) { listeners.forEach((fn) => fn(what)); }
+function tell(what) { changes[what] = changesTo(what) + 1; listeners.forEach((fn) => fn(what)); }
+// How many times something has changed or been cleared since the app opened: how a slow answer from the phone
+// (the home spot) can tell that the person has since cleared it.
+const changes = {};
+export function changesTo(what) { return changes[what] || 0; }
 
 export async function loadState() {
-  for (const name of Object.keys(DEFAULTS)) state[name] = await store.get(KEYS[name], DEFAULTS[name]());
-  // The plan is read in a hard moment: whatever was stored, it comes back whole or empty, never broken.
-  state.plan = cleanPlan(state.plan, CONFIG.plan);
-  state.visit = cleanVisit(state.visit, CONFIG.visit);
-  state.follow = cleanOnce(state.follow, CONFIG.follow);
-  state.toolkit = cleanToolkit(state.toolkit, CONFIG.toolkit);
-  state.course = cleanCourse(state.course, CONFIG.course);
-  state.letter = cleanLetter(state.letter, CONFIG.letter); // the same care: it is read in a hard moment too
-  state.reach = cleanReach(state.reach, CONFIG.reach);
-  state.good = cleanGood(state.good, CONFIG.good);
-  state.supporting = cleanSupporting(state.supporting, CONFIG.supporting);
-  state.yours = cleanYours(state.yours, CONFIG.yours);
-  state.helped = cleanHelped(state.helped, CONFIG.helped, dateKey(new Date()));
-  state.activity = cleanTally(state.activity, CONFIG.growth.keepDays, new Date());
+  // Whatever was stored comes back whole or empty, never broken (logic/clean.js): the plan and the letter are read in
+  // a hard moment, and one damaged value anywhere here used to stop these screens from starting.
+  for (const name of Object.keys(DEFAULTS)) state[name] = await readClean(store, name);
   applyStyle();
 }
+// Nothing on screen waits for the phone: what is loaded changes at once, and the write follows, in order
+// (src/core/ordered.js). A screen that waited could still offer an entry just removed, and a second tap then
+// removed the next one. A failed write has been reported by the storage layer, which tries it again.
+function written(work) { work.catch((e) => devLog('not saved yet', e)); }
 // save('settings', { checkInsPerDay: 4 }) lays the change over what's there; arrays and null replace.
 export async function save(name, change) {
   const current = state[name];
@@ -99,26 +97,35 @@ export async function save(name, change) {
   } else {
     state[name] = change;
   }
-  await store.set(KEYS[name], state[name]);
+  written(store.set(KEYS[name], state[name]));
   if (name === 'settings') applyStyle();
   tell(name);
 }
 // Puts a whole new value in place (days, the streak, sessions, presets).
 export async function replace(name, value) {
   state[name] = value;
-  await store.set(KEYS[name], value);
+  written(store.set(KEYS[name], value));
   tell(name);
 }
 export async function clear(name) {
   state[name] = DEFAULTS[name]();
-  await store.remove(KEYS[name]);
+  written(store.remove(KEYS[name]));
   tell(name);
 }
 
 // A day with a very low check-in is "quiet": nothing celebrates for the rest of it. The day is
 // kept on the phone with the onboarding record, so closing and reopening the app doesn't forget.
 export const todayKey = () => dateKey(new Date());
-export const isQuiet = () => isQuietDay(state.onboarding.quietDay, todayKey());
+// After Delete everything the rest of the day is calm too (`calmDay`), so nothing gives away which it was.
+export const isQuiet = () => isQuietDay(state.onboarding.quietDay, todayKey()) || isQuietDay(state.onboarding.calmDay, todayKey());
+// Once that day is over its date says only that a hard day happened, and is of no more use: it goes.
+export function forgetPastQuietDay() {
+  for (const day of ['quietDay', 'calmDay']) {
+    const kept = state.onboarding[day];
+    // Kept only for today and, for someone who has just flown west, tomorrow: a date further off is a clock put right.
+    if (kept && (typeof kept !== 'string' || kept < todayKey() || kept > addDays(todayKey(), 1))) save('onboarding', { [day]: null });
+  }
+}
 export async function goQuiet() { if (!isQuiet()) await save('onboarding', { quietDay: todayKey() }); }
 
 export const style = () => state.settings.checkInStyle;

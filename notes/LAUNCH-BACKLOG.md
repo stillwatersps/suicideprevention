@@ -11,6 +11,26 @@ Things noticed during the launch readiness work ([[LAUNCH-READINESS]]) that need
 larger change, or a decision. Nothing here was built. Each line says what, why it matters, and who
 decides.
 
+## Still blocking a launch (December 22, 2026)
+
+1. **It has never run on a real phone,** with or without VoiceOver. [[IPHONE-VOICEOVER-TEST]] is ready to use.
+2. **No qualified reviewer, fluent Spanish reader, or lawyer has read the words,** the new deletion lines included.
+3. **No privacy policy and no terms,** and no legal advice on under-13s.
+4. **988 sits below gentler options after a very low check-in.** The crisis strip still shows it. The reviewer decides.
+5. **No decision on who publishes the app** (an organization's account), and no signing set up.
+6. **Android doesn't work** and has never been built.
+7. **The Watch app and Shortcuts** still need setting aside in Xcode; the Watch app has never run.
+
+Who has to look at what, on one page: [[REVIEW-FIRST-PAGE]].
+
+**Small, and older than tonight (December 23, 2026):** on the website, in screens 257 to 260 points wide (321 to 325 in
+Spanish) and about 419 to 490 tall, such as a phone in split screen, the pinned crisis strip takes 34 to 39% of the height
+instead of a third at most, and a jump link stops 6 points under it. The strip wraps one line more than its limits in
+`assets/styles.css` allow for. `tools/test_browser.py` reports it in its matrix and jumps groups. Every control still shows.
+
+Done: "deleted" was shown before it was true, and the day of a very low check-in outlived Delete everything. Both fixed on
+`app/sim-walk-fixes`, tested in desktop Chromium and the iOS Simulator only.
+
 ## Wording (for the reviewer; not changed)
 
 - "1 minutes in all" on the meditation completion and History screens reads wrong for one minute.
@@ -100,6 +120,10 @@ decides.
 
 ## Privacy, permissions, and the App Store (blockers)
 
+- **Another app can ask the phone whether Tidelight is installed**, if it already knows Tidelight's own address (`tidelight://`).
+  It is told yes or no, nothing else. The address is there for the widget and the Lock Screen session. An iPhone may open the app
+  from its own widget without it: try taking it out of `Info.plist` and tap the widget on a real iPhone, app closed and app open.
+  Found December 23, 2026.
 - **No privacy policy and no terms.** Required by Apple for every app, and by good practice for
   this one. Not written here on purpose: it is a lawyer's document. Who: the founders, with a lawyer.
 - **No acknowledgements screen.** The MIT license of Capacitor and its plugins asks for its notice
@@ -146,6 +170,8 @@ decides.
   screen, some cards on Get Help run off the side. Inside the app these pages don't follow the
   phone's text size, so a person would not normally see this; it is the website's own layout and
   belongs with the website's work. Found while testing the tab bar.
+  **December 22, 2026, on `app/sim-walk-fixes`:** inside the app these pages now follow the phone's text size, and in the
+  app's copy nothing runs off the side at any size tested. The public website is unchanged. For both founders to confirm.
 - **The safety frame on a small phone.** On a 375 by 667 screen, the crisis strip, the header, the
   language link, and the "Draft for review" mark take close to half the screen before a screen's
   own content starts. Shortening any of them is against a founder's safety rules, so it needs a
@@ -162,3 +188,5 @@ decides.
   [[VOICE-RECORDING-SHEET]] lists the 36 to make, but someone has to record them, after the
   reviewer has approved the scripts, and agree in writing to their use. Who: the founders.
 
+- **The map for a place, with the phone on its side:** the camera cut-out covers the rounded end of the Cancel button. Its word is
+  clear and it works. Seen in the iPhone Simulator on December 23, 2026; look on a real iPhone before moving it.

@@ -13,9 +13,8 @@ import { createWorld } from './worlds.js';
 import { createAudio } from './audio.js';
 import { playMeditation } from './player.js';
 import { startType } from './meditate.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 let shellRef = null;
 let choices = defaultChoices();
 let editing = null; // the preset being edited, if any

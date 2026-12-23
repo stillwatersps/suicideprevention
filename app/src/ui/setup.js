@@ -5,11 +5,11 @@ import { t } from './words.js';
 import { state, save, isQuiet } from './state.js';
 import { progressLine } from './components.js';
 import { haptic } from './haptics.js';
-import { locationPermission, notificationPermission, requestLocationPermission, requestNotificationPermission, currentPosition } from './device.js';
+import { locationPermission, notificationPermission, requestLocationPermission, requestNotificationPermission } from './device.js';
+import { saveHomeSpot } from './home-spot.js';
 import { syncReminders } from './reminders.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 let ring = null;
 let ctx = null;
 let shellRef = null;
@@ -43,7 +43,7 @@ export async function renderSetup() {
     if (row) row.hidden = item.done;
   });
   const keep = $('[data-setup-do="count"]', box);
-  keep.textContent = keep.getAttribute('data-words').replace('{count}', String(state.settings.checkInsPerDay));
+  keep.textContent = keep.getAttribute('data-words').replace('{count}', () => String(state.settings.checkInsPerDay));
   // All done: a small, quiet "complete" card, once. Then the ring is gone for good. Never on a day
   // with a very low check-in: nothing is celebrated near support, so it waits for another day.
   if (isQuiet()) { $('#tl-setup-done').hidden = true; return; }
@@ -72,9 +72,7 @@ async function act(what) {
     if (answer !== 'granted') note.textContent = t(answer === 'denied' ? 'setup.denied' : 'setup.unavailable');
   } else if (what === 'homeSpot') {
     if ((await requestLocationPermission()) !== 'granted') { note.textContent = t('setup.denied'); return; }
-    const here = await currentPosition();
-    if (here) await save('home', { latitude: here.latitude, longitude: here.longitude, savedAt: new Date().toISOString() });
-    else note.textContent = t('ob.homeFailed');
+    if ((await saveHomeSpot()) === 'none') note.textContent = t('ob.homeFailed');
   } else if (what === 'notifications') {
     const answer = await requestNotificationPermission();
     if (answer === 'granted') { await save('settings', { remindersOn: true }); await syncReminders(ctx.checkInsToday()); }

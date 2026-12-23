@@ -61,7 +61,7 @@ for (const scheme of ['light', 'dark']) {
         return { selector, bottom: r.bottom, clear: hit === el || el.contains(hit) };
       });
       const strip = document.querySelector('.crisis-bar');
-      return { label: bar.getAttribute('aria-label'), fixed: getComputedStyle(bar).position === 'fixed', atBottom: Math.abs(box.bottom - window.innerHeight) < 1.5, barTop: box.top, barHeight: box.height, tabs, crisis, stripBottom: strip ? strip.getBoundingClientRect().bottom : null, sideways: document.documentElement.scrollWidth > window.innerWidth + 1 };
+      return { label: bar.getAttribute('aria-label'), fixed: getComputedStyle(bar).position === 'fixed', atBottom: Math.abs(box.bottom - window.innerHeight) < 1.5, barTop: box.top, barHeight: box.height, tabs, crisis, stripBottom: strip ? strip.getBoundingClientRect().bottom : null, sideways: document.body.scrollWidth > window.innerWidth + 1 };
     });
     const where = `${scheme}, ${path}`;
     check(found.fixed && found.atBottom && found.label, `${where}: the tab bar is at the bottom of the screen, with a spoken name`);

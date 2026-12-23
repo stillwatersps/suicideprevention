@@ -17,9 +17,12 @@ test('a backup holds what is stored, as stored, and nothing that isn\'t', () => 
 });
 
 test('only this app\'s own keys come back, each as text of a sane size', () => {
-  const read = readBackup(file({ data: { 'tidelight.plan.v1': 'x'.repeat(6000), 'tidelight.agegroup.v1': 'teen', 'someone.elses.key': 'x', 'tidelight.settings': { not: 'text' }, __proto__: 'x' } }), limits);
+  const own = { 'tidelight.plan.v1': '{"signs":["A made-up sign"]}', 'tidelight.agegroup.v1': 'teen' };
+  const read = readBackup(file({ data: Object.assign({ 'someone.elses.key': 'x', 'tidelight.settings': null, __proto__: 'x' }, own) }), limits);
   assert.equal(read.ok, true);
-  assert.deepEqual(read.data, { 'tidelight.agegroup.v1': 'teen' });
+  assert.deepEqual(read.data, own);
+  // One that is too long, or isn't text, can't be used, and would leave the phone without it: the file is refused.
+  for (const bad of [{ 'tidelight.plan.v1': JSON.stringify({ signs: ['x'.repeat(6000)] }) }, { 'tidelight.settings': { not: 'text' } }, { 'tidelight.settings': 7 }]) assert.deepEqual(readBackup(file({ data: Object.assign({}, own, bad) }), limits), { ok: false, why: 'notOne' });
 });
 
 test('anything that isn\'t a backup file is refused, and so is one from a newer app', () => {

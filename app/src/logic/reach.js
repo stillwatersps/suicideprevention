@@ -1,7 +1,7 @@
 // "Reach someone I trust": a short message, ready ahead of time, for someone in the person's own
 // circle. The person chooses who, sees the words, and sends it themselves. Pure rules, no browser
 // and no phone. A draft: no licensed reviewer has seen it.
-import { dialable } from './plan.js';
+import { callable } from './phone.js';
 
 export const emptyReach = () => ({ message: '', updatedAt: '' });
 
@@ -30,7 +30,7 @@ export const messageFor = (reach, starting) => (reach && reach.message ? reach.m
 export function reachable(circle, max) {
   const people = circle && Array.isArray(circle.people) ? circle.people : [];
   return people
-    .filter((p) => p && typeof p === 'object' && typeof p.phone === 'string' && dialable(p.phone).replace(/\D/g, '').length >= 3)
-    .map((p) => ({ name: typeof p.name === 'string' && p.name.trim() ? p.name.trim().slice(0, 60) : p.phone.trim(), phone: p.phone.trim(), dial: dialable(p.phone) }))
+    .filter((p) => p && typeof p === 'object' && typeof p.phone === 'string' && callable(p.phone))
+    .map((p) => ({ name: typeof p.name === 'string' && p.name.trim() ? p.name.trim().slice(0, 60) : p.phone.trim(), phone: p.phone.trim(), dial: callable(p.phone) }))
     .slice(0, max);
 }

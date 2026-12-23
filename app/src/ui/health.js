@@ -6,12 +6,13 @@
 import { shelved } from '../core/shelf.js';
 import { Tidelight } from '../native.js';
 import { CONFIG } from '../core/config.js';
+import { erasing } from '../core/device-storage.js';
 import { state, save } from './state.js';
 import { t } from './words.js';
 import { haptic } from './haptics.js';
 import { devLog } from '../core/dev.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel) => document.querySelector(sel);
 // Meditations already handed to Health since the app opened, so none is added twice.
 const added = new Set();
 
@@ -75,8 +76,6 @@ export function initHealth(shell) {
     say((await removeFromHealth()) ? 'health.removed' : 'health.removeFailed');
   });
   // Delete everything also removes what Tidelight added to Health, where the phone has Health.
-  window.addEventListener('tidelight-erased', async () => {
-    if ((await healthStatus()) === 'allowed') await removeFromHealth();
-  });
+  erasing.part('health', async () => (await healthStatus()) !== 'allowed' || removeFromHealth());
   render();
 }

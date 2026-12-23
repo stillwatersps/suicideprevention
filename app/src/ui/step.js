@@ -4,8 +4,8 @@
 // asks whether the thing was tried. It is not shown on a day with a very low check-in.
 import { ownList, pickStep } from '../logic/step.js';
 import { isQuiet, todayKey } from './state.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel) => document.querySelector(sel);
 let readList = () => [];
 let skip = 0;
 let shownDay = '';
@@ -18,7 +18,7 @@ export function renderStep() {
   const list = ownList(readList());
   const line = pickStep(list, today, skip);
   card.hidden = isQuiet();
-  $('#tl-home-step-line').textContent = line;
+  window.TidelightCheckIn.write($('#tl-home-step-line'), line);
   $('#tl-home-step-line').hidden = !line;
   $('#tl-home-step-empty').hidden = Boolean(line);
   $('#tl-home-step-other').hidden = list.length < 2;

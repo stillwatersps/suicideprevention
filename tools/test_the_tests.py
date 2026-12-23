@@ -77,6 +77,12 @@ def both(*bugs):
     return apply
 
 
+def new_page_not_published(copy):
+    """A page in a new folder that nobody added to the publish list."""
+    (copy / "a-new-page").mkdir()
+    (copy / "a-new-page" / "index.html").write_text("<!doctype html><title>New</title>", encoding="utf-8")
+
+
 def regex(path, pattern, new):
     def apply(copy):
         target = copy / path
@@ -349,6 +355,7 @@ BUGS = [
     ("Quick exit by Escape counting across another key", replace("assets/menu.js", "    if ((event.key !== 'Escape' && event.key !== 'Esc') || !plain", "    if (event.key !== 'Escape' && event.key !== 'Esc') return;\n    if (!plain"), "quickexit", "get-help", "another key"),
     ("Quick exit by the Escape that closes the menu", replace("assets/menu.js", " || menuOpen || isTextField", " || isTextField"), "quickexit", "get-help", "while the menu was open"),
     ("Quick exit by Escape from a text field", replace("assets/menu.js", " || menuOpen || isTextField(event.target)) {", " || menuOpen) {"), "quickexit", "check-in", "while a text field had focus"),
+    ("Quick exit leaving the check-in's fields filled in", replace("assets/check-in.js", "if (event.target.closest('.quick-exit')) { emptyFields(); freshBoxes(); }", ""), "quickexit", "check-in", "not emptied as the person leaves"),
     # The compact one-row strip, on short phones on their side and with larger text.
     ("the compact crisis strip not pinned on a short phone", append_css("@media (max-height: 18.75em) and (max-width: 43.99em) { .crisis-bar { position: static !important; } }"), "matrix", "get-help", "crisis strip is not pinned"),
     ("the Spanish compact crisis strip not pinned", replace("assets/styles.css", 'html[lang="es"] .crisis-bar { position: sticky; ', 'html[lang="es"] .crisis-bar { '), "matrix", "es/obtener-ayuda", "crisis strip is not pinned"),
@@ -411,6 +418,12 @@ BUGS = [
 COMMAND_BUGS = [
     ("a style rule left open in the stylesheet", replace("assets/styles.css", "  font-size: 1.05rem;\n}\n", "  font-size: 1.05rem;\n"), ["tools/check_site.py"], "left open"),
     ("a review claimed with none recorded", replace("get-help/index.html", "<h1", "<p>Medically reviewed and approved.</p><h1"), ["tools/check_site.py"], "no approval of this page"),
+    ("a check-in text box open to a browser's writing suggestions", replace("check-in/index.html", 'id="ci-entry" rows="8" autocomplete="off" writingsuggestions="false"', 'id="ci-entry" rows="8" autocomplete="off"'), ["tools/check_site.py"], "needs writingsuggestions"),
+    ("a check-in text box open to a browser's online spell check", replace("es/registro-diario/index.html", 'id="ci-entry" rows="8" autocomplete="off" writingsuggestions="false" spellcheck="false"', 'id="ci-entry" rows="8" autocomplete="off" writingsuggestions="false"'), ["tools/check_site.py"], "needs writingsuggestions"),
+    ("the feeling chosen open to a browser's translation", replace("check-in/index.html", '<strong class="ci-fill-feeling" translate="no">', '<strong class="ci-fill-feeling">'), ["tools/check_site.py"], "needs translate"),
+    ("a kept journal entry open to a browser's translation", replace("es/registro-diario/index.html", '<p class="ci-entry-text" translate="no">', '<p class="ci-entry-text">'), ["tools/check_site.py"], "needs translate"),
+    ("a new page the publish step would stop at", new_page_not_published, ["tools/try_publish_copy.py"], "the publish step would stop"),
+    ("the app's word files counted as website pages by the publish step", replace(".github/workflows/site.yml", " -not -path './app/*'", ""), ["tools/try_publish_copy.py"], "the publish step would stop"),
     ("a wrong number in a contact card's note", replace_bytes("assets/988-lifeline.vcf", b"call 911", b"call 811"), ["tools/check_site.py"], "not a number recorded"),
     ("a contact card pointing to another site", replace_bytes("assets/988-lifeline.vcf", b"URL:https://988lifeline.org/", b"URL:https://example.com/"), ["tools/check_site.py"], "not the website of a service"),
     ("the crisis strip hidden by a rule for every aside", append_css("@media (min-width: 960px) { body > aside { display: none !important; } }"), ["tools/check_site.py"], "hides crisis controls"),
@@ -571,6 +584,10 @@ if platform.system() == "Darwin" and shutil.which("swiftc"):
         ("the crisis strip unpinned only in Safari", append_css("@supports (font: -apple-system-body) { .crisis-bar { position: static !important; } }"), ["tools/test_webkit.py", "--pages", "get-help/index.html"], "not pinned"),
         ("the crisis strip see-through only in Safari", append_css("@supports (font: -apple-system-body) { .crisis-bar { opacity: 0.01; } }"), ["tools/test_webkit.py", "--pages", "get-help/index.html"], "see-through"),
         ("Quick exit by Escape doing nothing in WebKit", replace("assets/menu.js", "      last = 0;\n      exit.click();", "      last = 0;"), ["tools/test_webkit.py", "--pages", "get-help/index.html"], "Escape twice blanks the page"),
+        ("the check-in filled in again by WebKit after Quick exit", replace("assets/check-in.js", "    if (!visit || visit.type !== 'navigate') {", "    if (false) {"), ["tools/test_webkit.py", "--pages", "check-in/index.html"], "nothing is filled in again"),
+        ("the check-in's words kept in WebKit's own note of a section", replace("assets/check-in.js", "      emptyFields();\n      history.pushState", "      history.pushState"), ["tools/test_webkit.py", "--pages", "check-in/index.html"], "saved tab holds none of it"),
+        ("deleted words brought back by WebKit's Undo and Redo: Delete everything", replace("assets/check-in.js", "    if (!inApp) freshBoxes();\n", ""), ["tools/test_webkit.py", "--pages", "check-in/index.html"], "bring nothing back after Delete everything"),
+        ("deleted words brought back by WebKit's Undo and Redo: Quick exit", replace("assets/check-in.js", "{ emptyFields(); freshBoxes(); }", "emptyFields();"), ["tools/test_webkit.py", "--pages", "check-in/index.html"], "bring nothing back after Quick exit"),
         ("the crisis strip hidden in WebKit", append_css("body > aside { display: none !important; }"), ["tools/test_webkit.py", "--pages", "get-help/index.html"], "not on screen at the top"),
         # The QR code printed by tools/preview_server.py --lan, read back with Core Image.
         # Readers correct a few wrong format bits, so the self-test compares them with the standard's own value.

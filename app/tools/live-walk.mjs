@@ -2,10 +2,12 @@
 // tapping, typing, scrolling or going back. Call, text, chat and outside links are caught and written down, never followed.
 //
 // node tools/live-walk.mjs                     start it (after npm run build); pictures go to the system's temp folder
-// curl -s localhost:4790 -d '{"id":"ruth","start":{"w":820,"h":1180,"text":150}}'      open the app as someone
-// curl -s localhost:4790 -d '{"id":"ruth","acts":["tap:11","down","type:12|1948-02-02","back","wait:500"]}'
+// curl -s --json '{"id":"ruth","start":{"w":820,"h":1180,"text":150}}' localhost:4790      open the app as someone
+// curl -s --json '{"id":"ruth","acts":["tap:11","down","type:12|1948-02-02","back","wait:500"]}' localhost:4790
 // start takes w, h, text (percent), dark, lang ("es") and path. Every answer lists what is on the screen now, with a
 // number on each control. A tap on something off the screen fails, as it would for a thumb. Made-up people only.
+// Any web page open on this computer can send something here, so only what this tool's own user sends is obeyed (refusal).
+// PORT=0 takes a free port, for the test (test/live-walk-test.mjs).
 import { createServer } from 'node:http';
 import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,7 +15,25 @@ import { join } from 'node:path';
 import { serve } from '../test/helpers.mjs';
 import { openBrowser } from '../test/quiet.mjs';
 const DIR = join(tmpdir(), 'tidelight-live') + '/'; mkdirSync(DIR, { recursive: true });
-const { base } = await serve(); const b = await openBrowser(); const S = {};
+const { base, close } = await serve(); const b = await openBrowser(); const S = Object.create(null);
+// A web page can't send application/json, or leave out where it comes from, without the browser asking here first. The id
+// becomes part of a picture's name, so it is letters, numbers and dashes. Answers with what is wrong, or ''.
+const MAX_BODY = 100000;
+function refusal(q) {
+  if (q.method !== 'POST') return 'send a POST';
+  if (q.headers.origin !== undefined || (q.headers['sec-fetch-site'] || 'none') !== 'none') return 'not from a web page';
+  if (!/^(localhost|127\.0\.0\.1):\d+$/.test(q.headers.host || '')) return 'only this computer';
+  return /^application\/json\s*(;|$)/i.test(q.headers['content-type'] || '') ? '' : 'send it as application/json (curl --json)';
+}
+function understood(d) {
+  const m = JSON.parse(d);
+  if (!m || typeof m !== 'object' || !/^[a-z0-9-]{1,40}$/.test(typeof m.id === 'string' ? m.id : '')) throw new Error('id must be 1 to 40 small letters, numbers or dashes');
+  if (m.acts !== undefined && !(Array.isArray(m.acts) && m.acts.every((a) => typeof a === 'string'))) throw new Error('acts must be a list of texts');
+  if (m.start !== undefined && (!m.start || typeof m.start !== 'object')) throw new Error('start must be an object');
+  if (m.start && m.start.path !== undefined && !(typeof m.start.path === 'string' && new URL(m.start.path, base).href.startsWith(base))) throw new Error("path must be one of the app's own pages");
+  if (!m.start && !S[m.id]) throw new Error('nobody has started as ' + m.id);
+  return m;
+}
 async function start(id, o = {}) {
   if (S[id]) await S[id].c.close();
   const c = await b.newContext({ viewport: { width: o.w || 390, height: o.h || 844 }, colorScheme: o.dark ? 'dark' : 'light', locale: o.lang === 'es' ? 'es-US' : 'en-US', hasTouch: true, isMobile: true });
@@ -61,6 +81,19 @@ async function act(id, a) {
   else if (k === 'wait') await s.p.waitForTimeout(Number(v) || 1000);
   return see(id);
 }
-createServer(async (q, r) => { let d = ''; for await (const x of q) d += x; const { id, acts, start: o, quiet } = JSON.parse(d); const out = [];
-  try { if (o) out.push(await start(id, o)); for (const a of acts || []) { const t = await act(id, a); if (!quiet || a === acts.at(-1)) out.push('> ' + a + '\n' + t); } } catch (e) { out.push('FAILED: ' + e.message.split('\n')[0]); out.push(await see(id).catch(() => '')); }
-  r.end(out.join('\n') + '\n'); }).listen(4790, '127.0.0.1', () => console.log('ready'));
+const server = createServer(async (q, r) => {
+  const say = (code, text) => { if (!r.headersSent) r.writeHead(code, { 'content-type': 'text/plain; charset=utf-8' }); r.end(text + '\n'); };
+  try {
+    const no = refusal(q);
+    if (no) { q.resume(); say(403, 'REFUSED: ' + no); return; }
+    let d = ''; for await (const x of q) { d += x; if (d.length > MAX_BODY) { say(413, 'REFUSED: too long'); q.destroy(); return; } }
+    let m; try { m = understood(d); } catch (e) { say(400, 'REFUSED: ' + e.message.split('\n')[0]); return; }
+    const { id, acts, start: o, quiet } = m; const out = [];
+    try { if (o) out.push(await start(id, o)); for (const a of acts || []) { const t = await act(id, a); if (!quiet || a === acts.at(-1)) out.push('> ' + a + '\n' + t); } } catch (e) { out.push('FAILED: ' + e.message.split('\n')[0]); out.push(await see(id).catch(() => '')); }
+    say(200, out.join('\n'));
+  } catch (e) { say(500, 'FAILED: ' + String(e.message).split('\n')[0]); }
+});
+server.listen(Number(process.env.PORT ?? 4790), '127.0.0.1', () => console.log('ready on ' + server.address().port));
+let ending = false;
+async function end() { if (ending) return; ending = true; server.close(); await b.close().catch(() => {}); close(); process.exit(0); }
+process.on('SIGTERM', end); process.on('SIGINT', end);

@@ -6,12 +6,15 @@ import { state, save } from './state.js';
 import { t, lang } from './words.js';
 import { el, stayPut } from './components.js';
 import { applyNight } from './night.js';
+import { REMOVES } from './repeat-tap.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const root = document.documentElement;
 const hooks = () => window.__tidelight || {};
 let reading = null; // the button of the screen being read
+let voice = null; // what the phone was asked to say
+// Every tap that takes something away. The voice stops on that tap: it never goes on saying words that are gone.
+const TAKES_AWAY = REMOVES + ', .ci-erase-yes, .app-circle-log-clear, #tl-letter-remove-yes, #tl-follow-remove, #tl-visit-remove, #tl-reframe-clear, #tl-supporting-stop-yes, #tl-yours-forget';
 const buttons = []; // each screen's Back row and its Read aloud button, on the page only while the setting is on
 
 function applyComfort() {
@@ -38,10 +41,12 @@ export function screenWords(screen) {
 
 export function stopReading() {
   if (!reading) return;
+  const button = reading;
+  reading = null; // first: a voice that is told to stop says so at once, and that comes back here
+  voice = null;
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* nothing was speaking */ }
-  reading.textContent = t('read.start');
-  reading.setAttribute('aria-pressed', 'false');
-  reading = null;
+  button.textContent = t('read.start');
+  button.setAttribute('aria-pressed', 'false');
 }
 
 function read(screen, button) {
@@ -52,8 +57,9 @@ function read(screen, button) {
   } else if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
     const line = new window.SpeechSynthesisUtterance(parts.join('. '));
     line.lang = lang();
-    line.onend = () => { if (reading === button) stopReading(); };
+    line.onend = () => { if (voice === line) stopReading(); }; // never for a voice stopped earlier
     line.onerror = line.onend;
+    voice = line;
     window.speechSynthesis.speak(line);
   } else {
     button.textContent = t('read.none');
@@ -90,6 +96,7 @@ export function initComfort(shell) {
   // Leaving the app, or Quick exit, stops the voice at once.
   document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') stopReading(); });
   window.addEventListener('pagehide', stopReading);
+  document.addEventListener('click', (event) => { if (event.target.closest(TAKES_AWAY)) stopReading(); }, true);
   shell.onShow('settings', show);
   show();
   applyComfort();

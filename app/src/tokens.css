@@ -160,6 +160,7 @@
      accessibility sizes the tab bar must stay a bar. */
   --cap-tabbar: 88px;
   --cap-tab-icon: 40px;
+  --cap-tab-pad: 4px; /* or at the largest text the icon was a third of its size */
   --content: 34rem;
   --guide: 11rem;
   --preview: 35vh;
@@ -264,6 +265,48 @@
   --tl-col: var(--col);
   --tl-col-wide: var(--col-wide);
 }
+
+/* ---- Large text on a narrow screen (src/ui/big-text.js sets the class) ----
+   The words stay the size the person chose. What stops growing is the empty space round them, the icons,
+   and how tall a control with one line in it is, or there is no room left for the words themselves.
+   Titles grow until a long word fills the screen, and are never smaller than the text under them. */
+html.tl-big :is(.tl-app, .tl-tabbar, .review-note) {
+  --space-8: min(0.5rem, 10px);
+  --space-12: min(0.75rem, 12px);
+  --space-16: min(1rem, 16px);
+  --space-20: min(1.25rem, 18px);
+  --space-24: min(1.5rem, 20px);
+  --space-32: min(2rem, 28px);
+  --space-40: min(2.5rem, 32px);
+  --space-56: min(3.5rem, 40px);
+  --space-72: min(4.5rem, 48px);
+  --tap: min(2.75rem, 56px);
+  --button: min(3.25rem, 60px);
+  --row: min(3.5rem, 64px);
+  --icon: min(1.5rem, 32px);
+  --icon-lg: min(2.5rem, 48px);
+  --tile-icon: min(2.5rem, 48px);
+  --tl-face: min(2.5rem, 36px);
+  --text-display: max(1rem, min(2.125rem, 13vw)); --lh-display: 1.2;
+  --text-title: max(1rem, min(1.625rem, 13vw)); --lh-title: 1.2;
+  --text-heading: max(1rem, min(1.25rem, 13vw)); --lh-heading: 1.25;
+  --tl-font-display: var(--text-display);
+  --tl-font-title: var(--text-title);
+  --tl-font-headline: var(--text-heading);
+  --tl-space-sm: var(--space-8);
+  --tl-space-md: var(--space-16);
+  --tl-space-lg: var(--space-24);
+  --tl-space-xl: var(--space-32);
+  --tl-space-xxl: var(--space-40);
+  --tl-tap: var(--tap);
+  --tl-tap-lg: var(--button);
+  --tl-icon: var(--icon);
+  --tl-icon-lg: var(--icon-lg);
+}
+/* The buttons that reach 988 and 911 keep every bit of their height. */
+html.tl-big .tl-app .tl-support-actions { --button: 3.25rem; --tap: 2.75rem; --space-12: 0.75rem; --tl-tap: 2.75rem; --tl-tap-lg: 3.25rem; }
+html.tl-typing { --tl-tabbar: 0px; } /* no tab bar while the keyboard is up (src/ui/typing.js) */
+html.tl-big { --cap-tabbar: 64px; --tab-dot: 6px; --big-title: min(1.5rem, 13vw); --big-word: min(1rem, 13vw); --big-gutter: 16px; }
 
 /* ---- Color, dark: "night tide". Designed, not inverted. ---- */
 @media (prefers-color-scheme: dark) {

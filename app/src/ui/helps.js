@@ -7,8 +7,7 @@ import { dateKey } from '../logic/streaks.js';
 import { state } from './state.js';
 import { t } from './words.js';
 import { el } from './components.js';
-
-const $ = (sel) => document.querySelector(sel);
+import { $ } from '../core/dom.js';
 
 export function renderHelps(ctx) {
   if (!$('#tl-helps')) return;
@@ -41,4 +40,5 @@ export function renderHelps(ctx) {
 export function initHelps(shell, ctx) {
   if (!$('#tl-helps')) return;
   shell.onShow('helps', () => renderHelps(ctx));
+  shell.onHide('helps', () => { $('#tl-helps-list').textContent = ''; }); // drawn again each time; no copy waits here
 }

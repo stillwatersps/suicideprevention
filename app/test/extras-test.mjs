@@ -101,7 +101,7 @@ async function run(browser, lang) {
   await page.waitForSelector('html.app-ready.app-extras-ready');
   await openPanel(page, 'app-hope');
   check((await page.textContent('.app-hope-words')).includes('A made-up kind sentence') && await page.isVisible('.app-hope-photo img'), 'the hope box is still there after reopening');
-  const sideways = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  const sideways = await page.evaluate(() => document.body.scrollWidth > window.innerWidth + 1);
   check(!sideways, 'the Hope box doesn\'t scroll sideways');
 
   // My circle.

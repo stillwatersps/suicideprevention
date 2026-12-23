@@ -10,8 +10,8 @@
 //     or before "What I've shared" where that section isn't there).
 import { t } from './words.js';
 import { el, icon } from './components.js';
+import { $ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
 const plainParagraph = (node) => Boolean(node) && node.tagName === 'P' && !node.className && !/988|911/.test(node.textContent);
 
 // Moves one how-to paragraph under a "Learn more" row, in the place where it stood.

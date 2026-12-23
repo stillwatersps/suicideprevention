@@ -3,7 +3,7 @@
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, safetyFrame, serve, counter, pagePath, SEEDED } from './helpers.mjs';
+import { tab, safetyFrame, serve, counter, pagePath, SEEDED, readBack } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -32,7 +32,7 @@ async function openIt(page) {
   await page.click('#tl-meditate-course');
   await page.waitForSelector('#tl-course:not([hidden])');
 }
-const stored = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
+const stored = (page) => readBack(page, KEY);
 const view = (page) => page.evaluate(() => {
   const steps = Array.from(document.querySelectorAll('#tl-course [data-course-step]'));
   return { ticked: steps.map((s) => (s.querySelector('input').checked ? 1 : 0)).join(''), next: steps.map((s) => (s.querySelector('[data-course-next]').hidden ? 0 : 1)).join(''), all: !document.getElementById('tl-course-all').hidden, again: !document.getElementById('tl-course-again').hidden };

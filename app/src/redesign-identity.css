@@ -165,7 +165,7 @@ html.tl .tl-input:focus, html.tl .ci-body textarea:focus, html.tl .ci-body input
 html.tl .tl-field label, html.tl .tl-label { font-size: var(--text-label); line-height: var(--lh-label); font-weight: var(--wt-strong); color: var(--ink); }
 html.tl .tl-switch { min-height: var(--row); border-bottom: var(--hairline) solid var(--rule); font-size: var(--text-body); }
 html.tl .tl-switch:last-of-type { border-bottom: 0; }
-html.tl .tl-switch input { accent-color: var(--seafoam); }
+html.tl { accent-color: var(--seafoam); } /* ticks and choices everywhere; without it the phone draws them in its own blue */
 html.tl .tl-badge { background: var(--shell); color: var(--ink); }
 html.tl .tl-stepper-value { font-family: var(--font-display); font-variation-settings: var(--display-settings); font-size: var(--text-stat); font-weight: var(--wt-display); }
 html.tl .tl-times .tl-badge { background: var(--seafoam-soft); }
@@ -246,7 +246,7 @@ html.tl #ci-step-feeling .ci-choice:has(input:checked) { background: var(--seafo
 
 /* ---------- The tab bar with icons only (set by the shell when the labels can't fit) ---------- */
 html.tl .tl-tabbar.is-compact .tl-tab { justify-content: center; }
-html.tl .tl-tabbar.is-compact .tl-tab .tl-icon { padding: var(--space-4); }
+html.tl .tl-tabbar.is-compact .tl-tab .tl-icon { padding: min(var(--space-4), var(--cap-tab-pad)); }
 
 .tl-progress-label { display: block; margin-top: var(--space-4); font-size: var(--text-caption); line-height: var(--lh-caption); font-weight: var(--wt-strong); font-variant-numeric: tabular-nums; color: var(--ink-soft); }
 .tl-progress { display: block; width: 100%; height: var(--progress); margin-top: var(--space-8); border-radius: var(--radius-round); background: var(--shell); overflow: hidden; }
@@ -320,6 +320,9 @@ html.tl .ci-panel > h2 { font-size: var(--text-title); line-height: var(--lh-tit
 html.tl .ci-panel h3 { font-size: var(--text-heading); line-height: var(--lh-heading); }
 html.tl .ci-lead, html.tl .ci-note { font-size: var(--text-body); line-height: var(--lh-body); color: var(--ink-soft); }
 html.tl .app-place-alert { border: var(--border-strong) solid var(--ink); }
+/* The alert's lines and boxes stand apart. It is outside the older sections, so nothing else gave them room. */
+html.tl .app-place-alert > * + * { margin-top: var(--space-16); }
+html.tl #app-alert-title { font-size: var(--text-title); line-height: var(--lh-title); }
 html.tl .app-age-accuracy { background: var(--coral-soft); border: 0; border-radius: var(--radius-sm); }
 html.tl .app-age-crisis, html.tl .app-alert-crisis, html.tl .app-hope-crisis { background: var(--shell); border-radius: var(--radius-sm); }
 /* Journal: an editorial page. The date small above, the first line in the display face. */
@@ -357,12 +360,12 @@ html.tl .tl-fade .tl-list > li:nth-child(6) { animation-delay: calc(var(--stagge
 @keyframes tl-appear { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   html.tl .tl-fade, html.tl .tl-ob-page, html.tl.tl-style-straightforward .tl-fade, html.tl.tl-style-straightforward .tl-ob-page { animation-name: tl-appear; }
-  html.tl .tl-fade .tl-list > li, html.tl .tl-fade .tl-types > .tl-type, .tl-horizon-complete::before { animation: none; }
+  html.tl .tl-screen.tl-fade .tl-list > li, html.tl .tl-screen.tl-fade .tl-types > .tl-type, .tl-horizon-complete::before { animation: none; }
   .tl-horizon::before, .tl-progress > span { transition: none; }
   html.tl .app-hope-photo { transform: none; }
 }
 html.tl-reduce .tl-fade, html.tl-reduce .tl-ob-page, html.tl-reduce.tl-style-straightforward .tl-fade, html.tl-reduce.tl-style-straightforward .tl-ob-page { animation-name: tl-appear; }
-html.tl-reduce .tl-fade .tl-list > li, html.tl-reduce .tl-fade .tl-types > .tl-type, html.tl-reduce .tl-horizon-complete::before { animation: none; }
+html.tl.tl-reduce .tl-screen.tl-fade .tl-list > li, html.tl.tl-reduce .tl-screen.tl-fade .tl-types > .tl-type, html.tl-reduce .tl-horizon-complete::before { animation: none; }
 html.tl-reduce .tl-horizon::before, html.tl-reduce .tl-progress > span { transition: none; }
 html.tl-reduce .app-hope-photo { transform: none; }
 
@@ -531,7 +534,7 @@ html.tl .tl-ob-later-note { margin: 0; text-align: center; font-size: var(--text
 /* At phone width the language link says just "español" or "English"; its whole name returns when there
    is room. */
 html.tl .tl-bar-long { display: none; }
-@media (min-width: 48em) { html.tl .tl-bar-long { display: inline; } }
+@media (min-width: 48em) { html.tl .tl-bar-long { display: inline; white-space: pre; } } /* pre: the link is a row, which drops the space after "en" */
 
 /* The app bar at phone width: the leaf alone stands for Tidelight (its name is still read out), so the
    language, the menu and Get Support Now fit on one row. */
@@ -593,11 +596,16 @@ html.tl .tl-say::after { inset: auto; inset-inline-start: calc(var(--icon-lg) * 
 html.tl .tl-say > .tl-say-line, html.tl .tl-say > .tl-say-lines { grid-column: 2; }
 /* The first row holds two columns: Back (or a tab's title) and the tag. Both shrink and wrap with large
    text, and nothing sits on top of anything. */
-html.tl .tl-screen:has(> .tl-draft-tag:first-child + .tl-legacy-head), html.tl .tl-screen:has(> .tl-draft-tag:first-child + .tl-title) { grid-template-columns: minmax(0, 1fr) auto; }
+html.tl .tl-screen:has(> .tl-draft-tag:first-child + .tl-legacy-head), html.tl .tl-screen:has(> .tl-draft-tag:first-child + .tl-title) { grid-template-columns: minmax(auto, 1fr) auto; }
 html.tl .tl-screen:has(> .tl-draft-tag:first-child + .tl-legacy-head) > *, html.tl .tl-screen:has(> .tl-draft-tag:first-child + .tl-title) > * { grid-column: 1 / -1; }
 html.tl .tl-screen > .tl-draft-tag:first-child:has(+ .tl-legacy-head), html.tl .tl-screen > .tl-draft-tag:first-child:has(+ .tl-title) { grid-column: 2; grid-row: 1; align-self: center; }
 html.tl .tl-screen > .tl-draft-tag:first-child + .tl-legacy-head, html.tl .tl-screen > .tl-draft-tag:first-child + .tl-title { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; }
 html.tl .tl-screen > .tl-draft-tag:first-child a { max-width: 100%; text-align: center; }
+/* The title, or Back, keeps its words whole beside the tag at every text size, and the tag wraps between its own
+   words. (With "anywhere" each could be squeezed to a letter wide.) Where both can't fit, tl-big stacks them. */
+html.tl:not(.tl-big) .tl-screen > .tl-draft-tag:first-child + .tl-title, html.tl:not(.tl-big) .tl-screen > .tl-draft-tag:first-child + .tl-legacy-head { min-width: min-content; } /* only these two widen their column, never what lies below them */
+html.tl:not(.tl-big) .tl-screen > .tl-draft-tag:first-child, html.tl:not(.tl-big) .tl-screen > .tl-draft-tag:first-child a,
+html.tl:not(.tl-big) .tl-screen > .tl-draft-tag:first-child + .tl-title, html.tl:not(.tl-big) .tl-screen > .tl-draft-tag:first-child + .tl-legacy-head .tl-back { overflow-wrap: break-word !important; } /* over each screen's own button rule */
 
 /* The Hope box's "What is it?" choices: each a full-width row at least one touch target tall, so the whole
    row is the button. The real radio button stays inside it, spread over the row, so screen readers, the
@@ -654,6 +662,11 @@ html.tl .app-hope-kinds label:has(input:focus-visible) { outline: var(--focus-ri
   html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-door > .tl-doors > .tl-door:nth-child(1) { animation-delay: calc(var(--say-step) * 2 + var(--step)); }
   html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-door > .tl-doors > .tl-door:nth-child(2) { animation-delay: calc(var(--say-step) * 2 + var(--step) * 2); }
   html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-door > :nth-child(n+3), html.tl:not(.tl-reduce) #tl-onboarding .tl-ob-page[data-ob="welcome"] > :nth-child(n+2) { animation-delay: calc(var(--say-step) * 2 + var(--step) * 3); }
+  /* Call 988, Text 988 and Call 911 never arrive: wherever a page of setup has them they are there at once, and so is
+     everything around them. The other lines still come one after another. (:not(#never) only makes this rule win over
+     every one above, whichever way the person is going.) */
+  html.tl:not(.tl-reduce) #tl-onboarding:not(#never) .tl-ob-page:has(a[href="tel:988"]),
+  html.tl:not(.tl-reduce) #tl-onboarding:not(#never) .tl-ob-page :has(a[href="tel:988"]) { animation: none; }
   /* Choosing answers back: the chosen card settles, its colors ease in, and a status line rises. */
   html.tl:not(.tl-reduce) .tl-choice { transition: background-color var(--tl-normal) var(--ease-tide), border-color var(--tl-normal) var(--ease-tide), box-shadow var(--tl-normal) var(--ease-tide); }
   html.tl:not(.tl-reduce) #tl-onboarding .tl-choice[aria-pressed="true"] { animation: tl-settle var(--tl-normal) var(--ease-tide); }
@@ -722,3 +735,85 @@ html.tl #tl-flow-support:has([data-reach-open]:not([hidden])) .tl-tell-someone {
 /* The under-13 stop page (December 9, 2026): three short steps, apart from each other so a child can take them one at a time. */
 html.tl .tl-under13-steps { display: grid; gap: var(--space-16); margin: var(--space-16) 0; padding: 0; list-style: none; }
 html.tl .tl-under13-steps li { padding-inline-start: var(--space-12); border-inline-start: var(--border-strong) solid var(--seafoam); }
+
+/* Look only: faults seen in the iPhone Simulator, December 22, 2026. */
+/* The website's button rule took these tiles' tint. */
+html.tl .tl-tiles .tl-tile-seafoam { background: var(--seafoam-soft); }
+html.tl .tl-tiles .tl-tile-sky { background: var(--shell); }
+html.tl .tl-tiles .tl-tile-sun { background: var(--coral-soft); }
+/* The suggested session: Start goes under the words, so they aren't squeezed into a narrow column beside it. */
+html.tl #tl-suggest-card > .tl-card-go, html.tl #tl-home-suggest > .tl-card-go { flex: 1 0 100%; justify-content: center; margin-inline-start: 0; text-align: end; }
+/* The date of birth: room between the field, Continue, and the lines under them. */
+html.tl #app-age .app-age-ask .ci-step-buttons { margin-block: var(--space-12); }
+html.tl #app-age .app-age-crisis { margin-block-start: var(--space-12); }
+/* The horizon above a check-in read as an empty gray bar until the end. It now shows only on the finished check-in. */
+html.tl #tl-flow-horizon:not(.tl-horizon-complete) { display: none; }
+
+/* ---- Large text on a narrow screen (tl-big; the sizes are in tokens.css) ----
+   Side by side becomes one under the other, and a word is only ever divided where the language divides it. */
+html.tl.tl-big :is(.tl-app, .review-note, .access-link) { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 11 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }
+html.tl.tl-big .tl-screen:has(> .tl-draft-tag:first-child + .tl-legacy-head), html.tl.tl-big .tl-screen:has(> .tl-draft-tag:first-child + .tl-title) { grid-template-columns: minmax(0, 1fr); }
+html.tl.tl-big .tl-screen > .tl-draft-tag:first-child:has(+ .tl-legacy-head), html.tl.tl-big .tl-screen > .tl-draft-tag:first-child:has(+ .tl-title) { grid-column: 1; grid-row: 2; justify-self: start; }
+html.tl.tl-big .tl-say { grid-template-columns: minmax(0, 1fr); }
+html.tl.tl-big .tl-growth-row { grid-template-columns: minmax(0, 1fr); }
+html.tl.tl-big .tl-growth-now { text-align: start; }
+html.tl.tl-big .tl-say > .tl-say-line, html.tl.tl-big .tl-say > .tl-say-lines { grid-column: 1; }
+html.tl.tl-big .tl-say::before, html.tl.tl-big .tl-say::after,
+html.tl.tl-big #tl-onboarding .tl-ob-page > .tl-title::before, html.tl.tl-big #tl-onboarding .tl-ob-page > .tl-title::after,
+html.tl.tl-big #tl-onboarding #app-age-title::before, html.tl.tl-big #tl-onboarding #app-age-title::after,
+html.tl.tl-big #tl-flow .tl-flow-step > h2.tl-title::before, html.tl.tl-big #tl-flow .tl-flow-step > h2.tl-title::after { content: none; }
+html.tl.tl-big #tl-onboarding .tl-ob-page > .tl-title, html.tl.tl-big #tl-onboarding .tl-ob-page > .tl-sub, html.tl.tl-big #tl-onboarding #app-age-title,
+html.tl.tl-big #tl-flow .tl-flow-step > h2.tl-title, html.tl.tl-big .tl-home-doors > .tl-say-ask { margin-inline-start: 0; }
+/* A grid's own column grows to its longest word unless told not to, and took the page off the side. */
+html.tl.tl-big .tl-app :is(.tl-ob-page, .tl-complete, .tl-flow-step, .tl-lock, .tl-end-confirm, .tl-controls, .tl-support-talk, .ci-choices, .app-age-ask, .app-age-confirm) { grid-template-columns: minmax(0, 1fr); }
+html.tl.tl-big .tl-app fieldset { min-width: 0; }
+html.tl.tl-big .tl-app .ci-step { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+html.tl.tl-big .tl-app .ci-step > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+html.tl.tl-big .tl-app .tl-face { padding-inline: var(--space-8); gap: var(--space-8); }
+/* A one-word answer stays one word, even at the very largest text on the smallest phone. */
+html.tl.tl-big .tl-app :is(.tl-face-label, #app-hope label) { font-size: var(--big-word); }
+html.tl.tl-big .tl-app :is(.tl-ob-page, .tl-complete, .tl-flow-step, .tl-lock) > * { min-width: 0; max-width: 100%; }
+html.tl.tl-big .tl-ob-top { display: flex; flex-wrap: wrap; justify-content: space-between; }
+html.tl.tl-big .tl-ob-top .tl-btn { flex: none; }
+html.tl.tl-big .tl-ob-top .tl-dots { order: 3; flex: 1 0 100%; justify-content: center; }
+html.tl.tl-big .review-note { padding: var(--space-16); }
+html.tl.tl-big .review-note::before { content: none; }
+/* "Text HOME to 741741" stays words and numbers: as a line of text, not a row of separate boxes. */
+html.tl.tl-big .tl-app .pill { display: inline-block; padding-inline: var(--space-8); }
+html.tl.tl-big .crisis-panel h2, html.tl.tl-big :is(#app-age-title, #app-share-title, #app-alert-title) { font-size: var(--big-title); }
+html.tl.tl-big .tl-support-actions .tl-btn { padding-inline: var(--space-8); }
+html.tl.tl-big .page-body > .crisis-panel { padding-inline: var(--big-gutter); }
+html.tl.tl-big .crisis-panel :is(ul, li, div, .action, h3) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+html.tl.tl-big .crisis-panel ul { grid-template-columns: minmax(0, 1fr); }
+html.tl.tl-big .crisis-panel .action { flex-wrap: wrap; } /* the icon above the words, so the button only grows */
+html.tl.tl-big :is(.app-age, .app-age-accuracy, .app-share-panel, .app-place-alert, #app-hope label) { padding-inline: var(--space-8); }
+html.tl.tl-big .tl-list { display: flex; flex-direction: column; }
+/* The player: what lay on top of the scene now stands in it, one under the other, and the scene grows to hold it. */
+html.tl.tl-big .tl-stage { height: auto; min-height: calc(100vh - var(--tl-top, 7rem) - var(--tl-space-sm)); grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: var(--space-16); padding: var(--space-8); }
+html.tl.tl-big .tl-stage > :is(.tl-player-top, .tl-controls, .tl-guide-words, .tl-stage-time, .tl-stage-hint) { position: relative !important; inset: auto; width: 100%; }
+html.tl.tl-big .tl-stage > :is(.tl-player-top, .tl-controls) .tl-row, html.tl.tl-big .tl-player-top, html.tl.tl-big .tl-controls-top { flex-wrap: wrap; }
+html.tl.tl-big .tl-controls { padding: var(--space-8); gap: var(--space-16); }
+html.tl.tl-big .tl-stage.has-controls :is(.tl-guide, .tl-guide-words, .tl-screen-text, .tl-stage-hint) { display: none; }
+html.tl.tl-big .tl-guide { width: min(var(--tl-guide), 40vw); height: min(var(--tl-guide), 40vw); }
+
+/* ---------- Evening out, December 23, 2026: found by looking at every screen. Looks only ---------- */
+/* Back, and Options under a session, start at the same edge as what is under and over them. */
+html.tl .tl-screen .tl-back, html.tl .tl-type [data-type-options] { padding-inline-start: 0; }
+/* When the larger text leaves Get Support Now a row of its own, it fills the row: a bigger target, and no empty half. */
+@media (max-width: 30rem) { html.tl .site-header .header-cta { flex-grow: 1; } }
+/* The journal's own box can be seen before it is touched, like every other box to write in. */
+html.tl #ci-entry { border: var(--hairline) solid var(--rule); }
+/* The nine feelings look alike until one is chosen. Every other tile was shaded, which read as "chosen already". */
+html.tl #ci-step-feeling .ci-choice:nth-child(n):not(:has(input:checked)) { background: var(--paper); }
+/* "Setup 2/8" already says it. */
+html.tl #tl-setup-ring-label { display: none; }
+/* A very long word (a link, a word held down) breaks instead of pushing the page sideways. */
+html.tl .ci-panel :is(.ci-entry-text, .ci-entry-prompt, .ci-list li, .app-hope-words li, .app-log li) { overflow-wrap: anywhere; min-width: 0; }
+html.tl .ci-panel :is(.ci-entries, .ci-entry, .ci-list) { grid-template-columns: minmax(0, 1fr); }
+/* The answer to a Daily check-in has the same margin inside its card as every other card. */
+html.tl .ci-panel .ci-result { padding: var(--space-20); }
+/* "Reduce animations" in Settings also stops Tidelight's lines from sliding in, as the phone's own setting does. */
+html.tl.tl-reduce .tl-say-line, html.tl.tl-reduce #tl-onboarding .tl-ob-page > .tl-title, html.tl.tl-reduce #tl-flow .tl-flow-step > h2.tl-title { animation: none; }
+/* "En silencio · donde sea" breaks after the dot, not before it. */
+html.tl .tl-type-name { text-wrap: wrap; }
+html.tl.tl-big .ci-panel .ci-result { padding-inline: var(--space-8); }

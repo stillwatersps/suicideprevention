@@ -1,10 +1,11 @@
 // Pure helpers for the Hope box and My circle, kept apart so they can be tested without a phone.
+import { callable } from './logic/phone.js';
 
 // The address that opens Messages with several people and the words filled in. iPhone and
 // Android spell it differently. Nothing is sent until the person taps Send.
 export function smsLink(phones, body, platform) {
-  const list = phones.map((p) => String(p).replace(/[^\d+]/g, '')).filter(Boolean);
-  const text = encodeURIComponent(body);
+  const list = phones.map(callable).filter(Boolean);
+  const text = encodeURIComponent(String(body).replace(/\p{Cs}/gu, '\ufffd')); // half an emoji would stop the message
   if (platform === 'ios') return 'sms://open?addresses=' + list.join(',') + '&body=' + text;
   return 'sms:' + list.join(';') + '?body=' + text;
 }

@@ -7,7 +7,7 @@ import { showsSupport } from './logic/safety.js';
 import { initOnboarding, startOnboarding, leaveAgeOnly, heldBack, holdBack } from './ui/onboarding.js';
 import { initSetup, renderSetup } from './ui/setup.js';
 import { initSettings, renderSettings } from './ui/settings.js';
-import { syncReminders } from './ui/reminders.js';
+import { syncReminders, takeBackReminders } from './ui/reminders.js';
 import { initStreaks, refreshStreak, addCheckInToStreak, addMeditationToStreak } from './ui/streaks-ui.js';
 import { initPlayer } from './ui/player.js';
 import { initMeditate, renderSuggestion, renderHistory, startType } from './ui/meditate.js';
@@ -53,11 +53,12 @@ import { initHelped, renderHelpedHome } from './ui/helped.js';
 import { initLicenses } from './ui/licenses.js';
 import { applyShelf } from './core/shelf.js';
 import { keepNamesHonest } from './ui/components.js';
-import { replace, isQuiet, goQuiet } from './ui/state.js';
-import { loadState, state, clear } from './ui/state.js';
-import { onReminderTap } from './ui/device.js';
+import { replace, isQuiet, goQuiet, forgetPastQuietDay } from './ui/state.js';
+import { loadState, state, clear, save, todayKey } from './ui/state.js';
+import { onReminderTap, setNotifications, inTurn } from './ui/device.js';
+import { cancelOnce } from './ui/once.js';
 import { CONFIG } from './core/config.js';
-import { store } from './core/device-storage.js';
+import { store, erasing } from './core/device-storage.js';
 import { KEYS } from './core/storage.js';
 import { devLog } from './core/dev.js';
 
@@ -129,7 +130,7 @@ export async function initRedesign(context) {
   initBackup();
   initVisit(shell);
   initFollow(shell);
-  initSupporting();
+  initSupporting(shell);
   initGrowth(shell, ctx);
   initReflect();
   initTell(shell);
@@ -185,11 +186,15 @@ export async function initRedesign(context) {
 
   window.addEventListener('tidelight-checkin', async (event) => {
     const detail = event.detail || {};
-    // A very low check-in: nothing celebrates for the rest of today.
-    if (showsSupport(detail)) await goQuiet();
+    // One part that can't be saved never stops the others, and the screens always follow.
+    const tried = (work) => Promise.resolve().then(() => work).catch((e) => devLog('after a check-in, not saved', e));
+    // A very low check-in: nothing celebrates for the rest of today. Marked first, before any waiting.
+    const quiet = showsSupport(detail) ? tried(goQuiet()) : null;
+    refresh();
+    await quiet;
     // A check-in added for yesterday counts toward nothing: no streak, no today count.
-    if (!detail.late) await addCheckInToStreak();
-    await syncReminders(ctx.checkInsToday());
+    if (!detail.late) await tried(addCheckInToStreak());
+    await tried(syncReminders(ctx.checkInsToday()));
     refresh();
   });
   // One check-in was removed: today's count, the reminders, and the lists follow.
@@ -200,7 +205,15 @@ export async function initRedesign(context) {
   // Delete everything also removes the name, the home spot, the streak, meditation history, and
   // the safety plan.
   window.addEventListener('tidelight-erased', async () => {
-    for (const name of ['profile', 'home', 'days', 'streak', 'sessions', 'plan', 'letter', 'reach', 'good', 'course', 'toolkit', 'follow', 'visit', 'supporting', 'activity', 'yours', 'helped']) await clear(name);
+    for (const name of ['profile', 'home', 'days', 'streak', 'sessions', 'plan', 'letter', 'reach', 'good', 'course', 'toolkit', 'follow', 'visit', 'supporting', 'activity', 'yours', 'helped']) clear(name);
+    // The day of a very low check-in goes too. The rest of today stays calm all the same, after every deletion,
+    // whatever came before it: this note says only that something was deleted today, and goes tomorrow.
+    save('onboarding', { quietDay: null, calmDay: todayKey() });
+    if (!state.settings.streaksChosen) save('settings', { streaksOn: CONFIG.streak.enabledDefault }); // or it tells which door was chosen
+    // Words typed and not added yet, a date chosen for a reminder, and a line that says someone's name, wherever
+    // they are. The message for a hard place is put back to its first words by src/app.js.
+    document.querySelectorAll('textarea:not(#app-places-message), input[type="text"], input[type="tel"], input[type="search"], input[type="date"], input[type="datetime-local"]').forEach((field) => { field.value = ''; });
+    document.querySelectorAll('.tl-status[id$="-status"], .app-circle-invited').forEach((line) => { line.textContent = ''; line.hidden = true; });
     renderPlan();
     renderVisit();
     renderFollow();
@@ -212,6 +225,19 @@ export async function initRedesign(context) {
     renderGood();
     await refreshStreak();
     refresh();
+  });
+  // The phone's own reminders. Each screen cancels its own at once; here they are asked for again, and the phone's
+  // answer counts. A reminder set again since then stays.
+  erasing.part('reminders', async () => {
+    const cleared = await Promise.all([
+      state.visit.at || cancelOnce(CONFIG.reminders.visitId),
+      state.follow.at || cancelOnce(CONFIG.reminders.followId),
+      state.settings.circleRemindAt || inTurn(() => setNotifications([], CONFIG.reminders.circleIds)),
+      syncReminders(ctx.checkInsToday()),
+    ]);
+    // Then those already on the lock screen. After the others, so none comes up in between.
+    cleared.push(await takeBackReminders(true));
+    return !cleared.some((one) => one === false || (one && one.refused));
   });
   // Opened from the widget, at a place it names: the safety plan, or a minute of breathing. The
   // phone hands over only that one word. Setting up for the first time is never skipped, and the
@@ -230,9 +256,15 @@ export async function initRedesign(context) {
   onReminderTap(() => { if (!state.onboarding.completed || heldBack()) return; leaveAgeOnly(); window.dispatchEvent(new CustomEvent('tidelight-launch', { detail: '#ci-today' })); });
   // After Quick exit the app opens on Home, never on the entry or check-in that had been open
   // (app-return.js says when). Setting up for the first time stays where it was.
-  document.addEventListener('tidelight-back-from-exit', () => { if (heldBack()) { holdBack(); return; } if (state.onboarding.completed) { leaveAgeOnly(); shell.home(); } });
+  document.addEventListener('tidelight-back-from-exit', () => {
+    // The address still names the section that was open, and would open it again if the phone had to load the page anew.
+    if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* Home opens all the same */ } }
+    if (heldBack()) { holdBack(); return; }
+    if (state.onboarding.completed) { leaveAgeOnly(); shell.home(); }
+  });
   document.addEventListener('visibilitychange', async () => {
     if (document.visibilityState !== 'visible') return;
+    forgetPastQuietDay();
     await refreshStreak(); // days that ended while the app was away
     await syncReminders(ctx.checkInsToday());
     refresh();
@@ -253,6 +285,7 @@ export async function initRedesign(context) {
   };
   window.tidelightShowDoors = toDoors;
 
+  forgetPastQuietDay();
   await refreshStreak();
   await syncReminders(ctx.checkInsToday());
   refresh();

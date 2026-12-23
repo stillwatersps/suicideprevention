@@ -45,6 +45,8 @@ jobs:
         run: python3 tools/check_crisis_sources.py --self-test
       - name: Check that the daily live-site check would notice published notes, on a local copy
         run: python3 tools/check_live.py --local
+      - name: Try the publish step's own copy of the website, on a scratch copy, publishing nothing
+        run: python3 tools/try_publish_copy.py
       - name: Check the QR code encoder's tables and penalty rules (reading codes back needs a Mac)
         run: python3 tools/qr.py --self-test
       - name: Check that the axe-core download refuses wrong files
@@ -124,8 +126,8 @@ jobs:
           for item in index.html 404.html sw.js manifest.webmanifest .nojekyll assets get-help help-someone teens research card es check-in not-sure right-now learn after-a-loss safety-plan after-an-attempt about; do
             cp -R "$item" _site/
           done
-          # Stop if a new page exists in the project but was not copied.
-          find . -name '*.html' -not -path './_site/*' -not -path './notes/*' -not -path './design/*' -not -path './tools/*' -not -path './.git/*' | sed 's#^\./##' | sort > expected.txt
+          # Stop if a new page exists in the project but was not copied. The phone app is not part of the website.
+          find . -name '*.html' -not -path './_site/*' -not -path './notes/*' -not -path './design/*' -not -path './tools/*' -not -path './app/*' -not -path './.git/*' | sed 's#^\./##' | sort > expected.txt
           (cd _site && find . -name '*.html' | sed 's#^\./##' | sort) > published.txt
           if ! diff expected.txt published.txt; then
             echo "A page is missing from the published site. Add its folder to the list above."

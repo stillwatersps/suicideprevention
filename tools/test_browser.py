@@ -666,7 +666,7 @@ def new_tab(browser, *args, allow=(), welcome=False, **kwargs):
     tab.allowed = tuple(allow)
     tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": SAFE_CLICKS % json.dumps(list(tab.allowed))})
     if not welcome:
-        tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": "window.name = 'tidelight-welcomed';"})
+        tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": "window.name = '1';"})
     return tab
 
 
@@ -1763,6 +1763,47 @@ def test_quickexit(browser, site, pages, report):
     tab.close()
     quick_exit_keyboard(browser, site, pages, report)
     quick_exit_in_frame(browser, site, report)
+    quick_exit_check_in(browser, site, pages, report)
+
+
+def quick_exit_check_in(browser, site, pages, report):
+    """The Daily check-in after Quick exit, by its button and by Escape twice: one Back can land on the check-in, because
+    each section opened there is a step in the tab's history, and then shows nothing that was written or chosen.
+    app/test/back-test.mjs tries more routes, and tools/test_webkit.py the same in Safari's engine."""
+    held = """({at: location.pathname, chosen: document.querySelectorAll('.ci-body input:checked').length,
+        typed: Array.prototype.filter.call(document.querySelectorAll('textarea'), function (box) { return box.value; }).length})"""
+    for page in ("check-in/index.html", "es/registro-diario/index.html"):
+        for way in ("Quick exit", "Escape twice") if page in pages else ():
+            tab = new_tab(browser, 390, 844, True, allow=[WEATHER])
+            tab.send("Fetch.enable", {"patterns": [{"urlPattern": WEATHER + "*"}]})
+            tab.goto(site.url(page))
+            for selector in ('.ci-tabs a[href="#ci-journal"]', 'label:has(input[name="ci-mood"][value="sad"])', "#ci-entry"):
+                guard_click(tab, selector)
+            tab.send("Input.insertText", {"text": "made-up words"})
+            guard_click(tab, '.ci-tabs a[href="#ci-journey"]')
+            before = tab.js(held)
+            tab.js(f"window.addEventListener('click', function () {{ console.info('exit-held:' + JSON.stringify({held})); }})")
+            tab.clear_events()
+            if way == "Quick exit":
+                guard_click(tab, ".quick-exit")
+            else:
+                press_escape(tab, 2)
+            left = left_within(tab, 5)
+            said = [arg.get("value", "") for e in tab.browser.events if e.get("sessionId") == tab.session and e["method"] == "Runtime.consoleAPICalled"
+                    for arg in e["params"]["args"]]
+            at_exit = [json.loads(text[10:]) for text in said if str(text).startswith("exit-held:")]
+            tab.js("history.back()")
+            tab.browser.pump(1)
+            after = tab.js(held)
+            if (before["typed"], before["chosen"]) != (1, 1) or not left or before["at"] != after["at"]:
+                report.fail("quickexit", page, f"the test could not write, leave, and come back: {before}, {after}", way)
+            elif not at_exit or at_exit[0]["typed"] or at_exit[0]["chosen"]:
+                report.fail("quickexit", page, f"the check-in's fields are not emptied as the person leaves: {at_exit}", way)
+            elif after["typed"] or after["chosen"]:
+                report.fail("quickexit", page, f"Back shows what was written or chosen on the check-in: {after}", way)
+            else:
+                report.ok("quickexit")
+            tab.close()
 
 
 ESCAPE = {"key": "Escape", "code": "Escape", "windowsVirtualKeyCode": 27, "nativeVirtualKeyCode": 27}

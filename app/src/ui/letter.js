@@ -8,10 +8,10 @@ import { hasLetter, writeLetter, emptyLetter } from '../logic/letter.js';
 import { state, replace } from './state.js';
 import { t } from './words.js';
 import { haptic } from './haptics.js';
+import { wordsGone } from './forget-typing.js';
 import { devLog } from '../core/dev.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const limits = CONFIG.letter;
 
 // The letter as plain text, for "Make a copy of my data".
@@ -30,8 +30,8 @@ function show(writing) {
   $('#tl-letter-write').hidden = written && !writing;
   $('#tl-letter-remove').hidden = !written;
   $('#tl-letter-cancel').hidden = !written;
-  if (!$('#tl-letter-write').hidden) $('#tl-letter-text').value = state.letter.text;
-  $('#tl-letter-words').textContent = state.letter.text;
+  if (!$('#tl-letter-write').hidden) window.TidelightCheckIn.fill($('#tl-letter-text'), state.letter.text);
+  window.TidelightCheckIn.write($('#tl-letter-words'), state.letter.text);
   $('#tl-letter-confirm').hidden = true;
 }
 
@@ -57,6 +57,7 @@ export function initLetter(shell) {
     if (!hasLetter(next) && !hasLetter(state.letter)) { $('#tl-letter-text').focus(); return; }
     if (next === state.letter) { show(false); return; }
     await keep(next, hasLetter(next) ? 'letter.saved' : 'letter.removed');
+    if (!hasLetter(next)) wordsGone(); // saved with nothing in it: that takes the letter away
     haptic('select');
     $('#tl-letter-status').focus();
   });

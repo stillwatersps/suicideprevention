@@ -5,9 +5,8 @@ import { CONFIG } from '../core/config.js';
 import { STEPS, isDone, setDone, nextStep, emptyCourse } from '../logic/course.js';
 import { state, save, isQuiet } from './state.js';
 import { startType } from './meditate.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 // Steps that are sessions; every other step is a screen of the same name.
 const SESSIONS = { reset: () => startType('quick', { minutes: 1 }), scan: () => startType('scan', { minutes: 5 }), walk: () => startType('walk', { minutes: 5 }) };
 

@@ -8,9 +8,8 @@ import { state, replace, todayKey } from './state.js';
 import { t, lang } from './words.js';
 import { el } from './components.js';
 import { devLog } from '../core/dev.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const limits = CONFIG.good;
 
 // "2026-11-16" as the person would say it: "Monday, November 16".
@@ -39,11 +38,14 @@ function dayRow(entry) {
   return item;
 }
 
-export function renderGood() {
+// `typing`: an earlier day was removed, so what is typed for today and not saved yet stays, unless a new day has begun since.
+let filledFor = '';
+export function renderGood(typing) {
   if (!$('#tl-good')) return;
   const today = todayKey();
   const mine = thingsOn(state.good, today);
-  $$('[data-good-thing]').forEach((field, i) => { if (field !== document.activeElement) field.value = mine[i] || ''; });
+  if (typing !== true || filledFor !== today) $$('[data-good-thing]').forEach((field, i) => { if (field !== document.activeElement) field.value = mine[i] || ''; });
+  filledFor = today;
   const before = earlier(state.good, today, limits.showDays);
   const list = $('#tl-good-earlier');
   list.textContent = '';
@@ -51,9 +53,9 @@ export function renderGood() {
   $('#tl-good-earlier-box').hidden = before.length === 0;
 }
 
-async function keep(next, saidKey) {
+async function keep(next, saidKey, typing) {
   if (next !== state.good) { try { await replace('good', next); } catch (e) { devLog('good things', e); state.good = next; } }
-  renderGood();
+  renderGood(typing);
   say(saidKey);
   $('#tl-good-status').focus();
 }
@@ -70,7 +72,7 @@ export function initGood(shell) {
   });
   screen.addEventListener('click', (event) => {
     const remove = event.target.closest('[data-good-remove]');
-    if (remove) keep(setDay(state.good, remove.getAttribute('data-good-remove'), [], limits), 'good.removed');
+    if (remove) keep(setDay(state.good, remove.getAttribute('data-good-remove'), [], limits), 'good.removed', true);
   });
   shell.onShow('good', () => { say(''); renderGood(); });
   renderGood();

@@ -8,15 +8,19 @@ import { haptic } from './haptics.js';
 import { TABS } from './icons.js';
 import { watchTabBar } from './tabbar-fit.js';
 import { watchStrip } from './strip-fit.js';
+import { watchTyping } from './typing.js';
+import { markBigText, watchPhoneText } from './big-text.js';
+import { watchMenu } from './menu-fit.js';
+import { $, $$ } from '../core/dom.js';
 
 export { TABS };
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const root = document.documentElement;
 const stacks = {};
 const showHandlers = {};
 const hideHandlers = {};
+// One screen's fault never stops the change of screen, or what the others put away. It is still reported.
+const each = (list) => (list || []).forEach((fn) => { try { fn(); } catch (e) { setTimeout(() => { throw e; }); } });
 let active = 'home';
 let bar = null;
 let goingBack = false;
@@ -37,18 +41,19 @@ function render(focus) {
     } else if (!on && !screen.hidden) {
       screen.hidden = true;
       const name = screen.id.slice(3);
-      (hideHandlers[name] || []).forEach((fn) => fn());
+      each(hideHandlers[name]);
     }
   });
   $$('.tl-tab', bar).forEach((button) => {
     if (button.getAttribute('data-tl-tab-btn') === active) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
-  (showHandlers[showing] || []).forEach((fn) => fn());
+  each(showHandlers[showing]);
   if (focus) {
     // A new screen starts at its top at once. As a slow scroll, a touch in its first moments stopped it
     // part-way on a phone, and the new screen was left scrolled to wherever the last one had been.
     window.scrollTo({ top: 0, behavior: 'instant' });
+    document.dispatchEvent(new Event('tidelight-moved'));
     const screen = screenEl(showing);
     if (screen) screen.focus({ preventScroll: true });
   }
@@ -178,7 +183,10 @@ export function initShell() {
   root.classList.add('tl');
   // The height of the crisis strip, which stays above everything, for screens that fill the rest.
   const strip = $('.crisis-bar');
-  watchStrip(strip); // smaller words where the strip would take most of a short screen (strip-fit.js)
+  watchPhoneText(); // "Larger text" is never smaller than the phone's own size (big-text.js)
+  watchMenu(); // the menu's list is brought into sight at the largest text (menu-fit.js)
+  watchTyping();
+  watchStrip(strip, () => markBigText()); // smaller words where the strip would take most of a short screen (strip-fit.js)
   const measure = () => { if (strip) root.style.setProperty('--tl-top', strip.offsetHeight + 'px'); };
   measure();
   window.addEventListener('resize', measure);
@@ -194,8 +202,10 @@ export function initShell() {
   relocate('.ci-privacy', '#tl-share-privacy-slot');
   const privacyRow = $('.app-privacy-open');
   if (privacyRow) {
-    shell.onShow('share-privacy', () => { privacyRow.hidden = true; });
-    shell.onHide('share-privacy', () => { privacyRow.hidden = false; });
+    // The row stands under the lock screen too. The card holds nothing the person saved, so it opens there as well.
+    const reading = (on) => { privacyRow.hidden = on; document.documentElement.classList.toggle('tl-lock-reading', on); };
+    shell.onShow('share-privacy', () => reading(true));
+    shell.onHide('share-privacy', () => reading(false));
   }
   drawIcons();
 

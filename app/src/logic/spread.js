@@ -1,5 +1,6 @@
 // Check-in times: spread evenly through the waking day, and the plan of reminders that follows.
 // Pure: no browser or phone here, so Node can test it.
+import { CONFIG } from '../core/config.js';
 
 const TIME = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
@@ -14,8 +15,9 @@ export function fromMinutes(total) {
 
 // `count` times, evenly spaced between waking and bedtime, each in the middle of its share of the
 // day and rounded to 5 minutes. A bedtime after midnight (wake 09:00, sleep 01:00) works.
+// Never more times than the app offers, whatever number it is handed: a huge one used to stop the app from opening.
 export function spreadTimes(count, wake, sleep) {
-  const n = Math.max(1, Math.floor(Number(count) || 1));
+  const n = Math.min(CONFIG.checkIn.perDayMax, Math.max(1, Math.floor(Number(count) || 1)));
   const start = toMinutes(wake) ?? 7 * 60;
   let end = toMinutes(sleep) ?? 22 * 60;
   if (end <= start) end += 1440;
@@ -28,7 +30,7 @@ export function spreadTimes(count, wake, sleep) {
 // The times in use: the person's own, if they set exactly as many as they check in, else the spread.
 export function effectiveTimes(settings) {
   const custom = settings.customTimes;
-  if (Array.isArray(custom) && custom.length === settings.checkInsPerDay && custom.every((t) => toMinutes(t) !== null)) {
+  if (Array.isArray(custom) && custom.length === settings.checkInsPerDay && custom.length <= CONFIG.checkIn.perDayMax && custom.every((t) => toMinutes(t) !== null)) {
     return custom.slice().sort();
   }
   return spreadTimes(settings.checkInsPerDay, settings.wakeTime, settings.sleepTime);
@@ -51,6 +53,14 @@ export function easedSlots(day, perDay) {
   if (day <= 1) return perDay;
   if (day <= 6) return 1;
   return day % 3 === 1 ? 1 : 0;
+}
+
+// Check-in reminders are numbered from `firstId` up. When they are set again (`cancelIds` holds the usual numbers), any
+// other the phone still holds from there up goes too, whatever once set it, so none is left that nothing here would
+// ever take back. The circle's, the appointment's and the one for someone else have owners of their own and stay.
+export function strayReminders(held, cancelIds, { firstId, circleIds, visitId, followId }) {
+  if (!cancelIds.includes(firstId)) return [];
+  return held.filter((id) => id >= firstId && !cancelIds.includes(id) && !circleIds.concat(visitId, followId).includes(id));
 }
 
 export function planReminders({ now, times, checkInsToday = 0, days = 14, maxPending = 60, firstId = 201, easeOff = false }) {

@@ -3,15 +3,16 @@
 //   node test/supporting-test.mjs      (after a build; part of `npm test`)
 // Desktop Chromium with stand-ins for the phone. Not a phone. Nothing is sent: the message link is caught by a
 // stand-in, and no request leaves the app.
-import { tab, serve, counter, pagePath, SEEDED, openPanel } from './helpers.mjs';
+import { tab, serve, counter, pagePath, SEEDED, openPanel, readBack } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
 const { check, tally } = counter();
 const KEY = 'tidelight.supporting.v1';
-const CIRCLE = { people: [{ name: 'Ana Example', phone: '555-010-0001' }], log: [] };
+const DOLLARS = "Ca$$h $& O$'Neil $`"; // a name can hold what a script's replace() gives a meaning of its own
+const CIRCLE = { people: [{ name: 'Ana Example', phone: '555-010-0001' }, { name: DOLLARS, phone: '555-010-0002' }], log: [] };
 const name = (lang) => (lang === 'es' ? 'Spanish' : 'English');
-const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
+const stored = async (page) => JSON.parse((await readBack(page, KEY)) || 'null');
 
 async function newPage(browser, lang) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -38,6 +39,11 @@ for (const lang of ['en', 'es']) {
   check(sms.length === 1 && /^sms:/.test(sms[0]) && sms[0].includes('5550100001'), `one tap opens Messages to that one person only (${(sms[0] || '').slice(0, 30)}…)`);
   check(/Tidelight/.test(decodeURIComponent(sms[0] || '')) && !/suicid|crisis|988/i.test(decodeURIComponent(sms[0] || '')), 'the note names the app and says nothing about suicide, crisis, or 988');
   check(/Ana Example/.test(note) && note.length > 20, 'the screen says Messages opened and nothing is sent until Send: "' + note + '"');
+  await page.locator('#app-circle .app-circle-invite').nth(1).click();
+  const line = await page.evaluate(() => { const n = document.querySelector('.app-circle-invited'); return { text: n.textContent, words: n.getAttribute('data-words') }; });
+  check(line.text === line.words.split('{name}').join(DOLLARS), 'a name with dollar signs in it is shown as it is: "' + line.text + '"');
+  await tab(page, 'home'); await tab(page, 'friends');
+  check(await page.evaluate(() => { const n = document.querySelector('.app-circle-invited'); return n.hidden && !n.textContent; }), 'the line that says a name is gone when the tab is opened again');
 
   console.log(`\nThe supporter's side: "People I support", ${name(lang)}`);
   check(await page.isVisible('#tl-supporting-start') && !(await page.isVisible('#tl-supporting-on')), 'off until the person turns it on, with one button to start');

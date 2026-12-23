@@ -58,7 +58,11 @@ export function createStore(backend, migrations = {}, version = SCHEMA_VERSION) 
   const store = {
     // What grows on the phone (check-ins, the calendar, the Daily check-in's times) is kept in a compact form
     // (src/core/compact.js). Everything above this layer, backups included, sees the ordinary form.
-    getRaw: async (key) => unpacked(key, await backend.get(key)),
+    // A compact value too damaged to unpack comes back as it is stored, and whoever reads it finds it can't be read.
+    async getRaw(key) {
+      const raw = await backend.get(key);
+      try { return unpacked(key, raw); } catch (e) { return raw; }
+    },
     setRaw: (key, value) => backend.set(key, packed(key, String(value))),
     remove: (key) => backend.remove(key),
     // JSON get: the fallback comes back when nothing is stored or it can't be read. When the
@@ -105,6 +109,7 @@ function isPlain(value) { return Boolean(value) && typeof value === 'object' && 
 function clone(value) { return value === undefined ? undefined : JSON.parse(JSON.stringify(value)); }
 function merge(base, over) {
   Object.keys(over).forEach((key) => {
+    if (key === '__proto__') return; // a stored field of this name would reach every object in the app
     base[key] = isPlain(base[key]) && isPlain(over[key]) ? merge(base[key], over[key]) : over[key];
   });
   return base;

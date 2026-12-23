@@ -106,6 +106,27 @@ Planning tasks below are suggestions; ownership has not been agreed.
 - [ ] Choose which of the 12 problems in [[worklogs/2026-12-22-claude-live-persona-walks]] to fix, and whether to
   walk the other 29 people. Owner: both.
 
+- [ ] Choose what to do with what the December 22 Simulator walk found and left alone: 988 one swipe down after
+  a very low check-in, the feeling words, the bar on a finished check-in, and "Location" or "Places". Owner: both.
+  Four look-only fixes are on `app/sim-walk-fixes`, shared as `app/overnight-hardening`. Handoff:
+  [[worklogs/2026-12-22-claude-simulator-walk-fixes]].
+- [ ] Try a quick check-in on a real iPhone: Done in sight after a mood, support at once after a low one, one entry
+  after tapping Done twice. Owner: unassigned. Built by Claude at one founder's request on the same local branch.
+  Handoff: [[worklogs/2026-12-22-claude-quick-checkin-reliability]].
+- [ ] **Try the app on a real iPhone, then with VoiceOver,** using [[IPHONE-VOICEOVER-TEST]] (15 minutes for the part that matters most, then 45 to 60). Owner: the founder
+  with the Mac.
+- [ ] Read the four new deletion and setup lines in [[CONTENT-REVIEW]], "Questions about Delete everything in the app". Owner:
+  both, then the reviewer and a fluent Spanish reader. Built by Claude at one founder's request on `app/sim-walk-fixes`,
+  shared as `app/overnight-hardening`. Handoff: [[worklogs/2026-12-22-claude-delete-everything]].
+- [ ] Decide what is still open at the end of [[worklogs/2026-12-22-claude-delete-everything]]. Owner: both, with the reviewer.
+- [ ] **Read [[worklogs/2026-12-23-morning-report]],** then decide the questions in its section 8. Owner: both.
+- [ ] **Bring `app/overnight-hardening` and pull requests 42 and 43 together.** They grew from the same version and change some of the same files: `app/package.json`, `app/src/core/config.js`, `app/src/redesign-identity.css`, `app/src/redesign.js`, `app/src/ui/checkin.js` and [[STATUS]]. Both corrected the setup line about Settings, with the same words. After joining them, run the whole suite again. Owner: both.
+- [ ] **Read [[REVIEW-FIRST-PAGE]] and settle its "For both founders" table** before the reviewer, the Spanish reader and the
+  lawyer get their parts. Owner: both. Written December 23, 2026.
+- [ ] Look over the choices made in the night of December 22 to 23, in [[DECISIONS]] under that date: the app lock now asks
+  before it is turned off, and a backup never brings back the lock, the age group or watching places. Owner: both. Handoff:
+  [[worklogs/2026-12-23-claude-overnight]].
+
 ## In progress
 
 Nothing else has been claimed. Add an owner above when you start.

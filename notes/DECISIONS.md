@@ -992,3 +992,62 @@ the Lock Screen breathing session, and One small thing for today. Also built: on
 up" in Settings, and one "Looking back" screen. Shortcuts and the Watch app wait for a Mac. See
 [[worklogs/2026-12-20-claude-fewer-features]].
 
+## December 22, 2026: Delete everything takes the quiet day too, one founder's choice
+
+Asked whether the date of a very low check-in should outlive Delete everything, one founder chose to delete it too, and
+asked that the app stay calm afterward without keeping anything that tells how the person felt. Built on
+`app/sim-walk-fixes`, local only. **The other founder and the reviewer haven't agreed.** Choices, easy to reverse:
+
+- **After any deletion, whatever came before, the rest of that day is calm.** The app keeps that day's date until the next
+  day. It is the same for everyone who deletes, so it says only that something was deleted. The same founder
+  confirmed keeping it, December 22, 2026.
+- **"Deleted" is said only when the phone's storage, read again, holds none of it.** Until then the page says it isn't
+  finished, tries again, and offers a button. The new lines are drafts in [[CONTENT-REVIEW]].
+- **The setup line says Settings, not Home,** at the same founder's request. The old line is kept, unused.
+- **Get Help follows the phone's text size** inside the app: confirmed by the same founder.
+- Not changed, waiting for the reviewer: clinical wording, where 988 sits after a very low check-in, the feeling words.
+  "Location" and "Places" also stay for now.
+
+## December 23, 2026: choices from the attack on our own app, proposed
+
+One founder asked for a night of checks, with AI agents trying to get at what the app keeps, on a copy on one computer. Claude
+made these choices while fixing what they found. **Neither founder has looked at them, nor the reviewer.** On
+`app/sim-walk-fixes`, local only, easy to reverse:
+
+- **Turning the app lock off asks the phone first.** Before, anyone handed the open app could turn it off.
+- **A backup file never brings back four things:** the app lock, the age group once this phone has one, watching places, and
+  showing a place's name on the lock screen.
+  Why: a file someone else made could have switched off the lock or started following where a person goes. The cost: after
+  moving to a new phone, the places and people come back but watching stays off until the person turns it on, and nothing on
+  screen says so yet. A line that says so would be new wording.
+- **With the lock on, leaving the app closes whatever it had open** (the map, a share sheet, a picker). The message about a hard
+  place stays open, so someone answering it isn't cut off; it can be read over the lock.
+- **On the website, the Daily check-in comes back empty** after Quick exit or another site. Looking at one more Tidelight page
+  and pressing Back still keeps what was typed.
+- **A birth date under 13 can't be left by going back,** only by giving another date.
+- **A backup file with a part that can't be used is refused whole,** and nothing on the phone changes. Restoring replaces
+  everything, so taking the readable half would have quietly thrown away the rest.
+- **The message about a hard place links to where the phone is,** as its words say. The phone is asked once, when the alert opens
+  and the app is on screen, with the permission already given. Before, it always linked to the saved place.
+- **An alert about a hard place goes away** when the person opens the app again after leaving that place.
+- **Someone saved under a name with 988 or 911 in it,** with another number, is shown by that number on the button, so no
+  button can say "Call 988" and call someone else.
+
+- **What the phone remembers for Undo is emptied** after Remove, Clear, Delete everything, Exit and the lock, so a shake or a swipe
+  can't bring private words back. The cost: Undo can't rescue something removed by mistake either.
+- **Each field has a limit,** far beyond ordinary writing: 100,000 characters for a journal entry, 20,000 for a line in the Hope box
+  or Your journey. Anything longer from before stays whole.
+
+Open, for a founder with the Mac: **should a hard-place alert get through Focus and Do Not Disturb?** The app asks for it, but without
+Apple's "Time Sensitive Notifications" permission the phone may keep the alert silent. To add it: open the project in Xcode, target
+App, Signing & Capabilities, add "Time Sensitive Notifications". It changes the app's signing, so Claude left it.
+
+Open, for the founders and the reviewer: **typing on the two smallest iPhones held sideways** leaves room for one row of the crisis
+strip, so Call 911 and Exit are a slide of the strip away. The website's one-row strip would show all four, but without "Need help
+now?" and "In immediate danger,". Claude changed nothing, because crisis wording is never shortened without you.
+
+Open, for both founders: **the app's icon** is still the placeholder that came with the tools, a blue mark that isn't Tidelight's.
+It shows on the home screen and on every notification.
+
+Open, for both founders: whether the privacy screen should say that map searches go to Apple, and whether keyboards from other
+companies may be used. Both are in [[CONTENT-REVIEW]].

@@ -1,7 +1,16 @@
 /* In the phone app, pages run edge to edge. This keeps the crisis strip (Call 988, Text 988,
    Call 911, Exit) below the phone's status bar and Dynamic Island on every page, and keeps page
    content clear of the rounded corners when the phone is on its side. App only. */
-.crisis-bar { padding-top: calc(2px + env(safe-area-inset-top, 0px)); }
+/* `--tl-phone-top` is the height the iPhone app gives the page before the phone's own is known (MainViewController.swift). */
+.crisis-bar { padding-top: calc(2px + max(env(safe-area-inset-top, 0px), var(--tl-phone-top, 0px))); }
+/* With the phone on its side the page stays clear of the camera and the corners, but the strip's color goes to both edges:
+   it is drawn under a see-through border as wide as the space left clear. The strip's links stay where they are. */
+.crisis-bar {
+  margin-left: calc(-1 * env(safe-area-inset-left, 0px)); border-left: env(safe-area-inset-left, 0px) solid transparent;
+  margin-right: calc(-1 * env(safe-area-inset-right, 0px)); border-right: env(safe-area-inset-right, 0px) solid transparent;
+}
+/* The website's own heading, while the app starts (app-return.js). */
+.app-starting:not(.app-ready) .page-hero { visibility: hidden; }
 body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 /* A section reached by a link (Get Support Now goes to #support) stops below the taller strip,
    so its heading isn't hidden under it. Added to the website's own scroll padding. */
@@ -20,7 +29,33 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   .crisis-bar p a { min-height: 44px; padding: 11px 0; line-height: 1.4; }
 }
 
+/* While someone types, the page has only the room above the keyboard (src/ui/typing.js). On a small phone the website would let the
+   strip scroll away then, as on a very short screen. Here it stays. */
+/* With the phone on its side and very large text the strip would take all of that room: it leaves enough to see one line of what is
+   typed, and scrolls within itself. Its first row always shows. On the
+   smallest iPhones on their side (568 and 667 points wide) that row holds Call 988 and Text 988; Call 911 and Exit are a slide away.
+   The website's one-row strip would fit, but it leaves out "Need help now?" and "In immediate danger,": for the founders to choose.
+   The website's script for Quick exit can hold the strip at the height it had before (`min-height`), so that is let go. */
+html[lang].tl-typing .crisis-bar { position: sticky; top: 0; z-index: 60; max-height: max(54px, 100vh - 60px); min-height: 0 !important; }
+/* On its side every point of that room goes to the strip and the line being typed. */
+@media (max-height: 200px) { html[lang].tl.tl-typing { scroll-padding: var(--tl-top, 54px) 0 0; } }
+
 /* A button that holds a word in another language ("Enviar <span lang="en">PRIDE</span> al 988"). The
    website lays a button out as a row, which drops the spaces around the inner word: on a phone it read
    "EnviarPRIDEal 988". This gives the spaces back, on every page inside the app. */
 .pill > span[lang] { margin: 0 0.25em; }
+
+/* The page never slides sideways. Something that can't be broken across lines, such as a very long letter of another script in
+   the person's own words, made it wider than the screen, and one sideways drag took Call 988, Text 988 and Call 911 off it.
+   Both are needed: an iPhone slides a page that is cut only at `html` (seen in the Simulator). The tests measure `body`,
+   whose scrollWidth still says how wide the page would be. */
+html, body { overflow-x: clip; }
+
+/* An iPhone zooms the page when a field with words under 16px is tapped, and a zoomed page can take the strip off the screen. With
+   the phone's text set small every field was. Every other size stays what it is without this. */
+:is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])) { font-size: max(16px, 1em, 1rem) !important; }
+html.tl #ci-entry { font-size: max(16px, var(--text-body-lg)) !important; }
+
+/* Held down, a picture brings up the phone's own menu. Its "Save to Photos" needs a permission the app doesn't ask for, and
+   iOS closes an app that tries without it; its Share leaves a copy of a Hope box photo in the phone's temporary files. */
+img { -webkit-touch-callout: none; }

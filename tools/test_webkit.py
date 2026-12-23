@@ -8,7 +8,8 @@ This is a check between tools/test_browser.py (Chrome) and a real iPhone. It ope
 in a small window at phone, tablet, and desktop sizes, in light and dark, and runs the same
 layout audit as the Chrome tests, including SAFETY rule 1: the crisis strip can be seen at the
 top of every page, and stays pinned at the sizes where Chrome's tests expect it to. Then it uses
-the menu, folded sections, jump links, Quick exit, and the offline notice.
+the menu, folded sections, jump links, Quick exit, and the offline notice, and checks that the Daily
+check-in comes back empty after Quick exit.
 
 It is macOS WebKit in a window, not iOS Safari and not a phone. It can't check touch, the
 on-screen keyboard, Safari's toolbars, call and text links, printing, or offline support.
@@ -75,9 +76,13 @@ final class Runner: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
         self.steps = steps; self.shots = shots
         let frame = NSRect(x: 0, y: 0, width: width, height: height)
         let config = WKWebViewConfiguration()
-        let watcher = "window.addEventListener('error', function (e) { window.webkit.messageHandlers.note.postMessage('script error: ' + e.message); });"
+        // Pages start past the homepage's welcome screen, as in tools/test_browser.py, which tests that
+        // screen by itself. Without this every homepage check measured the welcome screen instead.
+        let watcher = "window.name = '1'; window.addEventListener('error', function (e) { window.webkit.messageHandlers.note.postMessage('script error: ' + e.message); });"
             + "document.addEventListener('securitypolicyviolation', function (e) { window.webkit.messageHandlers.note.postMessage('blocked by the page policy: ' + e.violatedDirective + ' ' + e.blockedURI); });"
         config.userContentController.addUserScript(WKUserScript(source: watcher, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        // Off, as when Safari has let a page go because it needed the memory: Back then loads it anew.
+        if CommandLine.arguments.contains("keeps-no-page") { config.preferences.setValue(false, forKey: "usesPageCache") }
         webView = WKWebView(frame: frame, configuration: config)
         webView.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
         window = NSWindow(contentRect: frame, styleMask: [.borderless], backing: .buffered, defer: false)
@@ -109,6 +114,13 @@ final class Runner: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
                 }
                 self.next()
             }
+        } else if let words = step["remembers"] as? String {
+            // What this tab would be opened again from: does the browser's own saved state hold these words?
+            let kept = webView.interactionState as? Data ?? Data()
+            say(name, [String.Encoding.utf8, .utf16LittleEndian].contains { kept.range(of: words.data(using: $0)!) != nil } ? "true" : "false", nil)
+            next()
+        } else if let field = step["undoes"] as? String {
+            undoAndRedo(name, field, 0, [])
         } else {
             let js = step["js"] as? String ?? "null"
             let wait = step["wait"] as? Double ?? 0.1
@@ -117,6 +129,19 @@ final class Runner: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
                     self.say(name, value as? String ?? "null", error)
                     self.next()
                 }
+            }
+        }
+    }
+
+    // The system's own Undo, then Redo (on an iPhone a shake, or three fingers), up to eight times each: every value the field
+    // held on the way, joined.
+    func undoAndRedo(_ name: String, _ field: String, _ turn: Int, _ seen: [String]) {
+        guard turn < 16 else { say(name, String(data: try! JSONEncoder().encode(seen.joined(separator: "|")), encoding: .utf8)!, nil); next(); return }
+        let list = webView.undoManager
+        if turn < 8 { if list?.canUndo == true { list!.undo() } } else if list?.canRedo == true { list!.redo() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.04) {
+            self.webView.evaluateJavaScript("(function (f) { f.focus(); return f.value; })(document.getElementById('" + field + "'))") { value, error in
+                self.undoAndRedo(name, field, turn + 1, seen + [value as? String ?? "no field"])
             }
         }
     }
@@ -229,10 +254,79 @@ def behavior_steps(base):
     ]
 
 
-def run_steps(binary, workdir, width, height, dark, shots, steps):
+def undo_steps(lang, address):
+    """This engine keeps what was typed for Undo and Redo, and a page can't empty that. After Delete everything, and in the
+    moment after Quick exit, both must leave the boxes empty. The boxes work as before for what is written next."""
+    words, newer = f"made-up private words {lang}", f"made-up newer words {lang}"
+
+    def write(text, then):
+        return f"""(function () {{ document.querySelector('.ci-tabs a[href="#ci-journal"]').click(); document.getElementById('ci-entry').focus();
+            document.execCommand('insertText', false, '{text}'); {then} }})()"""
+    entries = "Array.prototype.map.call(document.querySelectorAll('.ci-entry-text'), function (e) { return e.textContent; }).join('|')"
+    return [
+        {"name": f"{lang}: open the check-in to delete", "load": address},
+        {"name": f"{lang}: Undo and Redo work for someone writing: written", "js": write(words, "return document.getElementById('ci-entry').value;"), "expect": words},
+        {"name": f"{lang}: Undo and Redo work for someone writing", "undoes": "ci-entry", "expect": "|" * 8 + "|".join([words] * 8)},
+        {"name": f"{lang}: Delete everything", "js": """(function () { document.querySelector('.ci-add-entry').click();
+            document.querySelector('.ci-erase-start').click(); document.querySelector('.ci-erase-yes').click();
+            return document.querySelector('.ci-erase-done').classList.contains('ci-off') + '|' + document.querySelectorAll('.ci-entry-text').length; })()""", "expect": "false|0"},
+        {"name": f"{lang}: Undo and Redo bring nothing back after Delete everything", "undoes": "ci-entry", "expect": "|" * 15},
+        {"name": f"{lang}: the journal still works after Delete everything", "js": write(newer, f"document.querySelector('.ci-add-entry').click(); return document.getElementById('ci-entry').value + {entries};"), "expect": newer},
+        {"name": f"{lang}: so does editing an entry", "js": f"""(function () {{ document.querySelector('.ci-edit-entry').click(); var box = document.getElementById('ci-entry');
+            var held = box.value; box.value = held + ' changed'; document.querySelector('.ci-add-entry').click(); return held + '|' + {entries}; }})()""", "expect": f"{newer}|{newer} changed"},
+        {"name": f"{lang}: written before Quick exit", "js": write(words, "return document.getElementById('ci-entry').value;"), "expect": words},
+        {"name": f"{lang}: Quick exit, stopped before it leaves", "js": """(function () { var e = document.querySelector('.quick-exit'); e.href = '#ci-journal'; e.click();
+            document.documentElement.hidden = false; return document.getElementById('ci-entry').value; })()""", "expect": ""},
+        {"name": f"{lang}: Undo and Redo bring nothing back after Quick exit", "undoes": "ci-entry", "expect": "|" * 15},
+    ]
+
+
+def forgetting_steps(base, keeps_pages):
+    """The Daily check-in promises that what was written is gone. This engine notes what every field holds, autocomplete="off"
+    or not, and fills it in again when it loads the page anew. So Quick exit empties the fields first, and so does the
+    page when it finds them filled in. Both languages."""
+    empty = """Array.prototype.every.call(document.querySelectorAll('textarea'), function (box) { return !box.value; })
+            && !document.querySelector('.ci-body input:checked')"""
+    steps = []
+    for lang, page, help_page in (("en", "check-in/", "get-help/"), ("es", "es/registro-diario/", "es/obtener-ayuda/")):
+        words = f"made-up private words {lang}"
+        write = f"""(function () {{
+            function tap(what) {{ document.querySelector(what).click(); }}
+            function type(id) {{ document.getElementById(id).focus(); document.execCommand('insertText', false, '{words}'); }}
+            var sections = {'true' if keeps_pages else 'false'}; // each section opened is a step in the history
+            if (sections) {{ tap('.ci-tabs a[href="#ci-journal"]'); tap('input[name="ci-mood"][value="overwhelmed"]'); type('ci-entry'); tap('.ci-tabs a[href="#ci-today"]'); }}
+            tap('[data-ci-start]'); tap('input[name="ci-feeling"][value="sad"]'); tap('#ci-step-feeling .ci-next'); type('ci-mind');
+            if (sections) tap('.ci-tabs a[href="#ci-journey"]');
+            return document.getElementById('ci-entry').value + document.getElementById('ci-mind').value + document.querySelectorAll('.ci-body input:checked').length; }})()"""
+        leave = f"""(function () {{ var e = document.querySelector('.quick-exit'); e.href = '{base}about/?gone'; e.click();
+            return document.documentElement.hidden && {empty}; }})()"""
+        back = {"js": "(function () { history.back(); return true; })()", "expect": True, "wait": 1.2}
+        came_back = f"location.pathname.slice(-{len(page)}) === '{page}' && !document.documentElement.hidden && {empty}"
+        steps += [
+            {"name": f"{lang}: open the check-in", "load": base + page},
+            {"name": f"{lang}: writing keeps what was written", "js": write, "expect": words + words + "2" if keeps_pages else words + "1"},
+        ]
+        steps += [
+            {"name": f"{lang}: Quick exit empties the check-in and blanks the page", "js": leave, "expect": True, "wait": 1},
+            {"name": f"{lang}: Quick exit leaves the check-in", "js": "location.search", "expect": "?gone"},
+            {"name": f"{lang}: the browser's saved tab holds none of it", "remembers": words, "expect": False},
+            {"name": f"{lang}: Back starts, to the check-in", **back},
+            {"name": f"{lang}: Back shows none of it", "js": came_back, "expect": True},
+            {"name": f"{lang}: nor do Undo and Redo after that", "undoes": "ci-entry", "expect": "|" * 15},
+        ] + undo_steps(lang, base + page) if keeps_pages else [
+            {"name": f"{lang}: a link to Get Help starts", "js": f"""(function () {{ Array.prototype.find.call(document.links, function (a) {{
+                return a.href === '{base}{help_page}'; }}).click(); return true; }})()""", "expect": True, "wait": 1},
+            {"name": f"{lang}: Quick exit from Get Help", "js": f"(function () {{ var e = document.querySelector('.quick-exit'); e.href = '{base}about/?gone'; e.click(); return true; }})()", "expect": True, "wait": 1},
+            {"name": f"{lang}: Back starts, to a check-in the browser has let go", **back},
+            {"name": f"{lang}: nothing is filled in again", "js": came_back, "expect": True},
+        ]
+    return steps
+
+
+def run_steps(binary, workdir, width, height, dark, shots, steps, *more):
     steps_file = pathlib.Path(workdir) / "steps.jsonl"
     steps_file.write_text("\n".join(json.dumps(step) for step in steps), encoding="utf-8")
-    done = subprocess.run([str(binary), str(width), str(height), "1" if dark else "0", str(shots) if shots else "-", str(steps_file)],
+    done = subprocess.run([str(binary), str(width), str(height), "1" if dark else "0", str(shots) if shots else "-", str(steps_file), *more],
                           capture_output=True, text=True, timeout=520)
     return [json.loads(line) for line in done.stdout.splitlines() if line.startswith("{")], done.returncode
 
@@ -311,9 +405,13 @@ def main():
                 if width >= 960 and not result.get("headerBottom"):
                     problems.append(f"{line['step']}, {where}: the header's Get Support Now button scrolls off the screen")
 
-        steps = behavior_steps(base)
-        expected = {step["name"]: step["expect"] for step in steps if "expect" in step}
+        steps, anew = behavior_steps(base) + forgetting_steps(base, True), forgetting_steps(base, False)
+        for step in anew:
+            step["name"] += " (no page kept)"
+        expected = {step["name"]: step["expect"] for step in steps + anew if "expect" in step}
         lines, code = run_steps(binary, workdir, 390, 844, False, shots, steps)
+        more, code_anew = run_steps(binary, workdir, 390, 844, False, shots, anew, "keeps-no-page")
+        lines, code = lines + more, code or code_anew
         seen = set()
         for line in lines:
             seen.add(line["step"])

@@ -5,17 +5,17 @@
 // A draft: no licensed reviewer has seen it.
 import { Capacitor } from '@capacitor/core';
 import { CONFIG } from '../core/config.js';
-import { KEYS } from '../core/storage.js';
 import { store } from '../core/device-storage.js';
 import { smsLink } from '../extras-logic.js';
 import { writeReach, messageFor, reachable } from '../logic/reach.js';
+import { calledBy } from '../logic/phone.js';
+import { readClean } from '../logic/clean.js';
 import { state, replace } from './state.js';
 import { t } from './words.js';
-import { el } from './components.js';
+import { el, drawNumber } from './components.js';
 import { devLog } from '../core/dev.js';
+import { $, $$ } from '../core/dom.js';
 
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
 const limits = CONFIG.reach;
 let people = [];
 
@@ -29,21 +29,21 @@ function say(key) {
 }
 
 async function readCircle() {
-  let circle = null;
   // My circle is kept by the older layer as text (src/extras.js); read it the way a copy of the data does.
-  try { circle = JSON.parse((await store.getRaw(KEYS.circle)) || 'null'); } catch (e) { devLog('reach circle', e); }
-  people = reachable(circle, CONFIG.reach.maxPeople);
+  people = reachable(await readClean(store, 'circle'), CONFIG.reach.maxPeople);
   return people;
 }
 
 function row(person, index) {
   const line = el('li', 'tl-plan-item');
   line.appendChild(el('span', 'tl-plan-text', person.name));
+  if (person.phone !== person.name) line.appendChild(drawNumber(el('span', 'tl-plan-number'), person.phone));
+  const name = calledBy(person.name, person.phone);
   const actions = el('span', 'tl-row');
-  const message = el('button', 'tl-btn tl-btn-secondary', t('reach.message', { name: person.name }));
+  const message = el('button', 'tl-btn tl-btn-secondary', t('reach.message', { name }));
   message.type = 'button';
   message.setAttribute('data-reach-message', String(index));
-  const call = el('a', 'tl-btn tl-btn-secondary', t('plan.call', { name: person.name }));
+  const call = el('a', 'tl-btn tl-btn-secondary', t('plan.call', { name }));
   call.href = 'tel:' + person.dial;
   actions.append(message, call);
   line.appendChild(actions);
@@ -58,7 +58,7 @@ export async function renderReach() {
   people.forEach((person, index) => list.appendChild(row(person, index)));
   list.hidden = people.length === 0;
   $('#tl-reach-nobody').hidden = people.length > 0;
-  if (document.activeElement !== $('#tl-reach-text')) $('#tl-reach-text').value = messageFor(state.reach, t('reach.start'));
+  if (document.activeElement !== $('#tl-reach-text')) window.TidelightCheckIn.fill($('#tl-reach-text'), messageFor(state.reach, t('reach.start')));
   // The way in from the support step appears once there is someone to reach.
   $$('[data-reach-open]').forEach((button) => { button.hidden = people.length === 0; });
 }
@@ -70,7 +70,7 @@ export function initReach(shell) {
   $('#tl-reach-save').addEventListener('click', async () => {
     const next = writeReach(state.reach, $('#tl-reach-text').value, t('reach.start'), limits, new Date().toISOString());
     if (next !== state.reach) { try { await replace('reach', next); } catch (e) { devLog('reach', e); state.reach = next; } }
-    $('#tl-reach-text').value = messageFor(state.reach, t('reach.start'));
+    window.TidelightCheckIn.fill($('#tl-reach-text'), messageFor(state.reach, t('reach.start')));
     say('reach.saved');
     $('#tl-reach-status').focus();
   });

@@ -3,6 +3,8 @@
 // never sent anywhere, and the person being supported doesn't need to know it exists. A draft: no reviewer has seen it.
 // Pure, so Node can test it.
 
+import { unforced } from './reminder-words.js';
+
 export function emptySupporting() {
   return { on: false, people: [] };
 }
@@ -17,7 +19,7 @@ export function cleanSupporting(value, limits) {
   const seen = new Set();
   (Array.isArray(value.people) ? value.people : []).forEach((p) => {
     if (!p || typeof p !== 'object' || typeof p.id !== 'string' || !p.id || seen.has(p.id)) return;
-    const name = text(p.name, limits.nameMax).trim();
+    const name = unforced(text(p.name, limits.nameMax)).trim();
     if (!name || out.people.length >= limits.maxPeople) return;
     seen.add(p.id);
     out.people.push({ id: p.id, name, helps: text(p.helps, limits.helpsMax), added: typeof p.added === 'string' ? p.added : '' });
@@ -27,7 +29,7 @@ export function cleanSupporting(value, limits) {
 
 // Adds a person by name. Returns the new list, and why not when it can't.
 export function addSupported(current, name, { id, now, limits }) {
-  const clean = String(name || '').trim().slice(0, limits.nameMax);
+  const clean = unforced(name || '').trim().slice(0, limits.nameMax);
   if (!clean) return { list: current, problem: 'empty' };
   if (current.people.length >= limits.maxPeople) return { list: current, problem: 'full' };
   return { list: Object.assign({}, current, { people: current.people.concat([{ id, name: clean, helps: '', added: now.toISOString() }]) }) };

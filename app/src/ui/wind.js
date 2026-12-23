@@ -2,9 +2,7 @@
 // Sleep session. The ticks are only on the screen: nothing is kept, and they are cleared each
 // time the screen opens. A draft: no licensed reviewer has seen it.
 import { startType } from './meditate.js';
-
-const $ = (sel, scope) => (scope || document).querySelector(sel);
-const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
+import { $, $$ } from '../core/dom.js';
 
 export function initWind(shell) {
   const screen = $('#tl-wind');

@@ -4,7 +4,7 @@
 // Desktop Chromium with stand-ins for the phone, muted. Not a phone.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { tab, safetyFrame, serve, counter, pagePath, SEEDED, moreOnHome } from './helpers.mjs';
+import { tab, safetyFrame, serve, counter, pagePath, SEEDED, moreOnHome, readBack } from './helpers.mjs';
 import { openBrowser } from './quiet.mjs';
 
 const { base, close } = await serve();
@@ -30,9 +30,11 @@ async function newPage(browser, lang, { storage = {}, colorScheme = 'light' } = 
   await page.waitForSelector('html.app-ready');
   return { context, page, errors, outside };
 }
-const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
+const stored = async (page) => JSON.parse((await readBack(page, KEY)) || 'null');
 const audit = async (page) => {
   if (!(await page.evaluate(() => typeof window.axe === 'object'))) await page.evaluate(axeSource);
+  // The screen fades in as it opens. Audited part-way, its words read as too faint, so the fade ends first, as in a11y-test.mjs.
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect && a.effect.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
   return page.evaluate(async () => { const r = await window.axe.run('#tl-yours', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }, resultTypes: ['violations'] }); return r.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id} (${v.nodes.length})`); });
 };
 
@@ -57,7 +59,8 @@ for (const lang of ['en', 'es']) {
     check((await safetyFrame(page)).length === 0, 'the whole safety frame is on screen with it open');
     check(await page.isVisible('#tl-yours .tl-draft-tag'), 'the screen is marked "Draft for review"');
     check(await page.isVisible('#tl-yours-step-calm') && !(await page.isVisible('#tl-yours-step-hard')), 'one question at a time, starting with the first');
-    check((await audit(page)).length === 0, 'no serious accessibility problems on the first question: ' + (await audit(page)).join(', '));
+    const found = await audit(page);
+    check(found.length === 0, 'no serious accessibility problems on the first question' + (found.length ? ': ' + found.join(', ') : ''));
     const groups = await page.$$eval('#tl-yours [role="group"]', (gs) => gs.map((g) => ({ label: Boolean(document.getElementById(g.getAttribute('aria-labelledby'))), toggles: Array.from(g.querySelectorAll('button')).every((b) => b.getAttribute('aria-pressed') !== null) })));
     check(groups.length === 3 && groups.every((g) => g.label && g.toggles), 'each question is a labelled group of toggle buttons');
 
