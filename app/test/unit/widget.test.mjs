@@ -53,20 +53,56 @@ test('the widget can read nothing the person saved, and asks for nothing', () =>
   assert.ok(!/policy: \.(atEnd|after)/.test(code));
 });
 
-test('a tap opens the app at one of three named places, through the app\'s own address', () => {
+test('a tap on the first widget opens the app at one of three named places, through the app\'s own address', () => {
   const addresses = [...code.matchAll(/URL\(string: "([^"]+)"\)/g)].map((m) => m[1]).sort();
   assert.deepEqual(addresses, ['tidelight://open/breathe', 'tidelight://open/home', 'tidelight://open/plan']);
   const plist = read(ios, 'App', 'Info.plist');
   assert.match(plist, /<key>CFBundleURLSchemes<\/key>\s*<array>\s*<string>tidelight<\/string>\s*<\/array>/, 'the app answers to tidelight://');
   const plugin = read(ios, 'App', 'TidelightPlugin.swift');
-  assert.match(plugin, /\["plan": "#tl-plan", "breathe": "#tl-breathe"\]/, 'the app knows the two places by name and no others');
+  assert.match(plugin, /\["plan": "#tl-plan", "breathe": "#tl-breathe", "ground": "#tl-ground", "journal": "#ci-journal", "hope": "#app-hope"\]/, 'the app knows these places by name and no others');
   assert.match(plugin, /url\.scheme == "tidelight", url\.host == "open"/, 'and ignores any other address');
+});
+
+// The calm scene (December 22, 2026): a picture that follows the clock, and one button the person chooses.
+const sceneCode = read(widget, 'TidelightScene.swift').split('\n').filter((line) => !line.trim().startsWith('//')).join('\n');
+const cases = sceneCode.match(/case (picture[^\n]*)/)[1].split(',').map((c) => c.trim());
+
+test('the calm scene shows only words from the word files, and none when the person chose just the picture', () => {
+  const en = strings('en');
+  const words = [...sceneCode.matchAll(/"((?:widget|scene)\.[a-z.]+)"/g)].map((m) => m[1]);
+  assert.ok(words.length >= 12);
+  for (const key of words) assert.ok(Object.prototype.hasOwnProperty.call(en, key), key + ' has no words');
+  assert.match(sceneCode, /case \.picture: return nil/);
+  assert.ok(!/Text\("(?!widget\.|scene\.)/.test(sceneCode), 'words written in the code');
+  assert.ok(!/systemName|systemImage/.test(sceneCode));
+});
+
+test('the calm scene stores nothing, reads nothing about the person, and asks for nothing', () => {
+  assert.ok(!/UserDefaults|FileManager|appGroup|suiteName|URLSession|CLLocation|Keychain|HealthKit|Contacts/.test(sceneCode));
+});
+
+test('each choice for its button opens a place the app knows', () => {
+  const plugin = read(ios, 'App', 'TidelightPlugin.swift');
+  const page = readFileSync(join(ios, '..', '..', 'src', 'redesign.js'), 'utf8');
+  const known = Object.fromEntries([...plugin.match(/openTargets = \[([^\]]*)\]/)[1].matchAll(/"([a-z]+)": "(#[a-z-]+)"/g)].map((m) => [m[1], m[2]]));
+  for (const name of cases) {
+    const word = name === 'picture' ? 'home' : name;
+    assert.ok(sceneCode.includes(`case .${name}: return URL(string: "tidelight://open/${word}")!`), name + ' opens somewhere else');
+    if (word !== 'home') { assert.ok(known[word], word + ' is not known to the app'); assert.ok(page.includes(`'${known[word]}'`), known[word] + ' is not known to the page'); }
+  }
+});
+
+test('its button is readable: white on its green passes 4.5 to 1', () => {
+  const hex = sceneCode.match(/\.background\(Color\(hex: 0x([0-9A-F]{6})\), in: Capsule/)[1];
+  const part = (i) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  assert.ok(1.05 / (0.2126 * part(0) + 0.7152 * part(2) + 0.0722 * part(4) + 0.05) >= 4.5);
 });
 
 test('the widget is its own target inside the app, with no team or signing identity chosen for it', () => {
   const project = read(ios, 'App.xcodeproj', 'project.pbxproj');
   assert.match(project, /PRODUCT_BUNDLE_IDENTIFIER = org\.tidelight\.app\.widget;/);
   assert.match(project, /Embed Foundation Extensions/);
+  assert.match(project, /TidelightScene\.swift in Sources \*\/ = /);
   assert.ok(!/DEVELOPMENT_TEAM = [A-Z0-9]{6,}/.test(project), 'a development team is set in the project');
   assert.match(read(widget, 'Info.plist'), /com\.apple\.widgetkit-extension/);
 });

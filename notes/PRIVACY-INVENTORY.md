@@ -108,6 +108,11 @@ shared storage between them. It shows only fixed words and never changes. A tap 
 phone could open that address too, and all it can do is open Tidelight at one of those places, behind the app
 lock if it is on.
 
+**The calm scene** (December 22, 2026, on `app/calm-widget`) is a second widget with the same limits. The person picks
+its button on the phone's own Edit Widget screen, and iOS keeps that choice with the widget; the app never sees it. Its
+picture follows the phone's clock, not a location. It can also open `ground`, `journal` and `hope`, behind the app lock
+if it is on. Anyone who sees the Home Screen can read the button's one or two words.
+
 ## When data leaves the phone
 
 "Care near me" (November 17, 2026): a link opens the phone's maps app at a search for emergency rooms. The

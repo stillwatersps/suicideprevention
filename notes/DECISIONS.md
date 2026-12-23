@@ -599,6 +599,18 @@ Hotline, a short safety note, the Hotline's Spanish site allowed so the Spanish 
 teen helpline left for the reviewer. Built on `app/dv-card`. **The other founder hasn't agreed, and no
 reviewer has seen it.** See [[worklogs/2026-12-21-claude-domestic-violence-card|the handoff]].
 
+## December 22, 2026: a calm scene widget, one founder's choice
+
+One founder chose this from six ideas: a second iPhone widget with a sky over water that changes four times a day, and
+one button the person picks (Breathe, Grounding, Journal, Hope box, My plan, or no button). **The other founder hasn't
+agreed, no reviewer has seen the words, and it has never been built or run.** On branch `app/calm-widget`. Claude's
+choices, easy to reverse:
+
+- **It follows the clock only,** at the same times for everyone, so it needs no location.
+- **It is discreet,** like the first widget: no mood, check-in, streak, name, or crisis word. So it has no 988 button.
+- **Night is dim, not black,** and nothing in the picture moves.
+- **Not built:** a daily idea, a note to oneself, and a button to message someone, the other ideas offered.
+
 ## Decision format
 
 For future decisions, add the date, what was chosen, why, who agreed, and any

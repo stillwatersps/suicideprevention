@@ -54,7 +54,7 @@ test('a shortcut only opens the app at one of the widget\'s two places', () => {
   assert.deepEqual(words, ['breathe', 'plan']);
   assert.equal((code(shortcuts).match(/openAppWhenRun: Bool = true/g) || []).length, 2, 'each one opens the app, where the lock and the safety frame are');
   assert.ok(!/UserDefaults|FileManager|URLSession|CLLocation|HealthKit|Contacts|@Parameter/.test(code(shortcuts)), 'a shortcut reaches for stored data, the network, or takes something typed');
-  assert.match(plugin, /\["plan": "#tl-plan", "breathe": "#tl-breathe"\]/, 'the app knows the two places by name and no others');
+  assert.match(plugin, /\["plan": "#tl-plan", "breathe": "#tl-breathe"[,\]]/, 'the app knows both places by name');
   assert.match(plugin, /guard let hash = TidelightPlugin\.openTargets\[word\] else \{ return \}/, 'and a word it doesn\'t know does nothing');
 });
 
