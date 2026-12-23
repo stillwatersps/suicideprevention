@@ -1,5 +1,5 @@
 // Onboarding: a few swipeable pages, shown once. Every page but the first can be skipped, except
-// the date of birth, which the project's rules require; skipped steps stay on Home's setup list.
+// the date of birth, which the project's rules require; skipped steps wait in Settings, under Finish setting up.
 // The safety frame stays on screen on every page.
 import { CONFIG } from '../core/config.js';
 import { spreadTimes } from '../logic/spread.js';
@@ -59,7 +59,7 @@ function show(i, focus) {
   $('#tl-ob-back').hidden = index === 0 || ageOnly || stopped;
   $('#tl-ob-skip').hidden = fixed;
   // After the door and the date of birth, the rest of setup can wait: one tap goes to Home, and what
-  // was skipped stays on Home's "Finish setting up" list.
+  // was skipped waits in Settings, under "Finish setting up".
   $('#tl-ob-later').hidden = fixed || ageOnly;
   $('#tl-ob-later-note').hidden = fixed || ageOnly;
   // They stay on screen from page to page, so their arrival is played again with each new page.
@@ -67,8 +67,12 @@ function show(i, focus) {
   const dots = $('#tl-ob-dots');
   dots.textContent = '';
   dots.hidden = ageOnly || stopped;
-  pages.forEach((page, n) => dots.appendChild(el('li', n === index ? 'is-on' : (n < index ? 'is-done' : ''))));
-  $('#tl-ob-step').textContent = ageOnly || stopped ? '' : t('ob.step', { step: index + 1, total: pages.length });
+  // The helpers' one question isn't a step of its own: it shares the step before it, so the total said on the first
+  // page is still true after "I want to learn or help someone" is chosen.
+  const steps = pages.filter((page) => page !== 'helper');
+  const at = steps.indexOf(name === 'helper' ? pages[index - 1] : name);
+  steps.forEach((page, n) => dots.appendChild(el('li', n === at ? 'is-on' : (n < at ? 'is-done' : ''))));
+  $('#tl-ob-step').textContent = ageOnly || stopped ? '' : t('ob.step', { step: at + 1, total: steps.length });
   if (name === 'location') refreshLocation();
   if (focus !== false) {
     toTop();
@@ -152,6 +156,12 @@ export function holdBack() {
   show(0);
 }
 
+// What each door says at once, before setup asks anything: where help is, or what to do for someone in danger.
+function showDoorHelp(door) {
+  $('#tl-ob-door-now').hidden = door !== 'now';
+  $('#tl-ob-door-learn').hidden = door !== 'learn';
+}
+
 export function startOnboarding() {
   if (heldBack()) { holdBack(); return; }
   stopped = false;
@@ -161,7 +171,7 @@ export function startOnboarding() {
   pickedCount = state.settings.checkInsPerDay;
   pickedStyle = null;
   if (doorGroup) doorGroup.set(pickedDoor || '');
-  $('#tl-ob-door-now').hidden = pickedDoor !== 'now';
+  showDoorHelp(pickedDoor);
   $('#tl-ob-name').value = state.profile.name || '';
   $('#tl-ob-wake').value = state.settings.wakeTime;
   $('#tl-ob-sleep').value = state.settings.sleepTime;
@@ -208,7 +218,7 @@ export function initOnboarding(shell, context) {
   // stands between the person and the crisis strip, which stays on screen above this page.
   doorGroup = choiceGroup($('#tl-ob-door'), { onChange: (value) => {
     pickedDoor = value;
-    $('#tl-ob-door-now').hidden = value !== 'now';
+    showDoorHelp(value);
     const go = $('.tl-ob-page[data-ob="welcome"] [data-ob-next]');
     if (go) go.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'instant' : 'smooth' });
   } });

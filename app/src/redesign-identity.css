@@ -303,7 +303,7 @@ html.tl .tl-complete > .tl-stack { justify-self: stretch; width: 100%; }
 /* ---------- The older sections (Daily check-in, Journal, Rediscover, Hope box, Your journey,
    Places, My circle): the same words and controls, in the app's shapes ---------- */
 html.tl .ci-body button:not([class*="tl-"]) { border-radius: var(--radius-pill); border: var(--hairline) solid var(--rule); background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-label); font-weight: var(--wt-strong); min-height: var(--tap); }
-html.tl .ci-body .ci-next, html.tl .ci-body .ci-finish, html.tl .ci-body .ci-add-entry, html.tl .ci-body .ci-show-idea, html.tl .ci-body .app-age-save, html.tl .ci-body .app-age-yes { background: var(--coral); border-color: var(--coral); color: var(--on-coral); min-height: var(--button); }
+html.tl .ci-body .ci-next, html.tl .ci-body .ci-finish, html.tl .ci-body .ci-add-entry, html.tl .ci-body .ci-show-idea, html.tl .ci-body .app-age-save, html.tl .ci-body .app-age-yes, html.tl #app-age .app-age-save, html.tl #app-age .app-age-yes { background: var(--coral); border-color: var(--coral); color: var(--on-coral); min-height: var(--button); }
 html.tl .ci-body .ci-skip, html.tl .ci-body .ci-back, html.tl .ci-body .ci-restart { background: transparent; border-color: transparent; color: var(--seafoam); }
 html.tl .ci-tabs ul { border-bottom: var(--hairline) solid var(--rule); gap: 0 var(--space-4); }
 html.tl .ci-tabs a { font-family: var(--font-body); font-size: var(--text-label); font-weight: var(--wt-strong); color: var(--ink-soft); min-height: var(--tap); }
@@ -531,7 +531,7 @@ html.tl .tl-ob-later-note { margin: 0; text-align: center; font-size: var(--text
 /* At phone width the language link says just "español" or "English"; its whole name returns when there
    is room. */
 html.tl .tl-bar-long { display: none; }
-@media (min-width: 48em) { html.tl .tl-bar-long { display: inline; } }
+@media (min-width: 48em) { html.tl .tl-bar-long { display: inline; white-space: pre; } }
 
 /* The app bar at phone width: the leaf alone stands for Tidelight (its name is still read out), so the
    language, the menu and Get Support Now fit on one row. */
@@ -722,3 +722,5 @@ html.tl #tl-flow-support:has([data-reach-open]:not([hidden])) .tl-tell-someone {
 /* The under-13 stop page (December 9, 2026): three short steps, apart from each other so a child can take them one at a time. */
 html.tl .tl-under13-steps { display: grid; gap: var(--space-16); margin: var(--space-16) 0; padding: 0; list-style: none; }
 html.tl .tl-under13-steps li { padding-inline-start: var(--space-12); border-inline-start: var(--border-strong) solid var(--seafoam); }
+/* At the very largest text a long Spanish word may break rather than push the page sideways. */
+html.tl .support-card { overflow-wrap: anywhere; hyphens: auto; }

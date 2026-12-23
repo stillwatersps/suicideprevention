@@ -27,7 +27,6 @@
           <input type="date" id="app-birth-date" autocomplete="off" required>
           <p class="app-age-problem" role="status">Please enter a date of birth in the past.</p>
           <p class="ci-step-buttons"><button type="button" class="app-age-save">Continue</button></p>
-          <p class="app-age-under13">If you're under 13, please use Tidelight with a parent, carer, or another adult you trust.</p>
         </div>
         <p class="app-age-crisis">You don't need to answer this to get help. You can <a class="tel-link" href="tel:988">call 988</a> or <a class="tel-link" href="sms:988">text 988</a> at any time. In immediate danger, <a class="tel-link" href="tel:911">call 911</a>.</p>
         <details class="tl-how app-age-why">
@@ -48,6 +47,8 @@
         <!-- Changed December 8, 2026, after a walkthrough as someone severely depressed: the old words opened with a demand. -->
         <!-- They stay here, never shown, until the reviewer approves the new ones and the word lock is rewritten. -->
         <template class="tl-retired"><p>Before you start: your date of birth</p><p>Please enter your real date of birth. It matters.</p></template>
+        <!-- Changed December 22, 2026, after live walks: the first line contradicted the under-13 stop page, and nobody had met "Today" yet. Kept unused until the reviewer approves. -->
+        <template class="tl-retired"><p>If you're under 13, please use Tidelight with a parent, carer, or another adult you trust.</p><p>A box at the top of Today with help for people under 18, including support for LGBTQ+ young people.</p><p>A box at the top of Today about reaching out, and student counseling.</p><p>A box at the top of Today about a safety plan, and how to make one with a professional.</p><p>A box at the top of Today about talking to your doctor and staying in touch with people.</p></template>
       </section>
 <!-- END -->
 
@@ -125,14 +126,14 @@
           <ul class="app-accommodations">
             <li>988, 911, and Quick exit stay on every screen, at every age.</li>
             <li data-age-group="child">Tidelight is for people 13 and older, so it stops after this and shows how to get help now.</li>
-            <li data-age-group="teen">A box at the top of Today with help for people under 18, including support for LGBTQ+ young people.</li>
+            <li data-age-group="teen">A box in the Daily check-in with help for people under 18, including support for LGBTQ+ young people.</li>
             <li data-age-group="teen">Ideas about understanding feelings and reaching an adult you trust. That doesn't have to be a parent.</li>
-            <li data-age-group="young">A box at the top of Today about reaching out, and student counseling.</li>
+            <li data-age-group="young">A box in the Daily check-in about reaching out, and student counseling.</li>
             <li data-age-group="young">Ideas about making a plan for hard moments with someone.</li>
-            <li data-age-group="adult">A box at the top of Today about a safety plan, and how to make one with a professional.</li>
+            <li data-age-group="adult">A box in the Daily check-in about a safety plan, and how to make one with a professional.</li>
             <li data-age-group="adult">Ideas about talking to a doctor or counselor.</li>
             <li data-age-group="older">Larger text, which you can change back.</li>
-            <li data-age-group="older">A box at the top of Today about talking to your doctor and staying in touch with people.</li>
+            <li data-age-group="older">A box in the Daily check-in about talking to your doctor and staying in touch with people.</li>
           </ul>
 <!-- END -->
 
@@ -304,3 +305,11 @@
 <!-- BLOCK:exit-short --><span>In the app, Exit takes you straight back to the start, where the two doors are. It doesn't hide Tidelight, and it can't clear anything from your phone.</span><!-- END -->
 
 <!-- BLOCK:exit-about --><span>In the app, the Exit button takes you straight back to the start, where the two doors are, and closes whatever was open. It doesn't hide Tidelight: someone looking at your screen can still see it.</span><!-- END -->
+
+<!-- BLOCK:support-dv -->
+          <div class="support-card" id="support-dv">
+            <h4>If a partner is hurting you</h4>
+            <p>The National Domestic Violence Hotline answers by phone, text, or chat.</p>
+            <div class="support-card-go"><a class="support-card-link" href="../get-help/#domestic-violence">How to reach the Hotline, and phone safety</a></div>
+          </div>
+<!-- END -->

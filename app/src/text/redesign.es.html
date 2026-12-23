@@ -6,12 +6,12 @@
 
 <!-- BLOCK:review -->
       <aside class="page-status review-note tl-review" id="tl-review" aria-label="Estado de la revisión de los textos nuevos de la app">
-        <p><strong>Borrador para revisión.</strong> Las preguntas del registro, los mensajes de rachas y los textos de meditación de esta app son nuevos. Un profesional de la prevención del suicidio no los ha revisado todavía. Un asistente de IA los escribió a partir de las indicaciones de una persona fundadora y los tradujo del inglés, y ninguna persona hispanohablante ha revisado la traducción. Son ideas para la calma y la reflexión, no un tratamiento, y no reemplazan la atención médica. <a href="../acerca-de/#review-status">Consulta el estado de revisión de cada página</a>.</p>
+        <p><strong>Borrador para revisión.</strong> Las preguntas del registro y los textos de meditación de esta app son nuevos. Un profesional de la prevención del suicidio no los ha revisado todavía. Un asistente de IA los escribió a partir de las indicaciones de una persona fundadora y los tradujo del inglés, y ninguna persona hispanohablante ha revisado la traducción. Son ideas para la calma y la reflexión, no un tratamiento, y no reemplazan la atención médica. <a href="../acerca-de/#review-status">Consulta el estado de revisión de cada página</a>.</p>
       </aside>
 <!-- END -->
 
 <!-- BLOCK:about-app -->
-            <li><a href="../registro-diario/">Las preguntas del registro, los mensajes de rachas y los textos de meditación de la app</a><span class="status-line">Revisión clínica: <span class="status-value">Pendiente</span></span><span class="status-line">Versión en español, persona hispanohablante: <span class="status-value">Pendiente</span></span></li>
+            <li><a href="../registro-diario/">Las preguntas del registro y los textos de meditación de la app</a><span class="status-line">Revisión clínica: <span class="status-value">Pendiente</span></span><span class="status-line">Versión en español, persona hispanohablante: <span class="status-value">Pendiente</span></span></li>
 <!-- END -->
 
 <!-- BLOCK:app -->
@@ -231,6 +231,11 @@
               <span class="tl-card-text"><span class="tl-card-title">Para jóvenes LGBTQ+</span> <span class="tl-card-sub">Dos servicios, por teléfono, mensaje de texto o chat</span></span>
               <span class="tl-card-go" data-tl-icon="next"></span>
             </button></li>
+            <li><button type="button" class="tl-card tl-card-action" data-tl-push="dv" id="tl-checkin-dv">
+              <span class="tl-card-icon" data-tl-icon="lifebuoy"></span>
+              <span class="tl-card-text"><span class="tl-card-title">Si tu pareja te hace daño</span> <span class="tl-card-sub">La National Domestic Violence Hotline</span></span>
+              <span class="tl-card-go" data-tl-icon="next"></span>
+            </button></li>
             <li><button type="button" class="tl-card tl-card-action" data-tl-push="after" id="tl-checkin-after">
               <span class="tl-card-icon" data-tl-icon="path"></span>
               <span class="tl-card-text"><span class="tl-card-title">Después de una crisis</span> <span class="tl-card-sub">Los días siguientes, un paso pequeño a la vez</span></span>
@@ -272,6 +277,9 @@
               <div class="tl-row tl-row-center" id="tl-flow-tags" role="group" aria-label="¿Algo más? Opcional">
                 <button type="button" class="tl-chip" data-value="tired" aria-pressed="false">Cansancio</button>
                 <button type="button" class="tl-chip" data-value="stressed" aria-pressed="false">Estrés</button>
+                <button type="button" class="tl-chip" data-value="sad" aria-pressed="false">Tristeza</button>
+                <button type="button" class="tl-chip" data-value="lonely" aria-pressed="false">Soledad</button>
+                <button type="button" class="tl-chip" data-value="numb" aria-pressed="false">Sin sentir nada</button>
                 <button type="button" class="tl-chip" data-value="happy" aria-pressed="false">Alegría</button>
                 <button type="button" class="tl-chip" data-value="focused" aria-pressed="false">Concentración</button>
                 <button type="button" class="tl-chip" data-value="anxious" aria-pressed="false">Ansiedad</button>
@@ -367,8 +375,9 @@
                 <button type="button" class="tl-choice tl-door" data-value="now" aria-pressed="false"><span class="tl-choice-title">Lo estoy pasando mal ahora mismo</span><span class="tl-choice-sub">Podemos hacer un plan con personas de tu confianza, cuando quieras.</span></button>
                 <button type="button" class="tl-choice tl-door" data-value="learn" aria-pressed="false"><span class="tl-choice-title">Quiero aprender o ayudar a alguien</span><span class="tl-choice-sub">Conoce las señales y las maneras de ayudar, cuando quieras.</span></button>
               </div>
-              <p class="tl-say-aside tl-ob-what">Soy una app, no una persona ni un servicio de crisis. Nada aquí es obligatorio: elige una opción, o ninguna. Tu respuesta se queda en este teléfono y puedes cambiarla cuando quieras.</p>
+              <p class="tl-say-aside tl-ob-what">Soy una app, no una persona ni un servicio de crisis. Elige una opción, o ninguna. Tu respuesta se queda en este teléfono y puedes cambiarla cuando quieras. Para configurar la app, te preguntaré cuándo naciste. Nunca necesitas responder eso para recibir ayuda.</p>
               <p class="tl-status" id="tl-ob-door-now" role="status" hidden>La ayuda está arriba en cada pantalla, a cualquier hora. <a href="#support">Obtén ayuda ahora</a></p>
+              <p class="tl-status" id="tl-ob-door-learn" role="status" hidden>¿Hay alguien en peligro ahora mismo? <a href="../ayudar-a-alguien/">Mira qué hacer ahora</a></p>
             </div>
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Continuar</button>
             <p class="tl-eyebrow">Tidelight</p>
@@ -391,7 +400,7 @@
           <div class="tl-ob-page" data-ob="helper" hidden>
             <div class="tl-art" aria-hidden="true"><span data-tl-icon="horizon" data-tl-large></span></div>
             <h2 class="tl-title" id="tl-ob-helper-title">¿Te gustaría hacer registros para ti también?</h2>
-            <p class="tl-sub">Son para cualquier persona, también para quienes ayudan a otros. Puedes configurarlos más tarde desde Inicio.</p>
+            <p class="tl-sub">Son para cualquier persona, también para quienes ayudan a otros. Puedes configurarlos más tarde en Ajustes.</p>
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" id="tl-ob-helper-no">Ahora no</button>
             <button type="button" class="tl-btn tl-btn-secondary tl-btn-wide" data-ob-next>Sí, configurarlos</button>
           </div>
@@ -450,7 +459,7 @@
           </div>
 
           <p class="tl-ob-later-row"><button type="button" class="tl-btn tl-btn-quiet" id="tl-ob-later" hidden>Omitir el resto por ahora</button></p>
-          <p class="tl-sub tl-ob-later-note" id="tl-ob-later-note" hidden>Lo que omitas te espera en Inicio, en Termina de configurar.</p>
+          <p class="tl-sub tl-ob-later-note" id="tl-ob-later-note" hidden>Lo que omitas te espera en Ajustes, en Termina de configurar.</p>
 
           <!-- Under 13: the founders decided (November 9, 2026) that the app isn't offered to children under 13 until a lawyer has advised. -->
           <!-- So it stops here, kindly, and still says how to get help now. The crisis strip and Quick exit stay above this page. A draft for the reviewer. -->
@@ -1736,6 +1745,15 @@
           <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="ways">Otras maneras de comunicarte con alguien</button></p>
         </section>
 
+        <section class="tl-screen" id="tl-dv" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-dv-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
+          <h2 class="tl-title" id="tl-dv-title">Si tu pareja te hace daño</h2>
+          <p class="tl-sub">Esta es la Hotline tal como la describe la página Obtener ayuda. Es un servicio aparte de Tidelight.</p>
+          <!-- SITE:dv -->
+          <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="ways">Otras maneras de comunicarte con alguien</button></p>
+        </section>
+
         <section class="tl-screen" id="tl-lgbtq" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-lgbtq-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Borrador para revisión</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Atrás</button></div>
@@ -2117,6 +2135,9 @@
         <span data-word="mood.5">Muy bien</span>
         <span data-word="tag.tired">Cansancio</span>
         <span data-word="tag.stressed">Estrés</span>
+        <span data-word="tag.sad">Tristeza</span>
+        <span data-word="tag.lonely">Soledad</span>
+        <span data-word="tag.numb">Sin sentir nada</span>
         <span data-word="tag.happy">Alegría</span>
         <span data-word="tag.focused">Concentración</span>
         <span data-word="tag.anxious">Ansiedad</span>
@@ -2333,6 +2354,12 @@
         <span data-word="tool.circle">Mi círculo</span>
         <!-- The Check-in tab's card was called Rediscover, Find your way back, until December 8, 2026; a founder couldn't find the reflections. -->
         <!-- The two reviewed words stay here, unused, until the reviewer approves the new name and the word lock is rewritten. -->
+        <!-- Changed December 22, 2026, after live walks as made-up people. Kept unused until the reviewer approves. -->
+        <span data-word="retired.obWhat">Soy una app, no una persona ni un servicio de crisis. Nada aquí es obligatorio: elige una opción, o ninguna. Tu respuesta se queda en este teléfono y puedes cambiarla cuando quieras.</span>
+        <span data-word="retired.obLater">Lo que omitas te espera en Inicio, en Termina de configurar.</span>
+        <span data-word="retired.obHelper">Son para cualquier persona, también para quienes ayudan a otros. Puedes configurarlos más tarde desde Inicio.</span>
+        <span data-word="retired.reviewNote">Las preguntas del registro, los mensajes de rachas y los textos de meditación de esta app son nuevos. Un profesional de la prevención del suicidio no los ha revisado todavía. Un asistente de IA los escribió a partir de las indicaciones de una persona fundadora y los tradujo del inglés, y ninguna persona hispanohablante ha revisado la traducción. Son ideas para la calma y la reflexión, no un tratamiento, y no reemplazan la atención médica.</span>
+        <span data-word="retired.aboutApp">Las preguntas del registro, los mensajes de rachas y los textos de meditación de la app</span>
         <span data-word="retired.rediscover">Redescubrir</span>
         <span data-word="retired.findWayBack">Encuentra tu camino de vuelta</span>
         <!-- Changed December 8, 2026, after a walkthrough as someone severely depressed; kept unused until the reviewer approves. -->

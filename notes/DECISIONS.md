@@ -592,6 +592,13 @@ hasn't agreed, and no reviewer has seen it.** Built on pull request 5's branch:
 - `tools/test_browser.py` now checks the new rule: where the strip isn't pinned, Quick exit floats, or rides in
   the strip and floats once the strip has gone. A deliberately broken script failed it on every page.
 
+## December 21, 2026: a domestic violence card, proposed
+
+One founder answered the questions for issue 3: Call and Text buttons for the National Domestic Violence
+Hotline, a short safety note, the Hotline's Spanish site allowed so the Spanish card comes from it, and the
+teen helpline left for the reviewer. Built on `app/dv-card`. **The other founder hasn't agreed, and no
+reviewer has seen it.** See [[worklogs/2026-12-21-claude-domestic-violence-card|the handoff]].
+
 ## Decision format
 
 For future decisions, add the date, what was chosen, why, who agreed, and any

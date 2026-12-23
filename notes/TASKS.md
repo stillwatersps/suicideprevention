@@ -99,6 +99,15 @@ Planning tasks below are suggestions; ownership has not been agreed.
   website address, so update `tools/check_live.py`, the 404 page links, and the notes
   in the same change. Owner: the repository owner.
 
+- [ ] Read the National Domestic Violence Hotline row in [[SAFETY]] on its own pages, fill in "Person
+  confirmed", and ask the Hotline whether texts in Spanish are answered in Spanish. Owner: unassigned. Card
+  on `app/dv-card`.
+
+- [ ] Fix the 12 problems the live walks found. Owner: Claude, at a founder's request. Branch: `app/live-fixes`, on top
+  of `app/live-personas`, draft pull request 42. The new words need the reviewer. See
+  [[worklogs/2026-12-22-claude-live-persona-walks]].
+- [ ] Decide whether to walk the other 29 people. Owner: both.
+
 ## In progress
 
 Nothing else has been claimed. Add an owner above when you start.

@@ -622,6 +622,8 @@ Simulator number is the closest thing here to a phone, and it is a Mac.
   built into a file of their own that loads after the first screen.
   The stylesheets' ceiling is now 230 KB, raised the same day from 175: "Darker at night" needs every dark
   rule a second time, made by the build, and the new screens need styles of their own.
+  **Raised on December 22, 2026, on `app/live-fixes` only:** 2,384 KB, from 2,380. The domestic violence screen and
+  its card in Get Support Now, in both languages.
 
 ### What was looked at and left
 

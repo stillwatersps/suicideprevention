@@ -2,7 +2,7 @@
 // mood shows crisis support options right away instead of the usual ending. Nothing typed here is read, scored, or sent anywhere.
 import { CONFIG } from '../core/config.js';
 import { t } from './words.js';
-import { style, profile, isQuiet } from './state.js';
+import { style, profile, isQuiet, reducedMotion } from './state.js';
 import { devLog } from '../core/dev.js';
 import { choiceGroup, toTop } from './components.js';
 import { haptic } from './haptics.js';
@@ -21,8 +21,8 @@ let ctx = null;
 let forYesterday = false;
 export function checkInForYesterday() { forYesterday = true; }
 
-// The horizon above the check-in: light arrives as the person goes. It only ever grows; skipping
-// a step never dims it. It is not a score.
+// The horizon at the end of an ordinary check-in: the full dawn. It is hidden until then, because the strip above the
+// question was an empty gray bar on a phone (a live walk, December 22, 2026). It is not a score.
 let light = 0;
 function arrive(level) {
   const bar = $('#tl-flow-horizon');
@@ -34,8 +34,8 @@ function arrive(level) {
 
 function step(name) {
   $$('.tl-flow-step', $('#tl-flow')).forEach((part) => { part.hidden = part.getAttribute('data-flow') !== name; });
-  // The horizon is for ordinary check-ins. On the support step there is no light and no decoration.
-  $('#tl-flow-horizon').hidden = name === 'support';
+  // Only a finished, ordinary check-in shows it. On the support step there is no light and no decoration.
+  $('#tl-flow-horizon').hidden = name !== 'done';
 }
 function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
@@ -100,12 +100,29 @@ async function finish() {
   if (shellRef) shellRef.forget('flow');
 }
 
+// The first mood tapped opens the rest: words, a note, and Done. On a phone that is below the screen, so it is brought
+// into view, as far as it can be with the mood just chosen still showing. On a very small screen that isn't possible,
+// so there at least the first row of words shows. Changing the mood later moves nothing.
+function showMore() {
+  const more = $('#tl-flow-more');
+  if (!more.hidden) return;
+  more.hidden = false;
+  const chosen = $('#tl-flow-faces [aria-pressed="true"]');
+  const bar = $('#tl-tabbar');
+  const floor = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : window.innerHeight;
+  const covers = ['.crisis-bar', '.site-header'].map((sel) => $(sel)).filter((el) => el && /sticky|fixed/.test(getComputedStyle(el).position)).map((el) => el.getBoundingClientRect().bottom);
+  const room = chosen ? chosen.getBoundingClientRect().top - Math.max(0, ...covers) - 12 : 0;
+  const row = $('.tl-chip', more).getBoundingClientRect().bottom - floor + 12;
+  const by = Math.min(more.getBoundingClientRect().bottom - floor + 12, Math.max(room, row));
+  if (by > 0) window.scrollBy({ top: by, behavior: reducedMotion() ? 'instant' : 'smooth' });
+}
+
 export function initCheckin(shell, context) {
   shellRef = shell;
   ctx = context;
   const flow = $('#tl-flow');
   if (!flow) return;
-  faces = choiceGroup($('#tl-flow-faces'), { onChange: () => { $('#tl-flow-more').hidden = false; arrive(0.6); } });
+  faces = choiceGroup($('#tl-flow-faces'), { onChange: () => { showMore(); arrive(0.6); } });
   tags = choiceGroup($('#tl-flow-tags'), { multiple: true, onChange: () => arrive(0.75) });
   $('#tl-flow-skip').addEventListener('click', () => { clearTimers(); step('mood'); arrive(0.3); });
   $('#tl-flow-breathe').addEventListener('click', () => ctx.startReset());

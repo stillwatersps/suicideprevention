@@ -22,7 +22,7 @@ export const CONFIG = deepFreeze({
     // Feelings in the five-question Daily check-in that show support at the top of its results.
     distressFeelings: ['overwhelmed', 'sad', 'anxious', 'disconnected', 'exhausted'],
     noteMaxLength: 120,
-    tags: ['tired', 'stressed', 'happy', 'focused', 'anxious', 'grateful'],
+    tags: ['tired', 'stressed', 'sad', 'lonely', 'numb', 'happy', 'focused', 'anxious', 'grateful'],
   },
   reminders: {
     firstId: 201, // local notification ids 201 and up; 101 to 104 were the four older reminders
