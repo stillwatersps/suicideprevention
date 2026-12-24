@@ -658,15 +658,12 @@ class BadHost:
         self.server.close_everything()
 
 
-def new_tab(browser, *args, allow=(), welcome=False, **kwargs):
+def new_tab(browser, *args, allow=(), **kwargs):
     """A tab whose pages can't follow a link away from the local test site, except to the addresses
-    in allow, which the test answers itself with a stand-in page. The homepage's welcome screen shows
-    only on the first page of a visit; tabs start past it unless welcome=True (see test_welcome)."""
+    in allow, which the test answers itself with a stand-in page."""
     tab = Tab(browser, *args, **kwargs)
     tab.allowed = tuple(allow)
     tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": SAFE_CLICKS % json.dumps(list(tab.allowed))})
-    if not welcome:
-        tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": "window.name = 'tidelight-welcomed';"})
     return tab
 
 
@@ -2192,54 +2189,38 @@ def test_reducedmotion(browser, site, pages, report):
 
 
 def test_welcome(browser, site, pages, report):
-    """The homepage's welcome screen: it shows on the first page of a visit, carries working 988 and
-    911 links, gets out of the way on its own or on a tap, and never shows with reduced motion."""
+    """The homepage shows at once. It used to open under a welcome screen that covered Quick exit for almost two
+    seconds; a founder chose to remove it on December 24, 2026. From the first moment of a new visit, Quick exit
+    and Call 988 are on screen with nothing over them."""
+    watch = """(function () {
+        window.covered = [];
+        window.looks = 0;
+        var look = function () {
+            var exit = document.querySelector('.quick-exit'), call = document.querySelector('.strip-988 a');
+            if (!exit || !call) return;
+            window.looks += 1;
+            [exit, call].forEach(function (e) {
+                var r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                if (!hit || (hit !== e && !e.contains(hit))) window.covered.push(e.textContent.trim() + ' at ' + Math.round(performance.now()) + ' ms, by ' + (hit ? hit.className || hit.tagName : 'nothing'));
+            });
+        };
+        document.addEventListener('DOMContentLoaded', look);
+        var timer = setInterval(look, 50);
+        setTimeout(function () { clearInterval(timer); }, 1500);
+    })();"""
     for page in [p for p in pages if p in ("index.html", "es/index.html")]:
-        tab = new_tab(browser, 390, 844, True, welcome=True)
-        tab.goto(site.url(page))
-        state = tab.js("""(function () {
-            var l = document.getElementById('tl-loader');
-            if (!l) return null;
-            var links = Array.prototype.map.call(l.querySelectorAll('.tl-crisis a'), function (a) { return a.getAttribute('href'); });
-            var c = l.querySelector('.tl-crisis a'), r = c && c.getBoundingClientRect();
-            var hit = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
-            return {shown: getComputedStyle(l).display !== 'none', links: links, onTop: !!hit && (hit === c || c.contains(hit))};
-        })()""")
-        if not state:
-            report.fail("welcome", page, "the page has no welcome screen")
+        for percent in (100, 200):
+            tab = new_tab(browser, 390, 844, True)
+            tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16 * percent // 100, "fixed": 13 * percent // 100}})
+            tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": watch})
+            tab.goto(site.url(page))
+            tab.browser.pump(1.6)
+            looks, covered = tab.js("[window.looks, window.covered]")
+            if looks < 5 or covered:
+                report.fail("welcome", page, f"Quick exit or Call 988 is covered as the page opens: {covered[:3]}, {looks} looks", f"text at {percent}%")
+            else:
+                report.ok("welcome")
             tab.close()
-            continue
-        problems = []
-        if not state["shown"]:
-            problems.append("it doesn't show on the first page of a visit")
-        if sorted(state["links"]) != ["sms:988", "tel:911", "tel:988"]:
-            problems.append(f"its crisis links are {state['links']}, not call 988, text 988, and call 911")
-        if state["shown"] and not state["onTop"]:
-            problems.append("its 988 link can't be tapped")
-        tab.browser.pump(2.9)
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("it is still on screen after 2.9 seconds")
-        tab.goto(site.url(page))
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("it shows again on the next page of the same visit")
-        tab.close()
-        tab = new_tab(browser, 390, 844, True, welcome=True)
-        tab.goto(site.url(page))
-        tab.js("document.getElementById('tl-loader').click()")
-        tab.browser.pump(0.6)
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("a tap doesn't close it")
-        tab.close()
-        tab = new_tab(browser, 390, 844, True, welcome=True)
-        tab.media(reduced=True)
-        tab.goto(site.url(page))
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("it shows with reduced motion on")
-        tab.close()
-        for problem in problems:
-            report.fail("welcome", page, problem)
-        if not problems:
-            report.ok("welcome", 6)
 
 
 def test_nojs(browser, site, pages, report):

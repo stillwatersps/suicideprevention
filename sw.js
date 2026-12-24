@@ -41,7 +41,6 @@ var CORE = [
   '404.html',
   'assets/styles.css',
   'assets/menu.js',
-  'assets/loader.js',
   'assets/check-in.js',
   'assets/favicon.svg',
   'assets/icon-180.png',
