@@ -45,6 +45,31 @@ for (const lang of ['en', 'es']) {
   check(await page.isVisible('.urgent a[href="tel:911"]'), 'what to do now opens on the page with 911 and what to do from far away');
   await context.close();
 }
+// After a very low check-in the rest of the day is quiet: the calm thanks line, whatever style was chosen.
+for (const lang of ['en', 'es']) {
+  console.log(`\nThe thanks line, ${lang}`);
+  const cheerful = lang === 'es' ? 'Anotado. Bien.' : 'Logged. Nice.';
+  const calm = lang === 'es' ? /^Gracias por tomarte este momento contigo/ : /^Thank you for checking in with yourself/;
+  const { context, page } = await open(lang, { seed: SEEDED + "\ntry { if (!localStorage.getItem('tidelight.settings')) localStorage.setItem('tidelight.settings', JSON.stringify({ checkInStyle: 'straightforward' })); } catch (e) { /* first load */ }" });
+  const checkIn = async (mood) => {
+    await tab(page, 'checkin');
+    if (!(await page.isVisible('#tl-checkin'))) await tab(page, 'checkin');
+    await page.click('#tl-checkin [data-tl-push="flow"]');
+    await page.waitForTimeout(300);
+    if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
+    await page.click(`#tl-flow-faces [data-value="${mood}"]`);
+    await page.click('#tl-flow-done');
+    await page.waitForTimeout(300);
+  };
+  await checkIn(3);
+  check((await page.textContent('#tl-flow-thanks')).trim() === cheerful, `an ordinary day, straightforward style: "${cheerful}", as before`);
+  await checkIn(1);
+  check(await page.isVisible('#tl-flow-support') && !(await page.isVisible('#tl-flow-thanks')), 'a very low check-in: support, and no thanks line');
+  await checkIn(3);
+  const line = (await page.textContent('#tl-flow-thanks')).trim();
+  check(await page.isVisible('#tl-flow-thanks') && calm.test(line) && !(await page.innerText('body')).includes(cheerful), `Okay later that day: "${line}", never "${cheerful}"`);
+  await context.close();
+}
 for (const lang of ['en', 'es']) {
   console.log(`\nThe check-in and the Hotline, ${lang}`);
   for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }]) {

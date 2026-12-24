@@ -88,10 +88,10 @@ async function finish() {
   // An ordinary check-in ends on the full dawn, one warm line, and a choice of two. Nothing is
   // scored and nothing bursts. (After a very low mood this is never reached: support came first.)
   // On a day that already had a very low check-in (a "quiet" day) there is no dawn and no buzz
-  // either: the same thanks line and the same two choices, and nothing else.
+  // either: the calm thanks line, whatever style the person chose, the same two choices, and nothing else.
   const quiet = isQuiet();
   if (!quiet) haptic('success');
-  $('#tl-flow-thanks').textContent = t('checkin.done', null, style());
+  $('#tl-flow-thanks').textContent = t('checkin.done', null, quiet ? 'calm' : style());
   if (!quiet) { arrive(1); $('#tl-flow-horizon').classList.add('tl-horizon-complete'); }
   step('done');
   $('#tl-flow-horizon').hidden = quiet;
