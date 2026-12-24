@@ -494,9 +494,10 @@ def allowed_numbers():
     for line in safety_table():
         cells = line.split("|")
         if len(cells) > 3 and not set(cells[2].strip()) <= {"-", " "}:
-            for match in re.findall(r"\b1-\d{3}-\d{3}-\d{4}\b|\b\d{3}-\d{3}\b|\b\d{3,6}\b", cells[2]):
+            cell = re.sub(r"\b\d{3}\.\d{3}\.[A-Z]{4}\b", " ", cells[2])  # 800.799.SAFE: its digits are given beside it
+            for match in re.findall(r"\b1-\d{3}-\d{3}-\d{4}\b|\b\d{3}-\d{3}\b|\b\d{3,6}\b", cell):
                 numbers.add(phone_digits(match))
-    numbers.discard("240")  # a count of languages in that table, not a number to dial
+    numbers -= {"240", "290"}  # counts of languages in that table, not numbers to dial
     return numbers
 
 

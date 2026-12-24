@@ -61,6 +61,10 @@ MATERNAL_TEXT = Near(r"\bsms:\+?1?-?833-?852-?6262\b", "a text link to 1-833-852
 DDH_CALL_OR_TEXT = Near(r"\bcall or text\W{1,3}(?:1-)?800-985-5990\b", "call or text 1-800-985-5990", "8009855990")
 # "Español: Llama o envía un mensaje de texto 1-800-985-5990 presiona “2.”"
 DDH_SPANISH = Near(r"\b(?:presiona|oprima|press)\W{0,3}2\b", "press 2 for Spanish")
+# The National Domestic Violence Hotline writes its number as "800.799.SAFE (7233)" and "Text “START” to 88788".
+# Read on its pages on December 24, 2026.
+DV_CALL = Near(r"\b800\.799\.safe\s*\(7233\)", "800.799.SAFE (7233)", "8007997233")
+DV_TEXT = Near(r"\btext\W{1,3}START\W{1,3}to\W{1,3}88788\b", "text START to 88788", "88788")
 # The keyword next to its number, so "TEEN LINE" in a heading can't stand in for it.
 TEXT_TEEN = Near(r"\btext\W{1,3}TEEN\W{1,3}to\W{1,3}839863\b", "text TEEN to 839863", "839863")
 # Teen Line and Trans Lifeline keep set hours, and both Get Help pages give them in Pacific time. Teen
@@ -92,6 +96,8 @@ CHECKS = [
     ("https://didihirsch.org/teenline/hotline-support/", ["800-852-8336", TEXT_TEEN, TEEN_CALL_HOURS, TEEN_TEXT_HOURS]),
     ("https://didihirsch.org/teenline/", ["800-852-8336", "up to the age of 19", "only available in English"]),
     ("https://translifeline.org/hotline/", ["877-565-8860", "Monday through Friday", TRANS_HOURS, "oprime 2"]),
+    ("https://www.thehotline.org/get-help/", [DV_CALL, DV_TEXT]),
+    ("https://www.thehotline.org/what-to-expect-when-you-contact-us/", [DV_CALL, DV_TEXT, "24/7", "290"]),
     ("https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911", [CALL_911, "voice call"]),
     ("https://findtreatment.gov/", []),
 ]
@@ -266,6 +272,7 @@ def self_test():
     other_zone = trans_line.replace("Pacific", "Mountain")
     teen_other_zone = teen_line.replace("PM PT", "PM ET")
     maternal = '<p>1-833-TLC-MAMA <a href="sms:1-833-852-6262">Text</a> <a href="tel:1-833-852-6262">Call</a>. ' + filler + "</p>"
+    dv_line = "<p>Call 1.800.799.SAFE (7233). Text “START” to 88788. " + filler + "</p>"
     cases = [
         # What is being shown, the plain read, the browser read (None means no Chrome), what is expected.
         ("a full page passes", (200, full), None, wanted, "ok"),
@@ -297,6 +304,9 @@ def self_test():
         ("Teen Line texting hours in another zone don't count", (200, teen_other_zone), None, [TEEN_TEXT_HOURS], "MISSING"),
         ("Teen Line hours written with PST, as in its page's header, pass", (200, teen_line.replace("PM PT", "PM PST")), None, [TEEN_CALL_HOURS, TEEN_TEXT_HOURS], "ok"),
         ("a number only in call and text links, and its letters, pass", (200, maternal), None, [("833-852-6262", MATERNAL_VANITY), MATERNAL_TEXT], "ok"),
+        ("a number written with letters, and its keyword, pass", (200, dv_line), None, [DV_CALL, DV_TEXT], "ok"),
+        ("a changed number written with letters is noticed", (200, dv_line.replace("(7233)", "(7234)")), None, [DV_CALL], "MISSING"),
+        ("a changed texting keyword is noticed", (200, dv_line.replace("START", "HELLO")), None, [DV_TEXT], "MISSING"),
         ("a dropped text link is noticed", (200, maternal.replace("sms:", "https://example.org/")), None, [MATERNAL_TEXT], "MISSING"),
     ]
     wrong = 0
