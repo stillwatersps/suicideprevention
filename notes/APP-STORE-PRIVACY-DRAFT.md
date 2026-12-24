@@ -59,8 +59,10 @@ lawyer reads Apple's definition differently, or a future version adds a server.
 
 ## What Apple also requires around this (not answered here)
 
-- **A privacy policy URL.** Required for every app, even with "Data Not Collected". None exists
-  yet. A launch blocker: [[LAUNCH-BACKLOG]].
+- **A privacy policy URL.** Required for every app, even with "Data Not Collected". A draft is
+  on `app/privacy-support` (`privacy/`), not read by a lawyer. Still a launch blocker: [[LAUNCH-BACKLOG]].
+- **A support URL,** with an easy way to contact the publisher (guideline 1.5). A draft is on the same branch
+  (`support/`), with a contact email.
 - **A privacy manifest** (`PrivacyInfo.xcprivacy`) in the app, declaring why it uses certain
   system features. The app reads and writes `UserDefaults` (through the Preferences plugin and for
   the places watcher), which is one of the features Apple requires a declared reason for. The app

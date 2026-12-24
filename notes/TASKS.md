@@ -106,6 +106,15 @@ Planning tasks below are suggestions; ownership has not been agreed.
 - [ ] Fix the 12 problems the live walks found. Owner: Claude, at a founder's request. Branch: `app/live-fixes`, on top
   of `app/live-personas`, draft pull request 42. The new words need the reviewer. See
   [[worklogs/2026-12-22-claude-live-persona-walks]].
+- [ ] Fill the gaps in the draft privacy policy and app support pages: publisher's name, mailing address,
+  how soon someone answers, how long emails are kept, and the effective date. Then a lawyer reads both. Owner: both founders. Branch:
+  `app/privacy-support`. The publish check refuses these pages while a gap is left. See
+  [[worklogs/2026-12-24-claude-privacy-support]].
+- [ ] Look into the crisis strip being about 6 px taller than the page allows at some unusual screen sizes, found by
+  `tools/test_browser.py` (groups `matrix` and `jumps`) before December 24, 2026. Owner: unassigned.
+- [ ] Before the support address is public on the live site: set an automatic reply with 988 and 911, agree who reads the
+  mailbox and how often, turn on two-step sign-in, and agree what to do if a message describes a crisis. The reviewer checks
+  the reply's words. Owner: both founders.
 - [ ] Build the calm scene widget in Xcode and try it on a real iPhone, using `app/TESTING_CHECKLIST.md`. Owner:
   unassigned. Branch: `app/calm-widget`. See [[worklogs/2026-12-22-claude-calm-widget]].
 - [ ] Decide whether to walk the other 29 people. Owner: both.

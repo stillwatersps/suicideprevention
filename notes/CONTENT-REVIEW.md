@@ -1376,6 +1376,16 @@ nothing the person saved. Questions:
 - Should the widget offer Call 988? It was left off, because a crisis number on a Home Screen is not discreet;
   the app's own screens all have it.
 
+### The privacy policy and app support pages, December 24, 2026
+
+`privacy/`, `support/`, and their Spanish twins. Mostly for a lawyer ([[LEGAL-PACKET]]). For the clinical reviewer:
+
+- The support page shows an email address (added December 24, 2026). Someone may write to it in a crisis. Is its first paragraph clear enough, and
+  what should the founders' automatic reply and their own plan be? Settle this before the page is public.
+- The policy says "Nobody at Tidelight can see that you need help." Is that clear without sounding cold?
+
+For the fluent Spanish reader: "Política de privacidad", "Ayuda con la app", and "minutos de atención plena".
+
 ### The calm scene widget (iPhone), December 22, 2026
 
 A picture of a sky over water that changes at 5 AM, 9 AM, 5 PM and 9 PM, with one button the person picks. Drafts:

@@ -14,7 +14,7 @@ const www = join(appDir, 'www');
 // fails if the two differ, so a new page can't be missing from the app.
 const SITE_ITEMS = ['index.html', '404.html', 'sw.js', 'manifest.webmanifest', 'assets', 'get-help',
   'help-someone', 'teens', 'research', 'card', 'es', 'check-in', 'not-sure', 'right-now', 'learn', 'after-a-loss',
-  'safety-plan', 'after-an-attempt', 'about'];
+  'safety-plan', 'after-an-attempt', 'about', 'privacy', 'support'];
 
 const PAGES = [
   { file: 'check-in/index.html', lang: 'en', about: 'about/index.html' },

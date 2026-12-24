@@ -50,7 +50,9 @@ const BUDGET = [
   // 300 KB. notes/LAUNCH-READINESS.md has the reason.
   // Raised on December 22, 2026, from 2,380: the domestic violence screen and its card in Get Support Now, in both
   // languages. notes/LAUNCH-READINESS.md has the reason.
-  ['the whole app folder', files, 2384],
+  // Raised on December 24, 2026, from 2,384: the privacy policy and app support pages, in two languages (about 80 KB with
+  // each page's shared header and crisis panel). Apple asks for the policy inside the app too.
+  ['the whole app folder', files, 2468],
 ];
 for (const [name, list, ceiling] of BUDGET) check(total(list) <= ceiling * KB, `${name}: ${kb(total(list))} KB, within its ${ceiling} KB budget`);
 const big = files.filter((f) => size(f) > 300 * KB).map((f) => `${f.slice(www.length)} (${kb(size(f))} KB)`);

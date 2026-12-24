@@ -58,11 +58,23 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 
-def review_checks(lines=None, today=None, pages=None):
+# The draft privacy policy and app support pages mark what only the founders can supply, such as the
+# publisher's name. A reviewer could approve the words around a gap, so approval alone must not publish it.
+GAP = re.compile(r"\[(?:To be added|Por agregar): [^\]]*\]")
+
+
+def unfilled_gaps(texts):
+    return [f"{name}: {', '.join(sorted(set(GAP.findall(text))))}" for name, text in sorted(texts.items()) if GAP.search(text)]
+
+
+def review_checks(lines=None, today=None, pages=None, texts=None):
     """What must be on record before the public sees the site, as (name, passed, what is missing), and
     the record lines that don't count, each with the reason."""
     records, unreadable = read_review_records((review_records() or []) if lines is None else lines, today)
     missing_pages = missing_sections(find_pages() if pages is None else pages)
+    if texts is None:  # made-up records are checked on their own, without the real pages' gaps
+        texts = {name: read(name) for name in find_pages()} if lines is None else {}
+    gaps = unfilled_gaps(texts)
     not_approved = {"en": {}, "es": {}}  # language: {why: [sections]}
     for label, page, lang in review_sections():
         approved, why = review_state(records, page, lang)
@@ -70,6 +82,7 @@ def review_checks(lines=None, today=None, pages=None):
             not_approved[lang].setdefault(why, []).append(label)
     checks = [
         ("Every page, and all its text, has a section in the review packets", not missing_pages, "; ".join(missing_pages)),
+        ("No page still has a gap to fill, such as [To be added: contact email]", not gaps, "; ".join(gaps)),
         ("Every line under \"Review records\" can be read", not unreadable,
          f"{len(unreadable)} can't be read, and one could be a rejection"),
     ]
@@ -303,6 +316,13 @@ def self_test():
     wrong += allowed
     print(f"  {'WRONG' if allowed else 'ok'}: a page with no section in the review packets: publishing {'allowed' if allowed else 'blocked'}")
 
+    # A gap only the founders can fill stops publishing, even when every section is approved.
+    for gap in ("[To be added: contact email]", "[Por agregar: correo de contacto]"):
+        checks, _ = review_checks(full, today, texts={"privacy/index.html": f"<p>Write to {gap}.</p>"})
+        allowed = all(passed for _, passed, _ in checks)
+        wrong += allowed
+        print(f"  {'WRONG' if allowed else 'ok'}: a page that still says {gap}: publishing {'allowed' if allowed else 'blocked'}")
+
     # The launch list: what counts as a real phone test, and as a person's confirmation.
     phone_cases = [
         ("an iPhone and an Android phone", [("2026-12-02-phone.md", "Real phone test: iPhone 15, iOS 26.1, 2026-12-02, all checks passed\n"
@@ -326,7 +346,7 @@ def self_test():
         wrong += counted != expected
         print(f"  {'ok' if counted == expected else 'WRONG'}: \"Person confirmed\" saying \"{cell}\": {'counted' if counted else 'not counted'}")
 
-    total = len(cases) + 1 + len(phone_cases) + len(confirm_cases)
+    total = len(cases) + 3 + len(phone_cases) + len(confirm_cases)
     if wrong:
         print(f"{wrong} case(s) read wrongly, so the publish step can't be trusted until this is fixed.")
         return 1

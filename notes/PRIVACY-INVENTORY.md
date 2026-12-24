@@ -9,7 +9,8 @@ status: a description of what the app does today, written from its code. Not a p
 
 Written November 12, 2026, during the launch readiness work ([[LAUNCH-READINESS]]), by reading the
 app's code on `app/launch-readiness`. It describes existing behavior only. **It is not a privacy
-policy.** No privacy policy or terms exist yet; that is a launch blocker listed in
+policy.** A draft policy written from it is on `app/privacy-support` (`privacy/`), and no lawyer has read it. When this
+note changes, change that page and its Spanish twin too. The missing final policy and terms are a launch blocker listed in
 [[LAUNCH-BACKLOG]]. A lawyer should read this beside [[LEGAL-PACKET]].
 
 ## The short version

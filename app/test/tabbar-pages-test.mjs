@@ -7,8 +7,8 @@ import { openBrowser } from './quiet.mjs';
 const { base, close } = await serve();
 const { check, tally } = counter();
 const browser = await openBrowser();
-const pages = ['get-help/', 'help-someone/', 'not-sure/', 'teens/', 'after-a-loss/', 'after-an-attempt/', 'safety-plan/', 'research/', 'about/', 'card/', 'right-now/', 'learn/',
-  'es/obtener-ayuda/', 'es/ayudar-a-alguien/', 'es/que-siento/', 'es/adolescentes/', 'es/despues-de-una-perdida/', 'es/despues-de-un-intento/', 'es/plan-de-seguridad/', 'es/investigacion/', 'es/acerca-de/', 'es/tarjeta/', 'es/ahora-mismo/', 'es/aprender/'];
+const pages = ['get-help/', 'help-someone/', 'not-sure/', 'teens/', 'after-a-loss/', 'after-an-attempt/', 'safety-plan/', 'research/', 'about/', 'privacy/', 'support/', 'card/', 'right-now/', 'learn/',
+  'es/obtener-ayuda/', 'es/ayudar-a-alguien/', 'es/que-siento/', 'es/adolescentes/', 'es/despues-de-una-perdida/', 'es/despues-de-un-intento/', 'es/plan-de-seguridad/', 'es/investigacion/', 'es/acerca-de/', 'es/privacidad/', 'es/soporte/', 'es/tarjeta/', 'es/ahora-mismo/', 'es/aprender/'];
 for (const scheme of ['light', 'dark']) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme });
   await context.addInitScript(SEEDED);

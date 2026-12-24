@@ -102,6 +102,8 @@ decides.
 
 - **No privacy policy and no terms.** Required by Apple for every app, and by good practice for
   this one. Not written here on purpose: it is a lawyer's document. Who: the founders, with a lawyer.
+  **Drafted on `app/privacy-support`, December 24, 2026,** at a founder's request, for a lawyer to correct: `privacy/` and
+  `support/`. Still a blocker until a lawyer has read them and the gaps are filled. There are still no terms of use.
 - **No acknowledgements screen.** The MIT license of Capacitor and its plugins asks for its notice
   to travel with the app. Usually a "Licenses" row in Settings. Needs a new screen and wording.
   **Added on `app/privacy-package`, November 14, 2026:** Settings, About, "Open-source licenses". The

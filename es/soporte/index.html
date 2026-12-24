@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Nothing loads from other sites, and other sites aren't told a visitor came from here. See notes/SAFETY.md rule 5. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jJgppaw/ROKUt26E91bQINVcw+2cGxN/JkDIQKSSKU0=' 'sha256-NXgJIJJYQbjLZDdAmJyEXQ0ldk+Rf0iQY7WdZ1mQrZ4=' 'unsafe-hashes'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayuda con la app — Tidelight</title>
+  <meta name="description" content="Ayuda con la app de Tidelight y cómo comunicarte con quienes la hacen.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131915" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+  <!-- Not for search engines until the content and the Spanish translation have had review. See notes/DECISIONS.md. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="../../support/">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.tidelightMenuReady)document.documentElement.classList.remove('js');},3000);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.quick-exit');if(a){e.preventDefault();document.title='';document.documentElement.hidden=true;try{top.location.replace(a.href);}catch(_){location.replace(a.href);}}});</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+  <!-- Línea de crisis siempre visible, requerida por notes/SAFETY.md regla 1. En teléfonos, la salida rápida va dentro de ella, para que nada quede debajo. -->
+  <aside class="crisis-bar" aria-label="Ayuda en una crisis y salida rápida">
+    <a class="quick-exit" href="https://www.weather.gov/" target="_top" rel="noreferrer" aria-label="Salida rápida: salir de este sitio ahora e ir a la página de weather.gov"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 5 L15 15 M15 5 L5 15"/></svg>Salida<span class="exit-extra"> rápida</span></a>
+    <p class="strip-988"><span class="strip-extra">¿Necesitas ayuda ahora? </span><a href="tel:988" aria-label="Llama al 988 y marca 2, la Línea 988 en español">Llama al 988</a> y marca 2<span class="strip-or">, o </span><a href="sms:988" aria-label="Envía AYUDA al 988, la Línea 988">envía AYUDA al 988</a><span class="strip-extra">, a cualquier hora</span><span class="strip-end">.</span></p>
+    <p class="strip-911"><span class="strip-lead">Si hay peligro inmediato, </span><a href="tel:911" aria-label="Llama al 911, servicios de emergencia">llama al 911</a><span class="strip-end">.</span></p>
+  </aside>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 70 50" width="44" height="32" aria-hidden="true" focusable="false">
+          <path d="M20 8 C-3 1 -4 28 27 42 C28 27 26 17 20 8Z" fill="#718974"/>
+          <path d="M31 38 C30 13 48 1 59 0 C64 21 50 37 31 43Z" fill="#B6C4AE"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Tidelight</span>
+          <span class="brand-tag">Prevención del suicidio y apoyo</span>
+        </span>
+        <span class="visually-hidden">, inicio</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menú</span>
+        </button>
+        <ul id="site-nav">
+          <li class="nav-more"><a href="../">Inicio</a></li>
+          <li class="nav-more"><a href="../ahora-mismo/">Si lo estás pasando mal ahora mismo</a></li>
+          <li class="nav-more"><a href="../aprender/">Aprende sobre la prevención del suicidio</a></li>
+          <li><a href="../obtener-ayuda/">Obtener ayuda</a></li>
+          <li><a href="../ayudar-a-alguien/">Ayudar a alguien</a></li>
+          <li><a href="../adolescentes/">Adolescentes</a></li>
+          <li><a href="../investigacion/">Investigación</a></li>
+          <li class="nav-more"><a href="../tarjeta/">Tarjeta para imprimir</a></li>
+          <li class="nav-more"><a href="../registro-diario/">Registro diario</a></li>
+          <li class="nav-more"><a href="../que-siento/">¿No sabes bien qué sientes?</a></li>
+          <li class="nav-more"><a href="../despues-de-una-perdida/">Después de una pérdida</a></li>
+          <li class="nav-more"><a href="../plan-de-seguridad/">Haz un plan de seguridad</a></li>
+          <li class="nav-more"><a href="../despues-de-un-intento/">Después de un intento</a></li>
+          <li><a href="../acerca-de/">Acerca de</a></li>
+        </ul>
+      </nav>
+
+      <a class="button button-plum header-cta" href="#support">Obtén apoyo ahora</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="page-hero-inner">
+        <p class="lang-switch"><a href="../../support/" hreflang="en" lang="en">Read in English</a></p>
+        <p class="breadcrumb"><a href="../"><span aria-hidden="true">←</span> Inicio</a></p>
+        <p class="eyebrow">La app de Tidelight</p>
+        <h1 id="page-title">Ayuda con la app de Tidelight</h1>
+        <p class="hero-lead">Respuestas a problemas comunes, y cómo comunicarte con quienes hacen la app.</p>
+      </div>
+    </section>
+
+    <div class="page-body page-reading">
+      <section class="crisis-panel" id="support" tabindex="-1" aria-labelledby="crisis-title">
+        <h2 id="crisis-title">¿Necesitas hablar con alguien ahora?</h2>
+        <ul class="crisis-actions" aria-label="Comunícate con la Línea 988">
+          <li>
+            <a class="action action-primary" href="tel:988">
+              <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><path d="M7 5 q-5 10 8 23 q13 13 22 7 l-7-8 -6 4 q-8-4-12-12 l4-6 -8-8Z"/></svg>
+              <span><span class="action-title">Llamar al 988</span><span class="action-sub">Marca 2 para español</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="action" href="sms:988">
+              <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><path d="M9 7 h22 q7 0 7 7 v7 q0 7-7 7 h-10 l-9 7 v-7 h-3 q-7 0-7-7 v-7 q0-7 7-7Z"/></svg>
+              <span><span class="action-title">Texto al 988</span><span class="action-sub">Escribe AYUDA</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="action" href="https://chat.988lifeline.org/?lang=es">
+              <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false"><rect x="8" y="9" width="24" height="18" rx="2"/><path d="M4 32 H36"/></svg>
+              <span><span class="action-title">Chatear en línea</span><span class="action-sub">Chat en español con la 988</span></span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="support-jump"><a href="#support-vets">Veteranos</a> · <a href="#support-lgbtq">Jóvenes LGBTQ+</a></p>
+        <p class="ems-note">La Línea 988 informa que menos del 2 % de las llamadas incluyen servicios de emergencia. <a href="../obtener-ayuda/#what-to-expect">Qué pasa cuando te comunicas con la 988</a></p>
+        <div class="support-cards" role="group" aria-labelledby="support-cards-title">
+          <h3 id="support-cards-title" class="support-cards-title">Apoyo para algunos grupos</h3>
+          <div class="support-card" id="support-vets">
+            <h4>Veteranos</h4>
+            <p>Apoyo gratuito en crisis, las 24 horas, para veteranos, miembros del servicio militar y cualquier persona preocupada por ellos. No necesitas estar inscrito en la atención médica del VA.</p>
+            <div class="support-card-go"><a class="support-card-link" href="https://www.veteranscrisisline.net/about/about-us/" hreflang="en" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir la Línea de Crisis para Veteranos (en inglés)</a></div>
+            <p class="support-card-more"><a href="https://www.va.gov/health-care/health-needs-conditions/mental-health/suicide-prevention/" hreflang="en" rel="noopener noreferrer" referrerpolicy="no-referrer">Buscar apoyo continuo del VA (en inglés)</a></p>
+          </div>
+          <div class="support-card" id="support-lgbtq">
+            <h4>Jóvenes LGBTQ+</h4>
+            <p>Apoyo gratuito en crisis, las 24 horas, para jóvenes LGBTQ+, incluidas las personas que se están cuestionando.</p>
+            <div class="support-card-go"><a class="support-card-link" href="https://www.thetrevorproject.org/get-help/" hreflang="en" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir The Trevor Project (en inglés)</a></div>
+            <p class="support-card-more"><a href="https://www.thetrevorproject.org/terms-of-service/#crisis-services-terms" hreflang="en" rel="noopener noreferrer" referrerpolicy="no-referrer">Leer cómo Trevor maneja la privacidad (en inglés)</a></p>
+          </div>
+        </div>
+
+        <p>La 988 dice que un texto empieza con unos pasos: aceptas sus términos, contestas una breve encuesta y esperas a un consejero.</p>
+        <p>La Línea 988 de Prevención del Suicidio y Crisis es gratuita, confidencial y está disponible a cualquier hora. Es un servicio aparte de Tidelight.</p>
+        <p class="fallback">¿Usas un aparato que no puede llamar ni enviar textos? Desde un teléfono, llama al <strong>988</strong> y marca 2, o envía AYUDA al <strong>988</strong>. También puedes chatear en <a href="https://chat.988lifeline.org/?lang=es">chat.988lifeline.org</a>. Si hay peligro inmediato, llama al <strong>911</strong>.</p>
+        <p class="access-link"><a href="../obtener-ayuda/#deaf-hoh">Personas sordas o con dificultades auditivas</a></p>
+      </section>
+
+      <aside class="page-status review-note" aria-label="Estado de la revisión">
+        <p><strong>Borrador para revisión.</strong> Un profesional de la prevención del suicidio no ha revisado esta página. La app no se ha publicado. Un asistente de IA escribió estas respuestas a partir de las pantallas de la app y las tradujo del inglés. Ninguna persona hispanohablante ha revisado la traducción, y nadie ha probado los pasos en un teléfono real.</p>
+      </aside>
+
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">En esta página</h2>
+        <ul>
+          <li><a href="#contact">Escríbenos</a></li>
+          <li><a href="#wrong-number">Un número o un enlace está mal</a></li>
+          <li><a href="#new-phone">Pasarte a un teléfono nuevo</a></li>
+          <li><a href="#lost">Algo que guardé ya no está</a></li>
+          <li><a href="#reminders">Los recordatorios no aparecen</a></li>
+          <li><a href="#places">"Lugares que son difíciles para mí" no notó un lugar</a></li>
+          <li><a href="#locked-out">La app está bloqueada y no se abre</a></li>
+          <li><a href="#call-buttons">Un botón de llamar o enviar un texto no hace nada</a></li>
+          <li><a href="#delete-data">Borrar lo que la app guardó</a></li>
+          <li><a href="#easier">Hacer la app más fácil de usar</a></li>
+          <li><a href="#privacy">Tu privacidad</a></li>
+        </ul>
+      </nav>
+
+      <div class="prose">
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Escríbenos</h2>
+          <p><strong>Esta no es una manera de recibir ayuda en una crisis.</strong> Nadie vigila esta dirección las 24 horas. Si tú u otra persona necesitan ayuda ahora, llama al 988 y marca 2, o envía AYUDA al 988. Si hay peligro inmediato, llama al 911.</p>
+          <p>Para un problema o una pregunta sobre la app, escribe a <a href="mailto:tidelightsupport@gmail.com">tidelightsupport@gmail.com</a>. Respondemos en <strong>[Por agregar: en cuánto tiempo se responde]</strong>.</p>
+          <p>Dinos qué tipo de teléfono tienes, qué tocaste y qué pasó. No incluyas tu diario, tus registros ni otros detalles privados. Una captura de pantalla puede mostrar más de lo que quieres compartir.</p>
+          <p>No podemos ver ni recuperar nada de lo guardado en tu app. Está solo en tu teléfono.</p>
+        </section>
+
+        <section id="wrong-number" aria-labelledby="wrong-number-title">
+          <h2 id="wrong-number-title">Un número o un enlace está mal</h2>
+          <p>Avísanos a la dirección de arriba y dinos en qué pantalla estaba. Si un número de crisis no funciona, no nos esperes. Llama al 988 o al 911 desde tu teléfono.</p>
+        </section>
+
+        <section id="new-phone" aria-labelledby="new-phone-title">
+          <h2 id="new-phone-title">Pasarte a un teléfono nuevo</h2>
+          <p>En Ajustes, toca "Crear un archivo de respaldo" y guárdalo donde solo tú puedas abrirlo. En el teléfono nuevo, abre Ajustes en la app y toca "Restaurar desde un archivo de respaldo".</p>
+          <p>Restaurar reemplaza lo que la app tiene en el teléfono nuevo. El archivo no está bloqueado y no incluye las fotos de la Caja de esperanza, así que conserva las originales.</p>
+        </section>
+
+        <section id="lost" aria-labelledby="lost-title">
+          <h2 id="lost-title">Algo que guardé ya no está</h2>
+          <p>Si lo borraste o quitaste la app, no se puede deshacer. Si creaste un archivo de respaldo, puedes restaurarlo en Ajustes. Una copia de seguridad de iCloud o de Google de todo el teléfono también puede tener una copia.</p>
+        </section>
+
+        <section id="reminders" aria-labelledby="reminders-title">
+          <h2 id="reminders-title">Los recordatorios no aparecen</h2>
+          <ul>
+            <li>En los Ajustes de la app, revisa que "Recordatorios de registro" esté activado y que las horas estén bien.</li>
+            <li>En los ajustes de tu teléfono, revisa que Tidelight pueda mostrar notificaciones.</li>
+            <li>Revisa si un modo de concentración o No molestar los está ocultando.</li>
+            <li>Toca "Enviar una notificación de prueba" en los Ajustes de la app.</li>
+          </ul>
+        </section>
+
+        <section id="places" aria-labelledby="places-title">
+          <h2 id="places-title">"Lugares que son difíciles para mí" no notó un lugar</h2>
+          <p>Esto no funciona si el teléfono está apagado, sin batería, en modo avión o con la ubicación desactivada. Necesita la ubicación en "Siempre", y puede tardar unos minutos. No dependas de esto para recibir ayuda. Si necesitas ayuda ahora, llama al 988 y marca 2, envía AYUDA al 988 o llama al 911.</p>
+        </section>
+
+        <section id="locked-out" aria-labelledby="locked-out-title">
+          <h2 id="locked-out-title">La app está bloqueada y no se abre</h2>
+          <p>Toca Desbloquear y usa Face ID, Touch ID o el código de tu teléfono. No podemos desbloquearla por ti. Los botones de crisis de arriba funcionan siempre sin desbloquear.</p>
+        </section>
+
+        <section id="call-buttons" aria-labelledby="call-buttons-title">
+          <h2 id="call-buttons-title">Un botón de llamar o enviar un texto no hace nada</h2>
+          <p>Algunos aparatos, como muchas tabletas, no pueden llamar ni enviar textos. Usa un teléfono para llamar al 988 y marcar 2, o para enviar AYUDA al 988. También puedes chatear en <a href="https://chat.988lifeline.org/?lang=es">chat.988lifeline.org</a>.</p>
+        </section>
+
+        <section id="delete-data" aria-labelledby="delete-data-title">
+          <h2 id="delete-data-title">Borrar lo que la app guardó</h2>
+          <p>Usa "Borrar todo" en Tu camino, o quita la app de tu teléfono. <a href="../privacidad/#delete">Lee qué se queda y qué se borra</a>.</p>
+        </section>
+
+        <section id="easier" aria-labelledby="easier-title">
+          <h2 id="easier-title">Hacer la app más fácil de usar</h2>
+          <p>En los Ajustes de la app puedes activar "Lectura más fácil", "Botón de leer en voz alta", "Usar siempre los colores oscuros" y "Reducir animaciones". Si algo sigue sin funcionar con tu manera de usar el teléfono, dínoslo.</p>
+        </section>
+
+        <section id="privacy" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">Tu privacidad</h2>
+          <p>No recibimos lo que escribes en la app. <a href="../privacidad/">Lee la política de privacidad</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="about">
+    <div class="footer-inner">
+      <h2>Acerca de Tidelight</h2>
+      <p>Tidelight es un proyecto nuevo para ayudar a las personas en los Estados Unidos a encontrar apoyo para la prevención del suicidio. Tidelight no es un servicio de crisis. Los enlaces para llamar, enviar textos y chatear en este sitio te conectan con servicios externos, como la Línea 988. Si tú u otra persona están en peligro inmediato, llama al 911.</p>
+      <p>Privacidad: este sitio no te pide registrarte ni llenar formularios, y no usa analíticas ni cookies. Está alojado en GitHub Pages, y <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub dice que registra y guarda las direcciones IP de los visitantes</a> por seguridad (página en inglés). La Salida rápida y las copias guardadas sin conexión tienen límites. <a href="../acerca-de/#privacy">Lee sobre la privacidad y lo que este sitio no puede ocultar</a>.</p>
+      <nav class="footer-nav" aria-label="La app de Tidelight">
+        <ul>
+          <li><a href="../privacidad/">Política de privacidad (borrador)</a></li>
+          <li><a href="../soporte/">Ayuda con la app</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note">Versión preliminar. Un profesional de la prevención del suicidio no ha revisado este contenido. Un asistente de IA hizo la traducción al español, y una persona hispanohablante aún no la ha revisado. Un asistente de IA comparó los números y enlaces de crisis con el sitio de cada proveedor el 6 de noviembre de 2026. Ninguna persona los ha confirmado ni los ha probado en un teléfono. <a href="../acerca-de/#review-status">Consulta el estado de revisión de cada página</a>.</p>
+    </div>
+  </footer>
+
+  <script src="../../assets/menu.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
