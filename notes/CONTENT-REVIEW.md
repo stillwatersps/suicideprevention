@@ -655,6 +655,21 @@ The other founder hasn't agreed yet. Wording is proposed.
 AI auditors raised these on November 7, 2026, after checking the pages against their sources; a
 qualified reviewer decides each one, and nothing here has been reviewed.
 
+### New words in the app after the live walks, December 22, 2026
+
+In the app only, on branch `app/live-fixes`. Drafts, in English and unreviewed Spanish.
+[[worklogs/2026-12-22-claude-live-persona-walks]] says why each changed.
+
+- **"If a partner is hurting you"** names the Hotline's screen on the Check-in tab and its card in Get Support Now.
+  Is that clear, and is it safe on a phone a partner may see? A quieter title would be harder to find.
+- **"Is someone in danger right now? See what to do now"** shows after "I want to learn or help someone", before any
+  question. It opens the Help Someone page. Is that the right first step for a frightened friend?
+- **Sad, Lonely and Numb** join the check-in's feeling words. The app doesn't react to any of them; support still follows
+  only the mood "Very low". Should any other word be offered, or bring support?
+- **The first screen** now says "To set up, I'll ask when you were born. You never need to answer that to get help."
+- **The line telling under-13s to use the app with an adult is gone,** since the app stops for them on the next
+  screen. For the lawyer too: nothing now says the age limit before the birth date is asked.
+
 ### The National Domestic Violence Hotline card, December 21, 2026
 
 Added to "Other ways to reach someone" on both Get Help pages, which the app shows word for word. Built at a
@@ -1436,6 +1451,21 @@ nothing the person saved. Questions:
 - Should a Lock Screen widget exist at all for this app? The app's name is on it.
 - Should the widget offer Call 988? It was left off, because a crisis number on a Home Screen is not discreet;
   the app's own screens all have it.
+
+### The calm scene widget (iPhone), December 22, 2026
+
+A picture of a sky over water that changes at 5 AM, 9 AM, 5 PM and 9 PM, with one button the person picks. Drafts:
+
+| Where | English | Spanish (AI translation) |
+| --- | --- | --- |
+| Its name | Calm scene | Escena tranquila |
+| The widget picker's description | A quiet sky that changes through the day, with one button you choose. | Un cielo tranquilo que cambia durante el día, con un botón que tú eliges. |
+| The setting | Button | Botón |
+| Its choices | Just the picture, Breathe, Grounding, Journal, Hope box, My plan | Solo la imagen, Respirar, Volver al presente, Diario, Caja de esperanza, Mi plan |
+
+- Are "Hope box" and "My plan" discreet enough on a screen others can see, given that the person picks them?
+- Is still water a calm picture for everyone, including someone who has lost a person to drowning? Another scene, such
+  as hills, would be a small change.
 
 ### "Other ways to reach someone", inside the app
 

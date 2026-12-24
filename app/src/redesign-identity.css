@@ -303,7 +303,7 @@ html.tl .tl-complete > .tl-stack { justify-self: stretch; width: 100%; }
 /* ---------- The older sections (Daily check-in, Journal, Rediscover, Hope box, Your journey,
    Places, My circle): the same words and controls, in the app's shapes ---------- */
 html.tl .ci-body button:not([class*="tl-"]) { border-radius: var(--radius-pill); border: var(--hairline) solid var(--rule); background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-label); font-weight: var(--wt-strong); min-height: var(--tap); }
-html.tl .ci-body .ci-next, html.tl .ci-body .ci-finish, html.tl .ci-body .ci-add-entry, html.tl .ci-body .ci-show-idea, html.tl .ci-body .app-age-save, html.tl .ci-body .app-age-yes { background: var(--coral); border-color: var(--coral); color: var(--on-coral); min-height: var(--button); }
+html.tl .ci-body .ci-next, html.tl .ci-body .ci-finish, html.tl .ci-body .ci-add-entry, html.tl .ci-body .ci-show-idea, html.tl .ci-body .app-age-save, html.tl .ci-body .app-age-yes, html.tl #app-age .app-age-save, html.tl #app-age .app-age-yes { background: var(--coral); border-color: var(--coral); color: var(--on-coral); min-height: var(--button); }
 html.tl .ci-body .ci-skip, html.tl .ci-body .ci-back, html.tl .ci-body .ci-restart { background: transparent; border-color: transparent; color: var(--seafoam); }
 html.tl .ci-tabs ul { border-bottom: var(--hairline) solid var(--rule); gap: 0 var(--space-4); }
 html.tl .ci-tabs a { font-family: var(--font-body); font-size: var(--text-label); font-weight: var(--wt-strong); color: var(--ink-soft); min-height: var(--tap); }
@@ -817,3 +817,6 @@ html.tl.tl-reduce .tl-say-line, html.tl.tl-reduce #tl-onboarding .tl-ob-page > .
 /* "En silencio · donde sea" breaks after the dot, not before it. */
 html.tl .tl-type-name { text-wrap: wrap; }
 html.tl.tl-big .ci-panel .ci-result { padding-inline: var(--space-8); }
+/* At the very largest text a long Spanish word may break rather than push the page sideways. Only a long word is
+   divided, as everywhere else in large text: without the limits "answers" was cut in two at the usual size. */
+html.tl .support-card { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 11 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }

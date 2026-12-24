@@ -29,7 +29,7 @@ import { initTell } from './ui/tell.js';
 import { initToolsList } from './ui/tools-list.js';
 import { initWeek } from './ui/week.js';
 import { initReminderWords } from './ui/reminder-words.js';
-import { initToolkit, renderToolkit } from './ui/toolkit.js';
+import { initToolkit, renderToolkit, openTool } from './ui/toolkit.js';
 import { initDoor, showDoors } from './ui/door.js';
 import { initWelcomeBack, renderWelcomeBack } from './ui/welcome-back.js';
 import { initCircleRemind } from './ui/circle-remind.js';
@@ -239,17 +239,20 @@ export async function initRedesign(context) {
     cleared.push(await takeBackReminders(true));
     return !cleared.some((one) => one === false || (one && one.refused));
   });
-  // Opened from the widget, at a place it names: the safety plan, or a minute of breathing. The
+  // Opened from a widget, at a place it names: the safety plan, a minute of breathing, or a tool the person chose
+  // for the calm scene's button. The
   // phone hands over only that one word. Setting up for the first time is never skipped, and the
-  // app lock, if it is on, still covers the plan; a breathing minute never starts behind the lock.
+  // app lock, if it is on, still covers every screen; a breathing minute never starts behind the lock.
   window.addEventListener('tidelight-launch', (event) => {
     const target = event.detail || '';
-    if (target !== '#tl-plan' && target !== '#tl-breathe') return;
+    const tool = { '#tl-ground': 'ground', '#ci-journal': 'journal', '#app-hope': 'hope' }[target];
+    if (target !== '#tl-plan' && target !== '#tl-breathe' && !tool) return;
     // The phone keeps the place until the page takes it; taking it here means it is used once.
     try { Promise.resolve(Tidelight.takeLaunchTarget()).catch(() => {}); } catch (e) { /* web */ }
     if (!state.onboarding.completed || heldBack()) return;
     leaveAgeOnly();
-    if (target === '#tl-plan') shell.pushOver('plan');
+    if (tool) openTool(shell, tool);
+    else if (target === '#tl-plan') shell.pushOver('plan');
     else if (!isLocked()) ctx.startReset();
   });
   // A tapped check-in reminder opens the Check-in tab (shell.js listens). Never during first setup.

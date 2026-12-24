@@ -122,10 +122,11 @@ public class TidelightPlugin: CAPPlugin, CAPBridgedPlugin, NotificationHandlerPr
 
     // MARK: - Opened from the widget
 
-    // The widget names a place in the app: the plan, or a minute of breathing. Anything else, and
+    // A widget names a place in the app: the plan, a minute of breathing, grounding, the journal, or
+    // the Hope box (the last three only from the calm scene's button). Anything else, and
     // any address this doesn't know, just opens the app. The page decides what to show, and the
     // app lock, if it is on, still covers it. Nothing is read from the address but that one word.
-    private static let openTargets = ["plan": "#tl-plan", "breathe": "#tl-breathe"]
+    private static let openTargets = ["plan": "#tl-plan", "breathe": "#tl-breathe", "ground": "#tl-ground", "journal": "#ci-journal", "hope": "#app-hope"]
 
     @objc private func openedByAddress(_ notification: Notification) {
         guard let info = notification.object as? [String: Any], let url = info["url"] as? URL else { return }

@@ -622,6 +622,15 @@ Simulator number is the closest thing here to a phone, and it is a Mac.
   built into a file of their own that loads after the first screen.
   The stylesheets' ceiling is now 230 KB, raised the same day from 175: "Darker at night" needs every dark
   rule a second time, made by the build, and the new screens need styles of their own.
+  **Raised on December 22, 2026, on `app/live-fixes` only:** 2,384 KB, from 2,380. The domestic violence screen and
+  its card in Get Support Now, in both languages.
+  **Raised on December 24, 2026, on `app/joined-live-and-hardening` only:** the script's ceiling is 261 KB, from 260, and
+  every script the page loads 296 KB, from 295. The live fixes and the hardening each fit alone; joined, the script
+  was 68 bytes over and the four scripts 626 bytes over. The Spanish check-in page was 566 bytes over the 300 KB hard
+  stop, which was **not** raised: the build now leaves out of the app's two big pages what the app never uses (the
+  page description, two icon links and the web manifest link) and one more kind of line break that is never drawn.
+  **Both are at their limits. Before another screen or script is added, part of the page and part of the script have
+  to move to files of their own**, as the November 16 entry says.
 
 ### What was looked at and left
 

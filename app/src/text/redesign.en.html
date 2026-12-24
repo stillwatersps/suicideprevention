@@ -7,12 +7,12 @@
 
 <!-- BLOCK:review -->
       <aside class="page-status review-note tl-review" id="tl-review" aria-label="Review status of the app's new words">
-        <p><strong>Draft for review.</strong> The check-in prompts, streak messages, and meditation words in this app are new. A suicide prevention professional has not reviewed them yet. An AI assistant wrote them from a founder's brief. They are ideas for calm and reflection, not treatment, and not a replacement for care. <a href="../about/#review-status">See the review status of each page</a>.</p>
+        <p><strong>Draft for review.</strong> The check-in prompts and meditation words in this app are new. A suicide prevention professional has not reviewed them yet. An AI assistant wrote them from a founder's brief. They are ideas for calm and reflection, not treatment, and not a replacement for care. <a href="../about/#review-status">See the review status of each page</a>.</p>
       </aside>
 <!-- END -->
 
 <!-- BLOCK:about-app -->
-            <li><a href="../check-in/">The app's check-in prompts, streak messages, and meditation words</a><span class="status-line">Clinical review: <span class="status-value">Pending</span></span><span class="status-line">Spanish version, fluent reader: <span class="status-value">Pending</span></span></li>
+            <li><a href="../check-in/">The app's check-in prompts and meditation words</a><span class="status-line">Clinical review: <span class="status-value">Pending</span></span><span class="status-line">Spanish version, fluent reader: <span class="status-value">Pending</span></span></li>
 <!-- END -->
 
 <!-- BLOCK:app -->
@@ -232,6 +232,11 @@
               <span class="tl-card-text"><span class="tl-card-title">For LGBTQ+ young people</span> <span class="tl-card-sub">Two services, by phone, text, or chat</span></span>
               <span class="tl-card-go" data-tl-icon="next"></span>
             </button></li>
+            <li><button type="button" class="tl-card tl-card-action" data-tl-push="dv" id="tl-checkin-dv">
+              <span class="tl-card-icon" data-tl-icon="lifebuoy"></span>
+              <span class="tl-card-text"><span class="tl-card-title">If a partner is hurting you</span> <span class="tl-card-sub">The National Domestic Violence Hotline</span></span>
+              <span class="tl-card-go" data-tl-icon="next"></span>
+            </button></li>
             <li><button type="button" class="tl-card tl-card-action" data-tl-push="after" id="tl-checkin-after">
               <span class="tl-card-icon" data-tl-icon="path"></span>
               <span class="tl-card-text"><span class="tl-card-title">After a crisis</span> <span class="tl-card-sub">The days after, one small step at a time</span></span>
@@ -273,6 +278,9 @@
               <div class="tl-row tl-row-center" id="tl-flow-tags" role="group" aria-label="Anything else? Optional">
                 <button type="button" class="tl-chip" data-value="tired" aria-pressed="false">Tired</button>
                 <button type="button" class="tl-chip" data-value="stressed" aria-pressed="false">Stressed</button>
+                <button type="button" class="tl-chip" data-value="sad" aria-pressed="false">Sad</button>
+                <button type="button" class="tl-chip" data-value="lonely" aria-pressed="false">Lonely</button>
+                <button type="button" class="tl-chip" data-value="numb" aria-pressed="false">Numb</button>
                 <button type="button" class="tl-chip" data-value="happy" aria-pressed="false">Happy</button>
                 <button type="button" class="tl-chip" data-value="focused" aria-pressed="false">Focused</button>
                 <button type="button" class="tl-chip" data-value="anxious" aria-pressed="false">Anxious</button>
@@ -369,8 +377,9 @@
                 <button type="button" class="tl-choice tl-door" data-value="now" aria-pressed="false"><span class="tl-choice-title">I'm struggling right now</span><span class="tl-choice-sub">We can make a plan with people you trust, when you're ready.</span></button>
                 <button type="button" class="tl-choice tl-door" data-value="learn" aria-pressed="false"><span class="tl-choice-title">I want to learn or help someone</span><span class="tl-choice-sub">Learn the signs and ways to help, whenever you're ready.</span></button>
               </div>
-              <p class="tl-say-aside tl-ob-what">I'm an app, not a person or a crisis service. Nothing here is required: choose one, or neither. Your answer stays on this phone, and you can change it any time.</p>
+              <p class="tl-say-aside tl-ob-what">I'm an app, not a person or a crisis service. Choose one, or neither. Your answer stays on this phone, and you can change it any time. To set up, I'll ask when you were born. You never need to answer that to get help.</p>
               <p class="tl-status" id="tl-ob-door-now" role="status" hidden>Help is at the top of every screen, any time. <a href="#support">Get help now</a></p>
+              <p class="tl-status" id="tl-ob-door-learn" role="status" hidden>Is someone in danger right now? <a href="../help-someone/">See what to do now</a></p>
             </div>
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" data-ob-next>Continue</button>
             <p class="tl-eyebrow">Tidelight</p>
@@ -393,7 +402,7 @@
           <div class="tl-ob-page" data-ob="helper" hidden>
             <div class="tl-art" aria-hidden="true"><span data-tl-icon="horizon" data-tl-large></span></div>
             <h2 class="tl-title" id="tl-ob-helper-title">Would you like check-ins for yourself too?</h2>
-            <p class="tl-sub">They're for anyone, people who help others included. You can set them up later from Home.</p>
+            <p class="tl-sub">They're for anyone, people who help others included. You can set them up later in Settings.</p>
             <button type="button" class="tl-btn tl-btn-primary tl-btn-wide" id="tl-ob-helper-no">Not now</button>
             <button type="button" class="tl-btn tl-btn-secondary tl-btn-wide" data-ob-next>Yes, set them up</button>
           </div>
@@ -1738,6 +1747,15 @@
           <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="ways">Other ways to reach someone</button></p>
         </section>
 
+        <section class="tl-screen" id="tl-dv" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-dv-title" hidden>
+          <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
+          <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
+          <h2 class="tl-title" id="tl-dv-title">If a partner is hurting you</h2>
+          <p class="tl-sub">This is the Hotline as the Get Help page describes it. It is a separate service from Tidelight.</p>
+          <!-- SITE:dv -->
+          <p class="tl-row"><button type="button" class="tl-btn tl-btn-secondary" data-tl-push="ways">Other ways to reach someone</button></p>
+        </section>
+
         <section class="tl-screen" id="tl-lgbtq" data-tl-tab="checkin" tabindex="-1" aria-labelledby="tl-lgbtq-title" hidden>
           <p class="tl-draft-tag"><a href="#tl-review">Draft for review</a></p>
           <div class="tl-legacy-head"><button type="button" class="tl-btn tl-btn-quiet tl-back" data-tl-back><span data-tl-icon="back"></span>Back</button></div>
@@ -2121,6 +2139,9 @@
         <span data-word="mood.5">Great</span>
         <span data-word="tag.tired">Tired</span>
         <span data-word="tag.stressed">Stressed</span>
+        <span data-word="tag.sad">Sad</span>
+        <span data-word="tag.lonely">Lonely</span>
+        <span data-word="tag.numb">Numb</span>
         <span data-word="tag.happy">Happy</span>
         <span data-word="tag.focused">Focused</span>
         <span data-word="tag.anxious">Anxious</span>
@@ -2337,6 +2358,11 @@
         <span data-word="tool.circle">My circle</span>
         <!-- The Check-in tab's card was called Rediscover, Find your way back, until December 8, 2026; a founder couldn't find the reflections. -->
         <!-- The two reviewed words stay here, unused, until the reviewer approves the new name and the word lock is rewritten. -->
+        <!-- Changed December 22, 2026, after live walks as made-up people. Kept unused until the reviewer approves. -->
+        <span data-word="retired.obWhat">I'm an app, not a person or a crisis service. Nothing here is required: choose one, or neither. Your answer stays on this phone, and you can change it any time.</span>
+        <span data-word="retired.obHelper">They're for anyone, people who help others included. You can set them up later from Home.</span>
+        <span data-word="retired.reviewNote">The check-in prompts, streak messages, and meditation words in this app are new. A suicide prevention professional has not reviewed them yet. An AI assistant wrote them from a founder's brief. They are ideas for calm and reflection, not treatment, and not a replacement for care.</span>
+        <span data-word="retired.aboutApp">The app's check-in prompts, streak messages, and meditation words</span>
         <span data-word="retired.rediscover">Rediscover</span>
         <span data-word="retired.findWayBack">Find your way back</span>
         <!-- Changed December 8, 2026, after a walkthrough as someone severely depressed; kept unused until the reviewer approves. -->

@@ -27,7 +27,6 @@
           <input type="date" id="app-birth-date" autocomplete="off" required>
           <p class="app-age-problem" role="status">Escribe una fecha de nacimiento en el pasado.</p>
           <p class="ci-step-buttons"><button type="button" class="app-age-save">Continuar</button></p>
-          <p class="app-age-under13">Si tienes menos de 13 años, usa Tidelight con tu mamá, tu papá, la persona que te cuida u otra persona adulta de confianza.</p>
         </div>
         <p class="app-age-crisis">No necesitas responder esto para recibir ayuda. Puedes <a class="tel-link" href="tel:988">llamar al 988</a> y marcar 2, o <a class="tel-link" href="sms:988">enviar AYUDA al 988</a>, a cualquier hora. Si hay peligro inmediato, <a class="tel-link" href="tel:911">llama al 911</a>.</p>
         <details class="tl-how app-age-why">
@@ -48,6 +47,8 @@
         <!-- Changed December 8, 2026, after a walkthrough as someone severely depressed: the old words opened with a demand. -->
         <!-- They stay here, never shown, until the reviewer approves the new ones and the word lock is rewritten. -->
         <template class="tl-retired"><p>Antes de empezar: tu fecha de nacimiento</p><p>Escribe tu fecha de nacimiento real. Es importante.</p></template>
+        <!-- Changed December 22, 2026, after live walks: the first line contradicted the under-13 stop page, and nobody had met "Today" yet. Kept unused until the reviewer approves. -->
+        <template class="tl-retired"><p>Si tienes menos de 13 años, usa Tidelight con tu mamá, tu papá, la persona que te cuida u otra persona adulta de confianza.</p><p>Un recuadro al principio de Hoy con ayuda para menores de 18 años, incluido apoyo para jóvenes LGBTQ+.</p><p>Un recuadro al principio de Hoy sobre buscar a alguien y la consejería para estudiantes.</p><p>Un recuadro al principio de Hoy sobre el plan de seguridad y cómo hacerlo con un profesional.</p><p>Un recuadro al principio de Hoy sobre hablar con tu médico y seguir en contacto con otras personas.</p></template>
       </section>
 <!-- END -->
 
@@ -125,14 +126,14 @@
           <ul class="app-accommodations">
             <li>El 988, el 911 y la salida rápida aparecen en cada pantalla, a cualquier edad.</li>
             <li data-age-group="child">Tidelight es para personas de 13 años o más, así que se detiene después de esto y te muestra cómo recibir ayuda ahora.</li>
-            <li data-age-group="teen">Un recuadro al principio de Hoy con ayuda para menores de 18 años, incluido apoyo para jóvenes LGBTQ+.</li>
+            <li data-age-group="teen">Un recuadro en el Registro diario con ayuda para menores de 18 años, incluido apoyo para jóvenes LGBTQ+.</li>
             <li data-age-group="teen">Ideas para entender los sentimientos y hablar con una persona adulta de confianza. No tiene que ser tu mamá o tu papá.</li>
-            <li data-age-group="young">Un recuadro al principio de Hoy sobre buscar a alguien y la consejería para estudiantes.</li>
+            <li data-age-group="young">Un recuadro en el Registro diario sobre buscar a alguien y la consejería para estudiantes.</li>
             <li data-age-group="young">Ideas para hacer con alguien un plan para los momentos difíciles.</li>
-            <li data-age-group="adult">Un recuadro al principio de Hoy sobre el plan de seguridad y cómo hacerlo con un profesional.</li>
+            <li data-age-group="adult">Un recuadro en el Registro diario sobre el plan de seguridad y cómo hacerlo con un profesional.</li>
             <li data-age-group="adult">Ideas para hablar con un médico o un consejero.</li>
             <li data-age-group="older">Texto más grande, que puedes volver a cambiar.</li>
-            <li data-age-group="older">Un recuadro al principio de Hoy sobre hablar con tu médico y seguir en contacto con otras personas.</li>
+            <li data-age-group="older">Un recuadro en el Registro diario sobre hablar con tu médico y seguir en contacto con otras personas.</li>
           </ul>
 <!-- END -->
 
@@ -312,3 +313,11 @@
 <!-- BLOCK:exit-short --><span>En la app, Salir te lleva directo al inicio, donde están las dos puertas. No oculta Tidelight y no puede borrar nada de tu teléfono.</span><!-- END -->
 
 <!-- BLOCK:exit-about --><span>En la app, el botón Salir te lleva directo al inicio, donde están las dos puertas, y cierra lo que estaba abierto. No oculta Tidelight: alguien que mire tu pantalla todavía puede verlo.</span><!-- END -->
+
+<!-- BLOCK:support-dv -->
+          <div class="support-card" id="support-dv">
+            <h4>Si tu pareja te hace daño</h4>
+            <p>La <span lang="en">National Domestic Violence Hotline</span> atiende por teléfono, texto o chat.</p>
+            <div class="support-card-go"><a class="support-card-link" href="../obtener-ayuda/#domestic-violence">Cómo comunicarte, y la seguridad de tu teléfono</a></div>
+          </div>
+<!-- END -->

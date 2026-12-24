@@ -139,6 +139,8 @@ function start() {
     pending = null;
     if (on) { dateInput.value = ''; problem.classList.add('ci-off'); ageBox.focus(); }
   }
+  // "Please enter a date in the past" goes as soon as the date is changed, not at the next tap.
+  dateInput.addEventListener('input', () => problem.classList.add('ci-off'));
   $('.app-age-save').addEventListener('click', () => {
     const value = dateInput.value;
     const birth = value ? new Date(value + 'T12:00:00') : null;

@@ -32,7 +32,7 @@ export const CONFIG = deepFreeze({
     repeatTapMs: 350,
     repeatTapMaxMs: 1500,
     repeatTapPoints: 24,
-    tags: ['tired', 'stressed', 'happy', 'focused', 'anxious', 'grateful'],
+    tags: ['tired', 'stressed', 'sad', 'lonely', 'numb', 'happy', 'focused', 'anxious', 'grateful'],
   },
   reminders: {
     firstId: 201, // local notification ids 201 and up; 101 to 104 were the four older reminders

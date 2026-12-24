@@ -27,8 +27,11 @@ const BUDGET = [
   // asked for forty more features, and each screen adds 2 to 3 KB. "No single file over 300 KB" below
   // is the hard stop: before the script reaches it, the newer screens move to a file of their own.
   // notes/LAUNCH-READINESS.md has the reason.
-  ['the app\'s own script (assets/app.js)', [join(www, 'assets', 'app.js')], 260],
-  ['every script the Daily check-in page loads', ['app.js', 'check-in.js', 'menu.js', 'app-return.js'].map((n) => join(www, 'assets', n)), 295],
+  // Raised on December 24, 2026, from 260 and 295, on app/joined-live-and-hardening only: the live fixes and the
+  // hardening each fit alone; together the script is 68 bytes over and the four scripts 626 bytes over.
+  // notes/LAUNCH-READINESS.md has the reason.
+  ['the app\'s own script (assets/app.js)', [join(www, 'assets', 'app.js')], 261],
+  ['every script the Daily check-in page loads', ['app.js', 'check-in.js', 'menu.js', 'app-return.js'].map((n) => join(www, 'assets', n)), 296],
   // Raised on purpose on November 16, 2026, from 175: "Darker at night" needs every dark rule a second
   // time (about 12 KB), and the forty features' screens need styles too. notes/LAUNCH-READINESS.md has the reason.
   // Raised on purpose on December 10, 2026, from 230: the Veterans and LGBTQ+ youth cards in Get Support Now and the
@@ -48,12 +51,32 @@ const BUDGET = [
   // Raised on December 15, 2026, from 2,350, on the app/hard-moment-simplify prototype only: Go through my plan, Is this
   // helping?, and a simpler Home, in both languages. The licenses moved to assets/licenses.js to keep each page under
   // 300 KB. notes/LAUNCH-READINESS.md has the reason.
-  ['the whole app folder', files, 2380],
+  // Raised on December 22, 2026, from 2,380: the domestic violence screen and its card in Get Support Now, in both
+  // languages. notes/LAUNCH-READINESS.md has the reason.
+  ['the whole app folder', files, 2384],
 ];
 for (const [name, list, ceiling] of BUDGET) check(total(list) <= ceiling * KB, `${name}: ${kb(total(list))} KB, within its ${ceiling} KB budget`);
 check(!/Capacitor(Http|Cookies)/.test(readFileSync(join(www, 'assets', 'app.js'), 'utf8')), 'the framework\'s own web requests and cookies, which nothing here uses, are left out of the script (tools/build.mjs)');
 const big = files.filter((f) => size(f) > 300 * KB).map((f) => `${f.slice(www.length)} (${kb(size(f))} KB)`);
 check(big.length === 0, 'no single file is over 300 KB' + (big.length ? ': ' + big.join(', ') : ''));
+
+// Trimming the page to fit once dropped a closing tag, and the support panel ended up inside a hidden part of setup
+// (December 22, 2026, never shared). Every opened tag must be closed by its own closing tag, on every page.
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+function firstUnclosed(html) {
+  const open = [];
+  const text = html.replace(/<!--[\s\S]*?-->/g, '').replace(/(<(script|style|textarea)\b[^>]*>)[\s\S]*?(<\/\2>)/g, '$1$3');
+  for (const m of text.matchAll(/<(\/?)([a-z][a-z0-9-]*)\b(?:"[^"]*"|'[^']*'|[^'">])*?(\/?)>/gi)) {
+    const name = m[2].toLowerCase();
+    if (m[3] || VOID.has(name)) continue;
+    if (!m[1]) open.push(name);
+    else if (open[open.length - 1] === name) open.pop();
+    else return `</${name}> closes <${open[open.length - 1] || 'nothing'}>`;
+  }
+  return open.length ? `<${open[open.length - 1]}> never closes` : '';
+}
+const broken = files.filter((f) => extname(f) === '.html').map((f) => [f.slice(www.length), firstUnclosed(readFileSync(f, 'utf8'))]).filter(([, why]) => why);
+check(broken.length === 0, 'every tag on every page closes where it should' + (broken.length ? ': ' + broken.map((b) => b.join(' ')).join('; ') : ''));
 
 // ---------- start-up ----------
 console.log('\nStart-up');

@@ -7,3 +7,10 @@
 "widget.start" = "Start here";
 "widget.pace" = "In for 4, out for 6";
 "widget.breathing" = "Breathing";
+"scene.name" = "Calm scene";
+"scene.description" = "A quiet sky that changes through the day, with one button you choose.";
+"scene.button" = "Button";
+"scene.picture" = "Just the picture";
+"scene.ground" = "Grounding";
+"scene.journal" = "Journal";
+"scene.hope" = "Hope box";

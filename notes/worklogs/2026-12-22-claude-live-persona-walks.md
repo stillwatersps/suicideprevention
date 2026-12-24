@@ -34,6 +34,29 @@ Walked: Bree (8), Grace (14), Jordan (16), Carmen (25, in Spanish), Danielle (34
 11. **The review notice still mentions "streak messages"**, which are set aside.
 12. **A birth date error stays** on screen after a valid date is entered, until Continue.
 
+## Fixed the same day, on `app/live-fixes`
+
+At a founder's request, all 12, in English and Spanish. New words are drafts; replaced words are kept, unused, for the
+reviewer.
+
+- **1:** "If a partner is hurting you" on the Check-in tab and in the app's Get Support Now. The first is a screen with
+  the Get Help card word for word; the second links to that card, so it works while the app is locked. The website's own
+  Get Support Now panel is unchanged.
+- **2:** "I want to learn or help someone" shows "Is someone in danger right now? See what to do now" at once. Jordan's
+  route went from 6 taps to 2, with no birth date.
+- **3, 4, 6, 11:** wording. The first screen says a birth date comes next and is never needed to get help. Setup points
+  to Settings. The under-13 line is gone; the stop page says it. The review notice no longer mentions streaks.
+- **5:** Sad, Lonely and Numb added. Choosing one is kept with the check-in and changes nothing else.
+- **7:** the first mood tapped brings the words into view. On a very small screen, at least the first row.
+- **8, 9, 10, 12:** the bar shows only on a finished check-in; the space is back; the step count stays the same; the
+  date error clears when the date changes.
+- Also: Continue under the birth date now looks like the main button, and "A box at the top of Today" is now "A box in
+  the Daily check-in", since nobody in setup has met "Today".
+
+Found and fixed on the way, never shared: trimming the page to stay under 300 KB dropped a closing tag, which hid the
+support panel during setup. `test/budget-test.mjs` now checks that every tag on every page closes.
+`test/livefix-test.mjs` keeps the fixes in place.
+
 ## What worked
 
 - After "Very low": "That sounds really hard", with gentle choices first and 988 below (Bree, Grace, Ruth).
@@ -43,5 +66,5 @@ Walked: Bree (8), Grace (14), Jordan (16), Carmen (25, in Spanish), Danielle (34
 
 ## Left
 
-- A founder chooses which to fix. 1, 2, 5 and 6 change wording a reviewer must read.
+- The reviewer and a fluent Spanish reader check the new words ([[CONTENT-REVIEW]]).
 - The other 29 people. Walks by separate agents, who haven't seen the code, would be closer to first-time users.

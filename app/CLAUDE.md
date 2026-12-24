@@ -642,6 +642,10 @@ each covers and what only a real phone can show.
   picked (`fitDone`, `CONFIG.checkIn.doneRoomShare`). It is always after the note in the page's order.
 - **A repeated touch in the same place is let go for a third of a second** (`letRepeatsGo`). It never holds back anything
   in `NEVER_HELD`: the crisis strip, Exit, Get Support Now, the tab bar, any call or text link. Never shorten that list.
+- **The first mood tapped moves the page** (`showMore`): Done comes in, then the words are brought up above it, at once,
+  with the mood just chosen kept in sight. So a repeat after a mood is let go anywhere in `#tl-flow`: without that, a
+  double tap on a very low mood chose whatever mood had come under the thumb, and no support was shown. Never make
+  that scroll slow, and never let it put the chosen mood out of sight (December 23, 2026).
 - `test/quick-test.mjs` measures where Done is before anything scrolls. Keep it that way: Playwright scrolls to what it
   clicks, so a click proves nothing about what a person sees. `window.__tidelight.storage = { delayMs, fail }` pretends a
   slow or failing phone. `node test/quick-test.mjs support,taps` runs only the parts named.

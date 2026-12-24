@@ -59,6 +59,18 @@ for (const lang of ['en', 'es']) {
     await context.close();
   }
   {
+    // The calm scene's button: the three tools it can also open.
+    const { context, page, errors } = await newPage(browser, lang);
+    for (const [target, on] of [['#tl-ground', '#tl-ground'], ['#ci-journal', '#ci-journal'], ['#app-hope', '#app-hope']]) {
+      await arrive(page, target);
+      const there = await page.waitForSelector(on, { state: 'visible', timeout: 4000 }).then(() => true, () => false);
+      check(there && (await safetyFrame(page)).length === 0, `named "${target}": it opens, with the whole safety frame`);
+      await page.evaluate(() => document.dispatchEvent(new Event('tidelight-back-from-exit')));
+    }
+    check(errors.length === 0, 'with no script errors' + (errors.length ? ': ' + errors[0] : ''));
+    await context.close();
+  }
+  {
     // The app is opened cold by the widget: the phone holds the place until the page asks for it.
     const { context, page } = await newPage(browser, lang, { hooks: { launchTarget: '#tl-plan' }, storage: { 'tidelight.plan.v1': JSON.stringify(PLAN) } });
     await page.waitForSelector('#tl-plan:not([hidden])', { timeout: 6000 });
@@ -96,6 +108,9 @@ for (const lang of ['en', 'es']) {
     await page.waitForTimeout(500);
     let seen = await showing(page);
     check(!seen.stage && seen.strip, 'locked, named "breathe": nothing starts behind the lock, and the crisis strip is on screen');
+    await arrive(page, '#ci-journal');
+    await page.waitForTimeout(400);
+    check(await page.isVisible('#tl-lock') && !(await page.isVisible('#ci-journal')), 'locked, named "journal": it stays behind the lock');
     await arrive(page, '#tl-plan');
     await page.waitForTimeout(400);
     seen = await showing(page);
