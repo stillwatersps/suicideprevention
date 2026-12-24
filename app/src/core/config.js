@@ -86,7 +86,9 @@ export const CONFIG = deepFreeze({
   developer: { tapsToUnlock: 7 },
   // "What tends to help": the last 30 days, shown once there are three better days, and only what
   // was recorded on two or more of them. The screen's own words say these numbers; change both together.
-  helps: { days: 30, minDays: 3, minCount: 2, maxItems: 6 },
+  // Only these tags can be listed: someone who chose Good and also tapped Sad or Numb must never read that
+  // Sad or Numb "tends to help". A draft for both founders and the reviewer to confirm.
+  helps: { days: 30, minDays: 3, minCount: 2, maxItems: 6, tags: ['happy', 'focused', 'grateful'] },
   // A summary for an appointment: how far back it may look, and how much the person may type on it.
   // The screen's own words and its field say these numbers; change both together.
   summary: { days: [14, 30], maxAsk: 300 },
