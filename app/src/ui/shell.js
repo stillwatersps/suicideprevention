@@ -118,6 +118,12 @@ export const shell = {
   forget(name) {
     Object.keys(stacks).forEach((tab) => { const at = stacks[tab].indexOf(name); if (at > 0) stacks[tab].splice(at, 1); });
   },
+  // Put the screen on show back in its tab's stack after forget(), without showing it again, so nothing on it
+  // starts over and Back from a screen opened on top of it returns to it.
+  remember(name) {
+    const tab = screenEl(name).getAttribute('data-tl-tab') || active;
+    if (top(tab) !== name) stacks[tab] = stacks[tab].filter((item) => item !== name).concat([name]);
+  },
   // A full-screen moment (onboarding, a meditation): the tab bar steps aside. The safety frame stays.
   setFull(on) { root.classList.toggle('tl-full', Boolean(on)); },
   // The older sections (Today, Rediscover, Journal, Hope box, Your journey) open inside Check-in.

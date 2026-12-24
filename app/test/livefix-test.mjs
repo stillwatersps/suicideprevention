@@ -117,6 +117,79 @@ for (const lang of ['en', 'es']) {
   check(order.buttons === 2, 'and the Call 988 and Text 988 buttons are still below');
   await context.close();
 }
+// "See some support", then a tool, then Back: the support screen again, with its 988 and 911 buttons, not a new check-in
+// (a recheck found this lost, December 24, 2026). Every tool the screen can offer is tried, own words and people included.
+const OWN = {
+  'tidelight.plan.v1': JSON.stringify({ signs: ['A made-up warning sign'], coping: ['Music'], distract: [], people: [], pros: [], safer: [], updatedAt: 'x' }),
+  'tidelight.letter.v1': JSON.stringify({ text: 'Dear me, this is made up.', updatedAt: 'x' }),
+  'tidelight.circle.v1': JSON.stringify({ people: [{ name: 'Sam (made up)', phone: '(555) 010-0199' }], log: [] }),
+};
+const THREE_DAYS_AGO = JSON.stringify([{ t: new Date(Date.now() - 3 * 864e5).toISOString(), slot: 0, feeling: 'Okay', needs: [], kind: 'quick', mood: 3, tags: [], note: '' }]);
+const withStored = (items) => SEEDED + Object.entries(items).map(([key, value]) => `\ntry { if (!localStorage.getItem('${key}')) localStorage.setItem('${key}', ${JSON.stringify(value)}); } catch (e) { /* first load */ }`).join('');
+const TOOLS = ['planwalk', 'plan', 'letter', 'reach', 'ground', 'ride', 'ways', 'expect', 'nearby'];
+const answer = async (page, word) => {
+  await page.waitForSelector('[data-flow="breath"]:not([hidden]), [data-flow="mood"]:not([hidden])');
+  if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
+  await page.click('#tl-flow-faces [data-value="3"]');
+  await page.click(`#tl-flow-tags [data-value="${word}"]`);
+  await page.click('#tl-flow-done');
+  await page.waitForSelector('#tl-flow-gentle-open', { state: 'visible' });
+};
+const onSupport = (page) => page.evaluate(() => { const box = document.getElementById('tl-flow-support'); return box.getClientRects().length > 0 && ['tel:988', 'sms:988', 'tel:911'].every((to) => Array.from(box.querySelectorAll(`a.tl-btn[href^="${to}"]`)).some((a) => a.getClientRects().length)); });
+const firstScreen = (page) => page.evaluate(() => Array.from(document.querySelectorAll('.tl-screen')).filter((s) => !s.hidden).map((s) => s.id).join() === 'tl-checkin');
+for (const lang of ['en', 'es']) {
+  console.log(`\nSupport from the gentle ending, then Back, ${lang}`);
+  const { context, page } = await open(lang, { seed: withStored(OWN) });
+  await tab(page, 'checkin');
+  await page.click('#tl-checkin [data-tl-push="flow"]');
+  await answer(page, 'sad');
+  await page.click('#tl-flow-gentle-open');
+  const offered = await page.$$eval('#tl-flow-support button[data-tl-push]', (list) => list.filter((b) => b.getClientRects().length).map((b) => b.getAttribute('data-tl-push')));
+  check(TOOLS.every((name) => offered.includes(name)) && offered.every((name) => TOOLS.includes(name)), `every tool the support screen can open is tried: ${offered.join(', ')}`);
+  for (let i = 0; i < offered.length; i += 1) {
+    await page.locator('#tl-flow-support button[data-tl-push]:visible').nth(i).click();
+    const opened = await page.isVisible('#tl-' + offered[i]) && !(await onSupport(page));
+    await page.click(`#tl-${offered[i]} [data-tl-back]:visible`);
+    check(opened && await onSupport(page) && !(await page.isVisible('[data-flow="mood"], [data-flow="breath"]')), `${offered[i]}, then Back: the support screen, with Call 988, Text 988 and Call 911`);
+  }
+  await page.click('#tl-flow-support [data-tl-push="ground"]');
+  await page.click('#tl-ground [data-tl-back]');
+  await page.click('#tl-flow [data-tl-back]');
+  check(await firstScreen(page), 'Back from support itself: the first screen of the Check-in tab');
+  for (const [what, leave] of [['the Home tab', () => tab(page, 'home')], ['a tap on the Check-in tab', () => tab(page, 'checkin')]]) {
+    if (!(await firstScreen(page))) await tab(page, 'checkin');
+    await page.click('#tl-checkin [data-tl-push="flow"]');
+    check(!(await page.isVisible('#tl-flow-support')), 'a new check-in starts from the beginning, not on support');
+    await answer(page, 'lonely');
+    await page.click('#tl-flow-gentle-open');
+    await leave();
+    if (what.includes('Home')) await tab(page, 'checkin');
+    check(await firstScreen(page), `leaving support by ${what}: the Check-in tab opens on its own first screen`);
+  }
+  await context.close();
+}
+// The gentle ending on a check-in added for yesterday, from the welcome back on Home.
+for (const lang of ['en', 'es']) {
+  console.log(`\nHeavy words on a check-in for yesterday, ${lang}`);
+  for (const word of ['sad', 'lonely', 'numb']) {
+    const { context, page } = await open(lang, { seed: withStored({ 'tidelight.log.v1': THREE_DAYS_AGO }) });
+    await page.click('#tl-home-back-add');
+    await answer(page, word);
+    check(await page.isVisible('#tl-flow-thanks') && !(await page.isVisible('#tl-flow-support')) && !(await page.isVisible('#tl-flow-horizon')), `${word}: the quiet ending, and support does not open by itself`);
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('tidelight.log.v1')).filter((item) => item.late).map((item) => new Date(item.t).toDateString()));
+    check(kept.length === 1 && kept[0] === new Date(Date.now() - 864e5).toDateString(), `${word}: kept once, on yesterday`);
+    await page.click('#tl-flow-gentle-open');
+    await page.click('#tl-flow-support [data-tl-push="ground"]');
+    await page.click('#tl-ground [data-tl-back]');
+    check(await onSupport(page), `${word}: support, Grounding, Back: the support screen again`);
+    await tab(page, 'home');
+    await tab(page, 'checkin');
+    check(await firstScreen(page), `${word}: afterwards the Check-in tab opens on its own first screen`);
+    await page.click('#tl-checkin [data-tl-push="flow"]');
+    check(!(await page.isVisible('#tl-flow-for')), `${word}: and the next check-in is for today`);
+    await context.close();
+  }
+}
 for (const lang of ['en', 'es']) {
   console.log(`\nThe check-in and the Hotline, ${lang}`);
   for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }]) {

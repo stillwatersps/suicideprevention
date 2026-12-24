@@ -14,7 +14,8 @@ let timers = [];
 let faces = null;
 let tags = null;
 let shellRef = null;
-let onSupport = false; // the support step is showing, after a very low mood
+let onSupport = false; // the support step is showing, after a very low mood or from the gentle ending
+let fromGentle = false; // it was opened from the gentle ending, after the check-in was finished
 let ctx = null;
 // True while the check-in is for yesterday, opened from the welcome back on Home. It is kept on
 // yesterday's date and counts toward nothing; support after a very low mood is the same.
@@ -46,6 +47,7 @@ function start() {
   // to the support step as it was. It never starts a new check-in in its place.
   if (onSupport && shellRef && shellRef.isBack()) { step('support'); return; }
   onSupport = false;
+  fromGentle = false;
   light = 0;
   $('#tl-flow-horizon').classList.remove('tl-horizon-complete');
   arrive(0.1);
@@ -73,6 +75,14 @@ function openSupport() {
   step('support');
   toTop(); // at once: support is never left part-way down the page
   $('#tl-flow-support').focus({ preventScroll: true });
+}
+
+// "See some support", on the gentle ending. The finished check-in was taken out of the tab's stack, so it goes back in
+// while support is open: Back from Grounding, or anything else opened here, must return to support and its 988 buttons.
+function openGentleSupport() {
+  fromGentle = true;
+  shellRef.remember('flow');
+  openSupport();
 }
 
 async function finish() {
@@ -130,11 +140,15 @@ export function initCheckin(shell, context) {
   $('#tl-flow-skip').addEventListener('click', () => { clearTimers(); step('mood'); arrive(0.3); });
   $('#tl-flow-breathe').addEventListener('click', () => ctx.startReset());
   $('#tl-flow-done').addEventListener('click', finish);
-  $('#tl-flow-gentle-open').addEventListener('click', openSupport);
+  $('#tl-flow-gentle-open').addEventListener('click', openGentleSupport);
   shell.onShow('flow', start);
   shell.onHide('flow', clearTimers);
   // Leaving without finishing: the next check-in is for today again.
   shell.onHide('flow', () => { if (!onSupport) { forYesterday = false; $('#tl-flow-for').hidden = true; } });
+
+  // Leaving support for another tab, when it was opened from the gentle ending: the Check-in tab opens on its own first
+  // screen next time, as after any finished check-in.
+  shell.onHide('flow', () => { if (fromGentle && shell.current().tab !== 'checkin') shell.forget('flow'); });
 
   // The five-question Daily check-in: a heavy feeling shows support at the top of its results.
   const support = $('#tl-result-support');
