@@ -311,6 +311,8 @@ the 988 pages, and not every point appears on every page listed:
 - How often are crisis numbers re-checked, and by whom? Monthly is proposed.
 - What happens if someone contacts the project in crisis? There is no contact
   route on the site now, and GitHub Issues are on for this public repository.
+  On `app/privacy-support` (December 24, 2026) the draft app support page adds an email address. It says first that it is
+  not a way to get help in a crisis. An automatic reply with 988 and 911, and a plan, are still needed before it is live.
 - If a number changes or a link breaks: who fixes it, how fast, and when can a fix
   skip the second person's review? `tools/check_site.py` compares every call and text
   link with the numbers in the table above, so keep them in its second column, and

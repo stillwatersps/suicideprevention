@@ -77,6 +77,8 @@ ENGLISH = [
     ("research/index.html", "RES", "Research"),
     ("card/index.html", "CARD", "Wallet card and poster"),
     ("about/index.html", "ABOUT", "About and privacy"),
+    ("privacy/index.html", "POLICY", "Privacy policy"),
+    ("support/index.html", "APPHELP", "App support"),
     ("404.html", "NOTFOUND", "Page not found"),
 ]
 SPANISH = [
@@ -94,6 +96,8 @@ SPANISH = [
     ("es/investigacion/index.html", "E-RES", "Investigación", "research/"),
     ("es/tarjeta/index.html", "E-CARD", "Tarjeta y cartel", "card/"),
     ("es/acerca-de/index.html", "E-ABOUT", "Acerca de y privacidad", "about/"),
+    ("es/privacidad/index.html", "E-POLICY", "Política de privacidad", "privacy/"),
+    ("es/soporte/index.html", "E-APPHELP", "Ayuda con la app", "support/"),
 ]
 # Spanish lines on the English pages: every element marked lang="es", or holding words that are, wherever it
 # sits. They would otherwise reach only the English packet, so a fluent reader reviews them in sections of

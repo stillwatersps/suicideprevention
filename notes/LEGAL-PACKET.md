@@ -28,7 +28,9 @@ The app has never been released, and it has run only in a simulator.
 
 1. **Who is the publisher?** There is no company yet. Who should be the legal entity behind the
    app, the Apple developer account, and the privacy policy?
-2. **A privacy policy and terms of use.** None exists. Apple requires a privacy policy address.
+2. **A privacy policy and terms of use.** On `app/privacy-support` (December 24, 2026) there is a draft policy,
+   `privacy/index.html`, and an app support page, `support/index.html`, written by an AI assistant for you to correct.
+   There are no terms of use. Apple requires a privacy policy address.
    [[PRIVACY-INVENTORY]] is a factual list of what the app stores, written to be the raw material.
 3. **Minors.** See "The age and audience question" below. This is the largest open question.
 4. **The location feature and messages to other people.** See the wording below.
@@ -240,6 +242,20 @@ Questions:
     **On `app/privacy-package` (November 14, 2026)** it has one: Settings, About, "Open-source
     licenses", with each package's own notice and the font's license. Is that enough?
 23. The website's photograph and its license are recorded in the website's notes, not here.
+
+## The draft privacy policy (December 24, 2026)
+
+23a. Who is the publisher, and which address and email must the policy show?
+23b. The policy says the app is for people 13 and older, and that the website is open to every age. Is that enough under
+    COPPA, including the changes in force since April 22, 2026?
+23c. Apple's guideline 5.1.3(ii) says apps "may not store personal health information in iCloud". The app itself puts
+    nothing in iCloud, but the phone's own backup can include check-ins and notes. Must the app keep its data out of
+    that backup? Doing so would mean a lost phone loses everything unless the person made a backup file.
+23d. Do state laws on consumer health data (Washington's is one) apply when nothing reaches the publisher, and do they
+    need a separate notice?
+23e. "We don't sell or share your information", "we never receive it", and "the app will ask you first" are promises. Can
+    the publisher keep each one?
+23f. How long should emails to the support address be kept, and what if one describes a crisis?
 
 ## Documents to read beside this one
 
