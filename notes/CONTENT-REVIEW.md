@@ -167,7 +167,8 @@ these: tap, stop at the dial or compose screen, and cancel.
 | Confidentiality statement | Get Help | 988's page | 988 Lifeline | Page opens | None |
 | 988 options for Deaf and hard of hearing people | Get Help | 988's page | 988 Lifeline | Page opens | Deaf reviewer or Deaf-led organization |
 | Call 988 (other languages) | Get Help | `tel:988` | 988 Lifeline | Link format only | Phone test |
-| Call 988, then press 1 | Get Help | `tel:988` | Veterans Crisis Line | Link format only | Phone test |
+| Small Call 988 button in the corner | Every page, when larger text makes the crisis strip scroll away (branch `app/testroom-fixes`) | `tel:988` | 988 Lifeline | Link format only | Phone test, with the largest text |
+| Call 988, then press 1 | Get Help, and the Veterans card on every page (that branch) | `tel:988` | Veterans Crisis Line | Link format only | Phone test |
 | Text 838255 | Get Help | `sms:838255` | Veterans Crisis Line | Link format only | Phone test |
 | Veterans Crisis Line chat | Get Help | VCL chat page | Veterans Crisis Line | Page opens | None |
 | Call 988, then press 3 | Get Help, For Teens, and their Spanish twins | `tel:988` | 988 LGBTQ+ youth service | Link format only | Phone test. Confirm the option with 988 |
@@ -563,6 +564,179 @@ together and pick one wording for each page. This is Claude's comparison, for th
 | Pathways A and B | Pathway A: Not sure page, tap to open, nothing to type. Pathway B: not built | Is a reflection page right at all? Pathway B's saved journal conflicts with [[SAFETY]] rule 5 |
 | Pathway C | Research and Help Someone | The brief wants short modules and last-reviewed dates |
 | Universal requirements | Crisis strip, [[SAFETY]] rules | The brief says to adapt by region, and the site is U.S.-only |
+
+## Questions from the Testroom review, December 24, 2026
+
+AI tester agents read the app and website, and Claude checked each finding. These are **proposals only**: no wording
+below has changed. Every suggested line is a draft, every Spanish line is an unreviewed AI translation, and none was
+read by a qualified person. The licensed therapist decides each one; a fluent Spanish reader checks the Spanish. W7, W8
+and W10 also need the lawyer. Line numbers are on branch `app/testroom-fixes`. How each finding was checked:
+[[worklogs/2026-12-24-claude-testroom-fixes]].
+
+### Read these two first
+
+**W1. "Call 911 if it's an emergency" asks a teen to judge.** `teens/index.html:224`, `help-someone/index.html:252`;
+Spanish `es/adolescentes/index.html:223`, `es/ayudar-a-alguien/index.html:242`. The app shows these pages too.
+
+- Now: "If they say they are going to end their life, call 911 if it's an emergency." / "Si te dice que va a quitarse la
+  vida, llama al 911 si es una emergencia."
+- Concern: a friend who says they are going to end their life is the emergency. The words leave a frightened teen to
+  decide whether it counts.
+- Suggested: "If they say they are going to end their life, treat it as an emergency. Call 911, or call or text 988 if
+  you're not sure what to do." / "Si te dice que va a quitarse la vida, trátalo como una emergencia. Llama al 911. Si no
+  sabes qué hacer, llama al 988 y marca 2, o envía AYUDA al 988."
+- The rest of the paragraph stays. Its last mention of 988 could then go, so it isn't said twice.
+- Once approved: replace that first sentence on the four lines above.
+
+**W2. The message to a trusted person says nothing about danger.** The default message for "Places that are hard for
+me", `app/src/text/en.html:235`, `app/src/text/es.html:235`. It waits for the reviewer with the rest of Places.
+
+- Now: "I'm having a hard time right now and I'd like you to call me. I set this up in Tidelight to send when I stay at a
+  place that's hard for me. Here's where I am:" / "Estoy pasando un momento difícil y me gustaría que me llamaras. Preparé
+  esto en Tidelight para enviarlo cuando me quedo en un lugar que es difícil para mí. Aquí es donde estoy:"
+- Concern: the receiver may call, get no answer, and not know what to do next.
+- Suggested, **before** "Here's where I am:" and "Aquí es donde estoy:", because the map link follows those words: "If
+  you can't reach me and think I'm in danger, call 911. You can call or text 988 for advice." / "Si no logras
+  comunicarte conmigo y crees que estoy en peligro, llama al 911. Puedes llamar al 988 y marcar 2, o enviar AYUDA al 988,
+  para pedir orientación."
+- People who already saved their own words keep them. Is that right, or should the app offer them the new line?
+
+### The rest
+
+**W3. A shared check-in names 988 and 911 only if a box is ticked.** `app/src/text/en.html:187`, `es.html:187`. See "A
+last line for the person who receives a shared message", above, which asks about the box itself.
+
+- Now: "Shared by me from Tidelight. It isn't a way to get urgent help. If you're worried about me, please call me." /
+  "Lo comparto yo desde Tidelight. No es una forma de pedir ayuda urgente. Si te preocupa cómo estoy, por favor llámame."
+- Suggested, added at the end: "If you think I'm in danger, call 911. You can call or text 988 about me, too." / "Si crees
+  que estoy en peligro, llama al 911. También puedes llamar al 988 y marcar 2, o enviar AYUDA al 988, para hablar de mí."
+- Once approved: leave the ticked box's line out of a shared check-in, or it would say 911 and 988 twice.
+- Could these words, on an ordinary day's check-in, alarm the person who gets it?
+
+**W4. "Thoughts of suicide" stands alone in the list of what grief can bring.** `after-a-loss/index.html:183`, `es/despues-de-una-perdida/index.html:182`.
+
+- Now: "Thoughts of suicide" / "Pensamientos de suicidio". The next step is in a paragraph higher on the page (line 140).
+- Suggested: "Thoughts of suicide. If they come, you can call or text 988 any time." / "Pensamientos de suicidio. Si
+  llegan, puedes llamar al 988 y marcar 2, o enviar AYUDA al 988, a cualquier hora."
+
+**W5. After an attempt, the risk comes before what lowers it.** `after-an-attempt/index.html:184`, `es/despues-de-un-intento/index.html:183`.
+
+- Now: "...SPRC says risk stays higher for months after a hospital stay. AFSP says the first six months are especially
+  important, and that risk stays higher for the whole first year. NIMH says staying in touch with people at risk, and
+  following up with them, has been linked to fewer later attempts." The risk is said twice, and the hopeful finding comes last.
+- Suggested order, with each claim still tied to its source: "Go to follow-up appointments if you can, and tell your
+  doctor or therapist if thoughts of suicide come back. The National Institute of Mental Health (NIMH) says staying in
+  touch, and following up, has been linked to fewer later attempts. That support matters most in the months after leaving a
+  hospital, and AFSP says to keep it up through the first year, while risk is higher." / "Ve a tus citas de seguimiento
+  si puedes, y dile a tu médico o terapeuta si vuelven los pensamientos de suicidio. El Instituto Nacional de la Salud
+  Mental (NIMH) dice que mantener el contacto y hacer seguimiento se ha relacionado con menos intentos después. Ese apoyo
+  importa más en los meses después de salir de un hospital, y la AFSP dice que conviene mantenerlo durante el primer
+  año, mientras el riesgo es más alto."
+- Before using it, someone must check on AFSP's page that "keep it up through the first year" is a fair summary, since
+  today's text says only that risk stays higher. SPRC stays in the source list. Is "linked to" the right strength for NIMH's words?
+
+**W6. A letter to myself.** `app/src/text/redesign.en.html`, the screen `tl-letter` (line 1275), and its Spanish twin.
+The older entry "Forty features, 2: a letter to myself" says the letter sits under Call 988 on the support screen.
+**That stopped being true on December 13, 2026:** the letter now comes first and the 988 buttons are below it.
+
+- The screen says at the top that 988 and 911 are at the top of every screen. Nothing follows the letter itself.
+- Should support appear again where the letter ends? Suggested: "However this letter leaves you feeling, you can call or
+  text 988 any time." / "Sea como sea que te deje esta carta, puedes llamar al 988 y marcar 2, o enviar AYUDA al 988, a cualquier hora."
+
+**W7. What Back does on the Daily check-in.** `check-in/index.html:93` and `:305`, `about/index.html` ("The Daily
+check-in"), and their twins `es/registro-diario/index.html:93` and `:305`, `es/acerca-de/index.html`. Also for the lawyer.
+
+- Now: "When you close or reload the page, it's gone." Until December 24 this wasn't the whole truth: Quick exit, then Back,
+  could bring entries back. The page now also clears when it is left. So the words are true again, but leave that out.
+- Suggested: "When you close, reload, or leave the page, it's gone." / "Cuando cierres, vuelvas a cargar o dejes la página,
+  desaparece." On the About pages: "Closing, reloading, or leaving the page erases it" / "Cerrar, volver a cargar o dejar
+  la página lo borra".
+- The limit: this needs JavaScript, as the check-in itself does. Firefox and Safari haven't been tried.
+
+**W8. One date for reads made on different days.** `get-help/index.html:153`, `:417`, `:471`; `es/obtener-ayuda/index.html:152`,
+`:419`, `:483`; and the footer of every page. Also for the lawyer.
+
+- Now: "An AI assistant compared crisis numbers and links with each provider's website on November 6, 2026." Some lines
+  were added and read later, on November 9 and December 21, and most were read again on December 24.
+- Suggested: "An AI assistant compared crisis numbers and links with each provider's website between November 6 and
+  December 24, 2026. A few official pages refused automated reading, so those numbers rest on earlier reads. No person has
+  confirmed them or tried them on a phone." / "Un asistente de IA comparó los números y enlaces de crisis con el sitio de
+  cada proveedor entre el 6 de noviembre y el 24 de diciembre de 2026. Algunas páginas oficiales no permitieron la lectura
+  automática, así que esos números se basan en lecturas anteriores. Ninguna persona los ha confirmado ni los ha probado en un teléfono."
+- `tools/set_checked_date.py` writes these dates. It wasn't run, because not every item could be reread.
+
+**W9. Three sentences before Call 988 on Right now.** `right-now/index.html:81`, `es/ahora-mismo/index.html:81`. The words
+are Pathway B's from [[RESEARCH-BRIEF]], which the reviewer reads as it stands.
+
+- Suggested: "You don't have to handle everything alone. You can take this one small step at a time." / "No tienes que
+  cargar con todo a solas. Puedes ir un pequeño paso a la vez." The fuller paragraph could move below the 988 panel.
+
+**W10. "No forms", on a site with text boxes.** Every footer, for example `check-in/index.html:465`, and `about/index.html` ("What
+this site collects"); Spanish twins. Also for the lawyer.
+
+- Now: "this site has no sign-ups, forms, analytics, or cookies." The Daily check-in has boxes to type in.
+- Suggested: "this site has no sign-ups, analytics, or cookies. Nothing you type is sent or saved." / "este sitio no te
+  pide registrarte, y no usa analíticas ni cookies. Nada de lo que escribas se envía ni se guarda."
+
+**W11. The welcome screen's marker in the browser tab.** Not needed. One founder chose on December 24 to remove the welcome
+screen, so nothing sets that marker now.
+
+**W12. "Logged. Nice."** `app/src/text/redesign.en.html` ("Logged. Nice.") and its twin ("Anotado. Bien."). The question
+under "The two styles", above, already asks this. The agents suggest "Logged. Thanks for checking in." / "Anotado. Gracias por contar cómo estás." It can no longer appear on a day with a very low check-in, or with Sad, Lonely or Numb.
+
+### Two lines the fixes left behind
+
+- **"What tends to help" now skips hard words.** Only Happy, Focused and Grateful, a meditation, or a journal entry can
+  be listed. So "Nothing else was recorded on two or more of those days" (`redesign.en.html:1910`) can appear when Sad or
+  Tired was recorded. Suggested: "Nothing else to show from those days yet." / "Todavía no hay nada más que mostrar de esos
+  días." Are those three the right words to allow? Check-ins made in the other language aren't matched and are left out.
+- **"Some thoughts need another person."** (`redesign.en.html:1500`, Another way to see it.) Someone with nobody nearby
+  could read it as a dead end, and it names no one. Suggested: "Some thoughts are easier to look at with someone else. That
+  can be a person you trust, or 988." / "Algunos pensamientos son más fáciles de mirar con alguien más. Puede ser una
+  persona de confianza, o el 988."
+
+### New draft words from one founder's choices, December 24, 2026
+
+These are **in the app or on the pages of branch `app/testroom-fixes`**, not merged. The other founder hasn't agreed.
+
+- **After Sad, Lonely or Numb with a mood of Okay or above (D1):** no dawn and no buzz, then "Some of that can be a lot to
+  carry. There's support here if you'd like it." and a small "See some support". / "Algo de eso puede pesar mucho. Aquí hay
+  apoyo, si lo quieres." and "Ver opciones de apoyo". The support screen never opens by itself. Is a quiet offer right,
+  or should any of these words open support at once? Should Anxious, Stressed or Tired count?
+- **After a very low check-in (D2):** near the top, "You can call or text 988 any time, even just to talk. Or try one of
+  these first." / "Puedes llamar al 988 y marcar 2, o enviar AYUDA al 988, a cualquier hora, aunque solo sea para hablar. O
+  prueba primero una de estas opciones." The order is still the gentler one of December 13. Does this settle that question?
+  Does "try one of these first" hold anyone back from calling?
+- **On every page (D3):** "If a partner is hurting you: ways to reach help, and phone safety" / "Si tu pareja te hace daño:
+  formas de pedir ayuda y seguridad en el teléfono", a line under the support cards that links to the Hotline's entry on
+  Get Help. Is it easy enough to find, and safe on a screen a partner may see?
+- **In the Veterans card (D4):** "Call 988, then press 1" and "Text 838255" / "Llamar al 988 y marcar 1" and "Texto al
+  838255", as plain links under the button.
+- **A small "Call 988" / "Llama al 988 y marca 2" (D8)** stays in the bottom corner, across from Quick exit, where larger
+  text makes the crisis strip scroll away. Its text stops growing at about 5% of the screen's width so it can't touch Quick exit.
+- **The Hotline's chat (D5): a question, nothing built.** The Hotline offers chat, but its page loads Google Tag Manager,
+  and since our last read it also offers an AI chat bot called "Ruth" beside its human advocates. Its chat has no address
+  of its own: a person must open https://www.thehotline.org/get-help/ and find a button. For someone who can't speak aloud, chat may
+  be the only safe way. Should Get Help link to that page, and what should it say first about tracking and the bot?
+
+### Spanish read beside the English, for the fluent reader
+
+Claude read the app's screens after a very low check-in, "Después de una crisis", ten minutes at a time, the plan step
+by step, and care near me, and the website's right-now and after-an-attempt pages. Most lines match. These may not:
+
+- **"llamar o enviar un mensaje de texto al 988"** at the end of the plan step by step
+  (`redesign.es.html:1181`) leaves out "marca 2" and "AYUDA". Someone who follows only that line reaches 988 in English.
+- **"puede ayudar a que pase un momento difícil"** (the plan's last part) can also mean "can help a hard moment happen".
+  Perhaps "puede ayudarte a pasar un momento difícil".
+- **"Pasaste diez minutos"** only says ten minutes went by; the English is "You got through ten minutes". Perhaps "Lograste
+  pasar diez minutos".
+- **"no significa que hayas fracasado"** (Después de una crisis), and "that doesn't mean you failed" in English: guidance
+  avoids "failed" about suicide. Is it all right about thoughts coming back?
+- **"cuando estés en condiciones"** (after an attempt) sounds like "once you're fit"; the English is "when you're ready". Perhaps
+  "cuando quieras".
+- **"lo han superado"** (after an attempt) says people overcame it; the English says they survived it.
+- **"que se están cuestionando"** (LGBTQ+ card, every page) doesn't say what is being questioned.
+- 988 is "el 988" in some lines and "la 988" in others.
 
 ## Questions about the approved ideas
 
@@ -1719,6 +1893,7 @@ person taps Send there. When the circle has someone in it, the support step afte
 A new screen on the Check-in tab. The person writes one letter, on a steadier day, to read on a hard one. The
 app writes none of it. Once there is a letter, the support step after a very low check-in shows "Read my
 letter" under Call 988, Text 988, Call 911, and the plan. All of its wording is new, in both languages.
+(Since December 13, 2026, the letter comes first and the 988 buttons are below it. See W6 in the Testroom review questions.)
 
 - The reviewer: is offering a person their own letter on the support step safe? A letter written on a good day
   could read as a reproach on a bad one ("you promised").

@@ -512,6 +512,8 @@ past the welcome screen.
 
 A question for the reviewer: should a crisis site have a welcome screen at all?
 
+**December 24, 2026:** one founder chose to remove it. See the last entry in this note.
+
 ## December 7, 2026: two doors, one for someone struggling now and one for learning, proposed
 
 One founder asked for a clear way, at the start, to tell apart someone trying to learn about suicide
@@ -992,3 +994,22 @@ the Lock Screen breathing session, and One small thing for today. Also built: on
 up" in Settings, and one "Looking back" screen. Shortcuts and the Watch app wait for a Mac. See
 [[worklogs/2026-12-20-claude-fewer-features]].
 
+## December 24, 2026: answers to the Testroom review, proposed
+
+AI tester agents reviewed the app and website, and one founder answered seven of the nine choices it raised. **These are
+one founder's choices. The other founder and the licensed reviewer haven't agreed.** Built on branch
+`app/testroom-fixes`, on top of pull request 42, English and Spanish, not merged and publishing nothing. New words are
+drafts, listed in [[CONTENT-REVIEW]] under "Questions from the Testroom review".
+
+- **D1. Sad, Lonely or Numb with a mood of Okay or above:** a quiet ending with a small, optional way to support. "Subtle,
+  as to not pressure the user." The support screen never opens by itself.
+- **D2. After a very low check-in:** the December 13 order stays, with one gentle line near the top that can call or text 988.
+- **D3. Partner violence help:** one quiet line on every page of the website and app, not a card. The app's check-in pages
+  keep the card they had.
+- **D4. Veterans card:** call and text as quiet links, not big buttons.
+- **D5. The Hotline's chat:** no link. A question for the therapist.
+- **D6. Homepage welcome screen:** removed, because it covered Quick exit for almost two seconds.
+- **D8. Where larger text makes the crisis strip scroll away:** a small Call 988 button stays across from Quick exit.
+- **Not answered, so unchanged:** D7 (988's press 3 and PRIDE, which SAMHSA's pages couldn't confirm that day) and D9 (a word
+  filled in for text links other than 988's). Both wait for a person's check. See
+  [[worklogs/2026-12-24-claude-testroom-fixes]].

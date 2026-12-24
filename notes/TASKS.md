@@ -107,6 +107,10 @@ Planning tasks below are suggestions; ownership has not been agreed.
   of `app/live-personas`, draft pull request 42. The new words need the reviewer. See
   [[worklogs/2026-12-22-claude-live-persona-walks]].
 - [ ] Decide whether to walk the other 29 people. Owner: both.
+- [ ] Read one founder's choices from the Testroom review (D1 to D4, D6, D8) in [[DECISIONS]], and agree or change
+  them. Then answer D7 and D9. Owner: the other founder, then both. Branch: `app/testroom-fixes`, on top of
+  `app/live-fixes`. The wording proposals wait for the reviewer. See [[worklogs/2026-12-24-claude-testroom-fixes]].
+- [ ] Do the phone checks at the end of that handoff. Owner: unassigned.
 
 ## In progress
 
