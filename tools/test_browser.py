@@ -2229,50 +2229,85 @@ def test_welcome(browser, site, pages, report):
 
 CORNER_JS = """(function () {
     var strip = document.querySelector('.crisis-bar'), call = document.querySelector('.call-float'), exit = document.querySelector('.quick-exit');
-    var s = strip.getBoundingClientRect(), c = call.getBoundingClientRect(), q = exit.getBoundingClientRect();
-    var onTop = function (e, r) { var hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!hit && (hit === e || e.contains(hit)); };
-    var strip988 = strip.querySelector('.strip-988 a').getBoundingClientRect();
-    return {strip: s.bottom > 0 && strip988.bottom > 0, shown: c.width > 0, inside: c.left >= 0 && c.top >= 0 && c.right <= innerWidth && c.bottom <= innerHeight,
-        big: c.width >= 44 && c.height >= 44, onTop: c.width > 0 && onTop(call, c), exitOnTop: onTop(exit, q),
-        apart: !c.width || c.right + 7 < q.left || q.right + 7 < c.left || c.bottom + 7 < q.top || q.bottom + 7 < c.top,
-        fits: call.scrollWidth <= call.clientWidth + 1 && call.scrollHeight <= call.clientHeight + 1,
-        share: Math.round(100 * ((c.width * c.height) + (q.width * q.height)) / (innerWidth * innerHeight))};
+    var out = {problems: [], most: 0, steps: 0};
+    // The part of the page a person sees. A page wider than the screen makes innerWidth and innerHeight larger than it.
+    var seenWidth = visualViewport.width, seenHeight = visualViewport.height;
+    var links = Array.prototype.slice.call(document.querySelectorAll('a[href^="tel:"], a[href^="sms:"]')).filter(function (a) { return a !== call; });
+    // Whole on screen, with nothing on top of any line of its words. A link can wrap, so each line counts.
+    function whole(e) {
+        var rects = Array.prototype.slice.call(e.getClientRects());
+        return rects.length > 0 && rects.every(function (r) {
+            var hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return r.top >= -0.5 && r.left >= -0.5 && r.bottom <= seenHeight + 0.5 && r.right <= seenWidth + 0.5 && !!hit && (hit === e || e.contains(hit));
+        });
+    }
+    function meet(a, b, gap) { return a.right + gap > b.left && b.right + gap > a.left && a.bottom + gap > b.top && b.bottom + gap > a.top; }
+    // With very large text one link can fill the screen for a few pixels of scrolling, with under 44px free above and
+    // below it, so no button fits beside it. Then the button may lie on its edge, if the link's middle stays clear.
+    function fills(r) {
+        var mid = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return r.top < 44 && seenHeight - r.bottom < 44 && r.height > 88 && mid !== call;
+    }
+    function note(words) { if (out.problems.indexOf(words) < 0) out.problems.push(words); }
+    function look() {
+        out.steps += 1;
+        var c = call.getBoundingClientRect(), q = exit.getBoundingClientRect(), shown = c.width > 0;
+        var inStrip = whole(strip.querySelector('.strip-988 a')), leaving = strip.getBoundingClientRect().bottom > 0;
+        if (!inStrip && !shown) { note(leaving ? 'is missing while the strip is part-way off the screen' : 'is missing'); return; }
+        if (inStrip && shown && %(js)s) note("shows while the strip's own Call 988 is on screen");
+        if (!shown) return;
+        if (!leaving) out.most = Math.max(out.most, Math.round(100 * (c.width * c.height + q.width * q.height) / (seenWidth * seenHeight)));
+        if (c.left < 0 || c.top < 0 || c.right > seenWidth || c.bottom > seenHeight) note('runs off the screen');
+        if (c.width < 44 || c.height < 44) note('is under 44 by 44');
+        if (!whole(call)) note('is covered');
+        if (call.scrollWidth > call.clientWidth + 1 || call.scrollHeight > call.clientHeight + 1) note('cuts off its words');
+        var words = document.createRange(); words.selectNodeContents(call);
+        Array.prototype.forEach.call(words.getClientRects(), function (r) { if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) note('lets its words spill out'); });
+        if (meet(c, q, 7)) note('is too close to Quick exit');
+        if (!leaving && !whole(exit)) note('shows, but Quick exit is not whole on screen');
+        // While the strip leaves the screen, the button covers no other way to call or text. Later, a link in the
+        // page can pass under it, as under Quick exit, and scrolling moves it clear.
+        if (leaving && %(js)s) links.forEach(function (a) {
+            Array.prototype.forEach.call(a.getClientRects(), function (r) { if (meet(c, r, -0.6) && !fills(r)) note('covers "' + a.textContent.trim() + '" while the strip leaves the screen'); });
+        });
+    }
+    function go(y) { window.scrollTo({top: y, behavior: 'instant'}); window.dispatchEvent(new Event('scroll')); look(); }
+    // Every few pixels from the top until the strip has gone, then the middle and the end of the page.
+    var end = strip.getBoundingClientRect().bottom + window.scrollY + 12, page = document.documentElement.scrollHeight;
+    var pinned = getComputedStyle(strip).position === 'sticky';
+    for (var y = 0; y <= (pinned ? 0 : end); y += 4) go(y);
+    go(page / 2); go(page);
+    return out;
 })()"""
+CORNER_PAGES = ("get-help/index.html", "es/obtener-ayuda/index.html", "right-now/index.html", "es/ahora-mismo/index.html")
+CORNER_SIZES = ((320, 568), (360, 640), (375, 667), (390, 664), (390, 844), (430, 932),
+                (568, 320), (667, 375), (750, 292), (844, 390), (932, 430))
 
 
 def test_corner(browser, site, pages, report):
-    """Wherever the crisis strip scrolls away, a Call 988 button stays in the corner across from Quick exit:
-    on screen, uncovered, big enough, and clear of Quick exit. While the strip is on screen it isn't shown."""
-    chosen = [p for p in pages if p in ("get-help/index.html", "es/obtener-ayuda/index.html", "right-now/index.html", "es/ahora-mismo/index.html")]
-    most = 0
-    for page in chosen:
+    """On every screen under 960px wide, at every point of the scroll, one Call 988 is whole on screen: the crisis
+    strip's own, or the button in the corner. The button is big enough, keeps its words inside, stays clear of
+    Quick exit, and covers no crisis link while the strip leaves."""
+    most = steps = 0
+    for page in [p for p in pages if p in CORNER_PAGES]:
         tab = new_tab(browser, 390, 844, True)
-        for percent in (100, 150, 200, 310):
-            tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16 * percent // 100, "fixed": 13 * percent // 100}})
-            for width, height in ((320, 568), (360, 640), (375, 667), (390, 664), (390, 844), (430, 932), (568, 320), (667, 375), (750, 292), (844, 390), (932, 430)):
-                tab.resize(width, height, True)
-                tab.goto(site.url(page))
-                where = f"{width}x{height}, text at {percent}%"
-                problems = []
-                for place in ("0", "document.documentElement.scrollHeight / 2", "document.documentElement.scrollHeight"):
-                    tab.js(f"window.scrollTo({{top: {place}, behavior: 'instant'}}); window.dispatchEvent(new Event('scroll'));")
-                    r = tab.js(CORNER_JS)
-                    if r["strip"] and r["shown"]:
-                        problems.append("shows while the strip is on screen")
-                    if not r["strip"]:
-                        most = max(most, r["share"])
-                        for key, words in (("shown", "is missing"), ("inside", "runs off the screen"), ("big", "is under 44 by 44"), ("onTop", "is covered"),
-                                           ("exitOnTop", "covers Quick exit"), ("apart", "is too close to Quick exit"), ("fits", "cuts off its words")):
-                            if not r[key]:
-                                problems.append(words)
-                                break
-                for problem in sorted(set(problems)):
-                    report.fail("corner", page, f"the corner's Call 988 {problem}", where)
-                if not problems:
-                    report.ok("corner")
+        for scripts in (True,):
+            tab.send("Emulation.setScriptExecutionDisabled", {"value": not scripts})
+            for percent in (100, 150, 200, 310):
+                tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16 * percent // 100, "fixed": 13 * percent // 100}})
+                for width, height in CORNER_SIZES:
+                    tab.resize(width, height, True)
+                    tab.goto(site.url(page))
+                    seen = tab.js(CORNER_JS % {"js": "true" if scripts else "false"})
+                    most, steps = max(most, seen["most"]), steps + seen["steps"]
+                    for problem in seen["problems"]:
+                        report.fail("corner", page, f"the corner's Call 988 {problem}", f"{width}x{height}, text at {percent}%" + ("" if scripts else ", JavaScript off"))
+                    if not seen["problems"]:
+                        report.ok("corner")
+        tab.send("Emulation.setScriptExecutionDisabled", {"value": False})
         tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16, "fixed": 13}})
         tab.close()
-    print(f"  With the strip scrolled away, Call 988 and Quick exit together take at most {most}% of the screen.")
+    print(f"  Looked at {steps} points of the scroll. With the strip gone, Call 988 and Quick exit together take at most {most}% of the screen.")
 
 
 def test_nojs(browser, site, pages, report):

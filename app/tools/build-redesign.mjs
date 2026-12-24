@@ -302,6 +302,11 @@ for (const page of everyPage(www, 0)) {
   writeFileSync(page.path, html);
 }
 mkdirSync(join(www, 'assets'), { recursive: true });
+// The corner button's script and styles go with it: see 'corner button' above.
+for (const [name, part] of [['menu.js', /\n *\/\/ Corner button, start\.[\s\S]*?\/\/ Corner button, end\./], ['styles.css', /\n\/\* Corner button, start:[\s\S]*?\/\* Corner button, end\. \*\//]]) {
+  const file = join(www, 'assets', name);
+  writeFileSync(file, once(readFileSync(file, 'utf8'), part, () => '', 'corner button in ' + name));
+}
 cpSync(join(appDir, 'src', 'tokens.css'), join(www, 'assets', 'tokens.css'));
 cpSync(join(appDir, 'src', 'redesign.css'), join(www, 'assets', 'redesign.css'));
 for (const name of ['redesign-identity.css', 'grain.svg', 'grain-dark.svg', 'icon-info.svg', 'icon-leaf.svg']) cpSync(join(appDir, 'src', name), join(www, 'assets', name));

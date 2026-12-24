@@ -889,10 +889,11 @@ html:not(.js) .site-nav > ul { position: static; border: 0; }
 @media (max-width: 639px) {
   .quick-exit { min-height: 44px; padding: 0 14px; font-size: .9rem; right: 8px; bottom: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
 }
+/* Corner button, start: the app's build leaves this block out. */
 /* Call 988, for screens too small or text too large to pin the crisis strip: once the strip has scrolled
    away, this stays in the corner across from Quick exit. A founder's choice, December 24, 2026; a proposal,
-   see notes/DECISIONS.md. It is hidden wherever the strip is pinned, while the strip is still on screen
-   (html.qe-in-strip), and on wide screens, whose header stays. Without JavaScript it shows from the start. */
+   see notes/DECISIONS.md. It is hidden wherever the strip is pinned, while the strip's own Call 988 is whole on
+   screen (html.call-in-strip, set by menu.js), and on wide screens, whose header stays. Without JavaScript it shows from the start. */
 .call-float {
   display: none;
   position: fixed;
@@ -917,6 +918,7 @@ html:not(.js) .site-nav > ul { position: static; border: 0; }
 }
 .call-float:focus-visible { outline-color: #13261D; outline-offset: 3px; }
 @media (max-width: 959px) { .call-float { display: inline-flex; } }
+/* Corner button, end. */
 /* Room at the bottom so the button never covers the last line of a page. */
 body { padding-bottom: 76px; }
 /* Wherever the crisis line is pinned, Quick exit rides inside it. It never sits on top of
@@ -1474,7 +1476,7 @@ html:not(.ci-ready) .ci-erase, html:not(.ci-ready) .ci-kept-reflection-note, htm
    menu.js removes the class and it floats at the bottom right as before. December 7, 2026. */
 html.qe-in-strip .quick-exit { position: static; order: 3; flex: none; margin: 6px 0 0 auto; min-height: 44px; padding: 0 12px; gap: 6px; font-size: .9rem; box-shadow: none; border-color: #9FB2A6; }
 html.qe-in-strip .crisis-bar { flex-wrap: wrap; }
-html.qe-in-strip .call-float { display: none; }
+html.call-in-strip .call-float { display: none; }
 
 /* Without JavaScript the list can't fold away. On screens 960px wide or more it sits in a header that stays
    put, so only the five pages that were always in that row are shown there, and the header stays as short as

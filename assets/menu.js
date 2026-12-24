@@ -114,6 +114,9 @@
   if (!exit || !window.getComputedStyle) return;
   var root = document.documentElement;
   var floats = false;
+  var spare = strip.querySelector('.call-float');
+  var own = strip.querySelector('.strip-988 a[href^="tel:"]');
+  var GAP = 8;
   // Whether this screen and text size leave Quick exit floating. Read without the class, on load and resize.
   // While it can float, the strip keeps its height with Quick exit inside, so nothing on the page moves when
   // Quick exit leaves the strip to float.
@@ -130,7 +133,47 @@
   function place() {
     var inStrip = floats && strip.getBoundingClientRect().bottom > 0;
     root.classList.toggle('qe-in-strip', inStrip);
+    if (spare && own) placeCall(inStrip);
   }
+  // Corner button, start. The app's pages have no corner button, so its build leaves this part out.
+  // The corner's Call 988 button takes over as soon as the strip's own Call 988 is not whole on screen, which can
+  // be well before the last of the strip has gone. Until the strip has gone, the button moves up if it would lie on
+  // Quick exit or on another call or text link, so it never covers one. Found in a recheck, December 24, 2026.
+  function placeCall(inStrip) {
+    var link = own.getBoundingClientRect();
+    var whole = floats && link.top >= 0 && link.bottom <= window.innerHeight;
+    root.classList.toggle('call-in-strip', whole);
+    spare.style.bottom = spare.style.maxWidth = '';
+    if (whole || !inStrip) return;
+    if (!moveClear()) {
+      // Too tall to fit anywhere: Quick exit is still in the strip, so the words can use the whole width on fewer lines.
+      spare.style.maxWidth = 'calc(100vw - 16px)';
+      // With text this large one link can fill the screen for a moment. Then the button keeps to the bottom edge.
+      if (!moveClear()) spare.style.bottom = '0px';
+    }
+  }
+  // Moves the button to its own corner, or else to the lowest clear place on the left side. False if there is none.
+  function moveClear() {
+    var box = spare.getBoundingClientRect();
+    if (!box.width) return true;
+    var inWay = [];
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="tel:"], a[href^="sms:"], .quick-exit'), function (item) {
+      if (item === spare) return;
+      Array.prototype.forEach.call(item.getClientRects(), function (r) {
+        if (r.right + GAP > box.left && r.left - GAP < box.right && r.bottom > 0 && r.top < window.innerHeight) inWay.push(r);
+      });
+    });
+    // With a gap if there is room for one, or else without.
+    return [GAP, 0].some(function (gap) {
+      var lowest = window.innerHeight - gap - box.height;
+      return [box.top, lowest].concat(inWay.map(function (r) { return r.top - gap - box.height; }).sort(function (a, b) { return b - a; })).some(function (top) {
+        if (top < 0 || top > lowest || !inWay.every(function (r) { return top + box.height + gap <= r.top + 0.5 || top + 0.5 >= r.bottom + gap; })) return false;
+        if (top !== box.top) spare.style.bottom = (window.innerHeight - top - box.height) + 'px';
+        return true;
+      });
+    });
+  }
+  // Corner button, end.
   measure();
   window.addEventListener('resize', measure);
   window.addEventListener('scroll', place, { passive: true });
