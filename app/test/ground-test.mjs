@@ -90,7 +90,7 @@ for (const lang of ['en', 'es']) {
   await page.reload();
   await page.waitForSelector('html.app-ready');
   await lowCheckIn(page);
-  const way = await page.evaluate(() => { const box = document.getElementById('tl-flow-support'); const open = box.querySelector('[data-tl-push="ground"]'); const order = Array.from(box.querySelectorAll('a, button')).map((el) => el.getAttribute('href') || el.getAttribute('data-tl-push') || 'other'); const r = open ? open.getBoundingClientRect() : { height: 0 }; return { h: r.height, order }; });
+  const way = await page.evaluate(() => { const box = document.getElementById('tl-flow-support'); const open = box.querySelector('[data-tl-push="ground"]'); const order = Array.from(box.querySelectorAll('a.tl-btn, button')).map((el) => el.getAttribute('href') || el.getAttribute('data-tl-push') || 'other'); const r = open ? open.getBoundingClientRect() : { height: 0 }; return { h: r.height, order }; });
   check(way.h >= 44, 'the support screen offers grounding');
   // Changed on December 13, 2026, at a founder's request: after a very low check-in, the person's own tools and gentler
   // options come first and the panel's Call 988, Text 988, and Call 911 follow. The crisis bar at the top keeps all

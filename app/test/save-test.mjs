@@ -115,8 +115,9 @@ for (const lang of ['en', 'es']) {
   await page.waitForTimeout(400);
   const seen = await note(page);
   check(seen.shown && seen.strip, `${name(lang)}: support shows at once, the line says the check-in couldn't be kept, and the crisis strip is uncovered`);
-  // Every crisis button on the support step can be brought clear of the line and tapped.
-  const reachable = await page.evaluate(() => ['tel:988', 'sms:988', 'tel:911'].map((href) => { const a = document.querySelector(`#tl-flow-support a[href^="${href}"]`); a.scrollIntoView({ block: 'center' }); const r = a.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return top === a || a.contains(top); }));
+  // Every crisis link and button on the support step can be brought clear of the line and tapped. A link in a
+  // sentence can wrap, so each is tried at the middle of its first piece.
+  const reachable = await page.evaluate(() => ['tel:988', 'sms:988', 'tel:911'].flatMap((href) => { const all = Array.from(document.querySelectorAll(`#tl-flow-support a[href^="${href}"]`)); return all.length < (href === 'tel:911' ? 1 : 2) ? [false] : all.map((a) => { a.scrollIntoView({ block: 'center' }); const r = a.getClientRects()[0]; const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return top === a || a.contains(top); }); }));
   check(reachable.every(Boolean), `${name(lang)}: Call 988, Text 988, and Call 911 on the support screen can each be brought clear of the line`);
   await context.close();
 }

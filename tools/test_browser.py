@@ -496,6 +496,8 @@ AUDIT_JS = r"""
   var crisisLinks = Array.prototype.slice.call(document.querySelectorAll('a[href^="tel:" i], a[href^="sms:" i], .crisis-actions a, .crisis-bar a'))
     .filter(function (el) {
       if (el.closest('details:not([open])') && !el.closest('summary')) return false;  // folded away, whatever boxes a browser reports
+      // The strip's spare Call 988 button is hidden while the strip is on screen. The corner group checks it.
+      if (el.matches('.call-float')) return shown(el);
       if (el.closest('.crisis-bar, .crisis-actions')) return true;
       return !hiddenOnPurpose(el) && shown(el);
     });
@@ -1616,6 +1618,7 @@ def test_quickexit(browser, site, pages, report):
     tab.clear_events()
     guard_click(tab, ".quick-exit")
     event = tab.browser.wait_for("Fetch.requestPaused", tab.session, 15)
+    tab.browser.pump(0.5)  # on a busy computer the page's own messages can arrive after the request
     said = [arg.get("value", "") for e in tab.browser.events if e.get("sessionId") == tab.session and e["method"] == "Runtime.consoleAPICalled"
             for arg in e["params"]["args"]]
     if "exit-check:none" not in said:
@@ -1866,6 +1869,7 @@ def check_in_after_leaving(browser, site, pages, report):
         tab.clear_events()
         guard_click(tab, ".quick-exit")
         event = tab.browser.wait_for("Fetch.requestPaused", tab.session, 15)
+        tab.browser.pump(0.5)  # on a busy computer the page's own messages can arrive after the request
         said = [arg.get("value", "") for e in tab.browser.events if e.get("sessionId") == tab.session and e["method"] == "Runtime.consoleAPICalled"
                 for arg in e["params"]["args"]]
         tab.send("Fetch.failRequest", {"requestId": event["params"]["requestId"], "errorReason": "Aborted"})
