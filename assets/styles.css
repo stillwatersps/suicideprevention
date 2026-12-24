@@ -702,6 +702,9 @@ html:not(.js) .site-nav > ul { position: static; border: 0; }
 .support-card .support-card-link { display: flex; align-items: center; min-height: 48px; padding: 8px 16px; border: 2px solid currentColor; font-weight: 700; text-decoration: none; }
 .support-card .support-card-link:hover { background: var(--forest-deep); }
 .support-card-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+/* One quiet line, not a card: on every page, and easy to pass over. */
+.support-quiet { margin-top: 14px; font-size: .95rem; }
+.support-quiet a { display: inline-block; padding: 11px 0; }
 @media (min-width: 720px) { .support-cards { grid-template-columns: 1fr 1fr; } .support-cards-title { grid-column: 1 / -1; } }
 
 /* Links to every page, in every footer */

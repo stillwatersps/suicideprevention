@@ -265,6 +265,8 @@ function hotlineInSupport(html, lang) {
   const found = readFileSync(join(appDir, 'src', 'text', lang + '.html'), 'utf8').match(/<!-- BLOCK:support-dv -->\n([\s\S]*?)<!-- END -->/);
   if (!found) throw new Error('support-dv: missing from src/text/' + lang + '.html');
   const title = found[1].match(/<h4>([\s\S]*?)<\/h4>/)[1];
+  // The website's quiet line about the hotline gives way to the card here, so it isn't said twice.
+  html = once(html, / *<p class="support-quiet" id="support-dv">.*<\/p>\n/, () => '', 'the quiet hotline line');
   const out = once(html, /(<p class="support-jump">[\s\S]*?)<\/p>/, (all, start) => `${start} · <a href="#support-dv">${title}</a></p>`, 'jump to the hotline card');
   return once(out, /( *<div class="support-card" id="support-lgbtq">[\s\S]*?<\/div>\n[\s\S]*?<\/div>\n)/, (all) => all + found[1], 'hotline card in Get Support Now');
 }
