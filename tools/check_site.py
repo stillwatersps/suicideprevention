@@ -5,7 +5,7 @@ Run from the project folder:
 
     python3 tools/check_site.py                 # pages and notes
     python3 tools/check_site.py --check-links   # also load every outside link
-    python3 tools/check_site.py --self-test     # check how the link check reads answers, and the compact strip copy check, offline
+    python3 tools/check_site.py --self-test     # check how the link, partner violence line and compact strip checks read made-up cases, offline
 
 It never calls, texts, or submits anything. Phone and text links are only read.
 Passing means the structure is consistent: it does not show that a page is
@@ -501,6 +501,14 @@ def allowed_numbers():
     return numbers
 
 
+def has_dv_line(html_text):
+    """One quiet line about partner violence, whose link goes to the hotline's card on Get Help. Whether that card is
+    there is checked with every other link."""
+    lines = re.findall(r'<p class="support-quiet" id="support-dv">(.*?)</p>', html_text, re.S)
+    return len(lines) == 1 and html_text.count('id="support-dv"') == 1 and len(
+        re.findall(r'<a href="(?:[^"#]*(?:get-help|obtener-ayuda)/)?#domestic-violence">\s*\S', lines[0])) == 1
+
+
 def check_phone_link(name, link, numbers, fail):
     href = link["href"]
     digits = phone_digits(href.split("?")[0])
@@ -629,6 +637,9 @@ def check_pages(failures, notes):
                 fail(f"crisis buttons are missing {required} (SAFETY rule 2)")
         if page.hidden_crisis:
             fail(f"crisis controls are hidden (SAFETY rule 1): {page.hidden_crisis}")
+        if not has_dv_line((ROOT / name).read_text(encoding="utf-8")):
+            fail("needs the quiet partner violence line (#support-dv, .support-quiet) with its link to the National Domestic "
+                 "Violence Hotline's card on Get Help")
         if "support" not in page.ids:
             fail("the Get Support Now button needs a #support target")
         if "911" not in page.text:
@@ -1905,6 +1916,29 @@ def self_test_links():
     return 0
 
 
+def self_test_dv_line():
+    """Made-up edits of real pages, so a lost partner violence line is noticed."""
+    wrong = 0
+    for name in ("index.html", "get-help/index.html", "es/index.html", "404.html"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        line = re.search(r' *<p class="support-quiet" id="support-dv">.*?</p>\n', text, re.S)
+        if not line:
+            print(f"  WRONG: {name} has no partner violence line to try")
+            wrong += 1
+            continue
+        line = line.group(0)
+        cases = [("as it is passes", line, True), ("without the line fails", "", False), ("with the line twice fails", line * 2, False),
+                 ("with the line's link sent elsewhere fails", line.replace("#domestic-violence", "#main"), False),
+                 ("with the line's link gone fails", re.sub(r"</?a\b[^>]*>", "", line), False)]
+        for what, edited, passes in cases:
+            right = has_dv_line(text.replace(line, edited)) == passes
+            wrong += not right
+            print(f"  {'ok' if right else 'WRONG'}: {name} {what}")
+    if wrong:
+        print(f"{wrong} case(s) read wrongly. The partner violence line check can't be trusted until this is fixed.")
+    return 1 if wrong else 0
+
+
 def self_test_copies():
     """Made-up edits of the stylesheet, so the check that the compact strip's two copies match can be checked
     both ways: it passes on edits that change nothing between them and fails on those that do."""
@@ -2036,10 +2070,10 @@ def check_plain_english(failures):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check-links", action="store_true", help="also load every outside link")
-    parser.add_argument("--self-test", action="store_true", help="check how the link check reads answers, and the compact strip copy check, offline")
+    parser.add_argument("--self-test", action="store_true", help="check how the link, partner violence line and compact strip checks read made-up cases, offline")
     args = parser.parse_args()
     if args.self_test:
-        return max(self_test_links(), self_test_copies())
+        return max(self_test_links(), self_test_dv_line(), self_test_copies())
 
     failures, notes = [], []
     outside, count = check_pages(failures, notes)

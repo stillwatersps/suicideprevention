@@ -2280,18 +2280,18 @@ CORNER_JS = """(function () {
     return out;
 })()"""
 CORNER_PAGES = ("get-help/index.html", "es/obtener-ayuda/index.html", "right-now/index.html", "es/ahora-mismo/index.html")
-CORNER_SIZES = ((320, 568), (360, 640), (375, 667), (390, 664), (390, 844), (430, 932),
+CORNER_SIZES = ((200, 400), (250, 500), (256, 550), (280, 653), (320, 256), (320, 568), (360, 640), (375, 667), (390, 664), (390, 844), (430, 932),
                 (568, 320), (667, 375), (750, 292), (844, 390), (932, 430))
 
 
 def test_corner(browser, site, pages, report):
     """On every screen under 960px wide, at every point of the scroll, one Call 988 is whole on screen: the crisis
     strip's own, or the button in the corner. The button is big enough, keeps its words inside, stays clear of
-    Quick exit, and covers no crisis link while the strip leaves."""
+    Quick exit, and covers no crisis link while the strip leaves. Tried again with JavaScript off."""
     most = steps = 0
     for page in [p for p in pages if p in CORNER_PAGES]:
         tab = new_tab(browser, 390, 844, True)
-        for scripts in (True,):
+        for scripts in (True, False):
             tab.send("Emulation.setScriptExecutionDisabled", {"value": not scripts})
             for percent in (100, 150, 200, 310):
                 tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16 * percent // 100, "fixed": 13 * percent // 100}})
@@ -2328,6 +2328,7 @@ def test_nojs(browser, site, pages, report):
                 navShown: getComputedStyle(document.getElementById('site-nav')).display !== 'none',
                 buttonShown: getComputedStyle(document.querySelector('.menu-button')).display !== 'none',
                 printShown: !!document.querySelector('.print-button:not([hidden])'),
+                dvLine: Array.prototype.some.call(document.querySelectorAll('#support-dv a'), function (a) { return a.offsetHeight > 0 && getComputedStyle(a).visibility === 'visible'; }),
                 hscroll: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1})""",
             "returnByValue": True,
         })
@@ -2335,6 +2336,8 @@ def test_nojs(browser, site, pages, report):
         if value:
             if value["hasJsClass"] or not value["navShown"] or value["buttonShown"] or value["printShown"] or value["hscroll"]:
                 report.fail("nojs", page, f"layout without JavaScript is wrong: {value}")
+            if not value["dvLine"]:
+                report.fail("nojs", page, "the partner violence line and its link aren't on the page to see")
         report.ok("nojs")
     tab.send("Emulation.setScriptExecutionDisabled", {"value": False})
     tab.close()
