@@ -2746,6 +2746,13 @@ WAIT_FOR_WORKER = """(async function () {
 })()"""
 
 
+# The page's own scripts and styles that can't be had right now, asked for the way the page asks.
+MISSING_SCRIPTS = """Promise.all(Array.from(document.querySelectorAll('script[src], link[rel="stylesheet"]')).map(function (e) {
+    var url = e.src || e.href;
+    return fetch(url).then(function (r) { return r.ok ? '' : url; }, function () { return url; });
+})).then(function (all) { return all.filter(Boolean); })"""
+
+
 def test_offline(browser, site_ignored, pages, report):
     workdir = tempfile.mkdtemp(prefix="tidelight-offline-")
     site_root = pathlib.Path(workdir) / "site"
@@ -2793,6 +2800,8 @@ def test_offline(browser, site_ignored, pages, report):
                 report.fail("offline", page, "opens offline without its styles")
             elif info["broken"]:
                 report.fail("offline", page, f"image missing offline: {info['broken']}")
+            elif tab.js(MISSING_SCRIPTS):
+                report.fail("offline", page, f"script missing offline: {tab.js(MISSING_SCRIPTS)}")
             else:
                 report.ok("offline")
         # An address that was never saved shows the page-not-found page, with the crisis numbers.

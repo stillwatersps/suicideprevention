@@ -1284,6 +1284,15 @@ def check_offline(failures, names=()):
         entry = "./" if name == "index.html" else (name[: -len("index.html")] if name.endswith("/index.html") else name)
         if entry not in listed_items:
             failures.append(f"sw.js: {name} is not in the offline list (CORE), so it won't open offline")
+        # A page saved without one of its scripts or styles opens offline with that part missing.
+        page = ROOT / name
+        for tag in re.findall(r"<(?:script|link)\b[^>]*>", page.read_text(encoding="utf-8")):
+            used = re.search(r'\b(?:src|href)="([^"#?:]+\.(?:js|css))"', tag)
+            if not used or used.group(1).startswith("//"):
+                continue
+            target = (page.parent / used.group(1)).resolve()
+            if target.is_relative_to(ROOT) and target.relative_to(ROOT).as_posix() not in listed_items:
+                failures.append(f"sw.js: {name} uses {target.relative_to(ROOT).as_posix()}, which is not in the offline list (CORE)")
     for path in sorted((ROOT / "assets").glob("*.vcf")):
         if f"assets/{path.name}" not in listed_items:
             failures.append(f"sw.js: assets/{path.name} is not in the offline list (CORE)")
