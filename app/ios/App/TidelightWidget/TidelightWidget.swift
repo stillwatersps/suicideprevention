@@ -143,11 +143,12 @@ struct TidelightWidget: Widget {
     }
 }
 
-// The widget, and the Lock Screen's view of a breathing session the app started (BreathingLive.swift).
+// The two widgets (TidelightScene.swift has the second), and the Lock Screen's view of a breathing session the app started (BreathingLive.swift).
 @main
 struct TidelightWidgets: WidgetBundle {
     var body: some Widget {
         TidelightWidget()
+        TidelightSceneWidget()
         BreathingLiveActivity()
     }
 }

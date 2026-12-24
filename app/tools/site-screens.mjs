@@ -19,6 +19,7 @@ export const SITE_SCREENS = {
   parents: { page: { en: 'help-someone/index.html', es: 'es/ayudar-a-alguien/index.html' }, sections: ['child-or-teen'], title: 'section', tab: 'friends', row: 'tl-friends-parents' },
   vets: { page: { en: 'get-help/index.html', es: 'es/obtener-ayuda/index.html' }, sections: ['other-ways'], services: { en: ["Veterans Crisis Line"], es: ["Línea de Crisis para Veteranos"] }, title: 'own', tab: 'checkin', row: 'tl-checkin-vets' },
   lgbtq: { page: { en: 'get-help/index.html', es: 'es/obtener-ayuda/index.html' }, sections: ['other-ways'], services: { en: ["LGBTQ+ youth, through 988", "The Trevor Project"], es: ["Jóvenes LGBTQ+, a través de la 988", "The Trevor Project"] }, title: 'own', tab: 'checkin', row: 'tl-checkin-lgbtq' },
+  dv: { page: { en: 'get-help/index.html', es: 'es/obtener-ayuda/index.html' }, sections: ['other-ways'], services: { en: ["The National Domestic Violence Hotline"], es: ['<span lang="en">National Domestic Violence Hotline</span>'] }, title: 'own', tab: 'checkin', row: 'tl-checkin-dv' },
   loss: { page: { en: 'after-a-loss/index.html', es: 'es/despues-de-una-perdida/index.html' }, sections: ['not-your-fault', 'feelings', 'taking-care', 'find-support', 'telling-others', 'children', 'community'], title: 'page', tab: 'friends', row: 'tl-friends-loss' },
 };
 
@@ -48,7 +49,7 @@ export function siteSource(www, lang, name) {
     if (spec.services) {
       // Only the named services, each whole, in the page's order.
       const heading = (block) => ((block.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || '').trim();
-      const blocks = body.match(/<li class="service">[\s\S]*?<\/li>/g) || [];
+      const blocks = body.match(/<li class="service"(?: id="[a-z-]+")?>[\s\S]*?<\/li>/g) || [];
       const kept = blocks.filter((block) => spec.services[lang].includes(heading(block)));
       if (kept.length !== spec.services[lang].length) throw new Error(`site screen ${name}: ${file} doesn't have every service it names (${spec.services[lang].join(', ')})`);
       body = '<ul class="service-list">\n' + kept.join('\n') + '\n</ul>';

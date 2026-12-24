@@ -189,10 +189,25 @@ export function fillInAyuda(html) {
   return html.replace(/<a\b[^>]*\bhref="sms:988"[^>]*>[\s\S]*?<\/a>/g, (link) => (/\bAYUDA\b/.test(link.replace(/<[^>]+>/g, ' ')) ? link.replace('href="sms:988"', `href="${TEXT_AYUDA}"`) : link));
 }
 // The app's own page holds every screen, and a tenth of it was the spaces that indent its lines. They are
-// left out of the page the phone loads (test/budget-test.mjs has the size limit). Each line keeps its line
+// left out of the page the phone loads (test/budget-test.mjs has the size limit). Empty lines go too, and so does
+// the break just before a closing </section>, </div>, </ul>, </ol> or </li>. Every other line keeps its line
 // break, so words never run together; scripts, styles, and typed-in text are left exactly as they are.
 export function unindent(html) {
-  return html.split(/(<(script|style|textarea|pre)\b[\s\S]*?<\/\2>)/).map((part, i) => (i % 3 === 0 ? part.replace(/^[ \t]+/gm, '') : i % 3 === 1 ? part : '')).join('');
+  return html.split(/(<(script|style|textarea|pre)\b[\s\S]*?<\/\2>)/).map((part, i) => (i % 3 === 0 ? part.replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n').replace(/>\n(?=<\/(?:section|div|ul|ol|li)>)/g, '>') : i % 3 === 1 ? part : '')).join('');
+}
+// The line break after a block's opening tag, before its first child, is never drawn either. It goes last, once the
+// steps that find their place by a line break have run. Added on December 24, 2026, when two branches were joined
+// and the Spanish page came to 566 bytes over its 300 KB limit.
+export function tighten(html) {
+  return html.split(/(<(script|style|textarea|pre)\b[\s\S]*?<\/\2>)/).map((part, i) => (i % 3 === 0 ? part.replace(/(<(?:section|div|ul|ol)\b[^<>]*>)\n(?=<)/g, '$1') : i % 3 === 1 ? part : '')).join('');
+}
+// What a browser's tab, a search engine or a home-screen shortcut would use, and the app never does: the page's
+// description, its two icons and its web manifest. Left out of the app's two big pages for the same 300 KB limit
+// (December 24, 2026). The website's own pages keep them.
+export function leanHead(html) {
+  let out = html;
+  for (const [tag, what] of [[/\n<meta name="description" content="[^"]*">/, 'description'], [/\n<link rel="manifest" href="[^"]*">/, 'manifest'], [/\n<link rel="apple-touch-icon" href="[^"]*">/, 'touch icon'], [/\n<link rel="icon" href="[^"]*" type="image\/svg\+xml">/, 'icon']]) out = once(out, tag, '', what + ' left out of the app page');
+  return out;
 }
 // Exit, in the app, goes straight to the two doors on Home instead of weather.gov (src/app-return.js
 // says why). Its words for screen readers come from src/text/en.html and es.html.
@@ -258,6 +273,15 @@ export function languageInBar(html) {
   const out = html.replace(found[0], '');
   return once(out, '\n<nav class="site-nav"', `\n<p class="lang-switch tl-bar-lang">${found[1]}${words}</a></p>\n<nav class="site-nav"`, 'language in the app bar');
 }
+// Get Support Now, on the app's own page, also points to the domestic violence card on Get Help: a live walk found no
+// quick way to it (December 22, 2026). A link to the page, not to a screen, so it works while the app is locked too.
+function hotlineInSupport(html, lang) {
+  const found = readFileSync(join(appDir, 'src', 'text', lang + '.html'), 'utf8').match(/<!-- BLOCK:support-dv -->\n([\s\S]*?)<!-- END -->/);
+  if (!found) throw new Error('support-dv: missing from src/text/' + lang + '.html');
+  const title = found[1].match(/<h4>([\s\S]*?)<\/h4>/)[1];
+  const out = once(html, /(<p class="support-jump">[\s\S]*?)<\/p>/, (all, start) => `${start} · <a href="#support-dv">${title}</a></p>`, 'jump to the hotline card');
+  return once(out, /( *<div class="support-card" id="support-lgbtq">[\s\S]*?<\/div>\n[\s\S]*?<\/div>\n)/, (all) => all + found[1], 'hotline card in Get Support Now');
+}
 for (const page of everyPage(www, 0)) {
   let html = readFileSync(page.path, 'utf8');
   html = fillInAyuda(html);
@@ -281,7 +305,9 @@ for (const page of everyPage(www, 0)) {
   html = html.replace(/\n *<footer class="site-footer"[\s\S]*?<\/footer>\n/, '\n');
   // The notes for whoever edits the source (<!-- ... -->) stay in src/text/ and the website's pages. The app's
   // two big pages leave them out: nobody using the app sees them, and they take about 2.5 KB of a 300 KB limit.
-  if (appPages.includes(page.path)) html = wordsToFile(languageInBar(unindent(html)), page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en', page.up).replace(/\n *<!--[\s\S]*?-->(?=\n)/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  // Replaced wording kept for the reviewer (<template class="tl-retired">) stays in the source too.
+  if (appPages.includes(page.path)) html = hotlineInSupport(html.replace(/ *<template class="tl-retired">[\s\S]*?<\/template>\n/g, ''), page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en');
+  if (appPages.includes(page.path)) html = tighten(wordsToFile(languageInBar(leanHead(unindent(html.replace(/\n *<!--[\s\S]*?-->(?=\n)/g, '').replace(/<!--[\s\S]*?-->/g, '')))), page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en', page.up));
   writeFileSync(page.path, html);
 }
 mkdirSync(join(www, 'assets'), { recursive: true });

@@ -25,8 +25,8 @@ let forYesterday = false;
 let submitted = false;
 export function checkInForYesterday() { forYesterday = true; }
 
-// The horizon above the check-in: light arrives as the person goes. It only ever grows; skipping
-// a step never dims it. It is not a score.
+// The horizon at the end of an ordinary check-in: the full dawn. It is hidden until then, because the strip above the
+// question was an empty gray bar on a phone (a live walk, December 22, 2026). It is not a score.
 let light = 0;
 function arrive(level) {
   const bar = $('#tl-flow-horizon');
@@ -44,8 +44,8 @@ function step(name) {
   // instead of starting again at the top of the page. (Support takes it itself, in finish().)
   const now = parts.find((part) => !part.hidden);
   if (before && now && before !== now && name !== 'support') { now.tabIndex = -1; now.focus({ preventScroll: true }); }
-  // The horizon is for ordinary check-ins. On the support step there is no light and no decoration.
-  $('#tl-flow-horizon').hidden = name === 'support';
+  // Only a finished, ordinary check-in shows it. On the support step there is no light and no decoration.
+  $('#tl-flow-horizon').hidden = name !== 'done';
 }
 function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
@@ -160,16 +160,41 @@ function finish(event) {
   if (shellRef) shellRef.forget('flow');
 }
 
+// The first mood tapped opens the rest: words, a note, and Done. Done takes its place first (showDone). The words and
+// the note are below the screen on a phone, so they are then brought into view above Done, as far as they can be with
+// the mood just chosen still showing: the person sees what they chose before anything else. On a very small screen
+// that leaves the words below Done, to be scrolled to. Changing the mood later brings no words anywhere.
+// It is put in place at once, never with a slow scroll: Done may be tapped a moment later, and support after a very
+// low mood must not be left part-way down the page.
+function showMore() {
+  const more = $('#tl-flow-more');
+  // A later change of mood was tapped where it is, so it is in sight already: Done is fitted again and nothing moves.
+  if (!more.hidden) { fitDone(); return; }
+  showDone(true);
+  const chosen = $('#tl-flow-faces [aria-pressed="true"]');
+  const bar = $('#tl-tabbar');
+  const done = $('#tl-flow-finish');
+  // While Done stays at the bottom of the screen, the words have to clear it, not only the tab bar.
+  const floor = done.classList.contains('is-staying') ? done.getBoundingClientRect().top : bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : window.innerHeight;
+  const covers = ['.crisis-bar', '.site-header'].map((sel) => $(sel)).filter((el) => el && /sticky|fixed/.test(getComputedStyle(el).position)).map((el) => el.getBoundingClientRect().bottom);
+  const room = chosen ? chosen.getBoundingClientRect().top - Math.max(0, ...covers) - 12 : 0;
+  const by = Math.min(more.getBoundingClientRect().bottom - floor + 12, room);
+  if (by > 0) window.scrollBy({ top: by, behavior: 'instant' });
+}
+
 export function initCheckin(shell, context) {
   shellRef = shell;
   ctx = context;
   const flow = $('#tl-flow');
   if (!flow) return;
-  faces = choiceGroup($('#tl-flow-faces'), { onChange: () => { showDone(true); arrive(0.6); } });
+  faces = choiceGroup($('#tl-flow-faces'), { onChange: () => { showMore(); arrive(0.6); } });
   tags = choiceGroup($('#tl-flow-tags'), { multiple: true, onChange: () => arrive(0.75) });
   $('#tl-flow-skip').addEventListener('click', () => { clearTimers(); step('mood'); arrive(0.3); });
   $('#tl-flow-breathe').addEventListener('click', () => ctx.startReset());
-  $('#tl-flow-faces').addEventListener('click', (event) => noteTap(event, '#tl-flow-finish'));
+  // The first mood tapped moves the page: Done comes in, and the words are brought up. A thumb that taps twice would
+  // then land on Done, on a word, or on another mood, and a very low mood could turn into a different one. So a
+  // repeat in the same spot is let go anywhere in the check-in, not only on Done.
+  $('#tl-flow-faces').addEventListener('click', (event) => noteTap(event, '#tl-flow'));
   $('#tl-flow-done').addEventListener('click', finish);
   // The room changes when the phone is turned, the text size changes, or the line about saving comes or goes.
   const refit = () => fitDone();

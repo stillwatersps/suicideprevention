@@ -103,8 +103,12 @@ Planning tasks below are suggestions; ownership has not been agreed.
   confirmed", and ask the Hotline whether texts in Spanish are answered in Spanish. Owner: unassigned. Card
   on `app/dv-card`.
 
-- [ ] Choose which of the 12 problems in [[worklogs/2026-12-22-claude-live-persona-walks]] to fix, and whether to
-  walk the other 29 people. Owner: both.
+- [ ] Fix the 12 problems the live walks found. Owner: Claude, at a founder's request. Branch: `app/live-fixes`, on top
+  of `app/live-personas`, draft pull request 42. The new words need the reviewer. See
+  [[worklogs/2026-12-22-claude-live-persona-walks]].
+- [ ] Build the calm scene widget in Xcode and try it on a real iPhone, using `app/TESTING_CHECKLIST.md`. Owner:
+  unassigned. Branch: `app/calm-widget`. See [[worklogs/2026-12-22-claude-calm-widget]].
+- [ ] Decide whether to walk the other 29 people. Owner: both.
 
 - [ ] Choose what to do with what the December 22 Simulator walk found and left alone: 988 one swipe down after
   a very low check-in, the feeling words, the bar on a finished check-in, and "Location" or "Places". Owner: both.
@@ -120,7 +124,16 @@ Planning tasks below are suggestions; ownership has not been agreed.
   shared as `app/overnight-hardening`. Handoff: [[worklogs/2026-12-22-claude-delete-everything]].
 - [ ] Decide what is still open at the end of [[worklogs/2026-12-22-claude-delete-everything]]. Owner: both, with the reviewer.
 - [ ] **Read [[worklogs/2026-12-23-morning-report]],** then decide the questions in its section 8. Owner: both.
-- [ ] **Bring `app/overnight-hardening` and pull requests 42 and 43 together.** They grew from the same version and change some of the same files: `app/package.json`, `app/src/core/config.js`, `app/src/redesign-identity.css`, `app/src/redesign.js`, `app/src/ui/checkin.js` and [[STATUS]]. Both corrected the setup line about Settings, with the same words. After joining them, run the whole suite again. Owner: both.
+- [ ] **Look at `app/overnight-hardening` and pull requests 42 and 43, brought together.** Done by Claude on December 23
+  and 24, 2026, at one founder's request, on `app/joined-live-and-hardening`, a draft pull request into
+  `app/overnight-hardening`. The whole suite passes on it; not merged. Both founders decide whether it replaces the
+  three, whether the joined check-in is right on the smallest screen, and what moves out of the app's two big files
+  before the next feature, since both are at their size limits. Owner: both. Handoff:
+  [[worklogs/2026-12-23-claude-joining-live-fixes-and-hardening]].
+- [ ] Fix the two checks that fail on GitHub for pull request 44 and everything built on it: the monthly crisis check
+  has no entry for the National Domestic Violence Hotline, and one unit test runs out of stack on GitHub's computer,
+  so the app's browser tests never run there. Owner: unassigned. Found December 24, 2026; see "Already failing before
+  the join" in [[worklogs/2026-12-23-claude-joining-live-fixes-and-hardening]].
 - [ ] **Read [[REVIEW-FIRST-PAGE]] and settle its "For both founders" table** before the reviewer, the Spanish reader and the
   lawyer get their parts. Owner: both. Written December 23, 2026.
 - [ ] Look over the choices made in the night of December 22 to 23, in [[DECISIONS]] under that date: the app lock now asks

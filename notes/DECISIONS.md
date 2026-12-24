@@ -599,6 +599,18 @@ Hotline, a short safety note, the Hotline's Spanish site allowed so the Spanish 
 teen helpline left for the reviewer. Built on `app/dv-card`. **The other founder hasn't agreed, and no
 reviewer has seen it.** See [[worklogs/2026-12-21-claude-domestic-violence-card|the handoff]].
 
+## December 22, 2026: a calm scene widget, one founder's choice
+
+One founder chose this from six ideas: a second iPhone widget with a sky over water that changes four times a day, and
+one button the person picks (Breathe, Grounding, Journal, Hope box, My plan, or no button). **The other founder hasn't
+agreed, no reviewer has seen the words, and it has never been built or run.** On branch `app/calm-widget`. Claude's
+choices, easy to reverse:
+
+- **It follows the clock only,** at the same times for everyone, so it needs no location.
+- **It is discreet,** like the first widget: no mood, check-in, streak, name, or crisis word. So it has no 988 button.
+- **Night is dim, not black,** and nothing in the picture moves.
+- **Not built:** a daily idea, a note to oneself, and a button to message someone, the other ideas offered.
+
 ## Decision format
 
 For future decisions, add the date, what was chosen, why, who agreed, and any
@@ -1051,3 +1063,37 @@ It shows on the home screen and on every notification.
 
 Open, for both founders: whether the privacy screen should say that map searches go to Apple, and whether keyboards from other
 companies may be used. Both are in [[CONTENT-REVIEW]].
+
+## December 23, 2026: the check-in after a mood is picked, where two changes met, proposed
+
+One founder asked Claude to continue, and the next step in [[TASKS]] was to bring pull requests 42, 43 and 44 together. Two of
+them had changed what happens when a mood is first tapped: one keeps Done at the bottom of the screen, the other brings the
+feeling words into view. **Neither founder has looked at how they were joined, nor the reviewer.** On
+`app/joined-live-and-hardening`, easy to reverse:
+
+- **Done takes its place, then the words are brought into view above it,** at once, never with a slow scroll.
+- **Where there isn't room for everything, the mood just chosen stays in sight** with Done, and the words come as far as that
+  allows. On a screen 320 by 568 points that means the words start just below Done. Why: a person should see what they chose
+  before they tap Done, since a very low mood leads to support and another mood doesn't. The cost: on that size the words,
+  which are optional, have to be scrolled to. Before, on pull request 42 alone, a row of words showed there and the chosen
+  mood could go out of sight.
+- **A second quick tap in the same spot is let go anywhere in the check-in,** so a double tap on a very low mood can't turn
+  it into another one once the page has moved. Crisis controls are never held back.
+
+See [[worklogs/2026-12-23-claude-joining-live-fixes-and-hardening|the handoff]].
+
+## December 24, 2026: the app's size, once the branches were joined, proposed
+
+Each of pull requests 42 and 44 fit the app's size budget alone; joined, they went a little over three limits. Claude's
+choices, on `app/joined-live-and-hardening`. **Neither founder has looked at them.** Easy to reverse:
+
+- **The hard limit of 300 KB for one file was not raised.** The app's two big pages now leave out what the app never uses:
+  the page description, two icon links, the web manifest link, and line breaks that are never drawn. No word and no control
+  changed, and the website's own pages are untouched.
+- **Two softer ceilings were raised by 1 KB each:** the app's script to 261 KB and the page's four scripts to 296 KB. The
+  reason is in [[LAUNCH-READINESS]].
+- **In the support cards only a long word (11 letters or more) may be divided,** as large text does everywhere else in the
+  app. Before, joined, "answers" was cut in two at the usual text size.
+
+Open, for both founders: the page and the script are at their limits. Before another feature goes in, part of each has to
+move to a file of its own, or something has to come out.
