@@ -585,6 +585,9 @@ Spanish `es/adolescentes/index.html:223`, `es/ayudar-a-alguien/index.html:242`. 
 - Suggested: "If they say they are going to end their life, treat it as an emergency. Call 911, or call or text 988 if
   you're not sure what to do." / "Si te dice que va a quitarse la vida, trátalo como una emergencia. Llama al 911. Si no
   sabes qué hacer, llama al 988 y marca 2, o envía AYUDA al 988."
+- **Added after the recheck, December 24, 2026:** that English could read as a choice between 911 and 988, where the
+  Spanish puts 911 first. Suggested instead, to match the Spanish: "If they say they are going to end their life, treat it
+  as an emergency. Call 911. If you're not sure what to do, call or text 988." The Spanish suggestion above stays as it is.
 - The rest of the paragraph stays. Its last mention of 988 could then go, so it isn't said twice.
 - Once approved: replace that first sentence on the four lines above.
 
@@ -651,6 +654,10 @@ check-in"), and their twins `es/registro-diario/index.html:93` and `:305`, `es/a
 - Suggested: "When you close, reload, or leave the page, it's gone." / "Cuando cierres, vuelvas a cargar o dejes la página,
   desaparece." On the About pages: "Closing, reloading, or leaving the page erases it" / "Cerrar, volver a cargar o dejar
   la página lo borra".
+- **Added after the recheck, December 24, 2026:** the check-in also erases when someone only opens another page, such as
+  Get Help, and comes back. Nothing warns them, so they could lose what they wrote while looking for help. "Close, reload,
+  or leave" ("cierres, vuelvas a cargar o dejes la página") says so before they start. Is that enough, or should the page
+  say it again where people write?
 - The limit: this needs JavaScript, as the check-in itself does. Firefox and Safari haven't been tried.
 
 **W8. One date for reads made on different days.** `get-help/index.html:153`, `:417`, `:471`; `es/obtener-ayuda/index.html:152`,
@@ -703,13 +710,23 @@ These are **in the app or on the pages of branch `app/testroom-fixes`**, not mer
   carry. There's support here if you'd like it." and a small "See some support". / "Algo de eso puede pesar mucho. Aquí hay
   apoyo, si lo quieres." and "Ver opciones de apoyo". The support screen never opens by itself. Is a quiet offer right,
   or should any of these words open support at once? Should Anxious, Stressed or Tired count?
+  **Added after the recheck, December 24, 2026:** the support screen they open then says "That sounds really hard." / "Eso suena muy difícil."
+  Is that too strong for someone who said "Okay"? Suggested for this way in only: "Some things that might help" /
+  "Algunas cosas que podrían ayudar". The words after a very low check-in would stay.
 - **After a very low check-in (D2):** near the top, "You can call or text 988 any time, even just to talk. Or try one of
   these first." / "Puedes llamar al 988 y marcar 2, o enviar AYUDA al 988, a cualquier hora, aunque solo sea para hablar. O
   prueba primero una de estas opciones." The order is still the gentler one of December 13. Does this settle that question?
   Does "try one of these first" hold anyone back from calling?
+  **Added after the recheck, December 24, 2026:** it could sound like advice to try other things before calling, and "O
+  prueba primero" has the same problem. Suggested: "There are other things here you can try, too." / "Aquí también hay
+  otras cosas que puedes probar."
 - **On every page (D3):** "If a partner is hurting you: ways to reach help, and phone safety" / "Si tu pareja te hace daño:
   formas de pedir ayuda y seguridad en el teléfono", a line under the support cards that links to the Hotline's entry on
   Get Help. Is it easy enough to find, and safe on a screen a partner may see?
+  **Added after the recheck, December 24, 2026:** tapping it can leave an address ending in "#domestic-violence" in the
+  browser's history, and the note about phone safety is only on the page it opens. Two ways to help: a less revealing
+  address, or a short caution beside the link, such as "This link can stay in your browser's history." / "Este enlace puede
+  quedar en el historial de tu navegador." Would the caution itself draw attention? A new address would keep the old one working.
 - **In the Veterans card (D4):** "Call 988, then press 1" and "Text 838255" / "Llamar al 988 y marcar 1" and "Texto al
   838255", as plain links under the button.
 - **A small "Call 988" / "Llama al 988 y marca 2" (D8)** stays in the bottom corner, across from Quick exit, where larger

@@ -160,3 +160,48 @@ W11 is no longer needed, because D6 removed the welcome screen.
 7. The licensed therapist reviews the wording: "After a crisis", D1, D2, W1 and W6 first.
 8. A fluent Spanish reader reviews the Spanish.
 9. Both founders agree or change D1 to D9.
+
+## Recheck, December 24, 2026
+
+AI tester agents read commit `782f906` again, without running it, and named two bugs this branch had added. Claude
+reproduced each one before changing anything. No page wording, crisis link list or word lock changed.
+
+**1. Back lost the support screen: reproduced, fixed.** In both languages: Okay with Sad, "See some support", Grounding,
+Back opened the Check-in tab's first screen. Now Back returns to support, with its 988 and 911 buttons, from all nine tools
+that screen can open. Leaving support for another tab, or by its own Back, still leaves the tab on its first screen.
+`livefix-test.mjs` covers every tool, and the quiet ending on a check-in for yesterday, in both languages. It fails on the old code.
+
+- Seen on the way, not changed: after a **very low** check-in, going to another tab and back to Check-in starts a new
+  check-in, not support or the first screen. It did this before this branch too.
+
+**2. No Call 988 for part of the scroll: reproduced, fixed.** The corner button now shows as soon as the strip's own Call
+988 is not whole on screen. Quick exit behaves as before. Until the strip has gone, the button moves up if it would lie on
+Quick exit or on another call or text link. The test now steps through the scroll 4 px at a time, at 16 screen sizes and
+four text sizes, on Get Help and Right now in both languages.
+
+- One exception. With 310% text on very small screens (200 by 400, 250 by 500, 320 by 256), "call 911" alone fills the
+  screen for a few pixels of scrolling, and no 44 px button fits beside it. There the button keeps to the bottom edge and lies
+  on the edge of that link, whose middle stays clear to tap. The test allows only that case.
+
+**3. Test gaps: closed, and one more problem found.**
+
+- `check_site.py` now fails if a page loses its partner violence line or the line's link. The app's `pages-test.mjs` taps the line
+  on every page the app shows, and the card on the two check-in pages, and checks that it lands on the Hotline's card.
+- The corner button is tested down to 200 px wide, and with JavaScript off. At 250 px wide with 200% or larger text its words
+  did spill out. It now sits above Quick exit there and has the full width.
+- **Found while testing:** with the largest text, long words made pages wider than the screen, and in phone-size
+  emulation Quick exit and the corner button then sat partly or wholly out of sight. This was so on Spanish pages even at 320 px wide with 310% text, and
+  for Quick exit before this branch. Long words now wrap there. The test had missed it by measuring the wider page; it now
+  measures what a person sees.
+- The app's build leaves out the corner button's script and styles, which it never uses, to stay in its size limit.
+
+**4. Wording questions:** added to W1, W7, D1, D2 and D3 in [[CONTENT-REVIEW]], in both languages. Nothing on the pages changed.
+
+**Checked** in desktop Chrome and Chromium with phone-size emulation, not on a phone and not in Safari or Firefox:
+
+- `npm run test:safety` passed on the fix for item 1 before its commit. For items 2 and 3 its parts ran within the full run
+  below, on the finished code.
+- Every part of `npm test`, on the finished code: 373 unit tests and all 69 browser test files pass, with none run twice.
+- `tools/check_site.py` passes, on 29 pages.
+- `tools/test_browser.py`: the same 6 failures as before this work (4 in matrix, 2 in jumps), and no others.
+- `tools/test_webkit.py` was not run: it needs a Mac.
