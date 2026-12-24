@@ -5287,5 +5287,29 @@
   ]
  },
  "picturesNowIcons": {},
- "addedSince": {}
+ "addedSince": {
+  "redesign.en.html": [
+   "See some support",
+   "Some of that can be a lot to carry. There's support here if you'd like it.",
+   "You can",
+   "any time, even just to talk. Or try one of these first.",
+   "call",
+   "or",
+   "text 988"
+  ],
+  "redesign.es.html": [
+   ", a cualquier hora, aunque solo sea para hablar. O prueba primero una de estas opciones.",
+   ", o",
+   "Algo de eso puede pesar mucho. Aquí hay apoyo, si lo quieres.",
+   "Puedes",
+   "Ver opciones de apoyo",
+   "enviar AYUDA al 988",
+   "llamar al 988 y marcar 2"
+  ],
+  "redesign.es.json": [
+   "[lines] <p class=\"tl-sub\">You can <a class=\"tel-link\" href=\"tel:988\">call</a> or <a class=\"tel-link\" href=\"sms:988\">text 988</a> any time, even just to talk. Or try one of these first.</p> => <p class=\"tl-sub\">Puedes <a class=\"tel-link\" href=\"tel:988\">llamar al 988 y marcar 2</a>, o <a class=\"tel-link\" href=\"sms:988\">enviar AYUDA al 988</a>, a cualquier hora, aunque solo sea para hablar. O prueba primero una de estas opciones.</p>",
+   "[words] See some support => Ver opciones de apoyo",
+   "[words] Some of that can be a lot to carry. There's support here if you'd like it. => Algo de eso puede pesar mucho. Aquí hay apoyo, si lo quieres."
+  ]
+ }
 }

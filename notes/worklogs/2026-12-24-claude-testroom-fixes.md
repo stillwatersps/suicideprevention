@@ -54,7 +54,7 @@ Firefox.** No crisis service was called, texted, chatted with, or sent a form.
 
 | Check | Before, at `60f4ff1` | After |
 | --- | --- | --- |
-| App unit tests | 370 pass | 370 pass, **3 fail**: the word lock, on the new D1 and D2 lines only |
+| App unit tests | 370 pass | 373 pass, once a founder approved adding the D1 and D2 lines to the word lock |
 | App browser tests | 69 of 69 files pass | 69 of 69 pass. Eight were rerun after a change to the test itself or a timing slip; see below |
 | `tools/check_site.py` | passes | passes |
 | `tools/test_browser.py` | 6 failures: 4 in matrix, 2 in jumps | The same 6, and no others. They are about the strip being about 6 px too tall at unusual sizes such as 321 by 419 |
@@ -127,8 +127,11 @@ Call 988 button sat 1,037 to 1,374 px down, with the strip on screen throughout.
   links fill in START, and Teen Line's fill in TEEN. *Options:* leave blank; fill in the provider's own word.
   *Recommendation:* fill in only where the provider's page does, after a phone test of AYUDA. *Who must agree:* both
   founders. *Size:* small, but it touches every crisis check.
-- **The word lock.** `app/test/fixtures/reviewed-strings.json` was not changed. Its three tests fail on the new D1 and D2 lines
-  until a founder approves adding them.
+- **The word lock: settled.** One founder approved adding the 17 new D1 and D2 entries to `addedSince` in
+  `app/test/fixtures/reviewed-strings.json`, on December 24, 2026. Nothing already locked changed. Being in the lock doesn't
+  mean a line is reviewed: these are still drafts.
+- **The monthly crisis check** (`tools/check_crisis_sources.py`) never covered the National Domestic Violence Hotline, so
+  "Check the website" was failing on `app/live-fixes` too. It now reads two of the hotline's own pages.
 
 ### Every note, and where it went
 
