@@ -70,8 +70,32 @@ for (const lang of ['en', 'es']) {
   check(await page.isVisible('#tl-flow-thanks') && calm.test(line) && !(await page.innerText('body')).includes(cheerful), `Okay later that day: "${line}", never "${cheerful}"`);
   await context.close();
 }
+// Sad, Lonely, or Numb with a higher mood (a founder's choice, December 24, 2026): a quiet ending, and one small way to support.
 for (const lang of ['en', 'es']) {
-  console.log(`\nAfter a very low check-in, ${lang}`);
+  console.log(`\nHeavy words with a higher mood, ${lang}`);
+  for (const [mood, words, gentle] of [[3, ['sad', 'lonely', 'numb'], true], [5, ['happy', 'sad'], true], [4, ['happy', 'tired', 'stressed', 'anxious'], false]]) {
+    const { context, page } = await open(lang, { seed: SEEDED });
+    await tab(page, 'checkin');
+    await page.click('#tl-checkin [data-tl-push="flow"]');
+    await page.waitForTimeout(300);
+    if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
+    await page.click(`#tl-flow-faces [data-value="${mood}"]`);
+    for (const word of words) await page.click(`#tl-flow-tags [data-value="${word}"]`);
+    await page.click('#tl-flow-done');
+    await page.waitForTimeout(400);
+    const what = `mood ${mood} with ${words.join(', ')}`;
+    check(await page.isVisible('#tl-flow-thanks') && !(await page.isVisible('#tl-flow-support')), `${what}: the thanks line, and the support screen does not open by itself`);
+    check((await page.isVisible('#tl-flow-horizon')) === !gentle, `${what}: ${gentle ? 'no dawn' : 'the dawn, as before'}`);
+    check((await page.isVisible('#tl-flow-gentle-open')) === gentle, `${what}: ${gentle ? 'a small way to support' : 'no extra line'}`);
+    check(await page.evaluate(() => Boolean(JSON.parse(localStorage.getItem('tidelight.onboarding') || '{}').quietDay)) === gentle, `${what}: ${gentle ? 'the rest of the day is quiet' : 'the day is an ordinary one'}`);
+    if (gentle) {
+      check(await page.evaluate(() => { const a = document.getElementById('tl-flow-gentle-open').getBoundingClientRect(); return a.height >= 44; }), `${what}: the way to support is easy to tap`);
+      await page.click('#tl-flow-gentle-open');
+      await page.waitForTimeout(200);
+      check(await page.isVisible('#tl-flow-support a.tl-btn[href="tel:988"]') && await page.evaluate(() => document.activeElement.id === 'tl-flow-support' && window.scrollY < 5), `${what}: tapping it opens the support screen from its top`);
+    }
+    await context.close();
+  }
   // After a very low check-in, 988 is in one line above the choices (December 24, 2026); the buttons stay below them.
   const { context, page } = await open(lang, { seed: SEEDED, viewport: { width: 375, height: 667 } });
   await tab(page, 'checkin');

@@ -6,7 +6,7 @@ import { style, profile, isQuiet, reducedMotion } from './state.js';
 import { devLog } from '../core/dev.js';
 import { choiceGroup, toTop } from './components.js';
 import { haptic } from './haptics.js';
-import { isLowMood, isHeavyFeeling } from '../logic/safety.js';
+import { isLowMood, isHeavyFeeling, endsGently } from '../logic/safety.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
 const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
@@ -68,6 +68,13 @@ function start() {
 // The rule itself lives in logic/safety.js; this keeps the older import path working.
 export { isLowMood };
 
+function openSupport() {
+  onSupport = true;
+  step('support');
+  toTop(); // at once: support is never left part-way down the page
+  $('#tl-flow-support').focus({ preventScroll: true });
+}
+
 async function finish() {
   const mood = Number(faces.get());
   if (!mood) return;
@@ -76,23 +83,19 @@ async function finish() {
   const yesterday = forYesterday;
   forYesterday = false;
   try { await ctx.addQuickCheckIn({ mood, moodLabel: t('mood.' + mood), tagIds: tags.get(), tags: labels, note: $('#tl-flow-note').value.trim().slice(0, CONFIG.checkIn.noteMaxLength), yesterday }); } catch (e) { devLog('check-in not saved', e); }
-  if (isLowMood(mood)) {
-    // Support comes first: no celebration, no streak, and the screen stays until the person leaves it.
-    onSupport = true;
-    step('support');
-    const box = $('#tl-flow-support');
-    toTop(); // at once: support is never left part-way down the page
-    box.focus({ preventScroll: true });
-    return;
-  }
+  // Support comes first: no celebration, no streak, and the screen stays until the person leaves it.
+  if (isLowMood(mood)) { openSupport(); return; }
   // An ordinary check-in ends on the full dawn, one warm line, and a choice of two. Nothing is
   // scored and nothing bursts. (After a very low mood this is never reached: support came first.)
   // On a day that already had a very low check-in (a "quiet" day) there is no dawn and no buzz
   // either: the calm thanks line, whatever style the person chose, the same two choices, and nothing else.
-  const quiet = isQuiet();
+  // Sad, Lonely, or Numb with a higher mood ends the same quiet way, with one small way to support.
+  const gentle = endsGently({ kind: 'quick', mood, tagIds: tags.get() });
+  const quiet = isQuiet() || gentle;
   if (!quiet) haptic('success');
   $('#tl-flow-thanks').textContent = t('checkin.done', null, quiet ? 'calm' : style());
   if (!quiet) { arrive(1); $('#tl-flow-horizon').classList.add('tl-horizon-complete'); }
+  $('#tl-flow-gentle').hidden = !gentle;
   step('done');
   $('#tl-flow-horizon').hidden = quiet;
   toTop();
@@ -127,6 +130,7 @@ export function initCheckin(shell, context) {
   $('#tl-flow-skip').addEventListener('click', () => { clearTimers(); step('mood'); arrive(0.3); });
   $('#tl-flow-breathe').addEventListener('click', () => ctx.startReset());
   $('#tl-flow-done').addEventListener('click', finish);
+  $('#tl-flow-gentle-open').addEventListener('click', openSupport);
   shell.onShow('flow', start);
   shell.onHide('flow', clearTimers);
   // Leaving without finishing: the next check-in is for today again.

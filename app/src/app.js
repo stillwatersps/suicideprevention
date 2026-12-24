@@ -324,7 +324,7 @@ function start() {
     log.sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
     if (api.addCheckIn) api.addCheckIn(now);
     renderLog();
-    try { await saveLog(); await persist(); } finally { window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'quick', mood: entry.mood, late: Boolean(entry.yesterday) } })); }
+    try { await saveLog(); await persist(); } finally { window.dispatchEvent(new CustomEvent('tidelight-checkin', { detail: { t: now.toISOString(), kind: 'quick', mood: entry.mood, tagIds: entry.tagIds || [], late: Boolean(entry.yesterday) } })); }
   }
   const todaysLog = () => { const today = new Date(); return log.filter((item) => sameDay(new Date(item.t), today)); };
   document.addEventListener('click', async (event) => {

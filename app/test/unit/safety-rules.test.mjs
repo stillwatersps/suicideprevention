@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { isLowMood, isHeavyFeeling, showsSupport, isQuietDay } from '../../src/logic/safety.js';
+import { isLowMood, isHeavyFeeling, showsSupport, endsGently, isQuietDay } from '../../src/logic/safety.js';
 import { CONFIG } from '../../src/core/config.js';
 import { dateKey, addDays, daysBetween, evaluate, monthGrid, weekRow, recordCheckIn, emptyStreak } from '../../src/logic/streaks.js';
 
@@ -143,4 +143,16 @@ test('every screen and onboarding page of the redesign carries the draft mark, i
     assert.ok(/id="tl-review"/.test(html), `${name}: the notice the marks link to exists`);
     assert.ok(html.split('class="tl-draft-tag"').length - 1 >= screens.length - 1, `${name}: one mark per screen`);
   }
+});
+
+test('Sad, Lonely, or Numb with a higher mood ends quietly, and support is offered rather than opened', () => {
+  for (const mood of [3, 4, 5]) for (const word of ['sad', 'lonely', 'numb']) {
+    const entry = { kind: 'quick', mood, tagIds: ['happy', word] };
+    assert.equal(endsGently(entry), true, `mood ${mood} with ${word}`);
+    assert.equal(showsSupport(entry), false, 'the support screen does not open by itself');
+  }
+  // Very low moods keep the support screen, whatever words go with them.
+  for (const mood of [1, 2]) { assert.equal(endsGently({ kind: 'quick', mood, tagIds: ['sad'] }), false); assert.equal(showsSupport({ kind: 'quick', mood, tagIds: ['sad'] }), true); }
+  for (const tagIds of [[], ['happy'], ['tired', 'stressed', 'anxious'], undefined, null, 'sad']) assert.equal(endsGently({ kind: 'quick', mood: 4, tagIds }), false, String(tagIds));
+  for (const kind of ['daily', 'meditation', undefined]) assert.equal(endsGently({ kind, mood: 4, tagIds: ['sad'] }), false, String(kind));
 });

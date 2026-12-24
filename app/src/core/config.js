@@ -21,6 +21,9 @@ export const CONFIG = deepFreeze({
     lowMoodMax: 2, // moods 1 and 2 show support instead of the short done line, and never auto-return
     // Feelings in the five-question Daily check-in that show support at the top of its results.
     distressFeelings: ['overwhelmed', 'sad', 'anxious', 'disconnected', 'exhausted'],
+    // Feeling words on the quick check-in that end it quietly, with a way to support, whatever the mood.
+    // A founder's choice, December 24, 2026, for the reviewer to check.
+    heavyTags: ['sad', 'lonely', 'numb'],
     noteMaxLength: 120,
     tags: ['tired', 'stressed', 'sad', 'lonely', 'numb', 'happy', 'focused', 'anxious', 'grateful'],
   },
