@@ -1763,6 +1763,127 @@ def test_quickexit(browser, site, pages, report):
     tab.close()
     quick_exit_keyboard(browser, site, pages, report)
     quick_exit_in_frame(browser, site, report)
+    check_in_after_leaving(browser, site, pages, report)
+
+
+# Fills every place to type or choose on the Daily check-in, with made-up words, and uses its buttons, so
+# that each kind of thing it can hold is on the page: answers, a result, kept reflections, a list item,
+# a saved journal entry, and one half written.
+MADE_UP = "MADE-UP-ENTRY"
+FILL_CHECK_IN = """(function (words) {
+    function click(selector) { document.querySelector(selector).click(); }
+    document.querySelectorAll('.ci-body input[type=radio][value=sad], .ci-body input[type=checkbox]').forEach(function (i) { if (!i.checked) i.click(); });
+    document.querySelectorAll('.ci-body textarea').forEach(function (t, n) { t.value = words + ' ' + n; t.dispatchEvent(new Event('input', {bubbles: true})); });
+    click('.ci-finish');
+    click('#ci-result .ci-keep-idea');
+    click('.ci-card .ci-keep-reflection');
+    click('.ci-show-idea');
+    click('.ci-prompt');
+    click('.ci-add-entry');
+    click('.ci-add-item[data-ci-list="learned"]');
+    click('.ci-prompt');
+    document.querySelector('#ci-entry').value = words + ' half written';
+    document.querySelector('.ci-body input[name=ci-mood][value=sad]').click();
+})(%s)"""
+# Everything of a person's still on the check-in, whether or not it is showing.
+LEFT_ON_CHECK_IN = """(function (words) {
+    var left = [];
+    document.querySelectorAll('.ci-body textarea').forEach(function (t) { if (t.value) left.push('typed in ' + (t.id || t.name)); });
+    document.querySelectorAll('.ci-body input').forEach(function (i) { if (i.checked) left.push('chosen: ' + i.value); });
+    if (document.querySelector('.ci-body').textContent.indexOf(words) !== -1) left.push('an entry in the page');
+    if (JSON.stringify(window.TidelightCheckIn.getState()).indexOf(words) !== -1) left.push('an entry in memory');
+    var state = window.TidelightCheckIn.getState();
+    if (state.checkins.length || state.feeling || state.needs.length || state.explore.length) left.push('a finished check-in or a kept idea in memory');
+    if (!document.querySelector('#ci-result').classList.contains('ci-off')) left.push('the result on screen');
+    if (document.querySelector('.ci-fill-prompt').textContent || document.querySelector('.ci-fill-feeling').textContent) left.push('the prompt or feeling chosen');
+    return left;
+})(%s)"""
+
+
+def go_back(tab, steps=1):
+    index, entries = history_entries(tab)
+    history = tab.send("Page.getNavigationHistory")["entries"]
+    tab.send("Page.navigateToHistoryEntry", {"entryId": history[index - steps]["id"]})
+    tab.browser.pump(1.5)
+
+
+def check_in_after_leaving(browser, site, pages, report):
+    """What was typed or chosen on the Daily check-in is gone when someone comes back to it: with Back after
+    Quick exit, or after another page. Its tabs add steps to the tab's history, so Back can reach the page."""
+    words = json.dumps(MADE_UP)
+    for page, other in (("check-in/index.html", "about/index.html"), ("es/registro-diario/index.html", "es/acerca-de/index.html")):
+        if page not in pages:
+            continue
+        came_back = set()
+        for how in ("restored from memory", "loaded again"):
+            for leave in ("Quick exit", "another page, then Quick exit there"):
+                tab = new_tab(browser, 390, 844, True, allow=[WEATHER])
+                tab.send("Fetch.enable", {"patterns": [{"urlPattern": "https://www.weather.gov/*"}]})
+                # A page with an unload listener is never kept in memory, so Back has to load it again.
+                source = "window.addEventListener('pageshow', function (e) { window.cameFrom = e.persisted ? 'restored from memory' : 'loaded again'; });"
+                if how == "loaded again":
+                    source += "window.addEventListener('unload', function () {});"
+                tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": source})
+                tab.goto(site.url(page))
+                tab.js("document.querySelector('.ci-tabs a[href=\"#ci-journal\"]').click()")
+                tab.js(FILL_CHECK_IN % words)
+                filled = tab.js(LEFT_ON_CHECK_IN % words)
+                if len(filled) < 30:
+                    report.fail("quickexit", page, f"the test didn't fill the check-in: {filled}")
+                tab.js("document.querySelector('.ci-tabs a[href=\"#ci-journey\"]').click()")
+                steps = 1
+                if leave != "Quick exit":
+                    tab.js(f"location.href = {json.dumps(site.url(other))}")
+                    tab.browser.wait_for("Page.loadEventFired", tab.session, 15)
+                    tab.browser.pump(0.3)
+                follow_quick_exit(tab)
+                go_back(tab, steps)
+                where, came = tab.js("location.href"), tab.js("window.cameFrom")
+                label = f"{leave}, then Back, {came}"
+                if not where.startswith(site.url(page)):
+                    report.fail("quickexit", page, f"Back didn't reach the check-in, so nothing was tested: {where}", label)
+                else:
+                    came_back.add(came)
+                left = tab.js(LEFT_ON_CHECK_IN % words) if where.startswith(site.url(page)) else []
+                print(f"  {page}: {leave}, then Back ({came}): {len(left)} thing(s) left")
+                if left:
+                    report.fail("quickexit", page, f"what was typed or chosen comes back: {left}", label)
+                else:
+                    report.ok("quickexit")
+                tab.close()
+        # In a Home Screen app the page isn't left: it waits, blanked, behind weather.gov, and shows again. So it
+        # must be clear as soon as Quick exit is clicked, and leaving must take no longer than before.
+        tab = new_tab(browser, 390, 844, True, allow=[WEATHER])
+        tab.send("Fetch.enable", {"patterns": [{"urlPattern": "https://www.weather.gov/*"}]})
+        tab.goto(site.url(page))
+        tab.js(FILL_CHECK_IN % words)
+        tab.js("""(function () {
+            var begun = 0;
+            window.addEventListener('click', function () { begun = performance.now(); }, true);
+            window.addEventListener('click', function () {
+                console.info('exit-left:' + (%s).length);
+                console.info('exit-hidden:' + document.documentElement.hidden);
+                console.info('exit-took:' + Math.round(performance.now() - begun));
+            });
+        })()""" % (LEFT_ON_CHECK_IN % words))
+        tab.clear_events()
+        guard_click(tab, ".quick-exit")
+        event = tab.browser.wait_for("Fetch.requestPaused", tab.session, 15)
+        said = [arg.get("value", "") for e in tab.browser.events if e.get("sessionId") == tab.session and e["method"] == "Runtime.consoleAPICalled"
+                for arg in e["params"]["args"]]
+        tab.send("Fetch.failRequest", {"requestId": event["params"]["requestId"], "errorReason": "Aborted"})
+        took = [int(s.split(":")[1]) for s in said if str(s).startswith("exit-took:")]
+        print(f"  {page}: Quick exit's own work took {took} ms")
+        if "exit-left:0" not in said or "exit-hidden:true" not in said:
+            report.fail("quickexit", page, f"the check-in isn't cleared and blank as soon as Quick exit is clicked: {said}")
+        elif not took or took[0] > 100:
+            report.fail("quickexit", page, f"clearing the check-in slows Quick exit down: {took} ms")
+        else:
+            report.ok("quickexit")
+        tab.close()
+        # The browser chooses which way a page comes back, so check that both ways were really tried.
+        if came_back != {"restored from memory", "loaded again"}:
+            report.fail("quickexit", page, f"coming back to the check-in was only tried one way: {sorted(came_back)}")
 
 
 ESCAPE = {"key": "Escape", "code": "Escape", "windowsVirtualKeyCode": 27, "nativeVirtualKeyCode": 27}
