@@ -71,6 +71,29 @@ for (const lang of ['en', 'es']) {
   await context.close();
 }
 for (const lang of ['en', 'es']) {
+  console.log(`\nAfter a very low check-in, ${lang}`);
+  // After a very low check-in, 988 is in one line above the choices (December 24, 2026); the buttons stay below them.
+  const { context, page } = await open(lang, { seed: SEEDED, viewport: { width: 375, height: 667 } });
+  await tab(page, 'checkin');
+  await page.click('#tl-checkin [data-tl-push="flow"]');
+  await page.waitForTimeout(300);
+  if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
+  await page.click('#tl-flow-faces [data-value="1"]');
+  await page.click('#tl-flow-done');
+  await page.waitForSelector('#tl-flow-support:not([hidden])');
+  const order = await page.evaluate(() => {
+    const box = document.getElementById('tl-flow-support');
+    const all = Array.from(box.querySelectorAll('a[href^="tel:988"], a[href^="sms:988"], button')).filter((el) => el.getClientRects().length);
+    const first = all.slice(0, 2).map((el) => el.getAttribute('href') || 'button');
+    const line = all[0].closest('p').getBoundingClientRect();
+    return { first, inView: line.top >= 0 && line.bottom <= window.innerHeight, buttons: box.querySelectorAll('a.tl-btn[href^="tel:988"], a.tl-btn[href^="sms:988"]').length };
+  });
+  check(order.first[0] === 'tel:988' && /^sms:988/.test(order.first[1]) && (lang !== 'es' || /AYUDA/.test(order.first[1])), `after a very low check-in, call and text 988 come first: ${order.first.join(', ')}`);
+  check(order.inView, 'and that line is on a small phone\'s first screen');
+  check(order.buttons === 2, 'and the Call 988 and Text 988 buttons are still below');
+  await context.close();
+}
+for (const lang of ['en', 'es']) {
   console.log(`\nThe check-in and the Hotline, ${lang}`);
   for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }]) {
     const { context, page } = await open(lang, { seed: SEEDED, viewport });
