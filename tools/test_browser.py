@@ -175,7 +175,7 @@ MUST_PIN_TEXT = {
 }
 GROUPS = [
     "links", "matrix", "textsize", "keyboard", "menu", "jumps", "folds", "language",
-    "quickexit", "reducedmotion", "welcome", "nojs", "print", "contact", "a11ytree", "axe", "offline", "speed", "modes", "privacy",
+    "quickexit", "reducedmotion", "welcome", "corner", "nojs", "print", "contact", "a11ytree", "axe", "offline", "speed", "modes", "privacy",
 ]
 # Runs in every page and frame before the page's own scripts. A click, tap or Enter on a link that leaves
 # the local test site is stopped, unless the test said to expect that address and answers it with a
@@ -2223,6 +2223,54 @@ def test_welcome(browser, site, pages, report):
             tab.close()
 
 
+CORNER_JS = """(function () {
+    var strip = document.querySelector('.crisis-bar'), call = document.querySelector('.call-float'), exit = document.querySelector('.quick-exit');
+    var s = strip.getBoundingClientRect(), c = call.getBoundingClientRect(), q = exit.getBoundingClientRect();
+    var onTop = function (e, r) { var hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!hit && (hit === e || e.contains(hit)); };
+    var strip988 = strip.querySelector('.strip-988 a').getBoundingClientRect();
+    return {strip: s.bottom > 0 && strip988.bottom > 0, shown: c.width > 0, inside: c.left >= 0 && c.top >= 0 && c.right <= innerWidth && c.bottom <= innerHeight,
+        big: c.width >= 44 && c.height >= 44, onTop: c.width > 0 && onTop(call, c), exitOnTop: onTop(exit, q),
+        apart: !c.width || c.right + 7 < q.left || q.right + 7 < c.left || c.bottom + 7 < q.top || q.bottom + 7 < c.top,
+        fits: call.scrollWidth <= call.clientWidth + 1 && call.scrollHeight <= call.clientHeight + 1,
+        share: Math.round(100 * ((c.width * c.height) + (q.width * q.height)) / (innerWidth * innerHeight))};
+})()"""
+
+
+def test_corner(browser, site, pages, report):
+    """Wherever the crisis strip scrolls away, a Call 988 button stays in the corner across from Quick exit:
+    on screen, uncovered, big enough, and clear of Quick exit. While the strip is on screen it isn't shown."""
+    chosen = [p for p in pages if p in ("get-help/index.html", "es/obtener-ayuda/index.html", "right-now/index.html", "es/ahora-mismo/index.html")]
+    most = 0
+    for page in chosen:
+        tab = new_tab(browser, 390, 844, True)
+        for percent in (100, 150, 200, 310):
+            tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16 * percent // 100, "fixed": 13 * percent // 100}})
+            for width, height in ((320, 568), (360, 640), (375, 667), (390, 664), (390, 844), (430, 932), (568, 320), (667, 375), (750, 292), (844, 390), (932, 430)):
+                tab.resize(width, height, True)
+                tab.goto(site.url(page))
+                where = f"{width}x{height}, text at {percent}%"
+                problems = []
+                for place in ("0", "document.documentElement.scrollHeight / 2", "document.documentElement.scrollHeight"):
+                    tab.js(f"window.scrollTo({{top: {place}, behavior: 'instant'}}); window.dispatchEvent(new Event('scroll'));")
+                    r = tab.js(CORNER_JS)
+                    if r["strip"] and r["shown"]:
+                        problems.append("shows while the strip is on screen")
+                    if not r["strip"]:
+                        most = max(most, r["share"])
+                        for key, words in (("shown", "is missing"), ("inside", "runs off the screen"), ("big", "is under 44 by 44"), ("onTop", "is covered"),
+                                           ("exitOnTop", "covers Quick exit"), ("apart", "is too close to Quick exit"), ("fits", "cuts off its words")):
+                            if not r[key]:
+                                problems.append(words)
+                                break
+                for problem in sorted(set(problems)):
+                    report.fail("corner", page, f"the corner's Call 988 {problem}", where)
+                if not problems:
+                    report.ok("corner")
+        tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16, "fixed": 13}})
+        tab.close()
+    print(f"  With the strip scrolled away, Call 988 and Quick exit together take at most {most}% of the screen.")
+
+
 def test_nojs(browser, site, pages, report):
     tab = new_tab(browser, 390, 844, True)
     tab.send("Emulation.setScriptExecutionDisabled", {"value": True})
@@ -3187,7 +3235,7 @@ def main():
     functions = {
         "matrix": test_matrix, "textsize": test_textsize, "keyboard": test_keyboard, "menu": test_menu,
         "jumps": test_jumps, "folds": test_folds, "language": test_language, "quickexit": test_quickexit,
-        "reducedmotion": test_reducedmotion, "welcome": test_welcome, "nojs": test_nojs, "print": test_print, "contact": test_contact,
+        "reducedmotion": test_reducedmotion, "welcome": test_welcome, "corner": test_corner, "nojs": test_nojs, "print": test_print, "contact": test_contact,
         "a11ytree": test_a11ytree, "axe": test_axe, "offline": test_offline, "speed": test_speed, "modes": test_modes,
         "privacy": test_privacy,
     }

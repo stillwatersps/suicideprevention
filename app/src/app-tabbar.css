@@ -33,9 +33,9 @@ body { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
   body { padding-bottom: 0; }
 }
 
-/* The website's welcome screen (assets/loader.js) is for the website only. In the app, the app's own welcome and
-   setup come first, and that screen covered the tab bar on the homepage for its second and a half. */
-.tl-loader { display: none !important; }
+/* The website's Call 988 corner button is for screens where the crisis strip scrolls away. In the app the strip
+   always stays on screen (ui/strip-fit.js), and the tab bar is where that button would sit. */
+.call-float { display: none !important; }
 
 /* The word "Menu" under the three lines, as on the app's own screens, so the bar looks the same on every
    page in the app (December 8, 2026). The smallest type the app uses (--text-caption); the bar keeps its height. */

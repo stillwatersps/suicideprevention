@@ -616,7 +616,9 @@ def check_pages(failures, notes):
         if "main" not in page.ids or page.first_focusable != "#main":
             fail("the first focusable item must be a skip link to #main")
 
-        bar = [normal_href(link["href"]) for link in page.links if ".crisis-bar" in link["within"]]
+        bar = [normal_href(link["href"]) for link in page.links if ".crisis-bar" in link["within"] and "call-float" not in link["classes"]]
+        if [normal_href(link["href"]) for link in page.links if "call-float" in link["classes"]] != ["tel:988"]:
+            fail("needs exactly one corner button (call-float), and it must call 988")
         for required in ("tel:988", "sms:988", "tel:911"):
             if required not in bar:
                 fail(f"crisis strip is missing {required} (SAFETY rule 1)")
@@ -1644,7 +1646,9 @@ def crisis_controls(tree):
     for node in tree.elements:
         if node.classes & {"crisis-bar", "crisis-actions"}:
             found.append(node)
-            found.extend(inner for inner in node.descendants() if inner.tag == "a")
+            # The corner button (.call-float) is a second copy of the strip's own Call 988, for when the strip has
+            # scrolled away, so it may be hidden. check_page makes sure the strip has its own.
+            found.extend(inner for inner in node.descendants() if inner.tag == "a" and "call-float" not in inner.classes)
     return found
 
 

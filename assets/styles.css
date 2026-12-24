@@ -889,6 +889,34 @@ html:not(.js) .site-nav > ul { position: static; border: 0; }
 @media (max-width: 639px) {
   .quick-exit { min-height: 44px; padding: 0 14px; font-size: .9rem; right: 8px; bottom: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
 }
+/* Call 988, for screens too small or text too large to pin the crisis strip: once the strip has scrolled
+   away, this stays in the corner across from Quick exit. A founder's choice, December 24, 2026; a proposal,
+   see notes/DECISIONS.md. It is hidden wherever the strip is pinned, while the strip is still on screen
+   (html.qe-in-strip), and on wide screens, whose header stays. Without JavaScript it shows from the start. */
+.call-float {
+  display: none;
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  z-index: 70;
+  align-items: center;
+  /* Quick exit is about 2.6rem and 66px wide with its margin. The words wrap in what is left, at least 8px
+     away from it, and stop growing at 5vw, so the two never meet. */
+  max-width: calc(100vw - 2.65rem - 84px);
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px solid #fff;
+  background: var(--forest-deep);
+  color: #fff;
+  font-size: min(.9rem, max(16px, 5vw));
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+}
+.call-float:focus-visible { outline-color: #13261D; outline-offset: 3px; }
+@media (max-width: 959px) { .call-float { display: inline-flex; } }
 /* Room at the bottom so the button never covers the last line of a page. */
 body { padding-bottom: 76px; }
 /* Wherever the crisis line is pinned, Quick exit rides inside it. It never sits on top of
@@ -910,6 +938,7 @@ body { padding-bottom: 76px; }
       border-color: #9FB2A6;
     }
     .quick-exit:focus-visible { outline-color: var(--amber); outline-offset: 1px; }
+    .call-float { display: none; }
     body { padding-bottom: 0; }
   }
 }
@@ -936,6 +965,7 @@ body { padding-bottom: 76px; }
   html:lang(en) .crisis-bar { position: static; }
   html:lang(en) .quick-exit { position: fixed; margin-left: 0; padding: 0 14px; gap: 8px; }
   html:lang(en) .quick-exit:focus-visible { outline-color: #3D3F3C; outline-offset: 3px; }
+  html:lang(en) .call-float { display: inline-flex; }
   html:lang(en) body { padding-bottom: 76px; }
   html:lang(en) { --jump-em: 1rem; --jump-px: 16px; }
 }
@@ -944,6 +974,7 @@ body { padding-bottom: 76px; }
   html:lang(es) .crisis-bar { position: static; }
   html:lang(es) .quick-exit { position: fixed; margin-left: 0; padding: 0 14px; gap: 8px; }
   html:lang(es) .quick-exit:focus-visible { outline-color: #3D3F3C; outline-offset: 3px; }
+  html:lang(es) .call-float { display: inline-flex; }
   html:lang(es) body { padding-bottom: 76px; }
   html:lang(es) { --jump-em: 1rem; --jump-px: 16px; }
 }
@@ -991,6 +1022,7 @@ body { padding-bottom: 76px; }
       html[lang="en"] .crisis-bar p a::first-letter { text-transform: uppercase; }
       html[lang="en"] .quick-exit { position: static; order: 3; flex: none; margin-left: 12px; min-height: 44px; padding: 0 12px; gap: 6px; font-size: .9rem; box-shadow: none; border-color: #9FB2A6; }
       html[lang="en"] .quick-exit:focus-visible { outline-color: var(--amber); outline-offset: 1px; }
+      html[lang="en"] .call-float { display: none; }
       html[lang="en"] body { padding-bottom: 0; }
       html[lang="en"] { --jump-em: 3.9rem; --jump-px: 62px; }
     }
@@ -1003,6 +1035,7 @@ body { padding-bottom: 76px; }
       html[lang="es"] .crisis-bar p a::first-letter { text-transform: uppercase; }
       html[lang="es"] .quick-exit { position: static; order: 3; flex: none; margin-left: 12px; min-height: 44px; padding: 0 12px; gap: 6px; font-size: .9rem; box-shadow: none; border-color: #9FB2A6; }
       html[lang="es"] .quick-exit:focus-visible { outline-color: var(--amber); outline-offset: 1px; }
+      html[lang="es"] .call-float { display: none; }
       html[lang="es"] body { padding-bottom: 0; }
       html[lang="es"] { --jump-em: 3.9rem; --jump-px: 62px; }
     }
@@ -1311,7 +1344,7 @@ html:not(.ci-ready) .ci-erase, html:not(.ci-ready) .ci-kept-reflection-note, htm
   /* Any page: plain text on white, with the crisis line, and without on-screen controls. */
   :root { color-scheme: light; --paper: #fff; --sand: #fff; --ink: #000; --body: #111; --muted: #333; --plum: #000; --forest: #000; --line: #999; --on-forest: #000; --on-forest-soft: #111; --amber-soft: #fff; --plum-soft: #fff; --link: #000; }
   body { background: #fff; color: #111; padding: 0; }
-  .quick-exit, .skip-link, .menu-button, .header-cta, .site-nav, .toc, .offline-note, .hero-photo, .hero-curve, .lang-switch, .lang-link, .access-link, .breadcrumb, .text-link, .print-actions { display: none !important; }
+  .quick-exit, .call-float, .skip-link, .menu-button, .header-cta, .site-nav, .toc, .offline-note, .hero-photo, .hero-curve, .lang-switch, .lang-link, .access-link, .breadcrumb, .text-link, .print-actions { display: none !important; }
   .crisis-bar { position: static; background: #fff; color: #000; border: 1px solid #000; }
   .crisis-bar p a { color: #000; }
   .site-header { position: static; border-bottom: 1px solid #999; }
@@ -1441,6 +1474,7 @@ html:not(.ci-ready) .ci-erase, html:not(.ci-ready) .ci-kept-reflection-note, htm
    menu.js removes the class and it floats at the bottom right as before. December 7, 2026. */
 html.qe-in-strip .quick-exit { position: static; order: 3; flex: none; margin: 6px 0 0 auto; min-height: 44px; padding: 0 12px; gap: 6px; font-size: .9rem; box-shadow: none; border-color: #9FB2A6; }
 html.qe-in-strip .crisis-bar { flex-wrap: wrap; }
+html.qe-in-strip .call-float { display: none; }
 
 /* Without JavaScript the list can't fold away. On screens 960px wide or more it sits in a header that stays
    put, so only the five pages that were always in that row are shown there, and the header stays as short as
