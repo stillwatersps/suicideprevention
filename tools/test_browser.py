@@ -27,6 +27,7 @@ import json
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -177,6 +178,9 @@ GROUPS = [
     "links", "matrix", "textsize", "keyboard", "menu", "jumps", "folds", "language",
     "quickexit", "reducedmotion", "welcome", "corner", "nojs", "print", "contact", "a11ytree", "axe", "offline", "speed", "modes", "privacy",
 ]
+# With --parallel, each of these lists runs in a browser of its own at the same time. Then every other group runs with
+# the computer to itself, because some of them, such as speed, measure time. None of these three does.
+SIDE_BY_SIDE = [["matrix"], ["jumps"], ["textsize", "corner"]]
 # Runs in every page and frame before the page's own scripts. A click, tap or Enter on a link that leaves
 # the local test site is stopped, unless the test said to expect that address and answers it with a
 # stand-in. A call, text, or other app link is always stopped, whatever its letter case. The browser
@@ -2315,10 +2319,12 @@ def test_corner(browser, site, pages, report):
             for percent in (100, 150, 200, 310):
                 tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16 * percent // 100, "fixed": 13 * percent // 100}})
                 for (width, height), font in [(size, font) for size in CORNER_SIZES for font in CORNER_FONTS if not font or size[0] <= 320]:
-                    tab.resize(width, height, True)
-                    tab.goto(site.url(page))
-                    if font:
-                        tab.js(f"document.documentElement.style.setProperty('--sans', '{font}'); window.dispatchEvent(new Event('resize')); document.body.offsetHeight")
+                    if font:  # The same page again, back at the top, in another font.
+                        tab.js(f"window.scrollTo({{top: 0, behavior: 'instant'}}); document.documentElement.style.setProperty('--sans', '{font}'); "
+                               "document.body.offsetHeight; window.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('scroll'))")
+                    else:
+                        tab.resize(width, height, True)
+                        tab.goto(site.url(page))
                     seen = tab.js(CORNER_JS % {"js": "true" if scripts else "false"})
                     most, steps = max(most, seen["most"]), steps + seen["steps"]
                     for problem in seen["problems"]:
@@ -3268,13 +3274,37 @@ def take_screenshots(browser, site, pages, directory):
     tab.close()
 
 
+def run_parallel():
+    """Every group, with the slow ones side by side. Fails if any part fails, or doesn't finish."""
+    rest = [g for g in GROUPS if not any(g in part for part in SIDE_BY_SIDE)]
+    codes = []
+    for parts in (SIDE_BY_SIDE, [rest]):
+        with tempfile.TemporaryDirectory() as folder:
+            running = []
+            for number, part in enumerate(parts):
+                log = open(pathlib.Path(folder) / str(number), "w+", encoding="utf-8")
+                running.append((part, log, subprocess.Popen([sys.executable, __file__, "--only", ",".join(part)], stdout=log, stderr=subprocess.STDOUT)))
+            for part, log, process in running:
+                codes.append(process.wait())
+                log.seek(0)
+                print(f"== {', '.join(part)} (exit {codes[-1]})\n{log.read()}", flush=True)
+                log.close()
+    print("Every group passed." if not any(codes) else "At least one group failed: see FAIL above.")
+    return max(abs(code) for code in codes) and 1
+
+
 def main():
     parser = argparse.ArgumentParser(description="Test the website in a real browser.")
     parser.add_argument("--only", default=",".join(GROUPS), help="comma-separated groups: " + ", ".join(GROUPS))
     parser.add_argument("--pages", default="", help="only pages whose path contains this text")
     parser.add_argument("--screens", default="", help="save phone screenshots in this folder")
     parser.add_argument("--out", default="", help="write the results as JSON to this file")
+    parser.add_argument("--parallel", action="store_true", help="run every group, with the slowest side by side")
     args = parser.parse_args()
+    if args.parallel:
+        if len(sys.argv) > 2:
+            parser.error("--parallel runs everything, so it takes no other option")
+        return run_parallel()
 
     if not find_chrome():
         print("Google Chrome or Chromium was not found, so nothing was tested.")

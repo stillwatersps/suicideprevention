@@ -228,3 +228,8 @@ strip's links breaks over two lines. It fails on the styles from `ba6e57e`.
 Checked on the finished code, in desktop Chrome and Chromium with phone-size emulation: every group of `tools/test_browser.py`, with
 only the same 6 failures, which don't happen on GitHub's computer; `tools/check_site.py`; and the app's `test:safety`,
 `pages-test.mjs`, and `a11y-test.mjs`. The rest of the app's tests were left to GitHub. Not tried on a phone.
+
+On commit `d5d37ab` GitHub's browser check ran out of its 20 minutes and was cancelled, because the longer corner test pushed the job over.
+No test had failed, but three groups hadn't run. The corner test now changes the font without loading the page again, at the same 99,774
+points of the scroll, and `tools/test_browser.py --parallel` runs the slowest groups side by side. GitHub uses that. Every group still
+runs, and the ones that measure time still have the computer to themselves.
