@@ -148,8 +148,7 @@
     if (!moveClear()) {
       // Too tall to fit anywhere: Quick exit is still in the strip, so the words can use the whole width on fewer lines.
       spare.style.maxWidth = 'calc(100vw - 16px)';
-      // With text this large one link can fill the screen for a moment. Then the button keeps to the bottom edge.
-      if (!moveClear()) spare.style.bottom = '0px';
+      if (!moveClear()) coverLeast();
     }
   }
   // Moves the button to its own corner, or else to the lowest clear place on the left side. False if there is none.
@@ -172,6 +171,24 @@
         return true;
       });
     });
+  }
+  // With very large text the strip's links can leave no clear place for a few pixels of scrolling. Then the button
+  // takes the place that covers the least of them. It never lies on Quick exit, and keeps a gap from it if it can.
+  function coverLeast() {
+    var box = spare.getBoundingClientRect(), best = Infinity, place = 0;
+    var links = document.querySelectorAll('.crisis-bar p a, .quick-exit');
+    for (var top = 0; top <= window.innerHeight - box.height; top += 2) {
+      var cost = 0;
+      Array.prototype.forEach.call(links, function (item) {
+        var r = item.getBoundingClientRect();
+        var over = Math.min(r.bottom, top + box.height) - Math.max(r.top, top);
+        if (item.className === 'quick-exit') {
+          if (over > -GAP && r.right + GAP > box.left && r.left - GAP < box.right) cost += over > 0 ? 9999 : 0.05;
+        } else if (over > 0 && r.right > box.left && r.left < box.right) cost += over / r.height;
+      });
+      if (cost <= best) { best = cost; place = top; }
+    }
+    spare.style.bottom = (window.innerHeight - place - box.height) + 'px';
   }
   // Corner button, end.
   measure();

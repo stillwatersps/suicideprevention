@@ -205,3 +205,26 @@ four text sizes, on Get Help and Right now in both languages.
 - `tools/check_site.py` passes, on 29 pages.
 - `tools/test_browser.py`: the same 6 failures as before this work (4 in matrix, 2 in jumps), and no others.
 - `tools/test_webkit.py` was not run: it needs a Mac.
+
+### After the push: GitHub's browser check failed, December 25, 2026
+
+The corner button's test failed on GitHub on commit `ba6e57e`, though it had passed here. GitHub's computer uses another font,
+which moves every line. The same failures came back here with the font Liberation Sans, and they were real:
+
+- **"Call 911" could break up.** On very narrow screens with very large text, the strip's 911 line was squeezed beside Quick exit.
+  The long-word fix in item 3 then split its words, even "911" into "91" and "1". Now the words stay whole. Where the line and
+  Quick exit can't sit side by side, Quick exit takes the next row, which is nearer the top than it was.
+- **The corner button could touch Quick exit** in a wide font, in Spanish, even at normal text size. The room kept for Quick
+  exit is now measured for wide fonts.
+- **The exception in item 2 is replaced.** Where the strip's links leave no clear place, the button takes the place that covers the
+  least of them, and never covers Quick exit. It can sit right beside it for a few pixels of scrolling.
+- **The homepage's cards** no longer push the page wider than a 200 px screen with 310% text.
+- Not changed: at 200 px wide with 310% text in a wide font, the border of the Spanish Quick exit is wider than the screen. Its
+  words are all on screen. Making it narrower would mean shrinking Quick exit, so it was left alone.
+
+The test now also covers both homepages, tries screens up to 320 px wide in three widths of font, and fails if a word in the
+strip's links breaks over two lines. It fails on the styles from `ba6e57e`.
+
+Checked on the finished code, in desktop Chrome and Chromium with phone-size emulation: every group of `tools/test_browser.py`, with
+only the same 6 failures, which don't happen on GitHub's computer; `tools/check_site.py`; and the app's `test:safety`,
+`pages-test.mjs`, and `a11y-test.mjs`. The rest of the app's tests were left to GitHub. Not tried on a phone.

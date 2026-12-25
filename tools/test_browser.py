@@ -2242,11 +2242,15 @@ CORNER_JS = """(function () {
         });
     }
     function meet(a, b, gap) { return a.right + gap > b.left && b.right + gap > a.left && a.bottom + gap > b.top && b.bottom + gap > a.top; }
-    // With very large text one link can fill the screen for a few pixels of scrolling, with under 44px free above and
-    // below it, so no button fits beside it. Then the button may lie on its edge, if the link's middle stays clear.
-    function fills(r) {
-        var mid = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        return r.top < 44 && seenHeight - r.bottom < 44 && r.height > 88 && mid !== call;
+    // With very large text the strip's links can leave no gap as tall as the button for a few pixels of scrolling. Then
+    // the button may lie on part of a link, if the link's middle stays clear to tap.
+    function noRoom(c, r) {
+        var mid = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), from = 0, room = 0;
+        links.concat(exit).map(function (a) { return a.getBoundingClientRect(); })
+            .filter(function (b) { return b.right > c.left && b.left < c.right && b.bottom > 0 && b.top < seenHeight; })
+            .sort(function (a, b) { return a.top - b.top; })
+            .forEach(function (b) { room = Math.max(room, b.top - from); from = Math.max(from, b.bottom); });
+        return Math.max(room, seenHeight - from) < c.height && mid !== call;
     }
     function note(words) { if (out.problems.indexOf(words) < 0) out.problems.push(words); }
     function look() {
@@ -2263,15 +2267,27 @@ CORNER_JS = """(function () {
         if (call.scrollWidth > call.clientWidth + 1 || call.scrollHeight > call.clientHeight + 1) note('cuts off its words');
         var words = document.createRange(); words.selectNodeContents(call);
         Array.prototype.forEach.call(words.getClientRects(), function (r) { if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) note('lets its words spill out'); });
-        if (meet(c, q, 7)) note('is too close to Quick exit');
-        if (!leaving && !whole(exit)) note('shows, but Quick exit is not whole on screen');
+        // While the strip leaves a tiny screen there can be no room for the gap. Even then they never overlap.
+        if (meet(c, q, leaving && %(js)s ? -0.6 : 7)) note('is too close to Quick exit');
+        // Quick exit's words, not its border: at 200px wide with 310%% text in a wide font, the Spanish border is wider.
+        var exitWords = document.createRange(); exitWords.selectNodeContents(exit); var ew = exitWords.getBoundingClientRect();
+        if (!leaving && (ew.left < 0 || ew.right > seenWidth || q.top < 0 || q.bottom > seenHeight)) note("shows, but Quick exit's words are not whole on screen");
         // While the strip leaves the screen, the button covers no other way to call or text. Later, a link in the
         // page can pass under it, as under Quick exit, and scrolling moves it clear.
         if (leaving && %(js)s) links.forEach(function (a) {
-            Array.prototype.forEach.call(a.getClientRects(), function (r) { if (meet(c, r, -0.6) && !fills(r)) note('covers "' + a.textContent.trim() + '" while the strip leaves the screen'); });
+            Array.prototype.forEach.call(a.getClientRects(), function (r) { if (meet(c, r, -0.6) && !noRoom(c, r)) note('covers "' + a.textContent.trim() + '" while the strip leaves the screen'); });
         });
     }
     function go(y) { window.scrollTo({top: y, behavior: 'instant'}); window.dispatchEvent(new Event('scroll')); look(); }
+    // No crisis number or word in the strip's links is split over two lines, such as "91" above "1".
+    document.querySelectorAll('.crisis-bar p a').forEach(function (a) {
+        var walk = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), node, find = /[^\\s]+/g, hit;
+        while ((node = walk.nextNode())) while ((hit = find.exec(node.data))) {
+            var word = document.createRange(); word.setStart(node, hit.index); word.setEnd(node, hit.index + hit[0].length);
+            var parts = word.getClientRects();
+            if (parts.length > 1 && parts[parts.length - 1].top > parts[0].top + parts[0].height / 2) out.problems.push('is fine, but the strip splits the word "' + hit[0] + '" in "' + a.textContent.trim() + '" over two lines');
+        }
+    });
     // Every few pixels from the top until the strip has gone, then the middle and the end of the page.
     var end = strip.getBoundingClientRect().bottom + window.scrollY + 12, page = document.documentElement.scrollHeight;
     var pinned = getComputedStyle(strip).position === 'sticky';
@@ -2279,9 +2295,12 @@ CORNER_JS = """(function () {
     go(page / 2); go(page);
     return out;
 })()"""
-CORNER_PAGES = ("get-help/index.html", "es/obtener-ayuda/index.html", "right-now/index.html", "es/ahora-mismo/index.html")
+CORNER_PAGES = ("index.html", "es/index.html", "get-help/index.html", "es/obtener-ayuda/index.html", "right-now/index.html", "es/ahora-mismo/index.html")
 CORNER_SIZES = ((200, 400), (250, 500), (256, 550), (280, 653), (320, 256), (320, 568), (360, 640), (375, 667), (390, 664), (390, 844), (430, 932),
                 (568, 320), (667, 375), (750, 292), (844, 390), (932, 430))
+# Letters are wider or narrower on each phone and computer, which moves every line. So the narrowest screens are tried in
+# three widths of font too, where the computer has them: its own, then narrower and wider ones.
+CORNER_FONTS = ("", "Liberation Sans, Arial, sans-serif", "DejaVu Sans, Verdana, sans-serif")
 
 
 def test_corner(browser, site, pages, report):
@@ -2295,13 +2314,15 @@ def test_corner(browser, site, pages, report):
             tab.send("Emulation.setScriptExecutionDisabled", {"value": not scripts})
             for percent in (100, 150, 200, 310):
                 tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16 * percent // 100, "fixed": 13 * percent // 100}})
-                for width, height in CORNER_SIZES:
+                for (width, height), font in [(size, font) for size in CORNER_SIZES for font in CORNER_FONTS if not font or size[0] <= 320]:
                     tab.resize(width, height, True)
                     tab.goto(site.url(page))
+                    if font:
+                        tab.js(f"document.documentElement.style.setProperty('--sans', '{font}'); window.dispatchEvent(new Event('resize')); document.body.offsetHeight")
                     seen = tab.js(CORNER_JS % {"js": "true" if scripts else "false"})
                     most, steps = max(most, seen["most"]), steps + seen["steps"]
                     for problem in seen["problems"]:
-                        report.fail("corner", page, f"the corner's Call 988 {problem}", f"{width}x{height}, text at {percent}%" + ("" if scripts else ", JavaScript off"))
+                        report.fail("corner", page, f"the corner's Call 988 {problem}", f"{width}x{height}, text at {percent}%" + (f", {font.split(',')[0]}" if font else "") + ("" if scripts else ", JavaScript off"))
                     if not seen["problems"]:
                         report.ok("corner")
         tab.send("Emulation.setScriptExecutionDisabled", {"value": False})

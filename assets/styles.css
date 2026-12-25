@@ -902,13 +902,13 @@ html:not(.js) .site-nav > ul { position: static; border: 0; }
   bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
   z-index: 70;
   align-items: center;
-  /* Quick exit is about 2.6rem and 66px wide with its margin. The words wrap in what is left, at least 8px
-     away from it, and stop growing at 5vw, so the two never meet. */
-  max-width: calc(100vw - 2.65rem - 84px);
-  /* Where that leaves under 80px, too little for the longest word (200% text at 250px wide), the button sits above
+  /* Quick exit is up to 3.2rem and 58px wide, in Spanish and in a wide font such as Verdana. The words wrap in what is
+     left, at least 8px away from it, and stop growing at 5vw, so the two never meet. */
+  max-width: calc(100vw - 3.2rem - 82px);
+  /* Where that leaves under 86px, too little for the longest word (200% text at 250px wide), the button sits above
      Quick exit instead and can use the whole width. 999 turns "any shortfall at all" into a full step. */
-  --corner-short: calc((2.65rem + 164px - 100vw) * 999);
-  max-width: min(100vw - 16px, max(100vw - 2.65rem - 84px, var(--corner-short)));
+  --corner-short: calc((3.2rem + 168px - 100vw) * 999);
+  max-width: min(100vw - 16px, max(100vw - 3.2rem - 82px, var(--corner-short)));
   bottom: calc(env(safe-area-inset-bottom, 0px) + 8px + clamp(0px, var(--corner-short), 1.6rem + 30px));
   min-height: 44px;
   padding: 6px 12px;
@@ -1489,9 +1489,19 @@ html.call-in-strip .call-float { display: none; }
 @media (max-width: 9.9em) {
   body, body * { overflow-wrap: anywhere; min-width: 0; }
   .brand, .brand-text, .brand-name, .skip-link, .text-link, .action, .action span { max-width: 100%; white-space: normal; }
+  /* The strip's words stay whole, "911" above all, unless one word alone is wider than the screen. Where the
+     911 line and Quick exit can't sit side by side, Quick exit takes the next row. */
+  .crisis-bar, .crisis-bar * { overflow-wrap: break-word; }
+  .crisis-bar .strip-911 { min-width: auto; max-width: 100%; }
+}
+@media (max-width: 6em) {
+  /* The icon leaves the homepage cards' words no room here, so each part of a card takes its own row. */
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .card > * { grid-column: 1; grid-row: auto; justify-self: start; }
 }
 @media (max-width: 16em) {
   .action, .action *, .support-card, .support-card *, .support-cards-title, .trust * { overflow-wrap: anywhere; min-width: 0; }
+  .text-link { max-width: 100%; white-space: normal; }
 }
 
 /* Without JavaScript the list can't fold away. On screens 960px wide or more it sits in a header that stays
