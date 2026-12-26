@@ -16,11 +16,14 @@ const dayOf = (value, dateKey) => {
 };
 
 // log: the check-in log ({ t, kind, mood, tags }); sessions: meditations ({ startedAt, completed });
-// journalDates: when journal entries were written. `sinceKey` is the first day that counts and
+// journalDates: when journal entries were written. `tagNames`: the tags that may be listed, as the words the
+// log keeps (it stores what was on the button, not an id). Any other tag is left out: one that names a hard
+// feeling, one this version doesn't know, or one kept while the app was in the other language. `sinceKey` is the first day that counts and
 // `dateKey` turns a Date into the day it belongs to (local time, the same one the streak uses).
 // Returns { days, enough, items: [{ kind: 'tag' | 'meditation' | 'journal', name, count }] }.
-export function whatHelps({ log, sessions, journalDates, sinceKey, dateKey, limits }) {
+export function whatHelps({ log, sessions, journalDates, tagNames, sinceKey, dateKey, limits }) {
   const better = new Set();
+  const allowed = new Set(Array.isArray(tagNames) ? tagNames : []);
   const tagsByDay = new Map();
   for (const item of Array.isArray(log) ? log : []) {
     if (!item || typeof item !== 'object') continue;
@@ -29,7 +32,7 @@ export function whatHelps({ log, sessions, journalDates, sinceKey, dateKey, limi
     const mood = Number(item.mood);
     if (item.kind === 'quick' && Number.isInteger(mood) && mood >= BETTER_MOOD && mood <= 5) better.add(day);
     for (const tag of Array.isArray(item.tags) ? item.tags : []) {
-      if (typeof tag !== 'string' || !tag.trim()) continue;
+      if (typeof tag !== 'string' || !tag.trim() || !allowed.has(tag.trim())) continue;
       if (!tagsByDay.has(day)) tagsByDay.set(day, new Set());
       tagsByDay.get(day).add(tag.trim().slice(0, 40));
     }

@@ -19,6 +19,7 @@ export function renderHelps(ctx) {
     log: ctx.getLog(),
     sessions: state.sessions,
     journalDates: (Array.isArray(page.entries) ? page.entries : []).map((entry) => entry && entry.date),
+    tagNames: CONFIG.helps.tags.map((id) => t('tag.' + id)).filter(Boolean),
     sinceKey: dateKey(since),
     dateKey,
     limits: CONFIG.helps,

@@ -34,6 +34,10 @@
 
   root.classList.add('ci-ready');
 
+  // Browsers keep a page's choices with the tab's history, and put them back when the page is loaded again,
+  // unless told not to. The text boxes say so in the page itself.
+  $$('input', body).forEach(function (input) { input.setAttribute('autocomplete', 'off'); });
+
   // ---- Sections as tabs. Without this script they are all shown, one after another.
   var panels = $$('.ci-panel', body);
   var tabs = $$('.ci-tabs a', body);
@@ -374,7 +378,7 @@
     show(confirmLine, false);
     focusOn($('.ci-erase-start', body));
   });
-  $('.ci-erase-yes', body).addEventListener('click', function () {
+  function clearEverything() {
     state = emptyState();
     shown = {};
     $$('textarea', body).forEach(function (box) { box.value = ''; });
@@ -389,6 +393,10 @@
     show(idea, false);
     $$('.ci-set-aside, .ci-kept-note, .ci-kept-reflection-note', body).forEach(function (note) { show(note, false); });
     show(confirmLine, false);
+    show(doneLine, false);
+  }
+  $('.ci-erase-yes', body).addEventListener('click', function () {
+    clearEverything();
     show(doneLine, true);
     focusOn($('#ci-erase-title', body));
   });
@@ -398,6 +406,26 @@
   $$('.ci-set-aside, .ci-kept-note, .ci-kept-reflection-note', body).forEach(function (note) { show(note, false); });
   renderEntries();
   renderJourney();
+
+  // Leaving the page clears it, so nobody who presses Back later finds what was typed or chosen: after
+  // Quick exit, or after another page, since the sections above add steps to the tab's history. A browser
+  // can keep a page whole in memory, or load it again and put the choices back, so it is cleared on the way
+  // out and again on the way in. The phone app saves on purpose and marks the page 'app' (app/src/app.js):
+  // there this does nothing, or its saving would keep an empty check-in over the person's own.
+  function clearOnLeaving() { if (!root.classList.contains('app')) clearEverything(); }
+  // In a Home Screen app the page stays behind weather.gov and shows again later, with no 'pagehide'. The
+  // click has already blanked the page and started leaving by the time it gets to the window.
+  window.addEventListener('click', function (event) {
+    if (event.target && event.target.closest && event.target.closest('.quick-exit')) clearOnLeaving();
+  });
+  window.addEventListener('pagehide', clearOnLeaving);
+  // Only for a page that was here before: on a first visit, someone may start typing before it finishes loading.
+  function cameBack() {
+    var entry = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    return Boolean(entry && (entry.type === 'back_forward' || entry.type === 'reload'));
+  }
+  window.addEventListener('pageshow', function (event) { if (event.persisted) clearOnLeaving(); });
+  if (cameBack()) clearOnLeaving();
   if (location.hash) followHash();
 
   // For the phone app only (app/), which saves on the phone. The website never calls these, and

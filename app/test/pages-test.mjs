@@ -36,6 +36,33 @@ const langOf = (path) => (path.startsWith('es/') ? 'es' : 'en');
 const { base, close } = await serve();
 const browser = await openBrowser();
 
+// Every page has one way to the Hotline's card on Get Help: a quiet line, or on the app's own two pages a card.
+// The link is tapped. It opens a page in the app, never the Hotline itself.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await context.route((url) => !url.href.startsWith(base), (route) => route.abort());
+  await context.addInitScript(SEEDED);
+  const page = await context.newPage();
+  for (const path of [...sitePages, ...APP_PAGES]) {
+    await page.goto(base + path);
+    // The website's page-not-found page. Its links all use the public website's address, and the app never shows it.
+    if (path === '404.html') {
+      check(await page.isVisible('.support-quiet#support-dv a[href="/suicideprevention/get-help/#domestic-violence"]'), '404.html: the partner violence line is there, with its link');
+      continue;
+    }
+    const card = APP_PAGES.includes(path);
+    const link = page.locator('#support-dv a');
+    const there = await page.locator(card ? '.support-card#support-dv' : '.support-quiet#support-dv').count() === 1 && await page.locator('#support-dv').count() === 1 && await link.count() === 1 && await link.isVisible();
+    let landed = false;
+    if (there && /^(?!\w+:).*#domestic-violence$/.test(await link.getAttribute('href'))) {
+      await link.click();
+      landed = await page.waitForFunction(() => { const e = document.getElementById('domestic-violence'); if (!e || !e.offsetHeight) return false; const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; }, null, { timeout: 8000 }).then(() => true, () => false);
+    }
+    check(there && landed, `${path}: the partner violence ${card ? 'card' : 'line'} is there, and its link lands on the Hotline's card on Get Help`);
+  }
+  await context.close();
+}
+
 for (const scheme of ['light', 'dark']) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme });
   const outside = [];

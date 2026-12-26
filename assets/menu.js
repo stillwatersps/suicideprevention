@@ -114,6 +114,9 @@
   if (!exit || !window.getComputedStyle) return;
   var root = document.documentElement;
   var floats = false;
+  var spare = strip.querySelector('.call-float');
+  var own = strip.querySelector('.strip-988 a[href^="tel:"]');
+  var GAP = 8;
   // Whether this screen and text size leave Quick exit floating. Read without the class, on load and resize.
   // While it can float, the strip keeps its height with Quick exit inside, so nothing on the page moves when
   // Quick exit leaves the strip to float.
@@ -130,7 +133,64 @@
   function place() {
     var inStrip = floats && strip.getBoundingClientRect().bottom > 0;
     root.classList.toggle('qe-in-strip', inStrip);
+    if (spare && own) placeCall(inStrip);
   }
+  // Corner button, start. The app's pages have no corner button, so its build leaves this part out.
+  // The corner's Call 988 button takes over as soon as the strip's own Call 988 is not whole on screen, which can
+  // be well before the last of the strip has gone. Until the strip has gone, the button moves up if it would lie on
+  // Quick exit or on another call or text link, so it never covers one. Found in a recheck, December 24, 2026.
+  function placeCall(inStrip) {
+    var link = own.getBoundingClientRect();
+    var whole = floats && link.top >= 0 && link.bottom <= window.innerHeight;
+    root.classList.toggle('call-in-strip', whole);
+    spare.style.bottom = spare.style.maxWidth = '';
+    if (whole || !inStrip) return;
+    if (!moveClear()) {
+      // Too tall to fit anywhere: Quick exit is still in the strip, so the words can use the whole width on fewer lines.
+      spare.style.maxWidth = 'calc(100vw - 16px)';
+      if (!moveClear()) coverLeast();
+    }
+  }
+  // Moves the button to its own corner, or else to the lowest clear place on the left side. False if there is none.
+  function moveClear() {
+    var box = spare.getBoundingClientRect();
+    if (!box.width) return true;
+    var inWay = [];
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="tel:"], a[href^="sms:"], .quick-exit'), function (item) {
+      if (item === spare) return;
+      Array.prototype.forEach.call(item.getClientRects(), function (r) {
+        if (r.right + GAP > box.left && r.left - GAP < box.right && r.bottom > 0 && r.top < window.innerHeight) inWay.push(r);
+      });
+    });
+    // With a gap if there is room for one, or else without.
+    return [GAP, 0].some(function (gap) {
+      var lowest = window.innerHeight - gap - box.height;
+      return [box.top, lowest].concat(inWay.map(function (r) { return r.top - gap - box.height; }).sort(function (a, b) { return b - a; })).some(function (top) {
+        if (top < 0 || top > lowest || !inWay.every(function (r) { return top + box.height + gap <= r.top + 0.5 || top + 0.5 >= r.bottom + gap; })) return false;
+        if (top !== box.top) spare.style.bottom = (window.innerHeight - top - box.height) + 'px';
+        return true;
+      });
+    });
+  }
+  // With very large text the strip's links can leave no clear place for a few pixels of scrolling. Then the button
+  // takes the place that covers the least of them. It never lies on Quick exit, and keeps a gap from it if it can.
+  function coverLeast() {
+    var box = spare.getBoundingClientRect(), best = Infinity, place = 0;
+    var links = document.querySelectorAll('.crisis-bar p a, .quick-exit');
+    for (var top = 0; top <= window.innerHeight - box.height; top += 2) {
+      var cost = 0;
+      Array.prototype.forEach.call(links, function (item) {
+        var r = item.getBoundingClientRect();
+        var over = Math.min(r.bottom, top + box.height) - Math.max(r.top, top);
+        if (item.className === 'quick-exit') {
+          if (over > -GAP && r.right + GAP > box.left && r.left - GAP < box.right) cost += over > 0 ? 9999 : 0.05;
+        } else if (over > 0 && r.right > box.left && r.left < box.right) cost += over / r.height;
+      });
+      if (cost <= best) { best = cost; place = top; }
+    }
+    spare.style.bottom = (window.innerHeight - place - box.height) + 'px';
+  }
+  // Corner button, end.
   measure();
   window.addEventListener('resize', measure);
   window.addEventListener('scroll', place, { passive: true });

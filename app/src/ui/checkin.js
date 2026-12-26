@@ -6,7 +6,7 @@ import { style, profile, isQuiet, reducedMotion } from './state.js';
 import { devLog } from '../core/dev.js';
 import { choiceGroup, toTop } from './components.js';
 import { haptic } from './haptics.js';
-import { isLowMood, isHeavyFeeling } from '../logic/safety.js';
+import { isLowMood, isHeavyFeeling, endsGently } from '../logic/safety.js';
 
 const $ = (sel, scope) => (scope || document).querySelector(sel);
 const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
@@ -14,7 +14,8 @@ let timers = [];
 let faces = null;
 let tags = null;
 let shellRef = null;
-let onSupport = false; // the support step is showing, after a very low mood
+let onSupport = false; // the support step is showing, after a very low mood or from the gentle ending
+let fromGentle = false; // it was opened from the gentle ending, after the check-in was finished
 let ctx = null;
 // True while the check-in is for yesterday, opened from the welcome back on Home. It is kept on
 // yesterday's date and counts toward nothing; support after a very low mood is the same.
@@ -44,8 +45,11 @@ function start() {
   clearTimers();
   // Back from a screen opened from the support step (the safety plan, what happens at 988) returns
   // to the support step as it was. It never starts a new check-in in its place.
-  if (onSupport && shellRef && shellRef.isBack()) { step('support'); return; }
+  // Neither does coming back to the Check-in tab from another tab, after a very low mood (a founder's choice, December 25,
+  // 2026). Starting a check-in, from anywhere, still starts a new one.
+  if (onSupport && shellRef && (shellRef.isBack() || shellRef.isReturn())) { step('support'); return; }
   onSupport = false;
+  fromGentle = false;
   light = 0;
   $('#tl-flow-horizon').classList.remove('tl-horizon-complete');
   arrive(0.1);
@@ -68,6 +72,21 @@ function start() {
 // The rule itself lives in logic/safety.js; this keeps the older import path working.
 export { isLowMood };
 
+function openSupport() {
+  onSupport = true;
+  step('support');
+  toTop(); // at once: support is never left part-way down the page
+  $('#tl-flow-support').focus({ preventScroll: true });
+}
+
+// "See some support", on the gentle ending. The finished check-in was taken out of the tab's stack, so it goes back in
+// while support is open: Back from Grounding, or anything else opened here, must return to support and its 988 buttons.
+function openGentleSupport() {
+  fromGentle = true;
+  shellRef.remember('flow');
+  openSupport();
+}
+
 async function finish() {
   const mood = Number(faces.get());
   if (!mood) return;
@@ -76,23 +95,19 @@ async function finish() {
   const yesterday = forYesterday;
   forYesterday = false;
   try { await ctx.addQuickCheckIn({ mood, moodLabel: t('mood.' + mood), tagIds: tags.get(), tags: labels, note: $('#tl-flow-note').value.trim().slice(0, CONFIG.checkIn.noteMaxLength), yesterday }); } catch (e) { devLog('check-in not saved', e); }
-  if (isLowMood(mood)) {
-    // Support comes first: no celebration, no streak, and the screen stays until the person leaves it.
-    onSupport = true;
-    step('support');
-    const box = $('#tl-flow-support');
-    toTop(); // at once: support is never left part-way down the page
-    box.focus({ preventScroll: true });
-    return;
-  }
+  // Support comes first: no celebration, no streak, and the screen stays until the person leaves it.
+  if (isLowMood(mood)) { openSupport(); return; }
   // An ordinary check-in ends on the full dawn, one warm line, and a choice of two. Nothing is
   // scored and nothing bursts. (After a very low mood this is never reached: support came first.)
   // On a day that already had a very low check-in (a "quiet" day) there is no dawn and no buzz
-  // either: the same thanks line and the same two choices, and nothing else.
-  const quiet = isQuiet();
+  // either: the calm thanks line, whatever style the person chose, the same two choices, and nothing else.
+  // Sad, Lonely, or Numb with a higher mood ends the same quiet way, with one small way to support.
+  const gentle = endsGently({ kind: 'quick', mood, tagIds: tags.get() });
+  const quiet = isQuiet() || gentle;
   if (!quiet) haptic('success');
-  $('#tl-flow-thanks').textContent = t('checkin.done', null, style());
+  $('#tl-flow-thanks').textContent = t('checkin.done', null, quiet ? 'calm' : style());
   if (!quiet) { arrive(1); $('#tl-flow-horizon').classList.add('tl-horizon-complete'); }
+  $('#tl-flow-gentle').hidden = !gentle;
   step('done');
   $('#tl-flow-horizon').hidden = quiet;
   toTop();
@@ -127,10 +142,15 @@ export function initCheckin(shell, context) {
   $('#tl-flow-skip').addEventListener('click', () => { clearTimers(); step('mood'); arrive(0.3); });
   $('#tl-flow-breathe').addEventListener('click', () => ctx.startReset());
   $('#tl-flow-done').addEventListener('click', finish);
+  $('#tl-flow-gentle-open').addEventListener('click', openGentleSupport);
   shell.onShow('flow', start);
   shell.onHide('flow', clearTimers);
   // Leaving without finishing: the next check-in is for today again.
   shell.onHide('flow', () => { if (!onSupport) { forYesterday = false; $('#tl-flow-for').hidden = true; } });
+
+  // Leaving support for another tab, when it was opened from the gentle ending: the Check-in tab opens on its own first
+  // screen next time, as after any finished check-in.
+  shell.onHide('flow', () => { if (fromGentle && shell.current().tab !== 'checkin') shell.forget('flow'); });
 
   // The five-question Daily check-in: a heavy feeling shows support at the top of its results.
   const support = $('#tl-result-support');

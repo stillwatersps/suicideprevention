@@ -63,7 +63,7 @@ for (const lang of ['en', 'es']) {
 
   // ---- the way in: the support screen after a very low check-in ----
   await lowCheckIn(page);
-  const way = await page.evaluate(() => { const box = document.getElementById('tl-flow-support'); const open = box.querySelector('[data-tl-push="expect"]'); const order = Array.from(box.querySelectorAll('a, button')).map((el) => el.getAttribute('href') || el.getAttribute('data-tl-push') || 'other'); const r = open ? open.getBoundingClientRect() : { height: 0 }; return { label: open ? open.textContent.replace(/\s+/g, ' ').trim() : '', h: r.height, order }; });
+  const way = await page.evaluate(() => { const box = document.getElementById('tl-flow-support'); const open = box.querySelector('[data-tl-push="expect"]'); const order = Array.from(box.querySelectorAll('a.tl-btn, button')).map((el) => el.getAttribute('href') || el.getAttribute('data-tl-push') || 'other'); const r = open ? open.getBoundingClientRect() : { height: 0 }; return { label: open ? open.textContent.replace(/\s+/g, ' ').trim() : '', h: r.height, order }; });
   check(way.label === source.title && way.h >= 44, `the support screen offers it, under the page's own heading: "${way.label}"`);
   // Changed on December 13, 2026, at a founder's request: after a very low check-in, a prompt to call 988 first could
   // come as a shock, so the person's own tools and gentler options come first and the panel's 988 buttons follow.

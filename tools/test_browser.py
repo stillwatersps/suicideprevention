@@ -27,6 +27,7 @@ import json
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -175,8 +176,11 @@ MUST_PIN_TEXT = {
 }
 GROUPS = [
     "links", "matrix", "textsize", "keyboard", "menu", "jumps", "folds", "language",
-    "quickexit", "reducedmotion", "welcome", "nojs", "print", "contact", "a11ytree", "axe", "offline", "speed", "modes", "privacy",
+    "quickexit", "reducedmotion", "welcome", "corner", "nojs", "print", "contact", "a11ytree", "axe", "offline", "speed", "modes", "privacy",
 ]
+# With --parallel, each of these lists runs in a browser of its own at the same time. Then every other group runs with
+# the computer to itself, because some of them, such as speed, measure time. None of these three does.
+SIDE_BY_SIDE = [["matrix"], ["jumps"], ["textsize", "corner"]]
 # Runs in every page and frame before the page's own scripts. A click, tap or Enter on a link that leaves
 # the local test site is stopped, unless the test said to expect that address and answers it with a
 # stand-in. A call, text, or other app link is always stopped, whatever its letter case. The browser
@@ -496,6 +500,8 @@ AUDIT_JS = r"""
   var crisisLinks = Array.prototype.slice.call(document.querySelectorAll('a[href^="tel:" i], a[href^="sms:" i], .crisis-actions a, .crisis-bar a'))
     .filter(function (el) {
       if (el.closest('details:not([open])') && !el.closest('summary')) return false;  // folded away, whatever boxes a browser reports
+      // The strip's spare Call 988 button is hidden while the strip is on screen. The corner group checks it.
+      if (el.matches('.call-float')) return shown(el);
       if (el.closest('.crisis-bar, .crisis-actions')) return true;
       return !hiddenOnPurpose(el) && shown(el);
     });
@@ -658,15 +664,12 @@ class BadHost:
         self.server.close_everything()
 
 
-def new_tab(browser, *args, allow=(), welcome=False, **kwargs):
+def new_tab(browser, *args, allow=(), **kwargs):
     """A tab whose pages can't follow a link away from the local test site, except to the addresses
-    in allow, which the test answers itself with a stand-in page. The homepage's welcome screen shows
-    only on the first page of a visit; tabs start past it unless welcome=True (see test_welcome)."""
+    in allow, which the test answers itself with a stand-in page."""
     tab = Tab(browser, *args, **kwargs)
     tab.allowed = tuple(allow)
     tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": SAFE_CLICKS % json.dumps(list(tab.allowed))})
-    if not welcome:
-        tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": "window.name = 'tidelight-welcomed';"})
     return tab
 
 
@@ -1619,6 +1622,7 @@ def test_quickexit(browser, site, pages, report):
     tab.clear_events()
     guard_click(tab, ".quick-exit")
     event = tab.browser.wait_for("Fetch.requestPaused", tab.session, 15)
+    tab.browser.pump(0.5)  # on a busy computer the page's own messages can arrive after the request
     said = [arg.get("value", "") for e in tab.browser.events if e.get("sessionId") == tab.session and e["method"] == "Runtime.consoleAPICalled"
             for arg in e["params"]["args"]]
     if "exit-check:none" not in said:
@@ -1763,6 +1767,128 @@ def test_quickexit(browser, site, pages, report):
     tab.close()
     quick_exit_keyboard(browser, site, pages, report)
     quick_exit_in_frame(browser, site, report)
+    check_in_after_leaving(browser, site, pages, report)
+
+
+# Fills every place to type or choose on the Daily check-in, with made-up words, and uses its buttons, so
+# that each kind of thing it can hold is on the page: answers, a result, kept reflections, a list item,
+# a saved journal entry, and one half written.
+MADE_UP = "MADE-UP-ENTRY"
+FILL_CHECK_IN = """(function (words) {
+    function click(selector) { document.querySelector(selector).click(); }
+    document.querySelectorAll('.ci-body input[type=radio][value=sad], .ci-body input[type=checkbox]').forEach(function (i) { if (!i.checked) i.click(); });
+    document.querySelectorAll('.ci-body textarea').forEach(function (t, n) { t.value = words + ' ' + n; t.dispatchEvent(new Event('input', {bubbles: true})); });
+    click('.ci-finish');
+    click('#ci-result .ci-keep-idea');
+    click('.ci-card .ci-keep-reflection');
+    click('.ci-show-idea');
+    click('.ci-prompt');
+    click('.ci-add-entry');
+    click('.ci-add-item[data-ci-list="learned"]');
+    click('.ci-prompt');
+    document.querySelector('#ci-entry').value = words + ' half written';
+    document.querySelector('.ci-body input[name=ci-mood][value=sad]').click();
+})(%s)"""
+# Everything of a person's still on the check-in, whether or not it is showing.
+LEFT_ON_CHECK_IN = """(function (words) {
+    var left = [];
+    document.querySelectorAll('.ci-body textarea').forEach(function (t) { if (t.value) left.push('typed in ' + (t.id || t.name)); });
+    document.querySelectorAll('.ci-body input').forEach(function (i) { if (i.checked) left.push('chosen: ' + i.value); });
+    if (document.querySelector('.ci-body').textContent.indexOf(words) !== -1) left.push('an entry in the page');
+    if (JSON.stringify(window.TidelightCheckIn.getState()).indexOf(words) !== -1) left.push('an entry in memory');
+    var state = window.TidelightCheckIn.getState();
+    if (state.checkins.length || state.feeling || state.needs.length || state.explore.length) left.push('a finished check-in or a kept idea in memory');
+    if (!document.querySelector('#ci-result').classList.contains('ci-off')) left.push('the result on screen');
+    if (document.querySelector('.ci-fill-prompt').textContent || document.querySelector('.ci-fill-feeling').textContent) left.push('the prompt or feeling chosen');
+    return left;
+})(%s)"""
+
+
+def go_back(tab, steps=1):
+    index, entries = history_entries(tab)
+    history = tab.send("Page.getNavigationHistory")["entries"]
+    tab.send("Page.navigateToHistoryEntry", {"entryId": history[index - steps]["id"]})
+    tab.browser.pump(1.5)
+
+
+def check_in_after_leaving(browser, site, pages, report):
+    """What was typed or chosen on the Daily check-in is gone when someone comes back to it: with Back after
+    Quick exit, or after another page. Its tabs add steps to the tab's history, so Back can reach the page."""
+    words = json.dumps(MADE_UP)
+    for page, other in (("check-in/index.html", "about/index.html"), ("es/registro-diario/index.html", "es/acerca-de/index.html")):
+        if page not in pages:
+            continue
+        came_back = set()
+        for how in ("restored from memory", "loaded again"):
+            for leave in ("Quick exit", "another page, then Quick exit there"):
+                tab = new_tab(browser, 390, 844, True, allow=[WEATHER])
+                tab.send("Fetch.enable", {"patterns": [{"urlPattern": "https://www.weather.gov/*"}]})
+                # A page with an unload listener is never kept in memory, so Back has to load it again.
+                source = "window.addEventListener('pageshow', function (e) { window.cameFrom = e.persisted ? 'restored from memory' : 'loaded again'; });"
+                if how == "loaded again":
+                    source += "window.addEventListener('unload', function () {});"
+                tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": source})
+                tab.goto(site.url(page))
+                tab.js("document.querySelector('.ci-tabs a[href=\"#ci-journal\"]').click()")
+                tab.js(FILL_CHECK_IN % words)
+                filled = tab.js(LEFT_ON_CHECK_IN % words)
+                if len(filled) < 30:
+                    report.fail("quickexit", page, f"the test didn't fill the check-in: {filled}")
+                tab.js("document.querySelector('.ci-tabs a[href=\"#ci-journey\"]').click()")
+                steps = 1
+                if leave != "Quick exit":
+                    tab.js(f"location.href = {json.dumps(site.url(other))}")
+                    tab.browser.wait_for("Page.loadEventFired", tab.session, 15)
+                    tab.browser.pump(0.3)
+                follow_quick_exit(tab)
+                go_back(tab, steps)
+                where, came = tab.js("location.href"), tab.js("window.cameFrom")
+                label = f"{leave}, then Back, {came}"
+                if not where.startswith(site.url(page)):
+                    report.fail("quickexit", page, f"Back didn't reach the check-in, so nothing was tested: {where}", label)
+                else:
+                    came_back.add(came)
+                left = tab.js(LEFT_ON_CHECK_IN % words) if where.startswith(site.url(page)) else []
+                print(f"  {page}: {leave}, then Back ({came}): {len(left)} thing(s) left")
+                if left:
+                    report.fail("quickexit", page, f"what was typed or chosen comes back: {left}", label)
+                else:
+                    report.ok("quickexit")
+                tab.close()
+        # In a Home Screen app the page isn't left: it waits, blanked, behind weather.gov, and shows again. So it
+        # must be clear as soon as Quick exit is clicked, and leaving must take no longer than before.
+        tab = new_tab(browser, 390, 844, True, allow=[WEATHER])
+        tab.send("Fetch.enable", {"patterns": [{"urlPattern": "https://www.weather.gov/*"}]})
+        tab.goto(site.url(page))
+        tab.js(FILL_CHECK_IN % words)
+        tab.js("""(function () {
+            var begun = 0;
+            window.addEventListener('click', function () { begun = performance.now(); }, true);
+            window.addEventListener('click', function () {
+                console.info('exit-left:' + (%s).length);
+                console.info('exit-hidden:' + document.documentElement.hidden);
+                console.info('exit-took:' + Math.round(performance.now() - begun));
+            });
+        })()""" % (LEFT_ON_CHECK_IN % words))
+        tab.clear_events()
+        guard_click(tab, ".quick-exit")
+        event = tab.browser.wait_for("Fetch.requestPaused", tab.session, 15)
+        tab.browser.pump(0.5)  # on a busy computer the page's own messages can arrive after the request
+        said = [arg.get("value", "") for e in tab.browser.events if e.get("sessionId") == tab.session and e["method"] == "Runtime.consoleAPICalled"
+                for arg in e["params"]["args"]]
+        tab.send("Fetch.failRequest", {"requestId": event["params"]["requestId"], "errorReason": "Aborted"})
+        took = [int(s.split(":")[1]) for s in said if str(s).startswith("exit-took:")]
+        print(f"  {page}: Quick exit's own work took {took} ms")
+        if "exit-left:0" not in said or "exit-hidden:true" not in said:
+            report.fail("quickexit", page, f"the check-in isn't cleared and blank as soon as Quick exit is clicked: {said}")
+        elif not took or took[0] > 100:
+            report.fail("quickexit", page, f"clearing the check-in slows Quick exit down: {took} ms")
+        else:
+            report.ok("quickexit")
+        tab.close()
+        # The browser chooses which way a page comes back, so check that both ways were really tried.
+        if came_back != {"restored from memory", "loaded again"}:
+            report.fail("quickexit", page, f"coming back to the check-in was only tried one way: {sorted(came_back)}")
 
 
 ESCAPE = {"key": "Escape", "code": "Escape", "windowsVirtualKeyCode": 27, "nativeVirtualKeyCode": 27}
@@ -2071,54 +2197,144 @@ def test_reducedmotion(browser, site, pages, report):
 
 
 def test_welcome(browser, site, pages, report):
-    """The homepage's welcome screen: it shows on the first page of a visit, carries working 988 and
-    911 links, gets out of the way on its own or on a tap, and never shows with reduced motion."""
+    """The homepage shows at once. It used to open under a welcome screen that covered Quick exit for almost two
+    seconds; a founder chose to remove it on December 24, 2026. From the first moment of a new visit, Quick exit
+    and Call 988 are on screen with nothing over them."""
+    watch = """(function () {
+        window.covered = [];
+        window.looks = 0;
+        var look = function () {
+            var exit = document.querySelector('.quick-exit'), call = document.querySelector('.strip-988 a');
+            if (!exit || !call) return;
+            window.looks += 1;
+            [exit, call].forEach(function (e) {
+                var r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                if (!hit || (hit !== e && !e.contains(hit))) window.covered.push(e.textContent.trim() + ' at ' + Math.round(performance.now()) + ' ms, by ' + (hit ? hit.className || hit.tagName : 'nothing'));
+            });
+        };
+        document.addEventListener('DOMContentLoaded', look);
+        var timer = setInterval(look, 50);
+        setTimeout(function () { clearInterval(timer); }, 1500);
+    })();"""
     for page in [p for p in pages if p in ("index.html", "es/index.html")]:
-        tab = new_tab(browser, 390, 844, True, welcome=True)
-        tab.goto(site.url(page))
-        state = tab.js("""(function () {
-            var l = document.getElementById('tl-loader');
-            if (!l) return null;
-            var links = Array.prototype.map.call(l.querySelectorAll('.tl-crisis a'), function (a) { return a.getAttribute('href'); });
-            var c = l.querySelector('.tl-crisis a'), r = c && c.getBoundingClientRect();
-            var hit = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
-            return {shown: getComputedStyle(l).display !== 'none', links: links, onTop: !!hit && (hit === c || c.contains(hit))};
-        })()""")
-        if not state:
-            report.fail("welcome", page, "the page has no welcome screen")
+        for percent in (100, 200):
+            tab = new_tab(browser, 390, 844, True)
+            tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16 * percent // 100, "fixed": 13 * percent // 100}})
+            tab.send("Page.addScriptToEvaluateOnNewDocument", {"source": watch})
+            tab.goto(site.url(page))
+            tab.browser.pump(1.6)
+            looks, covered = tab.js("[window.looks, window.covered]")
+            if looks < 5 or covered:
+                report.fail("welcome", page, f"Quick exit or Call 988 is covered as the page opens: {covered[:3]}, {looks} looks", f"text at {percent}%")
+            else:
+                report.ok("welcome")
             tab.close()
-            continue
-        problems = []
-        if not state["shown"]:
-            problems.append("it doesn't show on the first page of a visit")
-        if sorted(state["links"]) != ["sms:988", "tel:911", "tel:988"]:
-            problems.append(f"its crisis links are {state['links']}, not call 988, text 988, and call 911")
-        if state["shown"] and not state["onTop"]:
-            problems.append("its 988 link can't be tapped")
-        tab.browser.pump(2.9)
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("it is still on screen after 2.9 seconds")
-        tab.goto(site.url(page))
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("it shows again on the next page of the same visit")
+
+
+CORNER_JS = """(function () {
+    var strip = document.querySelector('.crisis-bar'), call = document.querySelector('.call-float'), exit = document.querySelector('.quick-exit');
+    var out = {problems: [], most: 0, steps: 0};
+    // The part of the page a person sees. A page wider than the screen makes innerWidth and innerHeight larger than it.
+    var seenWidth = visualViewport.width, seenHeight = visualViewport.height;
+    var links = Array.prototype.slice.call(document.querySelectorAll('a[href^="tel:"], a[href^="sms:"]')).filter(function (a) { return a !== call; });
+    // Whole on screen, with nothing on top of any line of its words. A link can wrap, so each line counts.
+    function whole(e) {
+        var rects = Array.prototype.slice.call(e.getClientRects());
+        return rects.length > 0 && rects.every(function (r) {
+            var hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return r.top >= -0.5 && r.left >= -0.5 && r.bottom <= seenHeight + 0.5 && r.right <= seenWidth + 0.5 && !!hit && (hit === e || e.contains(hit));
+        });
+    }
+    function meet(a, b, gap) { return a.right + gap > b.left && b.right + gap > a.left && a.bottom + gap > b.top && b.bottom + gap > a.top; }
+    // With very large text the strip's links can leave no gap as tall as the button for a few pixels of scrolling. Then
+    // the button may lie on part of a link, if the link's middle stays clear to tap.
+    function noRoom(c, r) {
+        var mid = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), from = 0, room = 0;
+        links.concat(exit).map(function (a) { return a.getBoundingClientRect(); })
+            .filter(function (b) { return b.right > c.left && b.left < c.right && b.bottom > 0 && b.top < seenHeight; })
+            .sort(function (a, b) { return a.top - b.top; })
+            .forEach(function (b) { room = Math.max(room, b.top - from); from = Math.max(from, b.bottom); });
+        return Math.max(room, seenHeight - from) < c.height && mid !== call;
+    }
+    function note(words) { if (out.problems.indexOf(words) < 0) out.problems.push(words); }
+    function look() {
+        out.steps += 1;
+        var c = call.getBoundingClientRect(), q = exit.getBoundingClientRect(), shown = c.width > 0;
+        var inStrip = whole(strip.querySelector('.strip-988 a')), leaving = strip.getBoundingClientRect().bottom > 0;
+        if (!inStrip && !shown) { note(leaving ? 'is missing while the strip is part-way off the screen' : 'is missing'); return; }
+        if (inStrip && shown && %(js)s) note("shows while the strip's own Call 988 is on screen");
+        if (!shown) return;
+        if (!leaving) out.most = Math.max(out.most, Math.round(100 * (c.width * c.height + q.width * q.height) / (seenWidth * seenHeight)));
+        if (c.left < 0 || c.top < 0 || c.right > seenWidth || c.bottom > seenHeight) note('runs off the screen');
+        if (c.width < 44 || c.height < 44) note('is under 44 by 44');
+        if (!whole(call)) note('is covered');
+        if (call.scrollWidth > call.clientWidth + 1 || call.scrollHeight > call.clientHeight + 1) note('cuts off its words');
+        var words = document.createRange(); words.selectNodeContents(call);
+        Array.prototype.forEach.call(words.getClientRects(), function (r) { if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) note('lets its words spill out'); });
+        // While the strip leaves a tiny screen there can be no room for the gap. Even then they never overlap.
+        if (meet(c, q, leaving && %(js)s ? -0.6 : 7)) note('is too close to Quick exit');
+        // Quick exit's words, not its border: at 200px wide with 310%% text in a wide font, the Spanish border is wider.
+        var exitWords = document.createRange(); exitWords.selectNodeContents(exit); var ew = exitWords.getBoundingClientRect();
+        if (!leaving && (ew.left < 0 || ew.right > seenWidth || q.top < 0 || q.bottom > seenHeight)) note("shows, but Quick exit's words are not whole on screen");
+        // While the strip leaves the screen, the button covers no other way to call or text. Later, a link in the
+        // page can pass under it, as under Quick exit, and scrolling moves it clear.
+        if (leaving && %(js)s) links.forEach(function (a) {
+            Array.prototype.forEach.call(a.getClientRects(), function (r) { if (meet(c, r, -0.6) && !noRoom(c, r)) note('covers "' + a.textContent.trim() + '" while the strip leaves the screen'); });
+        });
+    }
+    function go(y) { window.scrollTo({top: y, behavior: 'instant'}); window.dispatchEvent(new Event('scroll')); look(); }
+    // No crisis number or word in the strip's links is split over two lines, such as "91" above "1".
+    document.querySelectorAll('.crisis-bar p a').forEach(function (a) {
+        var walk = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), node, find = /[^\\s]+/g, hit;
+        while ((node = walk.nextNode())) while ((hit = find.exec(node.data))) {
+            var word = document.createRange(); word.setStart(node, hit.index); word.setEnd(node, hit.index + hit[0].length);
+            var parts = word.getClientRects();
+            if (parts.length > 1 && parts[parts.length - 1].top > parts[0].top + parts[0].height / 2) out.problems.push('is fine, but the strip splits the word "' + hit[0] + '" in "' + a.textContent.trim() + '" over two lines');
+        }
+    });
+    // Every few pixels from the top until the strip has gone, then the middle and the end of the page.
+    var end = strip.getBoundingClientRect().bottom + window.scrollY + 12, page = document.documentElement.scrollHeight;
+    var pinned = getComputedStyle(strip).position === 'sticky';
+    for (var y = 0; y <= (pinned ? 0 : end); y += 4) go(y);
+    go(page / 2); go(page);
+    return out;
+})()"""
+CORNER_PAGES = ("index.html", "es/index.html", "get-help/index.html", "es/obtener-ayuda/index.html", "right-now/index.html", "es/ahora-mismo/index.html")
+CORNER_SIZES = ((200, 400), (250, 500), (256, 550), (280, 653), (320, 256), (320, 568), (360, 640), (375, 667), (390, 664), (390, 844), (430, 932),
+                (568, 320), (667, 375), (750, 292), (844, 390), (932, 430))
+# Letters are wider or narrower on each phone and computer, which moves every line. So the narrowest screens are tried in
+# three widths of font too, where the computer has them: its own, then narrower and wider ones.
+CORNER_FONTS = ("", "Liberation Sans, Arial, sans-serif", "DejaVu Sans, Verdana, sans-serif")
+
+
+def test_corner(browser, site, pages, report):
+    """On every screen under 960px wide, at every point of the scroll, one Call 988 is whole on screen: the crisis
+    strip's own, or the button in the corner. The button is big enough, keeps its words inside, stays clear of
+    Quick exit, and covers no crisis link while the strip leaves. Tried again with JavaScript off."""
+    most = steps = 0
+    for page in [p for p in pages if p in CORNER_PAGES]:
+        tab = new_tab(browser, 390, 844, True)
+        for scripts in (True, False):
+            tab.send("Emulation.setScriptExecutionDisabled", {"value": not scripts})
+            for percent in (100, 150, 200, 310):
+                tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16 * percent // 100, "fixed": 13 * percent // 100}})
+                for (width, height), font in [(size, font) for size in CORNER_SIZES for font in CORNER_FONTS if not font or size[0] <= 320]:
+                    if font:  # The same page again, back at the top, in another font.
+                        tab.js(f"window.scrollTo({{top: 0, behavior: 'instant'}}); document.documentElement.style.setProperty('--sans', '{font}'); "
+                               "document.body.offsetHeight; window.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('scroll'))")
+                    else:
+                        tab.resize(width, height, True)
+                        tab.goto(site.url(page))
+                    seen = tab.js(CORNER_JS % {"js": "true" if scripts else "false"})
+                    most, steps = max(most, seen["most"]), steps + seen["steps"]
+                    for problem in seen["problems"]:
+                        report.fail("corner", page, f"the corner's Call 988 {problem}", f"{width}x{height}, text at {percent}%" + (f", {font.split(',')[0]}" if font else "") + ("" if scripts else ", JavaScript off"))
+                    if not seen["problems"]:
+                        report.ok("corner")
+        tab.send("Emulation.setScriptExecutionDisabled", {"value": False})
+        tab.send("Page.setFontSizes", {"fontSizes": {"standard": 16, "fixed": 13}})
         tab.close()
-        tab = new_tab(browser, 390, 844, True, welcome=True)
-        tab.goto(site.url(page))
-        tab.js("document.getElementById('tl-loader').click()")
-        tab.browser.pump(0.6)
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("a tap doesn't close it")
-        tab.close()
-        tab = new_tab(browser, 390, 844, True, welcome=True)
-        tab.media(reduced=True)
-        tab.goto(site.url(page))
-        if tab.js("getComputedStyle(document.getElementById('tl-loader')).display") != "none":
-            problems.append("it shows with reduced motion on")
-        tab.close()
-        for problem in problems:
-            report.fail("welcome", page, problem)
-        if not problems:
-            report.ok("welcome", 6)
+    print(f"  Looked at {steps} points of the scroll. With the strip gone, Call 988 and Quick exit together take at most {most}% of the screen.")
 
 
 def test_nojs(browser, site, pages, report):
@@ -2139,6 +2355,7 @@ def test_nojs(browser, site, pages, report):
                 navShown: getComputedStyle(document.getElementById('site-nav')).display !== 'none',
                 buttonShown: getComputedStyle(document.querySelector('.menu-button')).display !== 'none',
                 printShown: !!document.querySelector('.print-button:not([hidden])'),
+                dvLine: Array.prototype.some.call(document.querySelectorAll('#support-dv a'), function (a) { return a.offsetHeight > 0 && getComputedStyle(a).visibility === 'visible'; }),
                 hscroll: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1})""",
             "returnByValue": True,
         })
@@ -2146,6 +2363,8 @@ def test_nojs(browser, site, pages, report):
         if value:
             if value["hasJsClass"] or not value["navShown"] or value["buttonShown"] or value["printShown"] or value["hscroll"]:
                 report.fail("nojs", page, f"layout without JavaScript is wrong: {value}")
+            if not value["dvLine"]:
+                report.fail("nojs", page, "the partner violence line and its link aren't on the page to see")
         report.ok("nojs")
     tab.send("Emulation.setScriptExecutionDisabled", {"value": False})
     tab.close()
@@ -2625,6 +2844,13 @@ WAIT_FOR_WORKER = """(async function () {
 })()"""
 
 
+# The page's own scripts and styles that can't be had right now, asked for the way the page asks.
+MISSING_SCRIPTS = """Promise.all(Array.from(document.querySelectorAll('script[src], link[rel="stylesheet"]')).map(function (e) {
+    var url = e.src || e.href;
+    return fetch(url).then(function (r) { return r.ok ? '' : url; }, function () { return url; });
+})).then(function (all) { return all.filter(Boolean); })"""
+
+
 def test_offline(browser, site_ignored, pages, report):
     workdir = tempfile.mkdtemp(prefix="tidelight-offline-")
     site_root = pathlib.Path(workdir) / "site"
@@ -2672,6 +2898,8 @@ def test_offline(browser, site_ignored, pages, report):
                 report.fail("offline", page, "opens offline without its styles")
             elif info["broken"]:
                 report.fail("offline", page, f"image missing offline: {info['broken']}")
+            elif tab.js(MISSING_SCRIPTS):
+                report.fail("offline", page, f"script missing offline: {tab.js(MISSING_SCRIPTS)}")
             else:
                 report.ok("offline")
         # An address that was never saved shows the page-not-found page, with the crisis numbers.
@@ -3046,13 +3274,37 @@ def take_screenshots(browser, site, pages, directory):
     tab.close()
 
 
+def run_parallel():
+    """Every group, with the slow ones side by side. Fails if any part fails, or doesn't finish."""
+    rest = [g for g in GROUPS if not any(g in part for part in SIDE_BY_SIDE)]
+    codes = []
+    for parts in (SIDE_BY_SIDE, [rest]):
+        with tempfile.TemporaryDirectory() as folder:
+            running = []
+            for number, part in enumerate(parts):
+                log = open(pathlib.Path(folder) / str(number), "w+", encoding="utf-8")
+                running.append((part, log, subprocess.Popen([sys.executable, __file__, "--only", ",".join(part)], stdout=log, stderr=subprocess.STDOUT)))
+            for part, log, process in running:
+                codes.append(process.wait())
+                log.seek(0)
+                print(f"== {', '.join(part)} (exit {codes[-1]})\n{log.read()}", flush=True)
+                log.close()
+    print("Every group passed." if not any(codes) else "At least one group failed: see FAIL above.")
+    return max(abs(code) for code in codes) and 1
+
+
 def main():
     parser = argparse.ArgumentParser(description="Test the website in a real browser.")
     parser.add_argument("--only", default=",".join(GROUPS), help="comma-separated groups: " + ", ".join(GROUPS))
     parser.add_argument("--pages", default="", help="only pages whose path contains this text")
     parser.add_argument("--screens", default="", help="save phone screenshots in this folder")
     parser.add_argument("--out", default="", help="write the results as JSON to this file")
+    parser.add_argument("--parallel", action="store_true", help="run every group, with the slowest side by side")
     args = parser.parse_args()
+    if args.parallel:
+        if len(sys.argv) > 2:
+            parser.error("--parallel runs everything, so it takes no other option")
+        return run_parallel()
 
     if not find_chrome():
         print("Google Chrome or Chromium was not found, so nothing was tested.")
@@ -3076,7 +3328,7 @@ def main():
     functions = {
         "matrix": test_matrix, "textsize": test_textsize, "keyboard": test_keyboard, "menu": test_menu,
         "jumps": test_jumps, "folds": test_folds, "language": test_language, "quickexit": test_quickexit,
-        "reducedmotion": test_reducedmotion, "welcome": test_welcome, "nojs": test_nojs, "print": test_print, "contact": test_contact,
+        "reducedmotion": test_reducedmotion, "welcome": test_welcome, "corner": test_corner, "nojs": test_nojs, "print": test_print, "contact": test_contact,
         "a11ytree": test_a11ytree, "axe": test_axe, "offline": test_offline, "speed": test_speed, "modes": test_modes,
         "privacy": test_privacy,
     }

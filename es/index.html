@@ -18,36 +18,16 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="../">
   <link rel="stylesheet" href="../assets/styles.css">
-  <script src="../assets/loader.js"></script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.tidelightMenuReady)document.documentElement.classList.remove('js');},3000);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.quick-exit');if(a){e.preventDefault();document.title='';document.documentElement.hidden=true;try{top.location.replace(a.href);}catch(_){location.replace(a.href);}}});</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido principal</a>
-  <!-- Welcome screen, shown by assets/loader.js for about a second and a half on the first page of a visit. A proposal; see notes/DECISIONS.md. -->
-  <div class="tl-loader" id="tl-loader" role="status" aria-live="polite" aria-label="Cargando Tidelight">
-    <div class="tl-glow" aria-hidden="true"></div>
-    <svg class="tl-waves" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <g class="tl-w1"><path pathLength="1" d="M0 40 c50 -12 150 -12 200 0 s150 12 200 0 s150 -12 200 0 s150 12 200 0"/></g>
-      <g class="tl-w2"><path pathLength="1" d="M0 66 c50 -9 150 -9 200 0 s150 9 200 0 s150 -9 200 0 s150 9 200 0"/></g>
-      <g class="tl-w3"><path pathLength="1" d="M0 90 c50 -7 150 -7 200 0 s150 7 200 0 s150 -7 200 0 s150 7 200 0"/></g>
-    </svg>
-    <div class="tl-center">
-      <svg class="tl-mark" viewBox="0 0 70 50" aria-hidden="true" focusable="false">
-        <path class="tl-leaf tl-leaf-a" d="M20 8 C-3 1 -4 28 27 42 C28 27 26 17 20 8Z"/>
-        <path class="tl-leaf tl-leaf-b" d="M31 38 C30 13 48 1 59 0 C64 21 50 37 31 43Z"/>
-      </svg>
-      <p class="tl-welcome">Te damos la bienvenida a</p>
-      <p class="tl-name">Tidelight</p>
-      <p class="tl-tag">Prevención del suicidio y apoyo</p>
-      <div class="tl-status" aria-hidden="true"><span></span></div>
-    </div>
-    <p class="tl-crisis">¿En crisis? <a href="tel:988" aria-label="Llama al 988 y marca 2, la Línea 988 en español">Llama al 988</a> y marca 2, o <a href="sms:988" aria-label="Envía AYUDA al 988, la Línea 988">envía AYUDA al 988</a>, a cualquier hora. Si hay peligro inmediato, <a href="tel:911" aria-label="Llama al 911, servicios de emergencia">llama al 911</a>.</p>
-  </div>
   <!-- Línea de crisis siempre visible, requerida por notes/SAFETY.md regla 1. En teléfonos, la salida rápida va dentro de ella, para que nada quede debajo. -->
   <aside class="crisis-bar" aria-label="Ayuda en una crisis y salida rápida">
     <a class="quick-exit" href="https://www.weather.gov/" target="_top" rel="noreferrer" aria-label="Salida rápida: salir de este sitio ahora e ir a la página de weather.gov"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 5 L15 15 M15 5 L5 15"/></svg>Salida<span class="exit-extra"> rápida</span></a>
     <p class="strip-988"><span class="strip-extra">¿Necesitas ayuda ahora? </span><a href="tel:988" aria-label="Llama al 988 y marca 2, la Línea 988 en español">Llama al 988</a> y marca 2<span class="strip-or">, o </span><a href="sms:988" aria-label="Envía AYUDA al 988, la Línea 988">envía AYUDA al 988</a><span class="strip-extra">, a cualquier hora</span><span class="strip-end">.</span></p>
     <p class="strip-911"><span class="strip-lead">Si hay peligro inmediato, </span><a href="tel:911" aria-label="Llama al 911, servicios de emergencia">llama al 911</a><span class="strip-end">.</span></p>
+    <a class="call-float" href="tel:988" aria-label="Llama al 988 y marca 2, la Línea 988 en español">Llama al 988 y marca 2</a>
   </aside>
 
   <header class="site-header">
@@ -129,6 +109,7 @@
             <h3>Veteranos</h3>
             <p>Apoyo gratuito en crisis, las 24 horas, para veteranos, miembros del servicio militar y cualquier persona preocupada por ellos. No necesitas estar inscrito en la atención médica del VA.</p>
             <div class="support-card-go"><a class="support-card-link" href="https://www.veteranscrisisline.net/about/about-us/" hreflang="en" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir la Línea de Crisis para Veteranos (en inglés)</a></div>
+            <p class="support-card-more"><a href="tel:988">Llamar al 988 y marcar 1</a> · <a href="sms:838255">Texto al 838255</a></p>
             <p class="support-card-more"><a href="https://www.va.gov/health-care/health-needs-conditions/mental-health/suicide-prevention/" hreflang="en" rel="noopener noreferrer" referrerpolicy="no-referrer">Buscar apoyo continuo del VA (en inglés)</a></p>
           </div>
           <div class="support-card" id="support-lgbtq">
@@ -138,6 +119,7 @@
             <p class="support-card-more"><a href="https://www.thetrevorproject.org/terms-of-service/#crisis-services-terms" hreflang="en" rel="noopener noreferrer" referrerpolicy="no-referrer">Leer cómo Trevor maneja la privacidad (en inglés)</a></p>
           </div>
         </div>
+        <p class="support-quiet" id="support-dv">Si tu pareja te hace daño: <a href="obtener-ayuda/#domestic-violence">formas de pedir ayuda y seguridad en el teléfono</a></p>
 
         <p class="fallback">La 988 dice que un texto empieza con unos pasos: aceptas sus términos, contestas una breve encuesta y esperas a un consejero.</p>
         <p class="fallback">¿Usas un aparato que no puede llamar ni enviar textos? Desde un teléfono, llama al <strong>988</strong> y marca 2, o envía AYUDA al <strong>988</strong>. También puedes chatear en <a href="https://chat.988lifeline.org/?lang=es">chat.988lifeline.org</a>. Estas opciones te conectan con la Línea 988 de Prevención del Suicidio y Crisis, no con Tidelight.</p>

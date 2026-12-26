@@ -701,7 +701,10 @@ html:not(.js) .site-nav > ul { position: static; border: 0; }
 .support-card p + p { margin-top: 0; }
 .support-card .support-card-link { display: flex; align-items: center; min-height: 48px; padding: 8px 16px; border: 2px solid currentColor; font-weight: 700; text-decoration: none; }
 .support-card .support-card-link:hover { background: var(--forest-deep); }
-.support-card-more a { display: inline-block; padding: 10px 0; font-weight: 700; }
+.support-card-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+/* One quiet line, not a card: on every page, and easy to pass over. */
+.support-quiet { margin-top: 14px; font-size: .95rem; }
+.support-quiet a { display: inline-block; padding: 11px 0; }
 @media (min-width: 720px) { .support-cards { grid-template-columns: 1fr 1fr; } .support-cards-title { grid-column: 1 / -1; } }
 
 /* Links to every page, in every footer */
@@ -886,6 +889,41 @@ html:not(.js) .site-nav > ul { position: static; border: 0; }
 @media (max-width: 639px) {
   .quick-exit { min-height: 44px; padding: 0 14px; font-size: .9rem; right: 8px; bottom: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
 }
+/* Corner button, start: the app's build leaves this block out. */
+/* Call 988, for screens too small or text too large to pin the crisis strip: once the strip has scrolled
+   away, this stays in the corner across from Quick exit. A founder's choice, December 24, 2026; a proposal,
+   see notes/DECISIONS.md. It is hidden wherever the strip is pinned, while the strip's own Call 988 is whole on
+   screen (html.call-in-strip, set by menu.js), and on wide screens, whose header stays. Without JavaScript it shows from the start. */
+.call-float {
+  display: none;
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  z-index: 70;
+  align-items: center;
+  /* Quick exit is up to 3.2rem and 58px wide, in Spanish and in a wide font such as Verdana. The words wrap in what is
+     left, at least 8px away from it, and stop growing at 5vw, so the two never meet. */
+  max-width: calc(100vw - 3.2rem - 82px);
+  /* Where that leaves under 86px, too little for the longest word (200% text at 250px wide), the button sits above
+     Quick exit instead and can use the whole width. 999 turns "any shortfall at all" into a full step. */
+  --corner-short: calc((3.2rem + 168px - 100vw) * 999);
+  max-width: min(100vw - 16px, max(100vw - 3.2rem - 82px, var(--corner-short)));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px + clamp(0px, var(--corner-short), 1.6rem + 30px));
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px solid #fff;
+  background: var(--forest-deep);
+  color: #fff;
+  font-size: min(.9rem, max(16px, 5vw));
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+}
+.call-float:focus-visible { outline-color: #13261D; outline-offset: 3px; }
+@media (max-width: 959px) { .call-float { display: inline-flex; } }
+/* Corner button, end. */
 /* Room at the bottom so the button never covers the last line of a page. */
 body { padding-bottom: 76px; }
 /* Wherever the crisis line is pinned, Quick exit rides inside it. It never sits on top of
@@ -907,6 +945,7 @@ body { padding-bottom: 76px; }
       border-color: #9FB2A6;
     }
     .quick-exit:focus-visible { outline-color: var(--amber); outline-offset: 1px; }
+    .call-float { display: none; }
     body { padding-bottom: 0; }
   }
 }
@@ -933,6 +972,7 @@ body { padding-bottom: 76px; }
   html:lang(en) .crisis-bar { position: static; }
   html:lang(en) .quick-exit { position: fixed; margin-left: 0; padding: 0 14px; gap: 8px; }
   html:lang(en) .quick-exit:focus-visible { outline-color: #3D3F3C; outline-offset: 3px; }
+  html:lang(en) .call-float { display: inline-flex; }
   html:lang(en) body { padding-bottom: 76px; }
   html:lang(en) { --jump-em: 1rem; --jump-px: 16px; }
 }
@@ -941,6 +981,7 @@ body { padding-bottom: 76px; }
   html:lang(es) .crisis-bar { position: static; }
   html:lang(es) .quick-exit { position: fixed; margin-left: 0; padding: 0 14px; gap: 8px; }
   html:lang(es) .quick-exit:focus-visible { outline-color: #3D3F3C; outline-offset: 3px; }
+  html:lang(es) .call-float { display: inline-flex; }
   html:lang(es) body { padding-bottom: 76px; }
   html:lang(es) { --jump-em: 1rem; --jump-px: 16px; }
 }
@@ -988,6 +1029,7 @@ body { padding-bottom: 76px; }
       html[lang="en"] .crisis-bar p a::first-letter { text-transform: uppercase; }
       html[lang="en"] .quick-exit { position: static; order: 3; flex: none; margin-left: 12px; min-height: 44px; padding: 0 12px; gap: 6px; font-size: .9rem; box-shadow: none; border-color: #9FB2A6; }
       html[lang="en"] .quick-exit:focus-visible { outline-color: var(--amber); outline-offset: 1px; }
+      html[lang="en"] .call-float { display: none; }
       html[lang="en"] body { padding-bottom: 0; }
       html[lang="en"] { --jump-em: 3.9rem; --jump-px: 62px; }
     }
@@ -1000,6 +1042,7 @@ body { padding-bottom: 76px; }
       html[lang="es"] .crisis-bar p a::first-letter { text-transform: uppercase; }
       html[lang="es"] .quick-exit { position: static; order: 3; flex: none; margin-left: 12px; min-height: 44px; padding: 0 12px; gap: 6px; font-size: .9rem; box-shadow: none; border-color: #9FB2A6; }
       html[lang="es"] .quick-exit:focus-visible { outline-color: var(--amber); outline-offset: 1px; }
+      html[lang="es"] .call-float { display: none; }
       html[lang="es"] body { padding-bottom: 0; }
       html[lang="es"] { --jump-em: 3.9rem; --jump-px: 62px; }
     }
@@ -1308,7 +1351,7 @@ html:not(.ci-ready) .ci-erase, html:not(.ci-ready) .ci-kept-reflection-note, htm
   /* Any page: plain text on white, with the crisis line, and without on-screen controls. */
   :root { color-scheme: light; --paper: #fff; --sand: #fff; --ink: #000; --body: #111; --muted: #333; --plum: #000; --forest: #000; --line: #999; --on-forest: #000; --on-forest-soft: #111; --amber-soft: #fff; --plum-soft: #fff; --link: #000; }
   body { background: #fff; color: #111; padding: 0; }
-  .quick-exit, .skip-link, .menu-button, .header-cta, .site-nav, .toc, .offline-note, .hero-photo, .hero-curve, .lang-switch, .lang-link, .access-link, .breadcrumb, .text-link, .print-actions { display: none !important; }
+  .quick-exit, .call-float, .skip-link, .menu-button, .header-cta, .site-nav, .toc, .offline-note, .hero-photo, .hero-curve, .lang-switch, .lang-link, .access-link, .breadcrumb, .text-link, .print-actions { display: none !important; }
   .crisis-bar { position: static; background: #fff; color: #000; border: 1px solid #000; }
   .crisis-bar p a { color: #000; }
   .site-header { position: static; border-bottom: 1px solid #999; }
@@ -1415,102 +1458,6 @@ html:not(.ci-ready) .ci-erase, html:not(.ci-ready) .ci-kept-reflection-note, htm
 }
 
 
-/* ==========================================================================
-   Welcome screen (homepage only). Asked for by one founder on November 10, 2026; a proposal.
-   assets/loader.js shows it for about a second and a half on the first page of a visit, never to
-   people who ask for less motion, and never without JavaScript. Any tap or key closes it. It
-   carries 988 and 911 in plain words, since it covers the crisis strip while it shows.
-   Every rule here starts with .tl-loader or html.tl-loading: the phone app uses some of the same
-   tl- class names (tl-status, tl-center, tl-crisis), and an unscoped rule here squashed the app's
-   status lines into a 3 px bar. Found December 7, 2026, in a walkthrough of the app.
-   ========================================================================== */
-.tl-loader { display: none; }
-html.tl-loading .tl-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 24px 16px;
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-  opacity: 1;
-  transition: opacity .45s ease;
-}
-html.tl-loading { overflow: hidden; }
-html.tl-leaving .tl-loader { opacity: 0; }
-html.tl-loading .tl-glow {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: 34rem;
-  height: 34rem;
-  max-width: 140vw;
-  max-height: 140vw;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--amber) 55%, transparent) 0%, transparent 65%);
-  animation: tl-breathe 3.2s ease-in-out infinite;
-}
-.tl-loader .tl-waves {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 34vh;
-  fill: none;
-  stroke-linecap: round;
-}
-html.tl-loading .tl-waves path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tl-draw 1.4s ease-out forwards; }
-html.tl-loading .tl-w1 path { stroke: var(--amber); stroke-width: 2; }
-html.tl-loading .tl-w2 path { stroke: var(--link); stroke-width: 2.5; animation-delay: .15s; }
-html.tl-loading .tl-w3 path { stroke: var(--forest-deep); stroke-width: 3; animation-delay: .3s; }
-html.tl-loading .tl-w1 { animation: tl-drift 6s linear infinite; }
-html.tl-loading .tl-w2 { animation: tl-drift 8s linear infinite reverse; }
-html.tl-loading .tl-w3 { animation: tl-drift 10s linear infinite; }
-.tl-loader .tl-center { position: relative; text-align: center; }
-.tl-loader .tl-mark { width: 4.5rem; height: auto; margin: 0 auto .5rem; display: block; overflow: visible; }
-html.tl-loading .tl-leaf { fill: var(--link); opacity: 0; transform-origin: 30px 42px; animation: tl-leaf .7s ease-out forwards; }
-html.tl-loading .tl-leaf-b { fill: var(--amber); animation-delay: .2s; }
-html.tl-loading .tl-welcome { margin: 0; font-family: var(--sans); color: var(--muted); font-size: 1rem; letter-spacing: .04em;
-  animation: tl-rise .7s ease-out .2s both; }
-html.tl-loading .tl-name { margin: .1em 0 .2em; font-family: var(--serif); font-size: clamp(2.6rem, 11vw, 4rem); line-height: 1.05;
-  color: var(--ink); animation: tl-rise .8s ease-out .35s both; }
-html.tl-loading .tl-tag { margin: 0 0 1.4rem; font-family: var(--sans); color: var(--muted); animation: tl-rise .8s ease-out .5s both; }
-.tl-loader .tl-status { width: 9rem; height: 3px; margin: 0 auto; background: var(--line); overflow: hidden; }
-html.tl-loading .tl-status span { display: block; height: 100%; width: 100%; background: var(--link); transform-origin: left;
-  animation: tl-fill 1.4s ease-in-out forwards; }
-.tl-loader .tl-crisis {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  margin: 0 auto;
-  max-width: 34rem;
-  padding: .7em 1em;
-  text-align: center;
-  font-family: var(--sans);
-  background: var(--forest-deep);
-  color: #fff;
-}
-.tl-loader .tl-crisis a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;
-  display: inline-block; min-height: 44px; line-height: 44px; padding: 0 2px; }
-.tl-loader .tl-crisis a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-@keyframes tl-draw { to { stroke-dashoffset: 0; } }
-@keyframes tl-drift { from { transform: translateX(0); } to { transform: translateX(-400px); } }
-@keyframes tl-breathe { 0%, 100% { opacity: .7; transform: translate(-50%, -50%) scale(.96); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
-@keyframes tl-leaf { from { opacity: 0; transform: scale(.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
-@keyframes tl-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes tl-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { html.tl-loading .tl-loader { display: none; } }
-@media print { .tl-loader { display: none !important; } }
-
-
 /* Two doors on the homepage (proposal, December 7, 2026, not agreed by both founders): the
    homepage's own cards, two side by side wherever the card row has room, stacked otherwise. */
 @media (min-width: 640px) { .cards.cards-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1534,6 +1481,28 @@ html.tl-loading .tl-status span { display: block; height: 100%; width: 100%; bac
    menu.js removes the class and it floats at the bottom right as before. December 7, 2026. */
 html.qe-in-strip .quick-exit { position: static; order: 3; flex: none; margin: 6px 0 0 auto; min-height: 44px; padding: 0 12px; gap: 6px; font-size: .9rem; box-shadow: none; border-color: #9FB2A6; }
 html.qe-in-strip .crisis-bar { flex-wrap: wrap; }
+html.call-in-strip .call-float { display: none; }
+
+/* Very large text on a narrow screen, such as 310% at 320px wide: a word too long for the screen wraps instead of
+   making the page wider than the screen. A phone then places Quick exit and the corner's Call 988 against that wider
+   page, partly or wholly out of sight. Found in a recheck, December 24, 2026. */
+@media (max-width: 9.9em) {
+  body, body * { overflow-wrap: anywhere; min-width: 0; }
+  .brand, .brand-text, .brand-name, .skip-link, .text-link, .action, .action span { max-width: 100%; white-space: normal; }
+  /* The strip's words stay whole, "911" above all, unless one word alone is wider than the screen. Where the
+     911 line and Quick exit can't sit side by side, Quick exit takes the next row. */
+  .crisis-bar, .crisis-bar * { overflow-wrap: break-word; }
+  .crisis-bar .strip-911 { min-width: auto; max-width: 100%; }
+}
+@media (max-width: 6em) {
+  /* The icon leaves the homepage cards' words no room here, so each part of a card takes its own row. */
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .card > * { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+@media (max-width: 16em) {
+  .action, .action *, .support-card, .support-card *, .support-cards-title, .trust * { overflow-wrap: anywhere; min-width: 0; }
+  .text-link { max-width: 100%; white-space: normal; }
+}
 
 /* Without JavaScript the list can't fold away. On screens 960px wide or more it sits in a header that stays
    put, so only the five pages that were always in that row are shown there, and the header stays as short as

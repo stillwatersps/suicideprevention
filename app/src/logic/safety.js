@@ -4,7 +4,9 @@
 //  - A very low mood (1 or 2 of 5) on a quick check-in, or after a meditation, shows crisis
 //    support at once instead of the usual ending.
 //  - A heavy feeling on the Daily check-in shows support at the top of its results.
-//  - Either one makes the day "quiet": nothing celebrates, and no dawn is shown, until the
+//  - A quick check-in with a mood above that, but with Sad, Lonely, or Numb, ends quietly: no
+//    dawn, no buzz, and one small way to the support screen, which the person can pass by.
+//  - Any of these makes the day "quiet": nothing celebrates, and no dawn is shown, until the
 //    person's next calendar day.
 import { CONFIG } from '../core/config.js';
 
@@ -22,6 +24,13 @@ export function isHeavyFeeling(feeling) {
 export function showsSupport(checkIn) {
   const detail = checkIn || {};
   return (detail.kind === 'quick' && isLowMood(detail.mood)) || (detail.kind === 'daily' && isHeavyFeeling(detail.feeling)) || (detail.kind === 'meditation' && isLowMood(detail.mood));
+}
+
+// A quick check-in that ends quietly and offers support without opening it. `tagIds` are the words chosen.
+export function endsGently(checkIn) {
+  const detail = checkIn || {};
+  const tags = Array.isArray(detail.tagIds) ? detail.tagIds : [];
+  return detail.kind === 'quick' && !isLowMood(detail.mood) && tags.some((id) => CONFIG.checkIn.heavyTags.indexOf(id) !== -1);
 }
 
 // The day stays quiet only for the calendar day it was set on. Both are local "YYYY-MM-DD" keys.

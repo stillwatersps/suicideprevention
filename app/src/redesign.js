@@ -3,7 +3,7 @@
 import { initShell, shell } from './ui/shell.js';
 import { initHome, renderHome } from './ui/home.js';
 import { initCheckin, renderToday } from './ui/checkin.js';
-import { showsSupport } from './logic/safety.js';
+import { showsSupport, endsGently } from './logic/safety.js';
 import { initOnboarding, startOnboarding, leaveAgeOnly, heldBack, holdBack } from './ui/onboarding.js';
 import { initSetup, renderSetup } from './ui/setup.js';
 import { initSettings, renderSettings } from './ui/settings.js';
@@ -185,8 +185,8 @@ export async function initRedesign(context) {
 
   window.addEventListener('tidelight-checkin', async (event) => {
     const detail = event.detail || {};
-    // A very low check-in: nothing celebrates for the rest of today.
-    if (showsSupport(detail)) await goQuiet();
+    // A very low check-in, or one with a heavy word: nothing celebrates for the rest of today.
+    if (showsSupport(detail) || endsGently(detail)) await goQuiet();
     // A check-in added for yesterday counts toward nothing: no streak, no today count.
     if (!detail.late) await addCheckInToStreak();
     await syncReminders(ctx.checkInsToday());

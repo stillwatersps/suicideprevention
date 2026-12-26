@@ -21,6 +21,9 @@ export const CONFIG = deepFreeze({
     lowMoodMax: 2, // moods 1 and 2 show support instead of the short done line, and never auto-return
     // Feelings in the five-question Daily check-in that show support at the top of its results.
     distressFeelings: ['overwhelmed', 'sad', 'anxious', 'disconnected', 'exhausted'],
+    // Feeling words on the quick check-in that end it quietly, with a way to support, whatever the mood.
+    // A founder's choice, December 24, 2026, for the reviewer to check.
+    heavyTags: ['sad', 'lonely', 'numb'],
     noteMaxLength: 120,
     tags: ['tired', 'stressed', 'sad', 'lonely', 'numb', 'happy', 'focused', 'anxious', 'grateful'],
   },
@@ -86,7 +89,9 @@ export const CONFIG = deepFreeze({
   developer: { tapsToUnlock: 7 },
   // "What tends to help": the last 30 days, shown once there are three better days, and only what
   // was recorded on two or more of them. The screen's own words say these numbers; change both together.
-  helps: { days: 30, minDays: 3, minCount: 2, maxItems: 6 },
+  // Only these tags can be listed: someone who chose Good and also tapped Sad or Numb must never read that
+  // Sad or Numb "tends to help". A draft for both founders and the reviewer to confirm.
+  helps: { days: 30, minDays: 3, minCount: 2, maxItems: 6, tags: ['happy', 'focused', 'grateful'] },
   // A summary for an appointment: how far back it may look, and how much the person may type on it.
   // The screen's own words and its field say these numbers; change both together.
   summary: { days: [14, 30], maxAsk: 300 },

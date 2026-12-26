@@ -190,10 +190,10 @@ export function fillInAyuda(html) {
 }
 // The app's own page holds every screen, and a tenth of it was the spaces that indent its lines. They are
 // left out of the page the phone loads (test/budget-test.mjs has the size limit). Empty lines go too, and so does
-// the break just before a closing </section>, </div>, </ul>, </ol> or </li>. Every other line keeps its line
-// break, so words never run together; scripts, styles, and typed-in text are left exactly as they are.
+// the break just before a closing block or button, such as </section>, </li> or </button>, and just after an
+// opening <section>, <div>, <ul> or <ol>. Every other line keeps its line break, so words never run together; scripts, styles, and typed-in text are left exactly as they are.
 export function unindent(html) {
-  return html.split(/(<(script|style|textarea|pre)\b[\s\S]*?<\/\2>)/).map((part, i) => (i % 3 === 0 ? part.replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n').replace(/>\n(?=<\/(?:section|div|ul|ol|li)>)/g, '>') : i % 3 === 1 ? part : '')).join('');
+  return html.split(/(<(script|style|textarea|pre)\b[\s\S]*?<\/\2>)/).map((part, i) => (i % 3 === 0 ? part.replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n').replace(/>\n(?=<\/(?:section|div|ul|ol|li|button|aside|nav|header|fieldset|form|main)>)/g, '>').replace(/(<(?:section|div|ul|ol)\b[^>]*>)\n(?=<)/g, '$1') : i % 3 === 1 ? part : '')).join('');
 }
 // Exit, in the app, goes straight to the two doors on Home instead of weather.gov (src/app-return.js
 // says why). Its words for screen readers come from src/text/en.html and es.html.
@@ -253,7 +253,7 @@ export function wordsToFile(html, lang, up) {
 // On the app's own page, the link to the other language moves from above the page into the app bar,
 // beside the menu, so the page starts with what Tidelight says. Its words and address stay the same.
 export function languageInBar(html) {
-  const found = html.match(/\n *<p class="lang-switch">(<a [^>]*>)(Leer en español|Read in English)<\/a><\/p>/);
+  const found = html.match(/\n? *<p class="lang-switch">(<a [^>]*>)(Leer en español|Read in English)<\/a><\/p>/);
   if (!found) throw new Error('build-redesign: no language link to move into the app bar');
   const words = found[2] === 'Leer en español' ? '<span class="tl-bar-long">Leer en </span>español' : '<span class="tl-bar-long">Read in </span>English';
   const out = html.replace(found[0], '');
@@ -265,12 +265,17 @@ function hotlineInSupport(html, lang) {
   const found = readFileSync(join(appDir, 'src', 'text', lang + '.html'), 'utf8').match(/<!-- BLOCK:support-dv -->\n([\s\S]*?)<!-- END -->/);
   if (!found) throw new Error('support-dv: missing from src/text/' + lang + '.html');
   const title = found[1].match(/<h4>([\s\S]*?)<\/h4>/)[1];
+  // The website's quiet line about the hotline gives way to the card here, so it isn't said twice.
+  html = once(html, / *<p class="support-quiet" id="support-dv">.*<\/p>\n/, () => '', 'the quiet hotline line');
   const out = once(html, /(<p class="support-jump">[\s\S]*?)<\/p>/, (all, start) => `${start} · <a href="#support-dv">${title}</a></p>`, 'jump to the hotline card');
   return once(out, /( *<div class="support-card" id="support-lgbtq">[\s\S]*?<\/div>\n[\s\S]*?<\/div>\n)/, (all) => all + found[1], 'hotline card in Get Support Now');
 }
 for (const page of everyPage(www, 0)) {
   let html = readFileSync(page.path, 'utf8');
   html = fillInAyuda(html);
+  // The website's Call 988 corner button is for screens where the crisis strip scrolls away. In the app the strip always
+  // stays on screen (ui/strip-fit.js), and the tab bar is where that button would sit, so the app's pages leave it out.
+  html = once(html, /\n *<a class="call-float"[^\n]*<\/a>/, () => '', 'corner button in ' + page.path);
   html = exitToDoors(html, page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en', page.up);
   html = exitWordsForApp(html, page.path.slice(www.length + 1).startsWith('es/') ? 'es' : 'en');
   if (!appPages.includes(page.path)) {
@@ -297,6 +302,11 @@ for (const page of everyPage(www, 0)) {
   writeFileSync(page.path, html);
 }
 mkdirSync(join(www, 'assets'), { recursive: true });
+// The corner button's script and styles go with it: see 'corner button' above.
+for (const [name, part] of [['menu.js', /\n *\/\/ Corner button, start\.[\s\S]*?\/\/ Corner button, end\./], ['styles.css', /\n\/\* Corner button, start:[\s\S]*?\/\* Corner button, end\. \*\//]]) {
+  const file = join(www, 'assets', name);
+  writeFileSync(file, once(readFileSync(file, 'utf8'), part, () => '', 'corner button in ' + name));
+}
 cpSync(join(appDir, 'src', 'tokens.css'), join(www, 'assets', 'tokens.css'));
 cpSync(join(appDir, 'src', 'redesign.css'), join(www, 'assets', 'redesign.css'));
 for (const name of ['redesign-identity.css', 'grain.svg', 'grain-dark.svg', 'icon-info.svg', 'icon-leaf.svg']) cpSync(join(appDir, 'src', name), join(www, 'assets', name));

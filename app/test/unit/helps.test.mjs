@@ -3,11 +3,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { whatHelps, BETTER_MOOD } from '../../src/logic/helps.js';
 import { dateKey } from '../../src/logic/streaks.js';
+import { CONFIG } from '../../src/core/config.js';
 
 const limits = { minDays: 3, minCount: 2, maxItems: 6 };
 const at = (day, hour = 12) => new Date(2026, 10, day, hour).toISOString();
 const quick = (day, mood, tags = []) => ({ t: at(day), kind: 'quick', mood, tags });
-const run = (extra) => whatHelps(Object.assign({ log: [], sessions: [], journalDates: [], sinceKey: '2026-11-01', dateKey, limits }, extra));
+const run = (extra) => whatHelps(Object.assign({ log: [], sessions: [], journalDates: [], tagNames: ['Happy', 'Focused', 'Grateful'], sinceKey: '2026-11-01', dateKey, limits }, extra));
 
 test('a better day is one with a quick check-in of Good or Great', () => {
   assert.equal(BETTER_MOOD, 4);
@@ -56,9 +57,23 @@ test('only the days since the start of the window count', () => {
 
 test('a tag chosen twice in one day counts once for that day, and the list is kept short', () => {
   const tags = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-  const out = run({ log: [quick(2, 4, tags), quick(2, 5, tags), quick(3, 4, tags), quick(4, 4, tags)] });
+  const out = run({ tagNames: tags, log: [quick(2, 4, tags), quick(2, 5, tags), quick(3, 4, tags), quick(4, 4, tags)] });
   assert.equal(out.items.length, limits.maxItems);
   assert.ok(out.items.every((item) => item.count === 3));
+});
+
+test('a tag that names a hard feeling is never listed, however often it was chosen on a better day', () => {
+  assert.deepEqual(CONFIG.helps.tags, ['happy', 'focused', 'grateful']);
+  const hard = ['Sad', 'Lonely', 'Numb', 'Tired', 'Stressed', 'Anxious'];
+  const out = run({ log: [2, 3, 4].map((day) => quick(day, 5, [...hard, 'Grateful'])) });
+  assert.deepEqual(out.items, [{ kind: 'tag', name: 'Grateful', count: 3 }]);
+  assert.deepEqual(run({ log: [2, 3, 4].map((day) => quick(day, 5, hard)) }), { days: 3, enough: true, items: [] });
+});
+
+test('a tag it was not told about is left out, and with no list given no tag is listed at all', () => {
+  const log = [2, 3, 4].map((day) => quick(day, 4, ['Agradecimiento', 'Something new', ' Happy ']));
+  assert.deepEqual(run({ log }).items, [{ kind: 'tag', name: 'Happy', count: 3 }]);
+  assert.deepEqual(run({ log, tagNames: undefined }).items, []);
 });
 
 test('damaged entries are skipped, never thrown on', () => {

@@ -126,7 +126,7 @@ for (const lang of ['en', 'es']) {
 
   // ---- the support screen after a very low check-in offers it, below the crisis buttons ----
   await lowCheckIn(page, 1);
-  const support = await page.evaluate(() => { const box = document.getElementById('tl-flow-support'); const open = box.querySelector('[data-letter-open]'); const order = Array.from(box.querySelectorAll('a, button')).map((el) => el.getAttribute('href') || (el.hasAttribute('data-letter-open') ? 'letter' : 'other')); return { shown: !open.hidden && open.getClientRects().length > 0, h: open.getBoundingClientRect().height, order }; });
+  const support = await page.evaluate(() => { const box = document.getElementById('tl-flow-support'); const open = box.querySelector('[data-letter-open]'); const order = Array.from(box.querySelectorAll('a.tl-btn, button')).map((el) => el.getAttribute('href') || (el.hasAttribute('data-letter-open') ? 'letter' : 'other')); return { shown: !open.hidden && open.getClientRects().length > 0, h: open.getBoundingClientRect().height, order }; });
   check(support.shown && support.h >= 44, 'after a very low check-in, the support screen offers "Read my letter"');
   // Changed on December 13, 2026, at a founder's request: after a very low check-in, the person's own tools and gentler
   // options come first and the panel's Call 988, Text 988, and Call 911 follow. The crisis bar at the top keeps all

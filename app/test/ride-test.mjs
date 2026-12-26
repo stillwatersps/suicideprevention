@@ -151,7 +151,7 @@ console.log('\nTen minutes and the rest of the app');
   await page.click('#tl-flow-faces [data-value="1"]');
   await page.click('#tl-flow-done');
   await page.waitForSelector('#tl-flow-support:not([hidden])');
-  const order = await page.evaluate(() => Array.from(document.querySelectorAll('#tl-flow-support a, #tl-flow-support button')).map((el) => el.getAttribute('href') || el.getAttribute('data-tl-push') || 'other'));
+  const order = await page.evaluate(() => Array.from(document.querySelectorAll('#tl-flow-support a.tl-btn, #tl-flow-support button')).map((el) => el.getAttribute('href') || el.getAttribute('data-tl-push') || 'other'));
   // Changed on December 13, 2026, at a founder's request: after a very low check-in, the person's own tools and gentler
   // options come first and the panel's Call 988, Text 988, and Call 911 follow. The crisis bar at the top keeps all
   // three on screen the whole time, checked here.

@@ -52,7 +52,11 @@ app's own audio code is never changed to achieve that.
    others), the "Draft for review" notices, or the Spanish link. The 50% text cut does not apply
    to them. They stay visible on every screen where they appeared before the redesign.
 2. **A check-in that shows very low mood or distress shows crisis support options right away**,
-   instead of just logging it.
+   instead of just logging it. As founders have changed it since, each time as one founder's choice:
+   after a very low quick check-in, the support screen opens at once with 988 in one line near the top
+   and its buttons below the gentler choices (December 13 and 24, 2026). Sad, Lonely, or Numb with a
+   higher mood ends quietly, with a small way to that screen (December 24, 2026). The crisis strip stays
+   at the top throughout.
 3. **Streaks**: no streak, celebration, or "you missed a day" message ever appears in or near a
    crisis or support screen. All streak language stays gentle. Streaks are a setting people can
    turn off.

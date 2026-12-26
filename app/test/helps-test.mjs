@@ -14,12 +14,18 @@ const name = (lang) => (lang === 'es' ? 'Spanish' : 'English');
 const daysAgo = (n, hour = 12) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(hour, 0, 0, 0); return d.toISOString(); };
 const quick = (n, mood, tags = []) => ({ t: daysAgo(n), slot: 'midday', feeling: 'made-up', needs: [], kind: 'quick', mood, tags, note: '' });
 
-// Four better days in the last month; "Made-up tag" on three of them, a meditation on two, a
+// The words a tag is kept as differ by language. Only Happy, Focused, and Grateful may be listed.
+const WORDS = {
+  en: { good: 'Grateful', once: 'Focused', old: 'Happy', hard: ['Sad', 'Lonely', 'Numb', 'Tired', 'Stressed', 'Anxious'] },
+  es: { good: 'Gratitud', once: 'Concentración', old: 'Alegría', hard: ['Tristeza', 'Soledad', 'Sin sentir nada', 'Cansancio', 'Estrés', 'Ansiedad'] },
+};
+
+// Four better days in the last month; one allowed tag on three of them, a meditation on two, a
 // journal entry on two. Two hard days with their own tag, and one better day too long ago to count.
-const LOG = [quick(1, 4, ['Made-up tag', 'Once only']), quick(2, 5, ['Made-up tag']), quick(3, 4, ['Made-up tag']), quick(5, 4, []), quick(6, 1, ['Hard-day tag']), quick(7, 2, ['Hard-day tag']), quick(45, 5, ['Long ago'])];
+const LOG = ({ good, once, old, hard }) => [quick(1, 4, [good, once]), quick(2, 5, [good, hard[0]]), quick(3, 4, [good, hard[0]]), quick(5, 4, []), quick(6, 1, [hard[3], old]), quick(7, 2, [hard[3], old]), quick(45, 5, [old])];
 const SESSIONS = [{ id: 'a', type: 'quick', startedAt: daysAgo(1, 9), completedSeconds: 60, completed: true }, { id: 'b', type: 'quick', startedAt: daysAgo(2, 9), completedSeconds: 60, completed: true }, { id: 'c', type: 'quick', startedAt: daysAgo(6, 9), completedSeconds: 60, completed: true }];
 const CHECKIN = { entries: [{ id: 1, date: daysAgo(3, 20), mood: '', moodValue: '', prompt: '', text: 'A made-up entry' }, { id: 2, date: daysAgo(5, 20), mood: '', moodValue: '', prompt: '', text: 'Another made-up entry' }] };
-const FULL = { 'tidelight.log.v1': JSON.stringify(LOG), 'tidelight.sessions': JSON.stringify(SESSIONS), 'tidelight.checkin.v1': JSON.stringify(CHECKIN) };
+const FULL = (lang) => ({ 'tidelight.log.v1': JSON.stringify(LOG(WORDS[lang])), 'tidelight.sessions': JSON.stringify(SESSIONS), 'tidelight.checkin.v1': JSON.stringify(CHECKIN) });
 
 async function newPage(browser, lang, { storage = {}, colorScheme = 'light', viewport = { width: 390, height: 844 } } = {}) {
   const context = await browser.newContext({ viewport, colorScheme });
@@ -48,6 +54,9 @@ async function open(page) {
 }
 const read = (page) => page.evaluate(() => ({ none: !document.getElementById('tl-helps-none').hidden, some: !document.getElementById('tl-helps-some').hidden, lead: document.getElementById('tl-helps-lead').textContent.trim(), items: Array.from(document.querySelectorAll('#tl-helps-list li')).map((li) => li.textContent.trim()), nothing: !document.getElementById('tl-helps-nothing').hidden, text: document.getElementById('tl-helps').innerText, pictures: document.querySelectorAll('#tl-helps canvas, #tl-helps svg:not(.tl-icon), #tl-helps progress, #tl-helps meter, #tl-helps [role="img"]').length, streak: Boolean(document.querySelector('#tl-helps [class*="streak"], #tl-helps .tl-horizon')), draft: Boolean(document.querySelector('#tl-helps .tl-draft-tag')), inputs: document.querySelectorAll('#tl-helps input, #tl-helps textarea, #tl-helps select').length }));
 
+// Whether any of these words is named on the page: in the list, or anywhere else on it.
+const lists = (seen, words) => words.some((word) => seen.items.some((line) => line.startsWith(word)) || new RegExp('(^|[^\\p{L}])' + word + '([^\\p{L}]|$)', 'u').test(seen.text));
+
 const browser = await openBrowser();
 
 for (const lang of ['en', 'es']) {
@@ -68,7 +77,7 @@ for (const lang of ['en', 'es']) {
   }
   {
     // A month of made-up check-ins.
-    const { context, page, errors } = await newPage(browser, lang, { storage: FULL });
+    const { context, page, errors } = await newPage(browser, lang, { storage: FULL(lang) });
     await open(page);
     const seen = await read(page);
     // The app itself writes a few things as it starts (the streak, reminders). Once it has settled,
@@ -78,10 +87,10 @@ for (const lang of ['en', 'es']) {
     await page.click('#tl-helps [data-tl-back]');
     await open(page);
     check(seen.some && !seen.none && /\b4\b/.test(seen.lead), `with four better days, it says so: "${seen.lead}"`);
-    check(seen.items.length === 3 && seen.items[0].startsWith('Made-up tag') && /\b3\b.*\b4\b/.test(seen.items[0]), `the tag chosen on three of them comes first: "${seen.items[0]}"`);
+    check(seen.items.length === 3 && seen.items[0].startsWith(WORDS[lang].good + ':') && /\b3\b.*\b4\b/.test(seen.items[0]), `the tag chosen on three of them comes first: "${seen.items[0]}"`);
     const two = seen.items.slice(1).filter((line) => /\b2\b.*\b4\b/.test(line));
     check(two.length === 2, 'a meditation and a journal entry follow, each on two of the four days: ' + seen.items.slice(1).join(' | '));
-    check(!seen.text.includes('Hard-day tag') && !seen.text.includes('Once only') && !seen.text.includes('Long ago'), 'a tag from hard days, one chosen only once, and one from over a month ago are not shown');
+    check(!lists(seen, [...WORDS[lang].hard, WORDS[lang].once, WORDS[lang].old]), 'a tag from hard days, one chosen only once, and one from over a month ago are not shown');
     check(!/\b(score|average|trend|worse|better than|missed|streak|puntuaci|promedio|peor|racha)\b/i.test(seen.text.replace(/Nothing here is a score|Nada aquí es una puntuación/g, '')), 'it has no score, average, trend, or comparison, and never mentions hard days');
     check(seen.pictures === 0, 'and no chart');
     check(/caused|causó/.test(seen.text), 'it says it can\'t tell what caused what');
@@ -94,8 +103,20 @@ for (const lang of ['en', 'es']) {
     await context.close();
   }
   {
+    // The quick check-in itself: Great, with every word that names a hard feeling, on three days.
+    const hardest = [1, 2, 3].map((n) => quick(n, 5, WORDS[lang].hard));
+    const { context, page } = await newPage(browser, lang, { storage: { 'tidelight.log.v1': JSON.stringify(hardest) } });
+    await open(page);
+    const seen = await read(page);
+    check(seen.some && seen.items.length === 0 && seen.nothing && !lists(seen, WORDS[lang].hard), 'Great days with ' + WORDS[lang].hard.join(', ') + ': none is listed as something that helps, and the "nothing else" line shows');
+    // What the buttons really store is what the list is matched against.
+    const kept = await page.evaluate(() => Array.from(document.querySelectorAll('#tl-flow-tags .tl-chip')).map((chip) => [chip.getAttribute('data-value'), chip.textContent.trim()]));
+    check(['happy', 'focused', 'grateful'].every((id) => kept.some(([value, label]) => value === id && [WORDS[lang].good, WORDS[lang].once, WORDS[lang].old].includes(label))), 'the three words that may be listed are the ones on the buttons');
+    await context.close();
+  }
+  {
     // Better days with nothing else recorded on two of them.
-    const { context, page } = await newPage(browser, lang, { storage: { 'tidelight.log.v1': JSON.stringify([quick(1, 4), quick(2, 5), quick(3, 4, ['Once only'])]) } });
+    const { context, page } = await newPage(browser, lang, { storage: { 'tidelight.log.v1': JSON.stringify([quick(1, 4), quick(2, 5), quick(3, 4, [WORDS[lang].once])]) } });
     await open(page);
     const seen = await read(page);
     check(seen.some && seen.items.length === 0 && seen.nothing, 'three better days with nothing else in common: it says nothing else was recorded, and shows no empty list');
@@ -103,10 +124,10 @@ for (const lang of ['en', 'es']) {
   }
   {
     // Only hard days.
-    const { context, page } = await newPage(browser, lang, { storage: { 'tidelight.log.v1': JSON.stringify([quick(1, 1, ['Hard-day tag']), quick(2, 2, ['Hard-day tag']), quick(3, 1, ['Hard-day tag']), quick(4, 2, ['Hard-day tag'])]) } });
+    const { context, page } = await newPage(browser, lang, { storage: { 'tidelight.log.v1': JSON.stringify([quick(1, 1, [WORDS[lang].good]), quick(2, 2, [WORDS[lang].good]), quick(3, 1, [WORDS[lang].good]), quick(4, 2, [WORDS[lang].good])]) } });
     await open(page);
     const seen = await read(page);
-    check(seen.none && !seen.some && !seen.text.includes('Hard-day tag') && !/\b[1-9]\b.*(hard|low|difícil)/i.test(seen.text), 'a month of hard days shows the "not enough yet" line and nothing about those days');
+    check(seen.none && !seen.some && !lists(seen, [WORDS[lang].good]) && !/\b[1-9]\b.*(hard|low|difícil)/i.test(seen.text), 'a month of hard days shows the "not enough yet" line and nothing about those days');
     await context.close();
   }
   {
@@ -121,7 +142,7 @@ for (const lang of ['en', 'es']) {
 
 console.log('\nDark mode, a small phone, the largest text, and the lock');
 for (const lang of ['en', 'es']) {
-  const { context, page } = await newPage(browser, lang, { storage: FULL, colorScheme: 'dark', viewport: { width: 320, height: 568 } });
+  const { context, page } = await newPage(browser, lang, { storage: FULL(lang), colorScheme: 'dark', viewport: { width: 320, height: 568 } });
   await open(page);
   await page.evaluate(axeSource);
   const audit = await page.evaluate(async () => { const result = await window.axe.run('#tl-helps', { runOnly: { type: 'tag', values: ['wcag2aa', 'wcag21aa', 'wcag22aa'] }, resultTypes: ['violations'] }); return result.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => v.id); });
@@ -136,12 +157,12 @@ for (const lang of ['en', 'es']) {
 }
 {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  await context.addInitScript((stored) => { window.__tidelight = { clockRate: 1, lock: { unlocked: false, allow: false } }; Object.keys(stored).forEach((key) => localStorage.setItem(key, stored[key])); }, Object.assign({ 'tidelight.settings': JSON.stringify({ appLock: true }) }, FULL));
+  await context.addInitScript((stored) => { window.__tidelight = { clockRate: 1, lock: { unlocked: false, allow: false } }; Object.keys(stored).forEach((key) => localStorage.setItem(key, stored[key])); }, Object.assign({ 'tidelight.settings': JSON.stringify({ appLock: true }) }, FULL('en')));
   await context.addInitScript(SEEDED);
   const page = await context.newPage();
   await page.goto(base + pagePath('en'));
   await page.waitForSelector('#tl-lock:not([hidden])');
-  const locked = await page.evaluate(() => ({ shown: document.getElementById('tl-helps').getClientRects().length, text: document.body.innerText.includes('Made-up tag') }));
+  const locked = await page.evaluate(() => ({ shown: document.getElementById('tl-helps').getClientRects().length, text: document.body.innerText.includes('Grateful: 3') }));
   check(locked.shown === 0 && !locked.text, 'while the app is locked, none of it can be read');
   await context.close();
 }

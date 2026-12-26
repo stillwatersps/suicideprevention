@@ -5,7 +5,7 @@ Run from the project folder:
 
     python3 tools/check_site.py                 # pages and notes
     python3 tools/check_site.py --check-links   # also load every outside link
-    python3 tools/check_site.py --self-test     # check how the link check reads answers, and the compact strip copy check, offline
+    python3 tools/check_site.py --self-test     # check how the link, partner violence line and compact strip checks read made-up cases, offline
 
 It never calls, texts, or submits anything. Phone and text links are only read.
 Passing means the structure is consistent: it does not show that a page is
@@ -494,10 +494,19 @@ def allowed_numbers():
     for line in safety_table():
         cells = line.split("|")
         if len(cells) > 3 and not set(cells[2].strip()) <= {"-", " "}:
-            for match in re.findall(r"\b1-\d{3}-\d{3}-\d{4}\b|\b\d{3}-\d{3}\b|\b\d{3,6}\b", cells[2]):
+            cell = re.sub(r"\b\d{3}\.\d{3}\.[A-Z]{4}\b", " ", cells[2])  # 800.799.SAFE: its digits are given beside it
+            for match in re.findall(r"\b1-\d{3}-\d{3}-\d{4}\b|\b\d{3}-\d{3}\b|\b\d{3,6}\b", cell):
                 numbers.add(phone_digits(match))
-    numbers.discard("240")  # a count of languages in that table, not a number to dial
+    numbers -= {"240", "290"}  # counts of languages in that table, not numbers to dial
     return numbers
+
+
+def has_dv_line(html_text):
+    """One quiet line about partner violence, whose link goes to the hotline's card on Get Help. Whether that card is
+    there is checked with every other link."""
+    lines = re.findall(r'<p class="support-quiet" id="support-dv">(.*?)</p>', html_text, re.S)
+    return len(lines) == 1 and html_text.count('id="support-dv"') == 1 and len(
+        re.findall(r'<a href="(?:[^"#]*(?:get-help|obtener-ayuda)/)?#domestic-violence">\s*\S', lines[0])) == 1
 
 
 def check_phone_link(name, link, numbers, fail):
@@ -616,7 +625,9 @@ def check_pages(failures, notes):
         if "main" not in page.ids or page.first_focusable != "#main":
             fail("the first focusable item must be a skip link to #main")
 
-        bar = [normal_href(link["href"]) for link in page.links if ".crisis-bar" in link["within"]]
+        bar = [normal_href(link["href"]) for link in page.links if ".crisis-bar" in link["within"] and "call-float" not in link["classes"]]
+        if [normal_href(link["href"]) for link in page.links if "call-float" in link["classes"]] != ["tel:988"]:
+            fail("needs exactly one corner button (call-float), and it must call 988")
         for required in ("tel:988", "sms:988", "tel:911"):
             if required not in bar:
                 fail(f"crisis strip is missing {required} (SAFETY rule 1)")
@@ -626,6 +637,9 @@ def check_pages(failures, notes):
                 fail(f"crisis buttons are missing {required} (SAFETY rule 2)")
         if page.hidden_crisis:
             fail(f"crisis controls are hidden (SAFETY rule 1): {page.hidden_crisis}")
+        if not has_dv_line((ROOT / name).read_text(encoding="utf-8")):
+            fail("needs the quiet partner violence line (#support-dv, .support-quiet) with its link to the National Domestic "
+                 "Violence Hotline's card on Get Help")
         if "support" not in page.ids:
             fail("the Get Support Now button needs a #support target")
         if "911" not in page.text:
@@ -1284,6 +1298,15 @@ def check_offline(failures, names=()):
         entry = "./" if name == "index.html" else (name[: -len("index.html")] if name.endswith("/index.html") else name)
         if entry not in listed_items:
             failures.append(f"sw.js: {name} is not in the offline list (CORE), so it won't open offline")
+        # A page saved without one of its scripts or styles opens offline with that part missing.
+        page = ROOT / name
+        for tag in re.findall(r"<(?:script|link)\b[^>]*>", page.read_text(encoding="utf-8")):
+            used = re.search(r'\b(?:src|href)="([^"#?:]+\.(?:js|css))"', tag)
+            if not used or used.group(1).startswith("//"):
+                continue
+            target = (page.parent / used.group(1)).resolve()
+            if target.is_relative_to(ROOT) and target.relative_to(ROOT).as_posix() not in listed_items:
+                failures.append(f"sw.js: {name} uses {target.relative_to(ROOT).as_posix()}, which is not in the offline list (CORE)")
     for path in sorted((ROOT / "assets").glob("*.vcf")):
         if f"assets/{path.name}" not in listed_items:
             failures.append(f"sw.js: assets/{path.name} is not in the offline list (CORE)")
@@ -1635,7 +1658,9 @@ def crisis_controls(tree):
     for node in tree.elements:
         if node.classes & {"crisis-bar", "crisis-actions"}:
             found.append(node)
-            found.extend(inner for inner in node.descendants() if inner.tag == "a")
+            # The corner button (.call-float) is a second copy of the strip's own Call 988, for when the strip has
+            # scrolled away, so it may be hidden. check_page makes sure the strip has its own.
+            found.extend(inner for inner in node.descendants() if inner.tag == "a" and "call-float" not in inner.classes)
     return found
 
 
@@ -1891,6 +1916,29 @@ def self_test_links():
     return 0
 
 
+def self_test_dv_line():
+    """Made-up edits of real pages, so a lost partner violence line is noticed."""
+    wrong = 0
+    for name in ("index.html", "get-help/index.html", "es/index.html", "404.html"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        line = re.search(r' *<p class="support-quiet" id="support-dv">.*?</p>\n', text, re.S)
+        if not line:
+            print(f"  WRONG: {name} has no partner violence line to try")
+            wrong += 1
+            continue
+        line = line.group(0)
+        cases = [("as it is passes", line, True), ("without the line fails", "", False), ("with the line twice fails", line * 2, False),
+                 ("with the line's link sent elsewhere fails", line.replace("#domestic-violence", "#main"), False),
+                 ("with the line's link gone fails", re.sub(r"</?a\b[^>]*>", "", line), False)]
+        for what, edited, passes in cases:
+            right = has_dv_line(text.replace(line, edited)) == passes
+            wrong += not right
+            print(f"  {'ok' if right else 'WRONG'}: {name} {what}")
+    if wrong:
+        print(f"{wrong} case(s) read wrongly. The partner violence line check can't be trusted until this is fixed.")
+    return 1 if wrong else 0
+
+
 def self_test_copies():
     """Made-up edits of the stylesheet, so the check that the compact strip's two copies match can be checked
     both ways: it passes on edits that change nothing between them and fails on those that do."""
@@ -2022,10 +2070,10 @@ def check_plain_english(failures):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check-links", action="store_true", help="also load every outside link")
-    parser.add_argument("--self-test", action="store_true", help="check how the link check reads answers, and the compact strip copy check, offline")
+    parser.add_argument("--self-test", action="store_true", help="check how the link, partner violence line and compact strip checks read made-up cases, offline")
     args = parser.parse_args()
     if args.self_test:
-        return max(self_test_links(), self_test_copies())
+        return max(self_test_links(), self_test_dv_line(), self_test_copies())
 
     failures, notes = [], []
     outside, count = check_pages(failures, notes)
