@@ -1013,3 +1013,9 @@ drafts, listed in [[CONTENT-REVIEW]] under "Questions from the Testroom review".
 - **Not answered, so unchanged:** D7 (988's press 3 and PRIDE, which SAMHSA's pages couldn't confirm that day) and D9 (a word
   filled in for text links other than 988's). Both wait for a person's check. See
   [[worklogs/2026-12-24-claude-testroom-fixes]].
+
+## December 25, 2026: support shows again after a very low check-in, proposed
+
+One founder chose this for the phone app: after a very low check-in, coming back to the Check-in tab shows the support screen again,
+not a new check-in, until the person leaves it. Why: that is when someone may need it most. **The other founder hasn't agreed, and no
+reviewer has seen it.** Built on `app/testroom-fixes`. See [[worklogs/2026-12-24-claude-testroom-fixes|the handoff]].

@@ -45,7 +45,9 @@ function start() {
   clearTimers();
   // Back from a screen opened from the support step (the safety plan, what happens at 988) returns
   // to the support step as it was. It never starts a new check-in in its place.
-  if (onSupport && shellRef && shellRef.isBack()) { step('support'); return; }
+  // Neither does coming back to the Check-in tab from another tab, after a very low mood (a founder's choice, December 25,
+  // 2026). Starting a check-in, from anywhere, still starts a new one.
+  if (onSupport && shellRef && (shellRef.isBack() || shellRef.isReturn())) { step('support'); return; }
   onSupport = false;
   fromGentle = false;
   light = 0;

@@ -20,6 +20,7 @@ const hideHandlers = {};
 let active = 'home';
 let bar = null;
 let goingBack = false;
+let returning = false;
 let cameFrom = null; // { name, tab }: a screen opened from a list on another tab, and that tab
 
 const screenEl = (name) => document.getElementById('tl-' + name);
@@ -62,9 +63,10 @@ export const shell = {
   go(tab) {
     if (!stacks[tab]) return;
     cameFrom = null;
-    if (tab === active) stacks[tab].length = 1;
+    returning = tab !== active;
+    if (!returning) stacks[tab].length = 1;
     active = tab;
-    render(true);
+    try { render(true); } finally { returning = false; }
   },
   push(name) {
     const screen = screenEl(name);
@@ -106,6 +108,8 @@ export const shell = {
   },
   // True while a screen is being shown again because the person tapped Back from the one above it.
   isBack: () => goingBack,
+  // True while a tab is being shown again, on the screen it was left on, because the person came back to it from another tab.
+  isReturn: () => returning,
   // Home's first screen, with every tab back at its own first screen. Used after Quick exit, so
   // nothing the person had open is the first thing on screen when the app is opened again.
   home() {

@@ -168,6 +168,58 @@ for (const lang of ['en', 'es']) {
   }
   await context.close();
 }
+// After a very low check-in, leaving for another tab and coming back by the Check-in tab shows support again, not a new
+// check-in (a founder's choice, December 25, 2026). Nobody is held there: Back and a second tap on the tab leave it.
+for (const lang of ['en', 'es']) {
+  for (const [day, items, begin] of [['today', {}, null], ['yesterday', { 'tidelight.log.v1': THREE_DAYS_AGO }, '#tl-home-back-add']]) {
+    console.log(`\nA very low check-in for ${day}, another tab, then the Check-in tab, ${lang}`);
+    const { context, page } = await open(lang, { seed: withStored({ ...OWN, ...items }) });
+    const kept = () => page.evaluate(() => localStorage.getItem('tidelight.log.v1'));
+    const veryLow = async () => {
+      await page.waitForSelector('[data-flow="breath"]:not([hidden]), [data-flow="mood"]:not([hidden])');
+      if (await page.isVisible('#tl-flow-skip')) await page.click('#tl-flow-skip');
+      await page.click('#tl-flow-faces [data-value="1"]');
+      await page.click('#tl-flow-done');
+      await page.waitForSelector('#tl-flow-support:not([hidden])');
+    };
+    const start = async () => { await tab(page, 'checkin'); if (!(await firstScreen(page))) await tab(page, 'checkin'); await page.click('#tl-checkin [data-tl-push="flow"]'); };
+    if (begin) await page.click(begin); else await start();
+    await veryLow();
+    const saved = await kept();
+    const others = await page.$$eval('.tl-tab', (list) => list.map((b) => b.getAttribute('data-tl-tab-btn')).filter((id) => id !== 'checkin'));
+    for (const other of others) {
+      await tab(page, other);
+      check(!(await onSupport(page)), `the ${other} tab opens as usual`);
+      await tab(page, 'checkin');
+      check(await onSupport(page) && !(await page.isVisible('[data-flow="mood"], [data-flow="breath"]')) && (await page.evaluate(() => window.scrollY)) === 0, `${other}, then Check-in: support again, from its top, with Call 988, Text 988 and Call 911`);
+    }
+    await page.click('#tl-flow-support [data-tl-push="ground"]');
+    await tab(page, 'home');
+    await tab(page, 'checkin');
+    if (await page.isVisible('#tl-ground')) await page.click('#tl-ground [data-tl-back]');
+    check(await onSupport(page), 'Grounding, Home, then Check-in: support again, at most one Back away');
+    check(await kept() === saved, 'and coming back saves nothing new');
+    await tab(page, 'checkin');
+    check(await firstScreen(page), 'a tap on the Check-in tab while on support: its first screen');
+    await tab(page, 'home');
+    await tab(page, 'checkin');
+    check(await firstScreen(page), 'and it stays on the first screen after that');
+    await start();
+    check(!(await onSupport(page)) && !(await page.isVisible('#tl-flow-for')), 'starting a check-in starts a new one, for today');
+    await veryLow();
+    await page.click('#tl-flow [data-tl-back]');
+    check(await firstScreen(page), 'Back from support: the first screen');
+    await start();
+    await veryLow();
+    await tab(page, 'home');
+    await page.click('#tl-home [data-tl-push="flow"]:visible');
+    check(!(await onSupport(page)), 'starting a check-in from Home starts a new one, even with support left open');
+    await tab(page, 'home');
+    await tab(page, 'checkin');
+    check(!(await onSupport(page)), 'and support does not come back over that new check-in');
+    await context.close();
+  }
+}
 // The gentle ending on a check-in added for yesterday, from the welcome back on Home.
 for (const lang of ['en', 'es']) {
   console.log(`\nHeavy words on a check-in for yesterday, ${lang}`);

@@ -233,3 +233,16 @@ On commit `d5d37ab` GitHub's browser check ran out of its 20 minutes and was can
 No test had failed, but three groups hadn't run. The corner test now changes the font without loading the page again, at the same 99,774
 points of the scroll, and `tools/test_browser.py --parallel` runs the slowest groups side by side. GitHub uses that. Every group still
 runs, and the ones that measure time still have the computer to themselves.
+
+### Support again after a very low check-in, December 25, 2026
+
+A founder answered the question left open above: after a **very low** check-in, coming back to the Check-in tab from another tab now
+shows support again, where it used to start a new check-in. Starting a check-in, from Check-in or Home, still starts a new one. Back,
+and a second tap on the Check-in tab, still leave support for the tab's first screen. The gentle ending is unchanged: after it, the
+tab opens on its first screen. No wording changed. `livefix-test.mjs` covers all four other tabs, a check-in for yesterday, and both
+languages, and fails on the old code.
+
+- Support stays there for as long as the app stays open, until the person leaves it, so it can still be there the next day.
+
+Checked in desktop Chromium with phone-size emulation, not on a phone: every part of `npm test`, 373 unit tests and all 69 browser test
+files, `test:safety` included, with none run twice.
