@@ -246,3 +246,8 @@ languages, and fails on the old code.
 
 Checked in desktop Chromium with phone-size emulation, not on a phone: every part of `npm test`, 373 unit tests and all 69 browser test
 files, `test:safety` included, with none run twice.
+
+On commit `dd7923a` GitHub's app check reached its 75 minutes and was cancelled during the last file, the new support tests above. It had taken
+about 70 minutes before. Nothing had failed. `npm test` now ends with `app/tools/test-all.mjs`, which finds every browser test file by itself and
+runs three at a time. `budget-test.mjs`, which measures time, and `nearby-test.mjs`, which can fail on a busy computer, still run alone. The same
+69 files run, any failure still fails the check, and no test or time limit changed.
